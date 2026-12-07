@@ -45,12 +45,19 @@ function colorOf(role) { return role === 'E' ? 'var(--e)' : 'var(--l)'; }
 function fmtLong(s) { return parse(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
 function greeting() { var h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend'; }
 function photo(date, role) { return S.photos[date + '_' + role]; }
-function streak(role) {
+function yesterday() { var d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); }
+function localStreak(role) {
   var d = new Date(), n = 0;
   if (!photo(ymd(d), role)) d.setDate(d.getDate() - 1);
   while (photo(ymd(d), role)) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+/* Fotos werden nur ab Vormonat geladen; der Zähler steht deshalb zusätzlich online, damit lange Serien nicht abbrechen */
+function storedStreak(role) {
+  var c = S.couple && S.couple.streak && S.couple.streak[role];
+  return c && (c.last === today() || c.last === yesterday()) ? c.n : 0;
+}
+function streak(role) { return Math.max(localStreak(role), storedStreak(role)); }
 function visibleEvents() {
   return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) {
     return e.scope === 'shared' || e.role === S.role;
@@ -512,6 +519,12 @@ var A = {
     if (!S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
     var d = today(), p = { id: d + '_' + S.role, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: Date.now() };
     S.photos[p.id] = p; S.draft = null; saveLocal(); closeSheet(); S.anim = 'post'; render();
+    if (S.cloud) {
+      var prev = S.couple && S.couple.streak && S.couple.streak[S.role], n = localStreak(S.role);
+      if (prev && prev.last === d) n = Math.max(n, prev.n);
+      else if (prev && prev.last === yesterday()) n = Math.max(n, prev.n + 1);
+      V.setCouple(S.code, { ['streak.' + S.role]: { last: d, n: n } }).catch(function () {});
+    }
     if (S.cloud) V.savePhoto(S.code, p).then(function () { toast('Gepostet'); }, function () { toast('Posten hat nicht geklappt.'); }); else toast('Gepostet');
   },
   story: function (t) { openStory(t.dataset.m); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
