@@ -1,0 +1,329 @@
+(function () {
+'use strict';
+var V = window.ELVendor, CFG = window.EL_FIREBASE;
+var $ = function (s) { return document.querySelector(s); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+var parse = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+var today = function () { return ymd(new Date()); };
+var MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+var DOW = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+var other = function (r) { return r === 'E' ? 'L' : 'E'; };
+var LS = 'el.state', LD = 'el.local';
+
+var S = {
+  role: null, code: null, uid: null, photos: {}, events: {}, tab: 'home', filter: 'all',
+  month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: today(),
+  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null
+};
+
+/* ---------- Speicher ---------- */
+function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code })); } catch (e) {} }
+function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+function saveLocal() {
+  if (S.cloud) return;
+  try { localStorage.setItem(LD, JSON.stringify({ photos: S.photos, events: S.events })); }
+  catch (e) { toast('Speicher voll – bitte ältere Fotos weglassen.'); }
+}
+function loadLocal() {
+  try { var d = JSON.parse(localStorage.getItem(LD)) || {}; S.photos = d.photos || {}; S.events = d.events || {}; } catch (e) {}
+}
+
+/* ---------- Helfer ---------- */
+function toast(t) {
+  var el = $('#toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+function colorOf(role) { return role === 'E' ? 'var(--e)' : 'var(--l)'; }
+function fmtLong(s) { return parse(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
+function greeting() { var h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend'; }
+function photo(date, role) { return S.photos[date + '_' + role]; }
+function streak(role) {
+  var d = new Date(), n = 0;
+  if (!photo(ymd(d), role)) d.setDate(d.getDate() - 1);
+  while (photo(ymd(d), role)) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function visibleEvents() {
+  return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) {
+    return e.scope === 'shared' || e.owner === S.uid;
+  });
+}
+function filtered() {
+  return visibleEvents().filter(function (e) {
+    return S.filter === 'all' || (S.filter === 'mine' ? e.scope === 'priv' : e.scope === 'shared');
+  });
+}
+function eventsOn(date, list) {
+  return (list || filtered()).filter(function (e) { return e.date === date; })
+    .sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; });
+}
+function evColor(e) { return e.scope === 'shared' ? 'var(--both)' : colorOf(e.role); }
+function inviteLink() { return location.origin + location.pathname + '#join=' + S.code; }
+
+/* ---------- Fotos ---------- */
+async function compress(file) {
+  var src, w, h;
+  var bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return null; });
+  if (bmp) { src = bmp; w = bmp.width; h = bmp.height; }
+  else {
+    src = await new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = URL.createObjectURL(file); });
+    w = src.naturalWidth; h = src.naturalHeight;
+  }
+  var W = 480, H = 600, c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d'), sc = Math.max(W / w, H / h), dw = w * sc, dh = h * sc;
+  x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  return c.toDataURL('image/jpeg', 0.78);
+}
+$('#file').addEventListener('change', async function () {
+  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  try {
+    var img = await compress(f), d = today();
+    var p = { id: d + '_' + S.role, date: d, role: S.role, img: img, ts: Date.now() };
+    S.photos[p.id] = p; saveLocal(); render();
+    if (S.cloud) await V.savePhoto(S.code, p);
+    toast('Foto gespeichert');
+  } catch (e) { toast('Das Foto konnte nicht gespeichert werden.'); }
+});
+
+/* ---------- Start / Verbindung ---------- */
+async function boot() {
+  var st = loadState(); S.role = st.role || null; S.code = st.code || null;
+  var m = location.hash.match(/join=([A-Za-z0-9]+)/);
+  if (m) { S.pending = m[1]; history.replaceState(null, '', location.pathname); }
+  if (S.cloud) {
+    try { S.uid = await V.init(CFG); }
+    catch (e) { S.fatal = 'Die Verbindung zum Online-Speicher klappt gerade nicht. Prüfe dein Internet und versuch es nochmal.'; render(); return; }
+    if (S.code && S.role) start();
+  } else {
+    loadLocal(); S.uid = S.role;
+  }
+  render();
+}
+function start() {
+  if (!S.cloud) { S.uid = S.role; return; }
+  if (S.unsub) S.unsub();
+  var cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 45);
+  S.unsub = V.subscribe(S.code, ymd(cutoff),
+    function (list) { list.forEach(function (p) { S.photos[p.id] = p; }); render(); },
+    function (list) { var m = {}; list.forEach(function (e) { m[e.id] = e; }); S.events = m; render(); },
+    function (c) { S.couple = c; render(); },
+    function (e) { toast(e && e.code === 'permission-denied' ? 'Kein Zugriff – Regeln im Online-Speicher prüfen.' : 'Verbindungsproblem.'); });
+}
+async function createCouple(role) {
+  try {
+    S.role = role; S.code = await V.createCouple(role); saveState(); start();
+    S.screen = ''; render(); openInvite(true);
+  } catch (e) { S.role = null; toast('Anlegen hat nicht geklappt: ' + (e.message || e)); }
+}
+async function joinCouple(code) {
+  try {
+    var r = await V.joinCouple(code.trim().toLowerCase());
+    S.role = r.role; S.code = code.trim().toLowerCase(); S.pending = null; saveState(); start(); S.screen = ''; render();
+    toast('Willkommen! Du bist ' + S.role + '.');
+  } catch (e) { toast(e.message || 'Beitreten hat nicht geklappt.'); }
+}
+function chooseLocalRole(role) { S.role = role; S.uid = role; saveState(); S.screen = ''; render(); }
+
+/* ---------- Icons ---------- */
+var IC = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  gal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+var wm = '<span class="wm"><b class="e">E</b><i>/</i><b class="l">L</b><small>Planer</small></span>';
+
+/* ---------- Ansichten ---------- */
+function photoCard(date, role, opts) {
+  opts = opts || {};
+  var p = photo(date, role), mine = role === S.role && date === today();
+  var act = mine ? 'data-act="pick"' : (p ? 'data-act="zoom" data-d="' + date + '" data-r="' + role + '"' : '');
+  var tag = act ? 'button' : 'div';
+  var cap = p ? '<div class="cap">' + role + (role === S.role ? ' · du' : '') + '</div>' : '';
+  return '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + '" ' + act + '>' +
+    (p ? '<img src="' + p.img + '" alt="Foto ' + role + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : 'wartet noch …') + '</div>') +
+    '<div class="badge ' + role + '">' + role + '</div>' + cap + (mine ? '<div class="plus">' + (p ? '↻' : '+') + '</div>' : '') + '</' + tag + '>';
+}
+function evRow(e) {
+  var who = e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
+  return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
+    '<div class="tm">' + (e.time ? esc(e.time) : 'Tag') + '</div><div style="flex:1;min-width:0"><div class="t">' + esc(e.title) + who + '</div>' +
+    (e.note ? '<div class="m">' + esc(e.note) + '</div>' : '') + '</div></button>';
+}
+function viewHome() {
+  var t = today(), p = other(S.role);
+  var list = eventsOn(t, visibleEvents());
+  return '<h1>' + greeting() + ', ' + S.role + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
+    '<div class="duo">' + photoCard(t, 'E') + photoCard(t, 'L') + '</div>' +
+    '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' +
+    '<div class="sec"><span>Heute geplant</span></div>' +
+    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Nichts geplant. Tipp auf + im Kalender.</div>') + '</div>';
+}
+function viewCal() {
+  var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
+  var off = (first.getDay() + 6) % 7, start = new Date(y, m, 1 - off), cells = '', all = filtered(), t = today();
+  var rows = Math.ceil((off + new Date(y, m + 1, 0).getDate()) / 7);
+  for (var i = 0; i < rows * 7; i++) {
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), s = ymd(d);
+    var ev = eventsOn(s, all).slice(0, 3);
+    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span><span class="dots">' +
+      ev.map(function (e) { return '<i style="background:' + evColor(e) + '"></i>'; }).join('') + '</span></button>';
+  }
+  var list = eventsOn(S.sel, all);
+  var seg = [['all', 'Alles'], ['mine', 'Privat'], ['shared', 'Gemeinsam']].map(function (x) {
+    return '<button data-act="filter" data-f="' + x[0] + '" class="' + (S.filter === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
+  }).join('');
+  return '<div class="seg">' + seg + '</div>' +
+    '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
+    '<div class="card"><div class="grid">' + DOW.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('') + cells + '</div></div>' +
+    '<div class="sec"><span>' + fmtLong(S.sel) + '</span></div>' +
+    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Kein Eintrag an diesem Tag.</div>') + '</div>' +
+    '<button class="fab" data-act="add" aria-label="Neuer Eintrag">+</button>';
+}
+function viewGal() {
+  var dates = {}; Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
+  var list = Object.keys(dates).sort().reverse();
+  if (!list.length) return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="card"><div class="none">Noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>';
+  return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p>' + list.map(function (d) {
+    return '<div class="gday"><h3>' + fmtLong(d) + '</h3><div class="duo">' + photoCard(d, 'E') + photoCard(d, 'L') + '</div></div>';
+  }).join('');
+}
+function viewWelcome() {
+  if (!S.cloud) {
+    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Wer bist du?</h1><p class="sub">Demo-Modus: läuft nur auf diesem Handy.</p>' +
+      '<div class="pickrole"><button class="role E" data-act="lrole" data-r="E">E</button><button class="role L" data-act="lrole" data-r="L">L</button></div></div>';
+  }
+  if (S.screen === 'role') {
+    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Wer bist du?</h1><p class="sub">Dein Gegenüber bekommt automatisch den anderen Buchstaben.</p>' +
+      '<div class="pickrole"><button class="role E" data-act="create" data-r="E">E</button><button class="role L" data-act="create" data-r="L">L</button></div>' +
+      '<button class="btn ghost" data-act="back">Zurück</button></div>';
+  }
+  if (S.screen === 'code') {
+    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Code eingeben</h1><p class="sub">Den Code findest du bei deinem Gegenüber unter Einstellungen.</p>' +
+      '<label class="field"><span>Einladungs-Code</span><input id="codeIn" autocapitalize="none" autocomplete="off" placeholder="z. B. k3m9x2qa7bnp"></label>' +
+      '<div class="actions"><button class="btn ghost" data-act="back">Zurück</button><button class="btn grad" data-act="join">Beitreten</button></div></div>';
+  }
+  if (S.pending) {
+    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Du wurdest eingeladen</h1><p class="sub">Tipp auf Beitreten, dann seid ihr verbunden.</p>' +
+      '<button class="btn grad" data-act="acceptInvite">Beitreten</button></div>';
+  }
+  return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto, ein Kalender für dich und einer für euch.</p>' +
+    '<div class="actions" style="flex-direction:column"><button class="btn grad" data-act="newplan">Neuen Planer starten</button><button class="btn ghost" data-act="havecode">Ich habe einen Code</button></div></div>';
+}
+function render() {
+  var app = $('#app');
+  if (S.fatal) { app.innerHTML = '<div class="welcome center">' + wm + '<p class="sub" style="margin-top:20px">' + esc(S.fatal) + '</p><button class="btn main" data-act="retry">Nochmal versuchen</button></div>'; return; }
+  var ready = S.role && (S.cloud ? S.code : true);
+  if (!ready) { app.innerHTML = viewWelcome(); return; }
+  var body = S.tab === 'home' ? viewHome() : S.tab === 'cal' ? viewCal() : viewGal();
+  var banner = !S.cloud ? '<div class="banner">Demo-Modus: Die Daten bleiben nur auf diesem Handy. Der Online-Speicher ist noch nicht verbunden.</div>' : '';
+  var tabs = [['home', 'Heute', IC.home], ['cal', 'Kalender', IC.cal], ['gal', 'Galerie', IC.gal]].map(function (t) {
+    return '<button data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[2] + t[1] + '</button>';
+  }).join('');
+  var y = window.scrollY;
+  app.innerHTML = '<div class="top">' + wm + '<button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></div>' + banner + body + '<nav class="tabs">' + tabs + '</nav>';
+  window.scrollTo(0, y);
+}
+
+/* ---------- Sheets ---------- */
+function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet">' + html + '</div>'; s.classList.add('open'); }
+function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
+function openEvent(ev) {
+  var isNew = !ev; S.edit = ev || null;
+  var e = ev || { scope: S.filter === 'shared' ? 'shared' : 'priv', date: S.sel, time: '', title: '', note: '' };
+  var foreign = !isNew && e.owner !== S.uid;
+  openSheet('<h3>' + (isNew ? 'Neuer Eintrag' : 'Eintrag bearbeiten') + '</h3>' +
+    '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="priv" class="' + (e.scope === 'priv' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Nur für mich</button>' +
+    '<button type="button" data-act="scope" data-s="shared" class="' + (e.scope === 'shared' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Für uns beide</button></div>' +
+    '<label class="field"><span>Titel</span><input id="eT" value="' + esc(e.title) + '" placeholder="z. B. Kino, Zahnarzt, Date"></label><div class="err" id="eErr"></div>' +
+    '<div class="two"><label class="field"><span>Datum</span><input id="eD" type="date" value="' + e.date + '"></label>' +
+    '<label class="field"><span>Uhrzeit (optional)</span><input id="eTm" type="time" value="' + esc(e.time) + '"></label></div>' +
+    '<label class="field"><span>Notiz</span><textarea id="eN">' + esc(e.note) + '</textarea></label>' +
+    '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button>' +
+    (isNew ? '' : '<button class="btn del" id="eDel" data-act="del">Löschen</button>') +
+    '<button class="btn main" data-act="saveEv">Speichern</button></div>');
+  $('#sheet').dataset.scope = e.scope;
+}
+function saveEvent() {
+  var title = $('#eT').value.trim();
+  if (!title) { $('#eErr').textContent = 'Bitte gib einen Titel ein.'; $('#eT').focus(); return; }
+  var old = S.edit, id = old ? old.id : 'e' + Date.now() + Math.random().toString(36).slice(2, 6);
+  var ev = { id: id, scope: $('#sheet').dataset.scope, owner: old ? old.owner : S.uid, role: old ? old.role : S.role,
+    title: title, date: $('#eD').value || today(), time: $('#eTm').value || '', note: $('#eN').value.trim(), ts: Date.now() };
+  S.events[id] = ev; S.sel = ev.date; S.month = new Date(parse(ev.date).getFullYear(), parse(ev.date).getMonth(), 1);
+  saveLocal(); closeSheet(); render();
+  if (S.cloud) V.saveEvent(S.code, ev).catch(function () { toast('Speichern hat nicht geklappt.'); });
+}
+function delEvent() {
+  var b = $('#eDel');
+  if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher?'; setTimeout(function () { if (b) { b.dataset.ask = '0'; b.textContent = 'Löschen'; } }, 3000); return; }
+  var id = S.edit.id; delete S.events[id]; saveLocal(); closeSheet(); render();
+  if (S.cloud) V.delEvent(S.code, id).catch(function () { toast('Löschen hat nicht geklappt.'); });
+}
+function openInvite(first) {
+  var link = inviteLink(), svg = V.qrSvg(link);
+  openSheet('<div class="center"><h3>' + (first ? 'Jetzt dein Gegenüber einladen' : 'Einladen') + '</h3>' +
+    '<p class="mute">Lass sie die Kamera aufs Bild halten. Der Link öffnet sich, dann tippt sie auf Beitreten.</p>' +
+    '<div class="qr">' + svg + '</div>' +
+    '<div class="actions"><button class="btn ghost" data-act="copy">Link kopieren</button><button class="btn grad" data-act="share">Teilen</button></div>' +
+    '<p class="mute" style="margin-top:16px">Oder Code von Hand:</p><div class="code">' + esc(S.code) + '</div>' +
+    '<button class="btn main" data-act="close">' + (first ? 'Weiter' : 'Fertig') + '</button></div>');
+}
+function openSettings() {
+  var members = S.couple && S.couple.members ? S.couple.members.length : 1;
+  var status = !S.cloud ? 'Demo-Modus (nur dieses Handy)' : members >= 2 ? 'Verbunden mit deinem Gegenüber' : 'Wartet noch auf dein Gegenüber';
+  openSheet('<h3>Einstellungen</h3>' +
+    '<div class="card" style="padding:16px;margin-bottom:14px"><div class="mute">Du bist</div><div style="font-family:var(--serif);font-size:30px;font-weight:700;color:' + colorOf(S.role) + '">' + S.role + '</div>' +
+    '<div class="mute" style="margin-top:6px">' + status + '</div></div>' +
+    (S.cloud ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' :
+      '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + other(S.role) + ' wechseln (Demo)</button>') +
+    '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
+    '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button>');
+}
+
+/* ---------- Klicks ---------- */
+var A = {
+  tab: function (t) { S.tab = t.dataset.t; render(); window.scrollTo(0, 0); },
+  filter: function (t) { S.filter = t.dataset.f; render(); },
+  sel: function (t) { S.sel = t.dataset.d; render(); },
+  mprev: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); render(); },
+  mnext: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); render(); },
+  add: function () { openEvent(null); },
+  edit: function (t) { openEvent(S.events[t.dataset.id]); },
+  scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
+  saveEv: saveEvent, del: delEvent, close: closeSheet,
+  pick: function () { $('#file').click(); },
+  zoom: function (t) { var p = photo(t.dataset.d, t.dataset.r); if (!p) return; $('#lb').innerHTML = '<img src="' + p.img + '"><span>' + t.dataset.r + ' · ' + fmtLong(p.date) + '</span>'; $('#lb').classList.add('open'); },
+  settings: openSettings, invite: function () { openInvite(false); },
+  copy: function () { (navigator.clipboard ? navigator.clipboard.writeText(inviteLink()) : Promise.reject()).then(function () { toast('Link kopiert'); }, function () { toast('Kopieren geht hier nicht – nimm den Code.'); }); },
+  share: function () { if (navigator.share) navigator.share({ title: 'E/L Planer', text: 'Komm in unseren Planer:', url: inviteLink() }).catch(function () {}); else A.copy(); },
+  swap: function () { S.role = other(S.role); S.uid = S.role; saveState(); closeSheet(); render(); },
+  leave: function () {
+    var b = $('#leaveBtn');
+    if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Daten bleiben online erhalten.'; return; }
+    if (S.unsub) S.unsub();
+    S.role = null; S.code = null; S.photos = {}; S.events = {}; S.couple = null; saveState();
+    if (!S.cloud) { try { localStorage.removeItem(LD); } catch (e) {} }
+    closeSheet(); render();
+  },
+  lrole: function (t) { chooseLocalRole(t.dataset.r); },
+  newplan: function () { S.screen = 'role'; render(); },
+  havecode: function () { S.screen = 'code'; render(); },
+  back: function () { S.screen = ''; render(); },
+  create: function (t) { createCouple(t.dataset.r); },
+  join: function () { var v = $('#codeIn').value; if (v.trim()) joinCouple(v); },
+  acceptInvite: function () { joinCouple(S.pending); },
+  retry: function () { S.fatal = ''; boot(); }
+};
+document.addEventListener('click', function (e) {
+  if (e.target.id === 'sheet') return closeSheet();
+  if (e.target.closest('#lb')) return $('#lb').classList.remove('open');
+  var t = e.target.closest('[data-act]');
+  if (t && A[t.dataset.act]) A[t.dataset.act](t);
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+boot();
+})();
