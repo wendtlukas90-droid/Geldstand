@@ -662,6 +662,7 @@ var A = {
       else if (prev && prev.last === yesterday()) n = Math.max(n, prev.n + 1);
       V.setCouple(S.code, { ['streak.' + S.role]: { last: d, n: n } }).catch(function () {});
     }
+    if (S.cloud && !navigator.onLine) toast('Gespeichert. Wird gesendet, sobald du wieder Internet hast.');
     if (S.cloud) V.savePhoto(S.code, p).then(function () { toast('Gepostet'); }, function () { toast('Posten hat nicht geklappt.'); }); else toast('Gepostet');
   },
   story: function (t) { openStory(t.dataset.m); }, storyAt: function (t) { openStory(t.dataset.m, t.dataset.d); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
