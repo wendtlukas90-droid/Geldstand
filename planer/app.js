@@ -79,6 +79,7 @@ async function compress(file) {
   }
   var W = 480, H = 600, c = document.createElement('canvas'); c.width = W; c.height = H;
   var x = c.getContext('2d'), sc = Math.max(W / w, H / h), dw = w * sc, dh = h * sc;
+  x.translate(W, 0); x.scale(-1, 1);
   x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
   return c.toDataURL('image/jpeg', 0.78);
 }
@@ -108,7 +109,7 @@ function start() {
   if (S.unsub) S.unsub();
   var now = new Date(), cutoff = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   S.unsub = V.subscribe(S.code, ymd(cutoff),
-    function (list) { list.forEach(function (p) { S.photos[p.id] = p; }); render(); },
+    function (list) { list.forEach(function (p) { S.photos[p.id] = p; }); render(); if (S.lbId && $('#lb').classList.contains('open') && S.photos[S.lbId] && document.activeElement !== $('#rIn')) showPhoto(S.photos[S.lbId]); },
     function (list) { var m = {}; list.forEach(function (e) { m[e.id] = e; }); S.events = m; render(); },
     function (c) { S.couple = c; render(); },
     function (e) { toast(e && e.code === 'permission-denied' ? 'Kein Zugriff – Regeln im Online-Speicher prüfen.' : 'Verbindungsproblem.'); });
@@ -163,6 +164,21 @@ function nextMonthday() {
   if (ymd(t) < today()) t = at(n.getFullYear(), n.getMonth() + 1);
   return Math.round((parse(ymd(t)) - parse(today())) / 86400000);
 }
+function hm(ts) { var d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function bubble(role, text, ts, extra, act) {
+  return '<' + (act ? 'button ' + act : 'div') + ' class="bub ' + role + (role === S.role ? ' me' : '') + '"><div class="av ' + role + '">' + role + '</div><div class="bx"><b>' + NAMES[role] + '</b>' + esc(text) +
+    (ts || extra ? '<small>' + (ts ? hm(ts) : '') + (extra ? (ts ? ' · ' : '') + extra : '') + '</small>' : '') + '</div></' + (act ? 'button' : 'div') + '>';
+}
+function talkFor(date) {
+  var order = ['E', 'L'].sort(function (x, y) { return ((photo(date, x) || {}).ts || 0) - ((photo(date, y) || {}).ts || 0); });
+  var out = order.map(function (r) {
+    var p = photo(date, r); if (!p) return '';
+    var n = (p.comments || []).length;
+    if (!p.text && !n) return '';
+    return bubble(r, p.text || (p.mood ? p.mood : ''), p.ts, n ? n + (n === 1 ? ' Antwort' : ' Antworten') : 'Antworten', 'data-act="zoom" data-d="' + date + '" data-r="' + r + '"');
+  }).join('');
+  return out ? '<div class="talk">' + out + '</div>' : '';
+}
 function viewHome() {
   var t = today(), meP = photo(t, S.role), otP = photo(t, other(S.role)), pn = NAMES[other(S.role)];
   var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge;
@@ -172,7 +188,7 @@ function viewHome() {
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br>' +
     (nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
     '<h1>' + greeting() + ', ' + NAMES[S.role] + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
-    '<div class="duo">' + photoCard(t, 'E') + photoCard(t, 'L') + '</div>' +
+    '<div class="duo">' + photoCard(t, 'E') + photoCard(t, 'L') + '</div>' + talkFor(t) +
     '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
     '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
@@ -204,7 +220,7 @@ function viewGal() {
   var months = {}; list.forEach(function (d) { months[d.slice(0, 7)] = 1; });
   var chips = Object.keys(months).sort().reverse().map(function (k) { return '<button class="chip" data-act="story" data-m="' + k + '">▶ Rückblick ' + MON[+k.slice(5, 7) - 1] + '</button>'; }).join('');
   return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="chips">' + chips + '</div>' + list.map(function (d) {
-    return '<div class="gday"><h3>' + fmtLong(d) + '</h3><div class="duo">' + photoCard(d, 'E') + photoCard(d, 'L') + '</div></div>';
+    return '<div class="gday"><h3>' + fmtLong(d) + '</h3><div class="duo">' + photoCard(d, 'E') + photoCard(d, 'L') + '</div>' + talkFor(d) + '</div>';
   }).join('');
 }
 function viewWelcome() {
@@ -258,7 +274,7 @@ function render() {
 }
 
 /* ---------- Sheets ---------- */
-function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet">' + html + '</div>'; s.classList.add('open'); }
+function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>'; s.classList.add('open'); }
 function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
 function openEvent(ev) {
   var isNew = !ev; S.edit = ev || null;
@@ -275,6 +291,7 @@ function openEvent(ev) {
     (isNew ? '' : '<button class="btn del" id="eDel" data-act="del">Löschen</button>') +
     '<button class="btn main" data-act="saveEv">Speichern</button></div>');
   $('#sheet').dataset.scope = e.scope;
+  $('#eT').addEventListener('keydown', function (k) { if (k.key === 'Enter') { k.preventDefault(); saveEvent(); } });
 }
 function saveEvent() {
   var title = $('#eT').value.trim();
@@ -315,16 +332,30 @@ function openSettings() {
     '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button>');
 }
 function showPhoto(p) {
+  S.lbId = p.id;
   var others = p.role !== S.role, my = p.reactions && p.reactions[S.role];
   var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' : '';
-  $('#lb').innerHTML = '<img src="' + p.img + '"><div class="info"><b>' + NAMES[p.role] + ' · ' + fmtLong(p.date) + '</b>' + (p.mood ? p.mood + ' ' : '') + esc(p.text || '') + '</div>' + rr;
+  var th = (p.text ? bubble(p.role, p.text, p.ts, p.mood || '') : '') +
+    (p.comments || []).slice().sort(function (x, y) { return x.ts - y.ts; }).map(function (c) { return bubble(c.role, c.text, c.ts); }).join('');
+  var keep = $('#rIn') ? $('#rIn').value : '';
+  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + '</b><button data-act="lbclose" aria-label="Schließen">✕</button></div>' +
+    '<img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' + rr + (th ? '<div class="talk">' + th + '</div>' : '') +
+    '<form class="reply" id="rForm"><input id="rIn" maxlength="200" autocomplete="off" placeholder="Antworten …"><button type="submit">Senden</button></form></div>';
+  $('#rIn').value = keep;
+  $('#rForm').onsubmit = function (e) { e.preventDefault(); sendComment(p.id); };
   $('#lb').classList.add('open');
+}
+function sendComment(id) {
+  var p = S.photos[id], v = $('#rIn').value.trim(); if (!p || !v) return;
+  var c = { role: S.role, text: v, ts: Date.now() };
+  p.comments = (p.comments || []).concat([c]); $('#rIn').value = ''; saveLocal(); showPhoto(p); render();
+  if (S.cloud) V.addComment(S.code, id, c).catch(function () { toast('Antwort nicht gesendet.'); });
 }
 function openPost() {
   var old = photo(today(), S.role);
   var moods = MOODS.map(function (m) { return '<button type="button" data-act="mood" data-m="' + m[0] + '" class="' + (S.mood === m[0] ? 'on' : '') + '">' + m[0] + '<small>' + m[1] + '</small></button>'; }).join('');
   openSheet('<h3>Wie war dein Tag?</h3><img class="prev" src="' + S.draft + '"><div class="moods" id="moods">' + moods + '</div><div class="err" id="pErr"></div>' +
-    '<label class="field"><span>Ein Satz dazu (optional)</span><input id="pT" maxlength="80" value="' + esc(old ? old.text : '') + '" placeholder="z. B. Viel los, aber ich freu mich auf dich"></label>' +
+    '<label class="field"><span>Ein Satz dazu (erscheint als Kommentar)</span><input id="pT" enterkeyhint="send" maxlength="80" value="' + esc(old ? old.text : '') + '" placeholder="z. B. Viel los, aber ich freu mich auf dich"></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="post">Posten</button></div>');
 }
 function storyDates(month) { var o = {}; Object.keys(S.photos).forEach(function (k) { var d = S.photos[k].date; if (d.slice(0, 7) === month) o[d] = 1; }); return Object.keys(o).sort(); }
@@ -359,7 +390,8 @@ var A = {
   scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
   pick: function () { $('#file').click(); },
-  zoom: function (t) { var p = photo(t.dataset.d, t.dataset.r); if (p) showPhoto(p); },
+  zoom: function (t) { var p = photo(t.dataset.d, t.dataset.r); if (p) { $('#lb').scrollTop = 0; showPhoto(p); } },
+  lbclose: function () { $('#lb').classList.remove('open'); S.lbId = null; },
   react: function (t) {
     var p = S.photos[t.dataset.id]; if (!p) return;
     var cur = p.reactions && p.reactions[S.role], val = cur === t.dataset.e ? '' : t.dataset.e;
@@ -410,9 +442,18 @@ document.addEventListener('click', function (e) {
   if (e.target.id === 'sheet') return closeSheet();
   var t = e.target.closest('[data-act]');
   if (t && A[t.dataset.act]) return A[t.dataset.act](t);
-  if (e.target.closest('#lb')) $('#lb').classList.remove('open');
+  if (e.target.id === 'lb') { $('#lb').classList.remove('open'); S.lbId = null; }
 });
 
+/* Gesten: Kalender wischen = Monat wechseln, Blatt nach unten wischen = schließen */
+var tx = null;
+document.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = { x: t.clientX, y: t.clientY, el: e.target, top: (e.target.closest('.sheet') || {}).scrollTop || 0 }; }, { passive: true });
+document.addEventListener('touchend', function (e) {
+  if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y, el = tx.el; tx = null;
+  if (el.closest('.grid') && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) return (dx < 0 ? A.mnext : A.mprev)();
+  if (el.closest('.sheet') && !el.closest('input,textarea') && dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5 && tx === null && el.closest('.sheet').scrollTop <= 0) closeSheet();
+}, { passive: true });
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 var lastDay = today();
 document.addEventListener('visibilitychange', function () { if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
