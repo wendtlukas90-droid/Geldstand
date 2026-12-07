@@ -345,11 +345,13 @@ function duo(date) {
 function meets() { return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind === 'meet'; }).sort(function (a, b) { return (b.startTs || 0) - (a.startTs || 0); }); }
 function activeMeet() { return meets().filter(function (e) { return !e.endTs && Date.now() - (e.startTs || 0) < 20 * 3600000; })[0]; }
 function dur(ms) { var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); m = m % 60; return h ? h + ' Std' + (m ? ' ' + m + ' Min' : '') : m + ' Min'; }
+function clock(ms) { var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(sec); }
+function tickSince() { document.querySelectorAll('[data-since]').forEach(function (i) { i.textContent = clock(Date.now() - +i.dataset.since); }); }
 function emluCard() {
   var a = activeMeet(), all = meets(), tot = 0;
   all.forEach(function (e) { if (e.endTs) tot += e.endTs - e.startTs; });
   return '<button class="emlu' + (a ? ' on' : '') + '" data-act="emlu" id="emluBtn"><span class="otter">🦦</span><span class="et"><b>EmLu-Zeit</b><span id="emluSub">' +
-    (a ? 'Zusammen seit ' + a.time + ' · <i data-since="' + a.startTs + '">' + dur(Date.now() - a.startTs) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
+    (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
     (all.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + all.length + (all.length === 1 ? ' Treffen' : ' Treffen') + (tot ? ' · ' + dur(tot) + ' zusammen' : '') + '</span><span>Alle ansehen ›</span></button>' : '');
 }
 function streakCard() {
@@ -885,12 +887,10 @@ document.addEventListener('touchend', function (e) {
   if (el.closest('.lb .picw') && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { S.noClick = Date.now(); lbStep(dx < 0 ? 1 : -1); }
 }, { passive: true });
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
-setInterval(function () {
-  var i = document.querySelector('[data-since]'); if (i) i.textContent = dur(Date.now() - +i.dataset.since);
-}, 20000);
+setInterval(tickSince, 1000);
 window.addEventListener('scroll', function () { var m = $('#mini'); if (m) m.classList.toggle('show', window.scrollY > 56); }, { passive: true });
 var lastDay = today();
-document.addEventListener('visibilitychange', function () { if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) tickSince(); if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 boot();
 })();
