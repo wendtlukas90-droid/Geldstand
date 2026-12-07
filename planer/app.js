@@ -12,12 +12,13 @@ var DOW = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 var other = function (r) { return r === 'E' ? 'L' : 'E'; };
 var LS = 'el.state', LD = 'el.local';
 var NAMES = { E: 'Emma', L: 'Lukas' };
-var MOODS = [['🥰', 'Verliebt'], ['😊', 'Gut'], ['😐', 'Geht so'], ['😔', 'Mies'], ['😴', 'Müde']];
+var MOODS = [['🦦', 'Hammer gut'], ['🥰', 'Verliebt'], ['😊', 'Gut'], ['😐', 'Geht so'], ['😔', 'Mies'], ['😴', 'Müde']];
 var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
 var standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -25,7 +26,7 @@ var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 var S = {
   role: null, code: null, uid: null, photos: {}, events: {}, tab: 'home', filter: 'all',
   month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: today(),
-  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null, draft: null, mood: '', introSeen: false, key: null, keySaved: false, story: null, timer: null
+  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null, draft: null, mood: '', introSeen: false, key: null, keySaved: false, story: null, timer: null, si: {}, bg: null, dirty: true
 };
 
 /* ---------- Speicher ---------- */
@@ -37,7 +38,7 @@ function saveLocal() {
   catch (e) { toast('Speicher voll – bitte ältere Fotos weglassen.'); }
 }
 function loadLocal() {
-  try { var d = JSON.parse(localStorage.getItem(LD)) || {}; S.photos = d.photos || {}; S.events = d.events || {}; } catch (e) {}
+  try { var d = JSON.parse(localStorage.getItem(LD)) || {}; S.photos = d.photos || {}; S.events = d.events || {}; S.dirty = true; } catch (e) {}
 }
 
 /* ---------- Helfer ---------- */
@@ -48,7 +49,18 @@ function toast(t) {
 function colorOf(role) { return role === 'E' ? 'var(--e)' : 'var(--l)'; }
 function fmtLong(s) { return parse(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
 function greeting() { var h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend'; }
-function photo(date, role) { return S.photos[date + '_' + role]; }
+function setPhoto(p) { if (p && p.id !== 'bg') { S.photos[p.id] = p; S.dirty = true; } }
+function photosOf(date, role) {
+  if (S.dirty || !S.idx) {
+    var ix = {};
+    Object.keys(S.photos).forEach(function (k) { var p = S.photos[k], key = p.date + '_' + p.role; (ix[key] = ix[key] || []).push(p); });
+    Object.keys(ix).forEach(function (k) { ix[k].sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }); });
+    S.idx = ix; S.dirty = false;
+  }
+  return S.idx[date + '_' + role] || [];
+}
+function photo(date, role) { return photosOf(date, role)[0]; }
+function stackAt(date, role) { var l = photosOf(date, role), i = Math.min(S.si[date + '_' + role] || 0, Math.max(0, l.length - 1)); return { list: l, i: i, p: l[i] }; }
 function yesterday() { var d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); }
 function localStreak(role) {
   var d = new Date(), n = 0;
@@ -76,7 +88,7 @@ function eventsOn(date, list) {
   return (list || filtered()).filter(function (e) { return e.date === date; })
     .sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; });
 }
-function evColor(e) { return e.scope === 'shared' ? 'var(--both)' : colorOf(e.role); }
+function evColor(e) { return e.kind === 'meet' ? 'var(--meet)' : e.scope === 'shared' ? 'var(--both)' : colorOf(e.role); }
 function inviteLink() { return location.origin + location.pathname + '?join=' + S.code; }
 
 /* ---------- Fotos ---------- */
@@ -91,11 +103,51 @@ async function compress(file) {
   return drawPhoto(src, w, h);
 }
 function drawPhoto(src, w, h) {
-  var W = 480, H = 600, c = document.createElement('canvas'); c.width = W; c.height = H;
+  var W = 864, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
   var x = c.getContext('2d'), sc = Math.max(W / w, H / h), dw = w * sc, dh = h * sc;
   x.translate(W, 0); x.scale(-1, 1);
   x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
-  return c.toDataURL('image/jpeg', 0.78);
+  return c.toDataURL('image/jpeg', 0.8);
+}
+/* Hintergrundbild für „Tage zusammen“: schwarz-weiß, Ausschnitt wählbar, privat im Online-Speicher */
+var BGW = 1080, BGH = 560;
+function bgCrop(bmp, pos, W, H) {
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d'), sc = Math.max(W / bmp.width, H / bmp.height), dw = bmp.width * sc, dh = bmp.height * sc;
+  x.drawImage(bmp, (W - dw) * pos / 100, (H - dh) * pos / 100, dw, dh);
+  return { c: c, x: x };
+}
+function makeBg(bmp, pos, W, H) {
+  W = W || BGW; H = H || BGH;
+  var r = bgCrop(bmp, pos, W, H), im = r.x.getImageData(0, 0, W, H), d = im.data, hist = new Uint32Array(256), n = d.length / 4, i, g;
+  for (i = 0; i < d.length; i += 4) { g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]); d[i] = g; hist[g]++; }
+  // Auto-Tonwert: dunkelste/hellste 2 % abschneiden, damit das Bild nicht zu düster wirkt
+  var lo = 0, hi = 255, acc = 0;
+  for (acc = 0, lo = 0; lo < 255 && (acc += hist[lo]) < n * 0.02; lo++);
+  for (acc = 0, hi = 255; hi > 0 && (acc += hist[hi]) < n * 0.02; hi--);
+  if (hi - lo < 40) { lo = Math.max(0, lo - 20); hi = Math.min(255, hi + 20); }
+  for (i = 0; i < d.length; i += 4) { g = (d[i] - lo) / (hi - lo); g = Math.max(0, Math.min(1, g)); g = Math.pow(g, 0.9) * 255; d[i] = d[i + 1] = d[i + 2] = g; }
+  r.x.putImageData(im, 0, 0);
+  return W === BGW ? r.c.toDataURL('image/jpeg', 0.82) : r.c;
+}
+function bgPreview() {
+  var pv = $('#bgPv'); if (!pv || !S.bgSrc) return;
+  var c = makeBg(S.bgSrc, S.bgPos, 540, 280), x = pv.getContext('2d');
+  x.drawImage(c, 0, 0);
+}
+function openBgSheet() {
+  var land = S.bgSrc.width / S.bgSrc.height > BGW / BGH;
+  openSheet('<h3>Ausschnitt wählen</h3><p class="mute" style="margin:-4px 0 12px">Schieb den Regler, bis ihr gut zu sehen seid. Das Bild wird schwarz-weiß.</p>' +
+    '<div class="bgpv"><canvas id="bgPv" width="540" height="280"></canvas><div class="hshade"></div><div class="bgnum">' + daysTogether() + '</div></div>' +
+    '<div class="bgr"><span>' + (land ? '◀' : '▲') + '</span><input type="range" id="bgRange" min="0" max="100" value="' + S.bgPos + '" aria-label="Bildausschnitt"><span>' + (land ? '▶' : '▼') + '</span><button class="bgrot" data-act="bgRot" aria-label="Drehen">↻</button></div>' +
+    '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="bgSave">Übernehmen</button></div>');
+  bgPreview();
+  $('#bgRange').addEventListener('input', function () { S.bgPos = +this.value; bgPreview(); });
+}
+function setBgImg(img) {
+  S.bg = img || null;
+  try { if (img) localStorage.setItem('el.bg', img); else localStorage.removeItem('el.bg'); } catch (e) {}
+  render();
 }
 /* Eigene Kamera: Frontkamera, kein Blitz, Vorschau = Ergebnis */
 var cam = { stream: null };
@@ -119,16 +171,25 @@ function shoot() {
   var v = $('#camV'); if (!cam.stream || !v.videoWidth) return;
   var img = drawPhoto(v, v.videoWidth, v.videoHeight);
   var el = $('#cam'); el.classList.add('snap');
-  setTimeout(function () { el.classList.remove('snap'); closeCamera(); S.draft = img; S.mood = (photo(today(), S.role) || {}).mood || ''; openPost(); }, 220);
+  setTimeout(function () { el.classList.remove('snap'); closeCamera(); S.draft = img; S.mood = ''; openPost(); }, 220);
 }
+$('#bgFile').addEventListener('change', async function () {
+  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  try {
+    S.bgSrc = await createImageBitmap(f, { imageOrientation: 'from-image' });
+    S.bgPos = S.bgSrc.width / S.bgSrc.height > BGW / BGH ? 50 : 30;
+    openBgSheet();
+  } catch (e) { toast('Das Bild konnte nicht gelesen werden.'); }
+});
 $('#file').addEventListener('change', async function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) return;
-  try { S.draft = await compress(f); S.mood = (photo(today(), S.role) || {}).mood || ''; openPost(); }
+  try { S.draft = await compress(f); S.mood = ''; openPost(); }
   catch (e) { toast('Das Foto konnte nicht gelesen werden.'); }
 });
 
 /* ---------- Start / Verbindung ---------- */
 async function boot() {
+  try { S.bg = localStorage.getItem('el.bg') || null; } catch (e) {}
   var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen; S.key = st.key || null; S.keySaved = !!st.keySaved;
   var m = (location.search + location.hash).match(/join=([A-Za-z0-9]+)/);
   if (m) { S.pending = S.code ? null : m[1]; if (!(iphone && !standalone)) history.replaceState(null, '', location.pathname); }
@@ -147,8 +208,9 @@ function start() {
   if (S.unsub) S.unsub();
   var now = new Date(), cutoff = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   ensureKey();
+  V.getBg(S.code).then(function (img) { if (img && img !== S.bg) setBgImg(img); else if (img === '' && S.bg) setBgImg(null); else if (img === null && S.bg) V.setBg(S.code, S.bg).catch(function () {}); }, function () {});
   S.unsub = V.subscribe(S.code, S.role, ymd(cutoff),
-    function (list) { list.forEach(function (p) { S.photos[p.id] = p; }); render(); if (S.lbId && $('#lb').classList.contains('open') && S.photos[S.lbId] && document.activeElement !== $('#rIn')) showPhoto(S.photos[S.lbId]); },
+    function (list) { list.forEach(setPhoto); render(); if (S.lbId && $('#lb').classList.contains('open') && S.photos[S.lbId]) showPhoto(S.photos[S.lbId], true); },
     function (list) { var m = {}; list.forEach(function (e) { m[e.id] = e; }); S.events = m; render(); },
     function (c) { S.couple = c; render(); },
     function (e) { toast(e && e.code === 'permission-denied' ? 'Kein Zugriff – Regeln im Online-Speicher prüfen.' : 'Verbindungsproblem.'); });
@@ -195,18 +257,23 @@ var wm = '<span class="wm"><b class="e">E</b><i>/</i><b class="l">L</b><small>Pl
 
 /* ---------- Ansichten ---------- */
 function photoCard(date, role) {
-  var p = photo(date, role), mine = role === S.role && date === today();
-  var act = mine ? 'data-act="pick"' : (p ? 'data-act="zoom" data-d="' + date + '" data-r="' + role + '"' : '');
+  var st = stackAt(date, role), p = st.p, n = st.list.length, mine = role === S.role && date === today(), key = date + '_' + role;
+  var act = p ? 'data-act="zoom" data-d="' + date + '" data-r="' + role + '" data-i="' + st.i + '"' : (mine ? 'data-act="pick"' : '');
   var tag = act ? 'button' : 'div';
   var rx = p && p.reactions ? Object.keys(p.reactions).filter(function (k) { return p.reactions[k]; }).map(function (k) { return '<span>' + p.reactions[k] + '</span>'; }).join('') : '';
-  var cap = p ? '<div class="cap">' + NAMES[role] + '</div>' : '';
-  return '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + (mine ? ' has-plus' : '') + '" ' + act + '>' +
+  var back = '';
+  if (n > 1) back = '<div class="sback b1"><img src="' + st.list[(st.i + 1) % n].img + '" alt=""></div>' + (n > 2 ? '<div class="sback b2"><img src="' + st.list[(st.i + 2) % n].img + '" alt=""></div>' : '');
+  var card = '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + '" ' + act + '>' +
     (p ? '<img src="' + p.img + '" alt="Foto ' + NAMES[role] + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : NAMES[role] + ' fehlt noch') + '</div>') +
-    '<div class="badge ' + role + '">' + role + '</div>' + (p && p.mood ? '<div class="mood">' + p.mood + '</div>' : '') + cap +
-    (rx ? '<div class="rx' + (mine ? ' mine' : '') + '">' + rx + '</div>' : '') + (mine ? '<div class="plus">' + (p ? '↻' : '+') + '</div>' : '') + '</' + tag + '>';
+    '<div class="badge ' + role + '">' + role + '</div>' + (p ? '<div class="cap">' + NAMES[role] + '</div>' : '') +
+    (n > 1 ? '<div class="cnt">' + (st.i + 1) + '/' + n + '</div>' : '') +
+    (rx ? '<div class="rx">' + rx + '</div>' : '') + '</' + tag + '>';
+  var dots = n > 1 ? '<div class="sdots">' + st.list.map(function (x, i) { return '<i class="' + (i === st.i ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '';
+  var plus = mine && p && n < MAXDAY ? '<button class="plus" data-act="pick" aria-label="Noch ein Foto">+</button>' : (mine && !p ? '<div class="plus nb">+</div>' : '');
+  return '<div class="stackw' + (n > 1 ? ' multi' : '') + '" data-stack="' + key + '">' + back + card + plus + dots + '</div>';
 }
 function evRow(e) {
-  var who = e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
+  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 Treffen</span>' + (e.end ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '<span class="note">läuft gerade</span>') : e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
   return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
     '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div class="evb"><div class="t">' + esc(e.title) + '</div>' +
     '<div class="m">' + who + (e.note ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</div></div></button>';
@@ -266,38 +333,46 @@ function bubble(role, text, ts, extra, act) {
     (ts || extra ? '<small>' + (ts ? hm(ts) : '') + (extra ? (ts ? ' · ' : '') + extra : '') + '</small>' : '') + '</div></' + (act ? 'button' : 'div') + '>';
 }
 function say(date, role) {
-  var p = photo(date, role); if (!p) return '';
-  var n = (p.comments || []).length;
-  var meta = '<span class="meta"><span>' + hm(p.ts) + '</span><span>' + (n ? '💬 ' + n : 'Antworten') + '</span></span>';
-  if (!p.text && !n) return '';
-  return '<button class="say ' + role + '" data-act="zoom" data-d="' + date + '" data-r="' + role + '"><span class="q">' + (p.text ? esc(p.text) : (p.mood || '')) + '</span>' + meta + '</button>';
+  var p = stackAt(date, role).p; if (!p) return '';
+  var m = MOODS.filter(function (x) { return x[0] === p.mood; })[0];
+  return '<button class="say ' + role + '" data-act="zoom" data-d="' + date + '" data-r="' + role + '" data-i="' + stackAt(date, role).i + '">' +
+    '<span class="se">' + (p.mood || '💬') + '</span><span class="sq"><span class="q">' + (p.text ? esc(p.text) : (m ? m[1] : '')) + '</span><span class="st">' + hm(p.ts) + '</span></span></button>';
 }
 function duo(date) {
   return '<div class="duo">' + ['E', 'L'].map(function (r) { return '<div class="col">' + photoCard(date, r) + say(date, r) + '</div>'; }).join('') + '</div>';
 }
-function talkFor(date) {
-  var order = ['E', 'L'].sort(function (x, y) { return ((photo(date, x) || {}).ts || 0) - ((photo(date, y) || {}).ts || 0); });
-  var out = order.map(function (r) {
-    var p = photo(date, r); if (!p) return '';
-    var n = (p.comments || []).length;
-    if (!p.text && !n) return '';
-    return bubble(r, p.text || (p.mood ? p.mood : ''), p.ts, n ? n + (n === 1 ? ' Antwort' : ' Antworten') : 'Antworten', 'data-act="zoom" data-d="' + date + '" data-r="' + r + '"');
-  }).join('');
-  return out ? '<div class="talk">' + out + '</div>' : '';
+/* EmLu-Zeit: Treffen per Knopfdruck */
+function meets() { return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind === 'meet'; }).sort(function (a, b) { return (b.startTs || 0) - (a.startTs || 0); }); }
+function activeMeet() { return meets().filter(function (e) { return !e.endTs && Date.now() - (e.startTs || 0) < 20 * 3600000; })[0]; }
+function dur(ms) { var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); m = m % 60; return h ? h + ' Std' + (m ? ' ' + m + ' Min' : '') : m + ' Min'; }
+function emluCard() {
+  var a = activeMeet(), all = meets(), tot = 0;
+  all.forEach(function (e) { if (e.endTs) tot += e.endTs - e.startTs; });
+  return '<button class="emlu' + (a ? ' on' : '') + '" data-act="emlu" id="emluBtn"><span class="otter">🦦</span><span class="et"><b>EmLu-Zeit</b><span id="emluSub">' +
+    (a ? 'Zusammen seit ' + a.time + ' · <i data-since="' + a.startTs + '">' + dur(Date.now() - a.startTs) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
+    (all.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + all.length + (all.length === 1 ? ' Treffen' : ' Treffen') + (tot ? ' · ' + dur(tot) + ' zusammen' : '') + '</span><span>Alle ansehen ›</span></button>' : '');
+}
+function streakCard() {
+  var e = streak('E'), l = streak('L'), both = Math.min(e, l), hot = Math.max(e, l) > 0;
+  function best(r) { var c = S.couple && S.couple.streak && S.couple.streak[r]; return Math.max(streak(r), c && c.best || 0); }
+  function col(r, n) { return '<div class="sv ' + r + (photo(today(), r) ? ' done' : '') + '"><i>' + n + '</i><small>' + NAMES[r] + (photo(today(), r) ? ' ✓' : '') + '</small></div>'; }
+  return '<div class="streakc' + (hot ? ' hot' : '') + (both >= 7 ? ' gold' : '') + '"><div class="sh2"><span class="fl">🔥</span><div><b>Tage in Folge</b><span>' +
+    (both > 0 ? 'Ihr beide seit ' + both + (both === 1 ? ' Tag' : ' Tagen') : 'Jeden Tag ein Foto, dann wächst die Flamme') + '</span></div></div>' +
+    '<div class="svs">' + col('E', e) + col('L', l) + '</div><div class="rec">Rekord: Emma ' + best('E') + ' · Lukas ' + best('L') + '</div></div>';
 }
 function viewHome() {
   var t = today(), meP = photo(t, S.role), otP = photo(t, other(S.role)), pn = NAMES[other(S.role)];
-  var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge, sp = specials(t).map(function (o) { return o.kind === 'bday' && o.role === S.role ? { icon: o.icon, title: 'dein Geburtstag' } : o; }), nb = nextBirthday();
-  if (!meP) nudge = '<div class="nudge todo">Du hast heute noch kein Foto gepostet.</div>' + (otP ? '<div class="nudge partner">' + pn + ' hat schon gepostet.</div>' : '');
-  else nudge = otP ? '<div class="nudge ok">Ihr habt heute beide gepostet. ✓</div>' : '<div class="nudge ok">Dein Foto ist da. ' + pn + ' fehlt noch.</div>';
+  var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge = '', sp = specials(t).map(function (o) { return o.kind === 'bday' && o.role === S.role ? { icon: o.icon, title: 'dein Geburtstag' } : o; }), nb = nextBirthday();
+  if (!meP) nudge = '<div class="nudge todo">📸 Du hast heute noch kein Foto gepostet.' + (otP ? ' ' + pn + ' schon!' : '') + '</div>';
   if (S.cloud && S.key && !S.keySaved) nudge += '<button class="nudge key" data-act="rescue"><b>🔑 Sichere deinen Notfall-Code</b><span>Damit kommst du auch mit einem neuen Handy wieder rein.</span></button>';
-  return '<div class="card together"><div class="num">' + daysTogether() + '</div><div class="tx"><b>Tage zusammen</b>seit ' +
-    parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br>' +
-    (sp.length ? sp[0].icon + ' Heute: ' + sp[0].title + '!' : nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
+  return '<div class="card together hero' + (S.bg ? ' has-bg' : '') + '">' + (S.bg ? '<img class="hbg" src="' + S.bg + '" alt="">' : '') + '<div class="hshade"></div>' +
+    '<div class="hin"><div class="num">' + daysTogether() + '</div><div class="tx"><b>Tage zusammen</b><span>seit ' +
+    parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span><span>' +
+    (sp.length ? sp[0].icon + ' Heute: ' + sp[0].title + '!' : nm === 0 ? '💞 Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</span></div></div></div>' +
     (nb.n > 0 && nb.n <= 14 ? '<div class="soon">🎂 ' + (nb.role === S.role ? 'Dein Geburtstag' : GEN[nb.role] + ' Geburtstag') + ' ist in ' + nb.n + (nb.n === 1 ? ' Tag' : ' Tagen') + '</div>' : '') +
-    '<h1>' + greeting() + ', ' + NAMES[S.role] + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
-    duo(t) +
-    '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
+    emluCard() +
+    '<div class="sec"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
+    duo(t) + nudge + streakCard() +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
     '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
 }
@@ -308,7 +383,7 @@ function viewCal() {
   for (var i = 0; i < rows * 7; i++) {
     var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), s = ymd(d);
     var ev = eventsOn(s, all).slice(0, 3);
-    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + (holiday(s) ? ' hol' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
+    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + (holiday(s) ? ' hol' : '') + (eventsOn(s, all).some(function (e) { return e.kind === 'meet'; }) ? ' met' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
       ev.map(function (e) { return '<i style="background:' + evColor(e) + '"></i>'; }).join('') + '</span></button>';
   }
   var list = eventsOn(S.sel, all);
@@ -340,7 +415,7 @@ function loadMonths(months) {
     if (!S.cloud || m >= loaded) { S.mload[m] = 'done'; return; }
     S.mload[m] = 'loading';
     V.loadPhotos(S.code, m + '-01', monthAdd(m, 1) + '-01').then(function (list) {
-      list.forEach(function (p) { S.photos[p.id] = p; }); S.mload[m] = 'done'; if (S.tab === 'gal') render();
+      list.forEach(setPhoto); S.mload[m] = 'done'; if (S.tab === 'gal') render();
     }, function () { S.mload[m] = ''; });
   });
 }
@@ -353,7 +428,7 @@ function viewGal() {
   Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
   var recent = Object.keys(dates).filter(function (d) { return d.slice(0, 7) === cur; }).sort().reverse();
   var months = pastMonths(); loadMonths(months);
-  var top = '<h1>Galerie</h1><p class="sub">' + MON[+cur.slice(5, 7) - 1] + ': eure Tage bisher.</p>' +
+  var top = '<div class="sec first"><span>' + MON[+cur.slice(5, 7) - 1] + '</span></div>' +
     (recent.length ? recent.map(function (d) { return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>'; }).join('')
       : '<div class="card"><div class="none">Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>');
   var rb = months.map(function (m) {
@@ -416,7 +491,11 @@ function render() {
     return '<button data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' + (S.anim === 'view' ? ' just' : '') : '') + '">' + t[2] + t[1] + '</button>';
   }).join('');
   var y = window.scrollY, anim = S.anim; S.anim = '';
-  app.innerHTML = '<div class="top">' + wm + '<button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></div>' + banner + '<div class="' + (anim === 'view' ? 'view' : '') + '">' + body + '</div><nav class="tabs">' + tabs + '</nav>';
+  var title = S.tab === 'home' ? greeting() + ', ' + NAMES[S.role] : S.tab === 'cal' ? 'Kalender' : 'Galerie';
+  app.innerHTML = '<div class="mini' + (y > 56 ? ' show' : '') + '" id="mini"><b>' + (S.tab === 'home' ? 'Heute' : title) + '</b></div>' +
+    '<header class="hdr"><div class="hl"><span class="hd">' + fmtLong(today()) + '</span><h1>' + title + '</h1></div><button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></header>' +
+    banner + '<div class="' + (anim === 'view' ? 'view' : '') + '">' + body + '</div><nav class="tabs">' + tabs + '</nav>';
+  if (anim && anim.indexOf('stack:') === 0) { var sw = app.querySelector('[data-stack="' + anim.split(':')[1] + '"] .ph'); if (sw) sw.classList.add(anim.split(':')[2] === 'n' ? 'swN' : 'swP'); }
   if (anim === 'L' || anim === 'R') { var g = app.querySelector('.grid'); if (g) g.classList.add(anim === 'L' ? 'slideL' : 'slideR'); }
   if (anim === 'sel') { var n = app.querySelector('.day.sel .n'); if (n) n.classList.add('pop'); var l = app.querySelector('.daylist'); if (l) l.classList.add('fadeUp'); }
   if (!S.counted && !reduce && S.tab === 'home') { var tg = app.querySelector('.together .num'); if (tg) { S.counted = true; countUp(tg); } }
@@ -478,10 +557,11 @@ function saveEvent() {
   var title = $('#eT').value.trim();
   if (!title) { $('#eErr').textContent = 'Bitte gib einen Titel ein.'; $('#eT').focus(); return; }
   var old = S.edit, id = old ? old.id : 'e' + Date.now() + Math.random().toString(36).slice(2, 6);
-  var ev = { id: id, scope: $('#sheet').dataset.scope, owner: old ? old.owner : S.uid, role: old ? old.role : S.role,
-    title: title, date: $('#eD').value || today(), time: $('#eTm').value || '', end: $('#eEnd').value || '', note: $('#eN').value.trim(), ts: Date.now() };
+  var ev = Object.assign({}, old || {}, { id: id, scope: $('#sheet').dataset.scope, owner: old ? old.owner : S.uid, role: old ? old.role : S.role,
+    title: title, date: $('#eD').value || today(), time: $('#eTm').value || '', end: $('#eEnd').value || '', note: $('#eN').value.trim(), ts: Date.now() });
+  if (ev.kind === 'meet') { ev.scope = 'shared'; if (ev.time) ev.startTs = parse(ev.date).getTime() + (+ev.time.slice(0, 2) * 60 + +ev.time.slice(3)) * 60000; if (ev.end) { var en = parse(ev.date).getTime() + (+ev.end.slice(0, 2) * 60 + +ev.end.slice(3)) * 60000; ev.endTs = en > ev.startTs ? en : en + 86400000; } }
   if (!ev.time) ev.end = '';
-  if (ev.time && ev.end && ev.end <= ev.time) { $('#eErr').textContent = '„Bis“ muss nach „Von“ liegen.'; $('#eEnd').focus(); return; }
+  if (ev.kind !== 'meet' && ev.time && ev.end && ev.end <= ev.time) { $('#eErr').textContent = '„Bis“ muss nach „Von“ liegen.'; $('#eEnd').focus(); return; }
   S.events[id] = ev; S.sel = ev.date; S.month = new Date(parse(ev.date).getFullYear(), parse(ev.date).getMonth(), 1);
   saveLocal(); closeSheet(); render();
   if (S.cloud) V.saveEvent(S.code, ev).catch(function () { toast('Speichern hat nicht geklappt.'); });
@@ -518,38 +598,48 @@ function openSettings() {
     (S.cloud ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' :
       '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>') +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="rescue">🔑 Mein Notfall-Code</button>' : '') +
+    '<div class="two"><button class="btn ghost" data-act="bgPick">🖼️ ' + (S.bg ? 'Hintergrund ändern' : 'Hintergrund wählen') + '</button>' + (S.bg ? '<button class="btn ghost" data-act="bgDel">Hintergrund entfernen</button>' : '<button class="btn ghost" data-act="meets">🦦 Unsere Treffen</button>') + '</div>' +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="introPreview">Weihnachts-Intro ansehen</button>' +
     '<div class="two"><button class="btn ghost" data-act="partyYear">💞 Jahrestag ansehen</button><button class="btn ghost" data-act="partyBday">🎂 Geburtstag ansehen</button></div>' +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" id="restartBtn" data-act="restart">Neu starten für ' + NAMES[other(S.role)] + '</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
     '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button>');
 }
-function showPhoto(p) {
+function showPhoto(p, keep) {
   S.lbId = p.id;
+  var list = photosOf(p.date, p.role), i = Math.max(0, list.indexOf(p)), n = list.length;
   var others = p.role !== S.role, my = p.reactions && p.reactions[S.role];
+  var m = MOODS.filter(function (x) { return x[0] === p.mood; })[0];
   var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' : '';
-  var cap = '<div class="say ' + p.role + '"><span class="q">' + (p.text ? esc(p.text) : 'Stimmung: ' + (p.mood || '')) + '</span><span class="meta"><span>' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span><span>' + (p.mood || '') + '</span></span></div>';
-  var th = (p.comments || []).slice().sort(function (x, y) { return x.ts - y.ts; }).map(function (c) { return bubble(c.role, c.text, c.ts); }).join('');
-  var keep = $('#rIn') ? $('#rIn').value : '';
-  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + '</b><div class="lbb"><button class="xb" data-act="dl" data-id="' + p.id + '" aria-label="In Fotos sichern">' + DLI + '</button><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div></div>' +
-    '<img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' + cap + rr + (th ? '<div class="talk">' + th + '</div>' : '') +
-    '<form class="reply" id="rForm"><input id="rIn" maxlength="200" autocomplete="off" placeholder="Antworten …"><button type="submit">Senden</button></form></div>';
-  $('#rIn').value = keep;
-  $('#rForm').onsubmit = function (e) { e.preventDefault(); sendComment(p.id); };
+  var cap = '<div class="say big ' + p.role + '"><span class="se">' + (p.mood || '💬') + '</span><span class="sq"><span class="q">' + (p.text ? esc(p.text) : (m ? m[1] : '')) + '</span><span class="st">' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span></span></div>';
+  var dots = n > 1 ? '<div class="sdots lbd">' + list.map(function (x, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '';
+  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + (n > 1 ? ' · ' + (i + 1) + '/' + n : '') + '</b><div class="lbb"><button class="xb" data-act="dl" data-id="' + p.id + '" aria-label="In Fotos sichern">' + DLI + '</button><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div></div>' +
+    '<div class="picw"><img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' +
+    (n > 1 ? '<button class="pnav l" data-act="lbprev" aria-label="Neueres Foto">‹</button><button class="pnav r" data-act="lbnext" aria-label="Älteres Foto">›</button>' : '') + '</div>' + dots + cap + rr + '</div>';
   $('#lb').classList.add('open');
 }
-function sendComment(id) {
-  var p = S.photos[id], v = $('#rIn').value.trim(); if (!p || !v) return;
-  var c = { role: S.role, text: v, ts: Date.now() };
-  p.comments = (p.comments || []).concat([c]); $('#rIn').value = ''; saveLocal(); showPhoto(p); render();
-  if (S.cloud) V.addComment(S.code, id, c).catch(function () { toast('Antwort nicht gesendet.'); });
+function lbStep(d) {
+  var p = S.photos[S.lbId]; if (!p) return;
+  var list = photosOf(p.date, p.role), n = list.length; if (n < 2) return;
+  var i = (list.indexOf(p) + d + n) % n; S.si[p.date + '_' + p.role] = i; showPhoto(list[i]); render();
+  var pic = $('#lb .pic'); if (pic && !reduce) pic.classList.add(d > 0 ? 'swN' : 'swP');
 }
 function openPost() {
-  var old = photo(today(), S.role);
   var moods = MOODS.map(function (m) { return '<button type="button" data-act="mood" data-m="' + m[0] + '" class="' + (S.mood === m[0] ? 'on' : '') + '">' + m[0] + '<small>' + m[1] + '</small></button>'; }).join('');
-  openSheet('<h3>Wie war dein Tag?</h3><img class="prev" src="' + S.draft + '"><div class="moods" id="moods">' + moods + '</div><div class="err" id="pErr"></div>' +
-    '<label class="field"><span>Ein Satz dazu (erscheint als Kommentar)</span><input id="pT" enterkeyhint="send" maxlength="80" value="' + esc(old ? old.text : '') + '" placeholder="z. B. Viel los, aber ich freu mich auf dich"></label>' +
+  var n = photosOf(today(), S.role).length;
+  openSheet('<h3>Wie geht\'s dir?</h3><img class="prev" src="' + S.draft + '">' + (n ? '<p class="mute center" style="margin:-6px 0 10px">Foto ' + (n + 1) + ' von heute, landet oben auf deinem Stapel</p>' : '') +
+    '<div class="moods" id="moods">' + moods + '</div><div class="err" id="pErr"></div>' +
+    '<label class="field"><span>Deine Sprechblase</span><input id="pT" enterkeyhint="send" maxlength="80" placeholder="z. B. Endlich Feierabend und ich vermiss dich"></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="post">Posten</button></div>');
+}
+function openMeets() {
+  var all = meets(), tot = 0, longest = 0, byM = {};
+  all.forEach(function (e) { if (e.endTs) { var d = e.endTs - e.startTs; tot += d; if (d > longest) longest = d; } (byM[e.date.slice(0, 7)] = byM[e.date.slice(0, 7)] || []).push(e); });
+  var rows = Object.keys(byM).sort().reverse().map(function (m) {
+    return '<div class="mm"><b>' + monthName(m) + '</b><span>' + byM[m].length + (byM[m].length === 1 ? ' Treffen' : ' Treffen') + '</span></div><div class="card">' + byM[m].map(evRow).join('') + '</div>';
+  }).join('');
+  openSheet('<h3>🦦 Unsere Treffen</h3><div class="mstats"><div><i>' + all.length + '</i><small>Treffen</small></div><div><i>' + (tot ? Math.round(tot / 3600000) : 0) + '</i><small>Std. gesamt</small></div><div><i>' + (longest ? Math.round(longest / 3600000 * 10) / 10 : 0) + '</i><small>Std. längstes</small></div></div>' +
+    (rows || '<p class="mute center">Noch keine Treffen gespeichert.</p>') + '<button class="btn ghost" style="width:100%;margin-top:14px" data-act="close">Schließen</button>');
 }
 function storyDates(month) { var o = {}; Object.keys(S.photos).forEach(function (k) { var d = S.photos[k].date; if (d.slice(0, 7) === month) o[d] = 1; }); return Object.keys(o).sort(); }
 function storyTimer() { clearInterval(S.timer); S.timer = setInterval(function () { storyStep(1); }, 2800); }
@@ -571,7 +661,7 @@ function closeStory() { clearInterval(S.timer); S.story = null; $('#story').clas
 function renderStory() {
   var st = S.story, d = st.ds[st.i];
   if (st.i < 0) {
-    var cnt = 0; st.ds.forEach(function (x) { if (photo(x, 'E')) cnt++; if (photo(x, 'L')) cnt++; });
+    var cnt = 0; st.ds.forEach(function (x) { cnt += photosOf(x, 'E').length + photosOf(x, 'L').length; });
     $('#story').innerHTML = '<div class="bars">' + st.ds.map(function () { return '<i></i>'; }).join('') + '</div><div class="sh"><b></b><button class="x xb" data-act="sclose" aria-label="Schließen">' + XI + '</button></div>' +
       '<div class="cover" data-act="snext"><small>Euer Rückblick</small><h2>' + monthName(st.m) + '</h2><p>' + st.ds.length + (st.ds.length === 1 ? ' Tag' : ' Tage') + ' · ' + cnt + (cnt === 1 ? ' Foto' : ' Fotos') + '</p><div class="cv">' +
       st.ds.slice(0, 6).map(function (x) { var p = photo(x, 'E') || photo(x, 'L'); return p ? '<img src="' + p.img + '" alt="">' : ''; }).join('') + '</div><span class="tap">Tippen zum Starten</span></div>';
@@ -634,9 +724,10 @@ var A = {
   edit: function (t) { openEvent(S.events[t.dataset.id]); },
   scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
-  pick: openCamera, camClose: closeCamera, shoot: shoot, camNative: function () { closeCamera(); $('#file').click(); },
+  pick: function () { if (photosOf(today(), S.role).length >= MAXDAY) return toast('Heute sind schon ' + MAXDAY + ' Fotos drin. Morgen geht es weiter.'); openCamera(); },
+  camClose: closeCamera, shoot: shoot, camNative: function () { closeCamera(); $('#file').click(); },
   zoom: function (t) {
-    var p = photo(t.dataset.d, t.dataset.r); if (!p) return;
+    var p = photosOf(t.dataset.d, t.dataset.r)[+t.dataset.i || 0]; if (!p) return;
     var from = (t.querySelector('img') || t).getBoundingClientRect();
     $('#lb').scrollTop = 0; showPhoto(p);
     var pic = $('#lb .pic'); if (!pic || reduce || !pic.animate) return;
@@ -655,6 +746,7 @@ var A = {
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Bild wird gespeichert');
   },
+  lbprev: function () { lbStep(-1); }, lbnext: function () { lbStep(1); },
   lbclose: function () { $('#lb').classList.remove('open'); S.lbId = null; },
   react: function (t) {
     var p = S.photos[t.dataset.id]; if (!p) return;
@@ -668,13 +760,13 @@ var A = {
   post: function () {
     if (!S.draft) return;
     if (!S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
-    var d = today(), p = { id: d + '_' + S.role, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: Date.now() };
-    S.photos[p.id] = p; S.draft = null; saveLocal(); closeSheet(); S.anim = 'post'; render();
+    var d = today(), now = Date.now(), p = { id: d + '_' + S.role + '_' + now, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: now };
+    setPhoto(p); S.si[d + '_' + S.role] = 0; S.draft = null; saveLocal(); closeSheet(); S.anim = 'post'; render();
     if (S.cloud) {
       var prev = S.couple && S.couple.streak && S.couple.streak[S.role], n = localStreak(S.role);
       if (prev && prev.last === d) n = Math.max(n, prev.n);
       else if (prev && prev.last === yesterday()) n = Math.max(n, prev.n + 1);
-      V.setCouple(S.code, { ['streak.' + S.role]: { last: d, n: n } }).catch(function () {});
+      V.setCouple(S.code, { ['streak.' + S.role]: { last: d, n: n, best: Math.max(n, prev && prev.best || 0, prev && prev.n || 0) } }).catch(function () {});
     }
     if (S.cloud && !navigator.onLine) toast('Gespeichert. Wird gesendet, sobald du wieder Internet hast.');
     if (S.cloud) V.savePhoto(S.code, p).then(function () { toast('Gepostet'); }, function () { toast('Posten hat nicht geklappt.'); }); else toast('Gepostet');
@@ -689,10 +781,36 @@ var A = {
     var b = $('#restartBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Alles startet bei null.'; return; }
     try {
-      if (S.unsub) S.unsub(); S.photos = {}; S.events = {}; S.couple = null; S.key = null; S.keySaved = false;
-      S.code = await V.createCouple(S.role); saveState(); start(); closeSheet(); render(); openInvite(true);
+      if (S.unsub) S.unsub(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false;
+      S.code = await V.createCouple(S.role); saveState(); if (S.bg) await V.setBg(S.code, S.bg).catch(function () {}); start(); closeSheet(); render(); openInvite(true);
     } catch (e) { toast('Neu starten hat nicht geklappt.'); }
   },
+  emlu: function (t) {
+    var a = activeMeet(), now = Date.now(), rc = t.getBoundingClientRect();
+    if (a) {
+      if (t.dataset.ask !== '1') { t.dataset.ask = '1'; t.querySelector('.ego').textContent = 'Sicher?'; setTimeout(function () { if (t.isConnected) { t.dataset.ask = ''; t.querySelector('.ego').textContent = 'Beenden'; } }, 3000); return; }
+      var e = Object.assign({}, a, { end: hm(now), endTs: now, ts: now });
+      S.events[e.id] = e; saveLocal(); render(); toast('Schön war\'s 💜 ' + dur(now - a.startTs) + ' EmLu-Zeit');
+      if (S.cloud) V.saveEvent(S.code, e).catch(function () { toast('Speichern hat nicht geklappt.'); });
+      return;
+    }
+    var ev = { id: 'm' + now, kind: 'meet', scope: 'shared', owner: S.uid, role: S.role, title: 'EmLu-Zeit 🦦', date: today(), time: hm(now), end: '', note: '', startTs: now, endTs: 0, ts: now };
+    S.events[ev.id] = ev; saveLocal(); render(); if (!reduce) burst('🦦', rc); toast('EmLu-Zeit läuft 💜 Viel Spaß euch!');
+    if (S.cloud) V.saveEvent(S.code, ev).catch(function () { toast('Speichern hat nicht geklappt.'); });
+  },
+  meets: openMeets,
+  bgPick: function () { closeSheet(); $('#bgFile').click(); },
+  bgRot: function () {
+    var b = S.bgSrc, c = document.createElement('canvas'); c.width = b.height; c.height = b.width;
+    var x = c.getContext('2d'); x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(b, 0, 0);
+    S.bgSrc = c; S.bgPos = c.width / c.height > BGW / BGH ? 50 : 30; openBgSheet();
+  },
+  bgSave: function () {
+    var img = makeBg(S.bgSrc, S.bgPos); S.bgSrc = null; closeSheet(); setBgImg(img);
+    if (S.cloud) V.setBg(S.code, img).then(function () { toast('Hintergrund gespeichert'); }, function () { toast('Hintergrund konnte nicht hochgeladen werden.'); });
+    else toast('Hintergrund gespeichert');
+  },
+  bgDel: function () { setBgImg(null); closeSheet(); if (S.cloud) V.setBg(S.code, '').catch(function () {}); toast('Hintergrund entfernt'); },
   settings: openSettings, invite: function () { openInvite(false); },
   copy: function () { (navigator.clipboard ? navigator.clipboard.writeText(inviteLink()) : Promise.reject()).then(function () { toast('Link kopiert'); }, function () { toast('Kopieren geht hier nicht – nimm den Code.'); }); },
   share: function () { if (navigator.share) navigator.share({ title: 'E/L Planer', text: 'Komm in unseren Planer:', url: inviteLink() }).catch(function () {}); else A.copy(); },
@@ -701,7 +819,7 @@ var A = {
     var b = $('#leaveBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Daten bleiben online erhalten.'; return; }
     if (S.unsub) S.unsub();
-    S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.events = {}; S.couple = null; saveState();
+    S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; saveState();
     if (!S.cloud) { try { localStorage.removeItem(LD); } catch (e) {} }
     closeSheet(); render();
   },
@@ -720,6 +838,7 @@ var A = {
   retry: function () { S.fatal = ''; boot(); }
 };
 document.addEventListener('click', function (e) {
+  if (S.noClick && Date.now() - S.noClick < 400) return;
   if (e.target.id === 'sheet') return closeSheet();
   var t = e.target.closest('[data-act]');
   if (t && A[t.dataset.act]) return A[t.dataset.act](t);
@@ -758,8 +877,18 @@ document.addEventListener('touchend', function (e) {
   }
   if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y, el = tx.el; tx = null;
   if (el.closest('.grid') && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) return (dx < 0 ? A.mnext : A.mprev)();
+  var stw = el.closest('[data-stack]');
+  if (stw && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    var key = stw.dataset.stack, n = photosOf(key.slice(0, 10), key.slice(11)).length; if (n < 2) return;
+    S.si[key] = ((S.si[key] || 0) + (dx < 0 ? 1 : -1) + n) % n; S.anim = 'stack:' + key + ':' + (dx < 0 ? 'n' : 'p'); S.noClick = Date.now(); render(); return;
+  }
+  if (el.closest('.lb .picw') && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { S.noClick = Date.now(); lbStep(dx < 0 ? 1 : -1); }
 }, { passive: true });
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+setInterval(function () {
+  var i = document.querySelector('[data-since]'); if (i) i.textContent = dur(Date.now() - +i.dataset.since);
+}, 20000);
+window.addEventListener('scroll', function () { var m = $('#mini'); if (m) m.classList.toggle('show', window.scrollY > 56); }, { passive: true });
 var lastDay = today();
 document.addEventListener('visibilitychange', function () { if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
