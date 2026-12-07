@@ -77,11 +77,38 @@ async function compress(file) {
     src = await new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = URL.createObjectURL(file); });
     w = src.naturalWidth; h = src.naturalHeight;
   }
+  return drawPhoto(src, w, h);
+}
+function drawPhoto(src, w, h) {
   var W = 480, H = 600, c = document.createElement('canvas'); c.width = W; c.height = H;
   var x = c.getContext('2d'), sc = Math.max(W / w, H / h), dw = w * sc, dh = h * sc;
   x.translate(W, 0); x.scale(-1, 1);
   x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
   return c.toDataURL('image/jpeg', 0.78);
+}
+/* Eigene Kamera: Frontkamera, kein Blitz, Vorschau = Ergebnis */
+var cam = { stream: null };
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openCamera() {
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return $('#file').click();
+  var el = $('#cam'), v = $('#camV');
+  el.classList.add('open', 'loading');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1440 }, height: { ideal: 1080 } }, audio: false }).then(function (st) {
+    if (!el.classList.contains('open')) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+    cam.stream = st; v.srcObject = st; v.play().catch(function () {});
+    v.onloadeddata = function () { el.classList.remove('loading'); };
+  }, function () { closeCamera(); $('#file').click(); });
+}
+function closeCamera() {
+  var el = $('#cam'); el.classList.remove('open', 'loading');
+  if (cam.stream) { cam.stream.getTracks().forEach(function (t) { t.stop(); }); cam.stream = null; }
+  $('#camV').srcObject = null;
+}
+function shoot() {
+  var v = $('#camV'); if (!cam.stream || !v.videoWidth) return;
+  var img = drawPhoto(v, v.videoWidth, v.videoHeight);
+  var el = $('#cam'); el.classList.add('snap');
+  setTimeout(function () { el.classList.remove('snap'); closeCamera(); S.draft = img; S.mood = (photo(today(), S.role) || {}).mood || ''; openPost(); }, 220);
 }
 $('#file').addEventListener('change', async function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) return;
@@ -170,8 +197,8 @@ function photoCard(date, role) {
 function evRow(e) {
   var who = e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
   return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
-    '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div style="flex:1;min-width:0"><div class="t">' + esc(e.title) + who + '</div>' +
-    (e.note ? '<div class="m">' + esc(e.note) + '</div>' : '') + '</div></button>';
+    '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div class="evb"><div class="t">' + esc(e.title) + '</div>' +
+    '<div class="m">' + who + (e.note ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</div></div></button>';
 }
 function daysTogether() { return Math.round((parse(today()) - parse(SINCE)) / 86400000); }
 function nextMonthday() {
@@ -239,7 +266,7 @@ function viewCal() {
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
     '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
     '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
-    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Kein Eintrag an diesem Tag.</div>') + '</div>';
+    '<div class="card daylist">' + (list.length ? list.map(evRow).join('') : '<div class="none">Kein Eintrag an diesem Tag.</div>') + '</div>';
 }
 function viewGal() {
   var dates = {}; Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
@@ -300,16 +327,33 @@ function render() {
   var body = S.tab === 'home' ? viewHome() : S.tab === 'cal' ? viewCal() : viewGal();
   var banner = !S.cloud ? '<div class="banner">Demo-Modus: Die Daten bleiben nur auf diesem Handy. Der Online-Speicher ist noch nicht verbunden.</div>' : '';
   var tabs = [['home', 'Heute', IC.home], ['cal', 'Kalender', IC.cal], ['gal', 'Galerie', IC.gal]].map(function (t) {
-    return '<button data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[2] + t[1] + '</button>';
+    return '<button data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' + (S.anim === 'view' ? ' just' : '') : '') + '">' + t[2] + t[1] + '</button>';
   }).join('');
   var y = window.scrollY, anim = S.anim; S.anim = '';
   app.innerHTML = '<div class="top">' + wm + '<button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></div>' + banner + '<div class="' + (anim === 'view' ? 'view' : '') + '">' + body + '</div><nav class="tabs">' + tabs + '</nav>';
   if (anim === 'L' || anim === 'R') { var g = app.querySelector('.grid'); if (g) g.classList.add(anim === 'L' ? 'slideL' : 'slideR'); }
+  if (anim === 'sel') { var n = app.querySelector('.day.sel .n'); if (n) n.classList.add('pop'); var l = app.querySelector('.daylist'); if (l) l.classList.add('fadeUp'); }
+  if (anim === 'view' && !reduce) { var tg = app.querySelector('.together .num'); if (tg && S.tab === 'home') countUp(tg); }
   if (anim === 'post') { var c = app.querySelector('.ph.' + S.role); if (c) c.classList.add('pop'); }
   window.scrollTo(0, y);
 }
 
 /* ---------- Sheets ---------- */
+function burst(emoji, rc) {
+  for (var i = 0; i < 6; i++) {
+    var b = document.createElement('span'); b.className = 'burst'; b.textContent = emoji;
+    b.style.left = (rc.left + rc.width / 2) + 'px'; b.style.top = (rc.top + rc.height / 2) + 'px';
+    document.body.appendChild(b);
+    var a = (i / 6) * Math.PI * 2 - Math.PI / 2, d = 50 + Math.random() * 30;
+    b.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + Math.cos(a) * d + 'px),calc(-50% + ' + (Math.sin(a) * d - 30) + 'px)) scale(1.1)', opacity: 0 }],
+      { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = (function (x) { return function () { x.remove(); }; })(b);
+  }
+}
+function countUp(el) {
+  var to = +el.textContent, t0 = performance.now();
+  if (!(to > 0)) return;
+  (function f(t) { var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
 function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>'; s.classList.add('open'); }
 function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
 function openEvent(ev) {
@@ -434,7 +478,7 @@ function showIntro() {
 var A = {
   tab: function (t) { if (S.tab === t.dataset.t) return window.scrollTo({ top: 0, behavior: 'smooth' }); S.tab = t.dataset.t; S.anim = 'view'; closeStory(); window.scrollTo(0, 0); render(); },
   filter: function (t) { S.filter = t.dataset.f; render(); },
-  sel: function (t) { S.sel = t.dataset.d; var d = parse(S.sel); if (d.getMonth() !== S.month.getMonth()) S.month = new Date(d.getFullYear(), d.getMonth(), 1); render(); },
+  sel: function (t) { S.sel = t.dataset.d; S.anim = 'sel'; var d = parse(S.sel); if (d.getMonth() !== S.month.getMonth()) S.month = new Date(d.getFullYear(), d.getMonth(), 1); render(); },
   mprev: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); S.sel = ymd(S.month); S.anim = 'R'; render(); },
   mnext: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); S.sel = ymd(S.month); S.anim = 'L'; render(); },
   add: function () { openEvent(null); },
@@ -443,13 +487,23 @@ var A = {
   edit: function (t) { openEvent(S.events[t.dataset.id]); },
   scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
-  pick: function () { $('#file').click(); },
-  zoom: function (t) { var p = photo(t.dataset.d, t.dataset.r); if (p) { $('#lb').scrollTop = 0; showPhoto(p); } },
+  pick: openCamera, camClose: closeCamera, shoot: shoot, camNative: function () { closeCamera(); $('#file').click(); },
+  zoom: function (t) {
+    var p = photo(t.dataset.d, t.dataset.r); if (!p) return;
+    var from = (t.querySelector('img') || t).getBoundingClientRect();
+    $('#lb').scrollTop = 0; showPhoto(p);
+    var pic = $('#lb .pic'); if (!pic || reduce || !pic.animate) return;
+    var to = pic.getBoundingClientRect(); if (!to.width) return;
+    pic.animate([{ transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ')', transformOrigin: '0 0', borderRadius: '24px' },
+      { transform: 'none', transformOrigin: '0 0', borderRadius: '18px' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' });
+  },
   lbclose: function () { $('#lb').classList.remove('open'); S.lbId = null; },
   react: function (t) {
     var p = S.photos[t.dataset.id]; if (!p) return;
     var cur = p.reactions && p.reactions[S.role], val = cur === t.dataset.e ? '' : t.dataset.e;
+    var rc = t.getBoundingClientRect();
     p.reactions = p.reactions || {}; p.reactions[S.role] = val; saveLocal(); showPhoto(p); render();
+    if (val && !reduce) burst(val, rc);
     if (S.cloud) V.react(S.code, p.id, S.role, val).catch(function () { toast('Reaktion nicht gesendet.'); });
   },
   mood: function (t) { S.mood = t.dataset.m; Array.prototype.forEach.call($('#moods').children, function (b) { b.classList.toggle('on', b === t); }); },
@@ -507,10 +561,35 @@ document.addEventListener('click', function (e) {
 /* Gesten: Kalender wischen = Monat wechseln, Blatt nach unten wischen = schließen */
 var tx = null;
 document.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = { x: t.clientX, y: t.clientY, el: e.target, top: (e.target.closest('.sheet') || {}).scrollTop || 0 }; }, { passive: true });
+document.addEventListener('touchmove', function (e) {
+  if (!tx) return; var t = e.touches[0], dy = t.clientY - tx.y, dx = t.clientX - tx.x;
+  if (!tx.drag) {
+    var sh = tx.el.closest('.sheet'), lb = tx.el.closest('.lb.open');
+    if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.3 && !tx.el.closest('input,textarea')) {
+      if (sh && sh.scrollTop <= 0) tx.drag = sh;
+      else if (lb && lb.scrollTop <= 0 && !tx.el.closest('.reply')) tx.drag = lb.querySelector('.lbw');
+    }
+    if (tx.drag) { tx.drag.style.transition = 'none'; tx.y0 = t.clientY; tx.t0 = Date.now(); }
+  }
+  if (tx.drag) {
+    var d = Math.max(0, t.clientY - tx.y0); tx.dd = d;
+    tx.drag.style.transform = 'translateY(' + d + 'px)' + (tx.drag.classList.contains('lbw') ? ' scale(' + Math.max(.85, 1 - d / 1500) + ')' : '');
+    if (tx.drag.classList.contains('lbw')) $('#lb').style.backgroundColor = 'rgba(18,13,20,' + Math.max(.3, 1 - d / 400) + ')';
+  }
+}, { passive: true });
 document.addEventListener('touchend', function (e) {
+  if (tx && tx.drag) {
+    var el = tx.drag, d = tx.dd || 0, v = d / Math.max(1, Date.now() - tx.t0), isLb = el.classList.contains('lbw'); tx = null;
+    var close = d > 110 || v > 0.6;
+    el.style.transition = '';
+    if (isLb && close) { A.lbclose(); setTimeout(function () { el.style.transform = ''; $('#lb').style.backgroundColor = ''; }, 320); return; }
+    el.style.transform = '';
+    if (isLb) $('#lb').style.backgroundColor = '';
+    else if (close) closeSheet();
+    return;
+  }
   if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y, el = tx.el; tx = null;
   if (el.closest('.grid') && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) return (dx < 0 ? A.mnext : A.mprev)();
-  if (el.closest('.sheet') && !el.closest('input,textarea') && dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5 && tx === null && el.closest('.sheet').scrollTop <= 0) closeSheet();
 }, { passive: true });
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 var lastDay = today();
