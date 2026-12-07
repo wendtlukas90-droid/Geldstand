@@ -11,15 +11,21 @@ var MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August
 var DOW = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 var other = function (r) { return r === 'E' ? 'L' : 'E'; };
 var LS = 'el.state', LD = 'el.local';
+var NAMES = { E: 'Emma', L: 'Lukas' };
+var MOODS = [['🥰', 'Verliebt'], ['😊', 'Gut'], ['😐', 'Geht so'], ['😔', 'Mies'], ['😴', 'Müde']];
+var REACTS = ['❤️', '😘', '🔥', '🥹'];
+var SINCE = window.EL_SINCE || '2026-05-12';
+var standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
 var S = {
   role: null, code: null, uid: null, photos: {}, events: {}, tab: 'home', filter: 'all',
   month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: today(),
-  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null
+  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null, draft: null, mood: '', introSeen: false, story: null, timer: null
 };
 
 /* ---------- Speicher ---------- */
-function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code })); } catch (e) {} }
+function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code, introSeen: S.introSeen })); } catch (e) {} }
 function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function saveLocal() {
   if (S.cloud) return;
@@ -60,7 +66,7 @@ function eventsOn(date, list) {
     .sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; });
 }
 function evColor(e) { return e.scope === 'shared' ? 'var(--both)' : colorOf(e.role); }
-function inviteLink() { return location.origin + location.pathname + '#join=' + S.code; }
+function inviteLink() { return location.origin + location.pathname + '?join=' + S.code; }
 
 /* ---------- Fotos ---------- */
 async function compress(file) {
@@ -78,24 +84,20 @@ async function compress(file) {
 }
 $('#file').addEventListener('change', async function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) return;
-  try {
-    var img = await compress(f), d = today();
-    var p = { id: d + '_' + S.role, date: d, role: S.role, img: img, ts: Date.now() };
-    S.photos[p.id] = p; saveLocal(); render();
-    if (S.cloud) await V.savePhoto(S.code, p);
-    toast('Foto gespeichert');
-  } catch (e) { toast('Das Foto konnte nicht gespeichert werden.'); }
+  try { S.draft = await compress(f); S.mood = (photo(today(), S.role) || {}).mood || ''; openPost(); }
+  catch (e) { toast('Das Foto konnte nicht gelesen werden.'); }
 });
 
 /* ---------- Start / Verbindung ---------- */
 async function boot() {
-  var st = loadState(); S.role = st.role || null; S.code = st.code || null;
-  var m = location.hash.match(/join=([A-Za-z0-9]+)/);
-  if (m) { S.pending = m[1]; history.replaceState(null, '', location.pathname); }
+  var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen;
+  var m = (location.search + location.hash).match(/join=([A-Za-z0-9]+)/);
+  if (m) { S.pending = S.code ? null : m[1]; history.replaceState(null, '', location.pathname); }
   if (S.cloud) {
     try { S.uid = await V.init(CFG); }
     catch (e) { S.fatal = 'Die Verbindung zum Online-Speicher klappt gerade nicht. Prüfe dein Internet und versuch es nochmal.'; render(); return; }
     if (S.code && S.role) start();
+    else if (S.pending && standalone) await joinCouple(S.pending);
   } else {
     loadLocal(); S.uid = S.role;
   }
@@ -121,7 +123,7 @@ async function joinCouple(code) {
   try {
     var r = await V.joinCouple(code.trim().toLowerCase());
     S.role = r.role; S.code = code.trim().toLowerCase(); S.pending = null; saveState(); start(); S.screen = ''; render();
-    toast('Willkommen! Du bist ' + S.role + '.');
+    if (S.role === 'E' && !S.introSeen) showIntro(); else toast('Willkommen, ' + NAMES[S.role] + '!');
   } catch (e) { toast(e.message || 'Beitreten hat nicht geklappt.'); }
 }
 function chooseLocalRole(role) { S.role = role; S.uid = role; saveState(); S.screen = ''; render(); }
@@ -136,15 +138,16 @@ var IC = {
 var wm = '<span class="wm"><b class="e">E</b><i>/</i><b class="l">L</b><small>Planer</small></span>';
 
 /* ---------- Ansichten ---------- */
-function photoCard(date, role, opts) {
-  opts = opts || {};
+function photoCard(date, role) {
   var p = photo(date, role), mine = role === S.role && date === today();
   var act = mine ? 'data-act="pick"' : (p ? 'data-act="zoom" data-d="' + date + '" data-r="' + role + '"' : '');
   var tag = act ? 'button' : 'div';
-  var cap = p ? '<div class="cap">' + role + (role === S.role ? ' · du' : '') + '</div>' : '';
+  var rx = p && p.reactions ? Object.keys(p.reactions).filter(function (k) { return p.reactions[k]; }).map(function (k) { return '<span>' + p.reactions[k] + '</span>'; }).join('') : '';
+  var cap = p ? '<div class="cap">' + NAMES[role] + (role === S.role ? ' · du' : '') + '</div>' : '';
   return '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + '" ' + act + '>' +
-    (p ? '<img src="' + p.img + '" alt="Foto ' + role + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : 'wartet noch …') + '</div>') +
-    '<div class="badge ' + role + '">' + role + '</div>' + cap + (mine ? '<div class="plus">' + (p ? '↻' : '+') + '</div>' : '') + '</' + tag + '>';
+    (p ? '<img src="' + p.img + '" alt="Foto ' + NAMES[role] + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : NAMES[role] + ' fehlt noch') + '</div>') +
+    '<div class="badge ' + role + '">' + role + '</div>' + (p && p.mood ? '<div class="mood">' + p.mood + '</div>' : '') + cap +
+    (rx ? '<div class="rx' + (mine ? ' mine' : '') + '">' + rx + '</div>' : '') + (mine ? '<div class="plus">' + (p ? '↻' : '+') + '</div>' : '') + '</' + tag + '>';
 }
 function evRow(e) {
   var who = e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
@@ -152,12 +155,23 @@ function evRow(e) {
     '<div class="tm">' + (e.time ? esc(e.time) : 'Tag') + '</div><div style="flex:1;min-width:0"><div class="t">' + esc(e.title) + who + '</div>' +
     (e.note ? '<div class="m">' + esc(e.note) + '</div>' : '') + '</div></button>';
 }
+function daysTogether() { return Math.floor((parse(today()) - parse(SINCE)) / 86400000); }
+function nextMonthday() {
+  var n = new Date(), d = parse(SINCE).getDate(), t = new Date(n.getFullYear(), n.getMonth(), d);
+  if (ymd(t) < today()) t = new Date(n.getFullYear(), n.getMonth() + 1, d);
+  return Math.round((parse(ymd(t)) - parse(today())) / 86400000);
+}
 function viewHome() {
-  var t = today(), p = other(S.role);
-  var list = eventsOn(t, visibleEvents());
-  return '<h1>' + greeting() + ', ' + S.role + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
+  var t = today(), meP = photo(t, S.role), otP = photo(t, other(S.role)), pn = NAMES[other(S.role)];
+  var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge;
+  if (!meP) nudge = '<div class="nudge todo">Du hast heute noch kein Foto gepostet.</div>' + (otP ? '<div class="nudge partner">' + pn + ' hat schon gepostet.</div>' : '');
+  else nudge = otP ? '<div class="nudge ok">Ihr habt heute beide gepostet. ✓</div>' : '<div class="nudge ok">Dein Foto ist da. ' + pn + ' fehlt noch.</div>';
+  return '<div class="card together"><div class="num">' + daysTogether() + '</div><div class="tx"><b>Tage zusammen</b>seit ' +
+    parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br>' +
+    (nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
+    '<h1>' + greeting() + ', ' + NAMES[S.role] + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
     '<div class="duo">' + photoCard(t, 'E') + photoCard(t, 'L') + '</div>' +
-    '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' +
+    '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
     '<div class="sec"><span>Heute geplant</span></div>' +
     '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Nichts geplant. Tipp auf + im Kalender.</div>') + '</div>';
 }
@@ -186,18 +200,20 @@ function viewGal() {
   var dates = {}; Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
   var list = Object.keys(dates).sort().reverse();
   if (!list.length) return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="card"><div class="none">Noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>';
-  return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p>' + list.map(function (d) {
+  var months = {}; list.forEach(function (d) { months[d.slice(0, 7)] = 1; });
+  var chips = Object.keys(months).sort().reverse().map(function (k) { return '<button class="chip" data-act="story" data-m="' + k + '">▶ Rückblick ' + MON[+k.slice(5, 7) - 1] + '</button>'; }).join('');
+  return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="chips">' + chips + '</div>' + list.map(function (d) {
     return '<div class="gday"><h3>' + fmtLong(d) + '</h3><div class="duo">' + photoCard(d, 'E') + photoCard(d, 'L') + '</div></div>';
   }).join('');
 }
 function viewWelcome() {
   if (!S.cloud) {
     return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Wer bist du?</h1><p class="sub">Demo-Modus: läuft nur auf diesem Handy.</p>' +
-      '<div class="pickrole"><button class="role E" data-act="lrole" data-r="E">E</button><button class="role L" data-act="lrole" data-r="L">L</button></div></div>';
+      '<div class="pickrole"><button class="role E" data-act="lrole" data-r="E">E<small>Emma</small></button><button class="role L" data-act="lrole" data-r="L">L<small>Lukas</small></button></div></div>';
   }
   if (S.screen === 'role') {
-    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Wer bist du?</h1><p class="sub">Dein Gegenüber bekommt automatisch den anderen Buchstaben.</p>' +
-      '<div class="pickrole"><button class="role E" data-act="create" data-r="E">E</button><button class="role L" data-act="create" data-r="L">L</button></div>' +
+    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Wer bist du?</h1><p class="sub">Der andere bekommt automatisch den anderen Buchstaben.</p>' +
+      '<div class="pickrole"><button class="role E" data-act="create" data-r="E">E<small>Emma</small></button><button class="role L" data-act="create" data-r="L">L<small>Lukas</small></button></div>' +
       '<button class="btn ghost" data-act="back">Zurück</button></div>';
   }
   if (S.screen === 'code') {
@@ -212,8 +228,21 @@ function viewWelcome() {
   return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto, ein Kalender für dich und einer für euch.</p>' +
     '<div class="actions" style="flex-direction:column"><button class="btn grad" data-act="newplan">Neuen Planer starten</button><button class="btn ghost" data-act="havecode">Ich habe einen Code</button></div></div>';
 }
+var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
+function viewInstall() {
+  var steps = [
+    ['Teilen-Symbol antippen', 'Das Quadrat mit dem Pfeil ' + SHARE + ' unten in Safari. Bei neueren iPhones steckt es im Menü neben der Adresse (⋯).'],
+    ['„Zum Home-Bildschirm“ wählen', 'Etwas nach unten scrollen, dann antippen.'],
+    ['Oben rechts „Hinzufügen“', 'Dann liegt das E/L-Symbol auf deinem Home-Bildschirm.'],
+    ['App von dort öffnen', 'Nicht mehr hier in Safari. In der App geht es weiter.']
+  ];
+  return '<div class="guide">' + '<div class="center">' + wm + '<h1 style="margin-top:22px">Noch 4 Handgriffe</h1><p class="sub">' + (S.pending ? 'Dein Einladungs-Code ist gespeichert. Danach bist du automatisch verbunden.' : 'Erst auf den Home-Bildschirm legen, dann öffnen.') + '</p></div>' +
+    steps.map(function (x, i) { return '<div class="card step"><div class="no">' + (i + 1) + '</div><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; }).join('') +
+    '<div class="bounce">↓</div></div>';
+}
 function render() {
   var app = $('#app');
+  if (iphone && !standalone) { app.innerHTML = viewInstall(); return; }
   if (S.fatal) { app.innerHTML = '<div class="welcome center">' + wm + '<p class="sub" style="margin-top:20px">' + esc(S.fatal) + '</p><button class="btn main" data-act="retry">Nochmal versuchen</button></div>'; return; }
   var ready = S.role && (S.cloud ? S.code : true);
   if (!ready) { app.innerHTML = viewWelcome(); return; }
@@ -273,14 +302,47 @@ function openInvite(first) {
 }
 function openSettings() {
   var members = S.couple && S.couple.members ? S.couple.members.length : 1;
-  var status = !S.cloud ? 'Demo-Modus (nur dieses Handy)' : members >= 2 ? 'Verbunden mit deinem Gegenüber' : 'Wartet noch auf dein Gegenüber';
+  var status = !S.cloud ? 'Demo-Modus (nur dieses Handy)' : members >= 2 ? 'Verbunden mit ' + NAMES[other(S.role)] : 'Wartet noch auf ' + NAMES[other(S.role)];
   openSheet('<h3>Einstellungen</h3>' +
-    '<div class="card" style="padding:16px;margin-bottom:14px"><div class="mute">Du bist</div><div style="font-family:var(--serif);font-size:30px;font-weight:700;color:' + colorOf(S.role) + '">' + S.role + '</div>' +
+    '<div class="card" style="padding:16px;margin-bottom:14px"><div class="mute">Du bist</div><div style="font-family:var(--serif);font-size:30px;font-weight:700;color:' + colorOf(S.role) + '">' + NAMES[S.role] + '</div>' +
     '<div class="mute" style="margin-top:6px">' + status + '</div></div>' +
     (S.cloud ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' :
-      '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + other(S.role) + ' wechseln (Demo)</button>') +
+      '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>') +
+    '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="introPreview">Weihnachts-Intro ansehen</button>' +
+    (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" id="restartBtn" data-act="restart">Neu starten für ' + NAMES[other(S.role)] + '</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
     '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button>');
+}
+function showPhoto(p) {
+  var others = p.role !== S.role, my = p.reactions && p.reactions[S.role];
+  var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' : '';
+  $('#lb').innerHTML = '<img src="' + p.img + '"><div class="info"><b>' + NAMES[p.role] + ' · ' + fmtLong(p.date) + '</b>' + (p.mood ? p.mood + ' ' : '') + esc(p.text || '') + '</div>' + rr;
+  $('#lb').classList.add('open');
+}
+function openPost() {
+  var old = photo(today(), S.role);
+  var moods = MOODS.map(function (m) { return '<button type="button" data-act="mood" data-m="' + m[0] + '" class="' + (S.mood === m[0] ? 'on' : '') + '">' + m[0] + '<small>' + m[1] + '</small></button>'; }).join('');
+  openSheet('<h3>Wie war dein Tag?</h3><img class="prev" src="' + S.draft + '"><div class="moods" id="moods">' + moods + '</div><div class="err" id="pErr"></div>' +
+    '<label class="field"><span>Ein Satz dazu (optional)</span><input id="pT" maxlength="80" value="' + esc(old ? old.text : '') + '" placeholder="z. B. Viel los, aber ich freu mich auf dich"></label>' +
+    '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="post">Posten</button></div>');
+}
+function storyDates(month) { var o = {}; Object.keys(S.photos).forEach(function (k) { var d = S.photos[k].date; if (d.slice(0, 7) === month) o[d] = 1; }); return Object.keys(o).sort(); }
+function storyTimer() { clearInterval(S.timer); S.timer = setInterval(function () { storyStep(1); }, 2800); }
+function openStory(month) { var ds = storyDates(month); if (!ds.length) return; S.story = { ds: ds, i: 0 }; $('#story').classList.add('open'); renderStory(); storyTimer(); }
+function storyStep(n) { var st = S.story; if (!st) return; st.i = Math.max(0, st.i + n); if (st.i >= st.ds.length) return closeStory(); renderStory(); if (n) storyTimer(); }
+function closeStory() { clearInterval(S.timer); S.story = null; $('#story').classList.remove('open'); }
+function renderStory() {
+  var st = S.story, d = st.ds[st.i];
+  var bars = st.ds.map(function (x, i) { return '<i class="' + (i <= st.i ? 'done' : '') + '"></i>'; }).join('');
+  function sp(role) { var p = photo(d, role); return '<div class="sp">' + (p ? '<img src="' + p.img + '">' : '') + '<div class="badge ' + role + '">' + role + '</div>' + (p && p.mood ? '<div class="mood">' + p.mood + '</div>' : '') + '</div>'; }
+  var texts = ['E', 'L'].map(function (r) { var p = photo(d, r); return p && p.text ? NAMES[r] + ': ' + esc(p.text) : ''; }).filter(Boolean).join('<br>');
+  $('#story').innerHTML = '<div class="bars">' + bars + '</div><div class="sh"><b>' + fmtLong(d) + '</b><button class="x" data-act="sclose">✕</button></div>' +
+    '<div class="pair">' + sp('E') + sp('L') + '<div class="zones"><button data-act="sprev"></button><button data-act="snext"></button></div></div><div class="tp">' + texts + '</div>';
+}
+function showIntro() {
+  var f = ''; for (var i = 0; i < 26; i++) f += '<span class="flake" style="left:' + Math.round(Math.random() * 100) + '%;font-size:' + Math.round(10 + Math.random() * 16) + 'px;animation-duration:' + Math.round(6 + Math.random() * 8) + 's;animation-delay:-' + Math.round(Math.random() * 10) + 's">❄</span>';
+  $('#intro').innerHTML = f + '<div class="heart">🤍</div><h2>Frohe Weihnachten,<br>' + NAMES.E + '</h2><p>Von ' + NAMES.L + ' ♥</p><button class="btn" data-act="introClose">Öffnen</button>';
+  $('#intro').classList.add('open');
 }
 
 /* ---------- Klicks ---------- */
@@ -295,7 +357,31 @@ var A = {
   scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
   pick: function () { $('#file').click(); },
-  zoom: function (t) { var p = photo(t.dataset.d, t.dataset.r); if (!p) return; $('#lb').innerHTML = '<img src="' + p.img + '"><span>' + t.dataset.r + ' · ' + fmtLong(p.date) + '</span>'; $('#lb').classList.add('open'); },
+  zoom: function (t) { var p = photo(t.dataset.d, t.dataset.r); if (p) showPhoto(p); },
+  react: function (t) {
+    var p = S.photos[t.dataset.id]; if (!p) return;
+    var cur = p.reactions && p.reactions[S.role], val = cur === t.dataset.e ? '' : t.dataset.e;
+    p.reactions = p.reactions || {}; p.reactions[S.role] = val; saveLocal(); showPhoto(p); render();
+    if (S.cloud) V.react(S.code, p.id, S.role, val).catch(function () { toast('Reaktion nicht gesendet.'); });
+  },
+  mood: function (t) { S.mood = t.dataset.m; Array.prototype.forEach.call($('#moods').children, function (b) { b.classList.toggle('on', b === t); }); },
+  post: function () {
+    if (!S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
+    var d = today(), p = { id: d + '_' + S.role, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: Date.now() };
+    S.photos[p.id] = p; S.draft = null; saveLocal(); closeSheet(); render();
+    if (S.cloud) V.savePhoto(S.code, p).then(function () { toast('Gepostet'); }, function () { toast('Posten hat nicht geklappt.'); }); else toast('Gepostet');
+  },
+  story: function (t) { openStory(t.dataset.m); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
+  introClose: function () { $('#intro').classList.remove('open'); if (!S.introSeen) { S.introSeen = true; saveState(); } toast('Willkommen, ' + NAMES[S.role] + '!'); },
+  introPreview: function () { closeSheet(); showIntro(); },
+  restart: async function () {
+    var b = $('#restartBtn');
+    if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Alles startet bei null.'; return; }
+    try {
+      if (S.unsub) S.unsub(); S.photos = {}; S.events = {}; S.couple = null;
+      S.code = await V.createCouple(S.role); saveState(); start(); closeSheet(); render(); openInvite(true);
+    } catch (e) { toast('Neu starten hat nicht geklappt.'); }
+  },
   settings: openSettings, invite: function () { openInvite(false); },
   copy: function () { (navigator.clipboard ? navigator.clipboard.writeText(inviteLink()) : Promise.reject()).then(function () { toast('Link kopiert'); }, function () { toast('Kopieren geht hier nicht – nimm den Code.'); }); },
   share: function () { if (navigator.share) navigator.share({ title: 'E/L Planer', text: 'Komm in unseren Planer:', url: inviteLink() }).catch(function () {}); else A.copy(); },
@@ -319,9 +405,9 @@ var A = {
 };
 document.addEventListener('click', function (e) {
   if (e.target.id === 'sheet') return closeSheet();
-  if (e.target.closest('#lb')) return $('#lb').classList.remove('open');
   var t = e.target.closest('[data-act]');
-  if (t && A[t.dataset.act]) A[t.dataset.act](t);
+  if (t && A[t.dataset.act]) return A[t.dataset.act](t);
+  if (e.target.closest('#lb')) $('#lb').classList.remove('open');
 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
