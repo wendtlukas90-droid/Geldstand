@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '19';
+var APPV = '20';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -274,7 +274,7 @@ function photoCard(date, role) {
   return '<div class="stackw' + (n > 1 ? ' multi' : '') + '" data-stack="' + key + '">' + back + card + plus + dots + '</div>';
 }
 function evRow(e) {
-  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + ((e.startTs || 0) > Date.now() ? 'Geplant' : 'Treffen') + '</span>' + ((e.startTs || 0) > Date.now() ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
+  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + (isPlanned(e) ? 'Geplant' : 'Treffen') + '</span>' + (isPlanned(e) ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
   return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
     '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div class="evb"><div class="t">' + esc(e.title) + '</div>' +
     '<div class="m">' + who + (e.note ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</div></div></button>';
@@ -344,9 +344,12 @@ function duo(date) {
 }
 /* EmLu-Zeit: Treffen per Knopfdruck */
 function meets() { return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind === 'meet'; }).sort(function (a, b) { return (b.startTs || 0) - (a.startTs || 0); }); }
-function activeMeet() { var n = Date.now(); return meets().filter(function (e) { return (e.startTs || 0) <= n && (e.endTs ? n < e.endTs : n - (e.startTs || 0) < 20 * 3600000); })[0]; }
+/* SKEW: kleine Uhr-Abweichung zwischen den Handys zählt nicht als „geplant“ */
+var SKEW = 3 * 60000;
+function isPlanned(e) { return (e.startTs || 0) > Date.now() + SKEW; }
+function activeMeet() { var n = Date.now(); return meets().filter(function (e) { return !isPlanned(e) && (e.endTs ? n < e.endTs : n - (e.startTs || 0) < 20 * 3600000); })[0]; }
 function meetsDone() { var n = Date.now(); return meets().filter(function (e) { return e.endTs && e.endTs <= n; }); }
-function meetsPlanned() { var n = Date.now(); return meets().filter(function (e) { return (e.startTs || 0) > n; }).reverse(); }
+function meetsPlanned() { return meets().filter(isPlanned).reverse(); }
 /* Ende eines Eintrags in ms (ganztägig = Tagesende); ohne „Bis“ zählt 1 Std nach Beginn */
 function evEndTs(e) {
   if (e.kind === 'meet') { var a = activeMeet(); if (a && a.id === e.id) return Infinity; if (e.endTs) return e.endTs; }
