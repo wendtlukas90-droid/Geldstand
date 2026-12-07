@@ -16,6 +16,7 @@ var MOODS = [['🥰', 'Verliebt'], ['😊', 'Gut'], ['😐', 'Geht so'], ['😔'
 var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
+var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var MILESTONES = [100, 500, 1000, 2000, 3000];
 var standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -226,6 +227,23 @@ function specials(ds) {
   ['E', 'L'].forEach(function (r) { if (BDAY[r] === md) out.push({ kind: 'bday', role: r, icon: '🎂', title: GEN[r] + ' Geburtstag' }); });
   return out;
 }
+var HOL = {};
+function holidays(y) {
+  if (HOL[y]) return HOL[y];
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1, E = new Date(y, mo - 1, da);
+  var add = function (n) { var x = new Date(E); x.setDate(x.getDate() + n); return ymd(x); }, o = {};
+  o[y + '-01-01'] = 'Neujahr'; o[add(-2)] = 'Karfreitag'; o[add(0)] = 'Ostersonntag'; o[add(1)] = 'Ostermontag'; o[y + '-05-01'] = 'Tag der Arbeit';
+  o[add(39)] = 'Christi Himmelfahrt'; o[add(49)] = 'Pfingstsonntag'; o[add(50)] = 'Pfingstmontag'; o[y + '-10-03'] = 'Tag der Deutschen Einheit';
+  o[y + '-12-24'] = 'Heiligabend'; o[y + '-12-25'] = '1. Weihnachtstag'; o[y + '-12-26'] = '2. Weihnachtstag'; o[y + '-12-31'] = 'Silvester';
+  return (HOL[y] = o);
+}
+function holiday(ds) { return holidays(+ds.slice(0, 4))[ds]; }
+function holRow(ds) {
+  var n = holiday(ds); if (!n) return '';
+  return '<div class="ev spec"><div class="bar" style="background:var(--both)"></div><div class="tm spi">' + (/Weihnacht|Heilig/.test(n) ? '🎄' : n === 'Silvester' ? '🎆' : n === 'Neujahr' ? '🥂' : /Oster|Karfrei/.test(n) ? '🐣' : '📅') + '</div><div class="evb"><div class="t">' + n + '</div><div class="m"><span class="tag shared">Feiertag</span></div></div></div>';
+}
 function nextBirthday() {
   var best = null;
   ['E', 'L'].forEach(function (r) {
@@ -278,7 +296,7 @@ function viewHome() {
     duo(t) +
     '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
-    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
+    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
 }
 function viewCal() {
   var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
@@ -287,7 +305,7 @@ function viewCal() {
   for (var i = 0; i < rows * 7; i++) {
     var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), s = ymd(d);
     var ev = eventsOn(s, all).slice(0, 3);
-    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
+    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + (holiday(s) ? ' hol' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
       ev.map(function (e) { return '<i style="background:' + evColor(e) + '"></i>'; }).join('') + '</span></button>';
   }
   var list = eventsOn(S.sel, all);
@@ -298,17 +316,50 @@ function viewCal() {
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
     '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
     '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
-    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + (list.length ? list.map(evRow).join('') : (specials(S.sel).length ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>';
+    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + holRow(S.sel) + (list.length ? list.map(evRow).join('') : (specials(S.sel).length || holiday(S.sel) ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>';
+}
+function monthAdd(m, n) { var d = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+function monthName(m) { return MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
+function pastMonths() {
+  var cur = today().slice(0, 7), first = cur;
+  Object.keys(S.photos).forEach(function (k) { var m = S.photos[k].date.slice(0, 7); if (m < first) first = m; });
+  if (S.couple && S.couple.created) { var c = new Date(S.couple.created), cm = c.getFullYear() + '-' + pad(c.getMonth() + 1); if (cm < first) first = cm; }
+  var out = [], m = monthAdd(cur, -1);
+  while (m >= first && out.length < 120) { out.push(m); m = monthAdd(m, -1); }
+  return out;
+}
+/* Ältere Monate werden erst geladen, wenn man die Galerie öffnet */
+function loadMonths(months) {
+  S.mload = S.mload || {};
+  var loaded = monthAdd(today().slice(0, 7), -1);
+  months.forEach(function (m) {
+    if (S.mload[m]) return;
+    if (!S.cloud || m >= loaded) { S.mload[m] = 'done'; return; }
+    S.mload[m] = 'loading';
+    V.loadPhotos(S.code, m + '-01', monthAdd(m, 1) + '-01').then(function (list) {
+      list.forEach(function (p) { S.photos[p.id] = p; }); S.mload[m] = 'done'; if (S.tab === 'gal') render();
+    }, function () { S.mload[m] = ''; });
+  });
+}
+function rbTile(m, d) {
+  function half(r) { var p = photo(d, r); return '<i class="' + r + '">' + (p ? '<img src="' + p.img + '" alt="" loading="lazy">' : r) + '</i>'; }
+  return '<button class="rbt" data-act="storyAt" data-m="' + m + '" data-d="' + d + '">' + half('E') + half('L') + '<span>' + (+d.slice(8)) + '.</span></button>';
 }
 function viewGal() {
-  var dates = {}; Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
-  var list = Object.keys(dates).sort().reverse();
-  if (!list.length) return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="card"><div class="none">Noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>';
-  var months = {}; list.forEach(function (d) { months[d.slice(0, 7)] = 1; });
-  var chips = Object.keys(months).sort().reverse().map(function (k) { return '<button class="chip" data-act="story" data-m="' + k + '">▶ Rückblick ' + MON[+k.slice(5, 7) - 1] + '</button>'; }).join('');
-  return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="chips">' + chips + '</div>' + list.map(function (d) {
-    return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>';
+  var cur = today().slice(0, 7), dates = {};
+  Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
+  var recent = Object.keys(dates).filter(function (d) { return d.slice(0, 7) === cur; }).sort().reverse();
+  var months = pastMonths(); loadMonths(months);
+  var top = '<h1>Galerie</h1><p class="sub">' + MON[+cur.slice(5, 7) - 1] + ': eure Tage bisher.</p>' +
+    (recent.length ? recent.map(function (d) { return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>'; }).join('')
+      : '<div class="card"><div class="none">Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>');
+  var rb = months.map(function (m) {
+    var ds = storyDates(m), st = S.mload[m];
+    return '<div class="card rb"><div class="rbh"><div><b>' + monthName(m) + '</b><span>' + (ds.length ? ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos' : st === 'done' ? 'Keine Fotos' : 'Lädt …') + '</span></div>' +
+      (ds.length ? '<button class="chip" data-act="story" data-m="' + m + '">▶ Abspielen</button>' : '') + '</div>' +
+      (ds.length ? '<div class="rbg">' + ds.map(function (d) { return rbTile(m, d); }).join('') + '</div>' : '') + '</div>';
   }).join('');
+  return top + (months.length ? '<div class="sec rbsec"><span>Rückblick</span></div>' + rb : '');
 }
 function viewWelcome() {
   if (!S.cloud) {
@@ -368,7 +419,7 @@ function render() {
   if (!S.counted && !reduce && S.tab === 'home') { var tg = app.querySelector('.together .num'); if (tg) { S.counted = true; countUp(tg); } }
   if (anim === 'post') { var c = app.querySelector('.ph.' + S.role); if (c) c.classList.add('pop'); }
   window.scrollTo(0, y);
-  if (!S.partyChecked) { S.partyChecked = true; setTimeout(checkParty, 600); }
+  if (!S.partyChecked) { S.partyChecked = true; setTimeout(checkParty, 600); setTimeout(checkRecap, 2500); setTimeout(checkRecap, 7000); }
 }
 
 /* ---------- Sheets ---------- */
@@ -477,7 +528,7 @@ function showPhoto(p) {
   var cap = '<div class="say ' + p.role + '"><span class="q">' + (p.text ? esc(p.text) : 'Stimmung: ' + (p.mood || '')) + '</span><span class="meta"><span>' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span><span>' + (p.mood || '') + '</span></span></div>';
   var th = (p.comments || []).slice().sort(function (x, y) { return x.ts - y.ts; }).map(function (c) { return bubble(c.role, c.text, c.ts); }).join('');
   var keep = $('#rIn') ? $('#rIn').value : '';
-  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + '</b><button data-act="lbclose" aria-label="Schließen">✕</button></div>' +
+  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + '</b><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div>' +
     '<img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' + cap + rr + (th ? '<div class="talk">' + th + '</div>' : '') +
     '<form class="reply" id="rForm"><input id="rIn" maxlength="200" autocomplete="off" placeholder="Antworten …"><button type="submit">Senden</button></form></div>';
   $('#rIn').value = keep;
@@ -499,15 +550,34 @@ function openPost() {
 }
 function storyDates(month) { var o = {}; Object.keys(S.photos).forEach(function (k) { var d = S.photos[k].date; if (d.slice(0, 7) === month) o[d] = 1; }); return Object.keys(o).sort(); }
 function storyTimer() { clearInterval(S.timer); S.timer = setInterval(function () { storyStep(1); }, 2800); }
-function openStory(month) { var ds = storyDates(month); if (!ds.length) return; S.story = { ds: ds, i: 0 }; $('#story').classList.add('open'); renderStory(); storyTimer(); }
-function storyStep(n) { var st = S.story; if (!st) return; st.i = Math.max(0, st.i + n); if (st.i >= st.ds.length) return closeStory(); renderStory(); if (n) storyTimer(); }
+function openStory(month, at) {
+  var ds = storyDates(month); if (!ds.length) return;
+  var i = at ? Math.max(0, ds.indexOf(at)) : -1;
+  S.story = { ds: ds, i: i, m: month, min: at ? 0 : -1 }; $('#story').classList.add('open'); renderStory(); storyTimer();
+}
+function checkRecap() {
+  if (!S.role || (iphone && !standalone) || $('#party').classList.contains('open') || $('#intro').classList.contains('open') || S.story) return;
+  var prev = monthAdd(today().slice(0, 7), -1), seen = '';
+  try { seen = localStorage.getItem('el.recap') || ''; } catch (e) {}
+  if (seen >= prev || !storyDates(prev).length) return;
+  try { localStorage.setItem('el.recap', prev); } catch (e) {}
+  openStory(prev);
+}
+function storyStep(n) { var st = S.story; if (!st) return; st.i = Math.max(st.min, st.i + n); if (st.i >= st.ds.length) return closeStory(); renderStory(); if (n) storyTimer(); }
 function closeStory() { clearInterval(S.timer); S.story = null; $('#story').classList.remove('open'); }
 function renderStory() {
   var st = S.story, d = st.ds[st.i];
+  if (st.i < 0) {
+    var cnt = 0; st.ds.forEach(function (x) { if (photo(x, 'E')) cnt++; if (photo(x, 'L')) cnt++; });
+    $('#story').innerHTML = '<div class="bars">' + st.ds.map(function () { return '<i></i>'; }).join('') + '</div><div class="sh"><b></b><button class="x xb" data-act="sclose" aria-label="Schließen">' + XI + '</button></div>' +
+      '<div class="cover" data-act="snext"><small>Euer Rückblick</small><h2>' + monthName(st.m) + '</h2><p>' + st.ds.length + (st.ds.length === 1 ? ' Tag' : ' Tage') + ' · ' + cnt + (cnt === 1 ? ' Foto' : ' Fotos') + '</p><div class="cv">' +
+      st.ds.slice(0, 6).map(function (x) { var p = photo(x, 'E') || photo(x, 'L'); return p ? '<img src="' + p.img + '" alt="">' : ''; }).join('') + '</div><span class="tap">Tippen zum Starten</span></div>';
+    return;
+  }
   var bars = st.ds.map(function (x, i) { return '<i class="' + (i <= st.i ? 'done' : '') + '"></i>'; }).join('');
   function sp(role) { var p = photo(d, role); return '<div class="sp">' + (p ? '<img src="' + p.img + '">' : '') + '<div class="badge ' + role + '">' + role + '</div>' + (p && p.mood ? '<div class="mood">' + p.mood + '</div>' : '') + '</div>'; }
   var texts = ['E', 'L'].map(function (r) { var p = photo(d, r); return p && p.text ? NAMES[r] + ': ' + esc(p.text) : ''; }).filter(Boolean).join('<br>');
-  $('#story').innerHTML = '<div class="bars">' + bars + '</div><div class="sh"><b>' + fmtLong(d) + '</b><button class="x" data-act="sclose">✕</button></div>' +
+  $('#story').innerHTML = '<div class="bars">' + bars + '</div><div class="sh"><b>' + fmtLong(d) + '</b><button class="x xb" data-act="sclose" aria-label="Schließen">' + XI + '</button></div>' +
     '<div class="pair">' + sp('E') + sp('L') + '<div class="zones"><button data-act="sprev"></button><button data-act="snext"></button></div></div><div class="tp">' + texts + '</div>';
 }
 function checkParty() {
@@ -594,7 +664,7 @@ var A = {
     }
     if (S.cloud) V.savePhoto(S.code, p).then(function () { toast('Gepostet'); }, function () { toast('Posten hat nicht geklappt.'); }); else toast('Gepostet');
   },
-  story: function (t) { openStory(t.dataset.m); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
+  story: function (t) { openStory(t.dataset.m); }, storyAt: function (t) { openStory(t.dataset.m, t.dataset.d); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
   introClose: function () { $('#intro').classList.remove('open'); if (!S.introSeen) { S.introSeen = true; saveState(); } toast('Willkommen, ' + NAMES[S.role] + '!'); },
   introPreview: function () { closeSheet(); showIntro(); },
   partyClose: function () { $('#party').classList.remove('open'); },
