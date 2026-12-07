@@ -1,5 +1,5 @@
 // Offline-Cache. Bei Änderungen die Version hochzählen.
-const CACHE = "elplaner-v15";
+const CACHE = "elplaner-v16";
 const FILES = ["./", "index.html", "app.js", "config.js", "vendor.js", "manifest.webmanifest",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {

@@ -17,6 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MILESTONES = [100, 500, 1000, 2000, 3000];
 var standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -530,7 +531,7 @@ function showPhoto(p) {
   var cap = '<div class="say ' + p.role + '"><span class="q">' + (p.text ? esc(p.text) : 'Stimmung: ' + (p.mood || '')) + '</span><span class="meta"><span>' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span><span>' + (p.mood || '') + '</span></span></div>';
   var th = (p.comments || []).slice().sort(function (x, y) { return x.ts - y.ts; }).map(function (c) { return bubble(c.role, c.text, c.ts); }).join('');
   var keep = $('#rIn') ? $('#rIn').value : '';
-  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + '</b><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div>' +
+  $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + '</b><div class="lbb"><button class="xb" data-act="dl" data-id="' + p.id + '" aria-label="In Fotos sichern">' + DLI + '</button><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div></div>' +
     '<img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' + cap + rr + (th ? '<div class="talk">' + th + '</div>' : '') +
     '<form class="reply" id="rForm"><input id="rIn" maxlength="200" autocomplete="off" placeholder="Antworten …"><button type="submit">Senden</button></form></div>';
   $('#rIn').value = keep;
@@ -642,6 +643,17 @@ var A = {
     var to = pic.getBoundingClientRect(); if (!to.width) return;
     pic.animate([{ transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ')', transformOrigin: '0 0', borderRadius: '24px' },
       { transform: 'none', transformOrigin: '0 0', borderRadius: '18px' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' });
+  },
+  dl: function (t) {
+    var p = S.photos[t.dataset.id]; if (!p) return;
+    var name = 'EL-' + p.date + '-' + NAMES[p.role] + '.jpg';
+    var bin = atob(p.img.split(',')[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    var blob = new Blob([arr], { type: 'image/jpeg' }), file;
+    try { file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Bild wird gespeichert');
   },
   lbclose: function () { $('#lb').classList.remove('open'); S.lbId = null; },
   react: function (t) {
