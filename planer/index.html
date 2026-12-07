@@ -128,7 +128,12 @@ h1{font-family:var(--serif);font-size:32px;line-height:1.1;margin:0 0 4px;font-w
 .field input,.field textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
 .field textarea{min-height:72px;resize:none}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.field input[type=date],.field input[type=time]{min-height:50px;display:block}
+.field input[type=date],.field input[type=time]{min-height:50px;display:block;min-width:0;max-width:100%;width:100%;text-align:left;line-height:22px}
+.field input::-webkit-date-and-time-value{text-align:left;margin:0}
+.field input::-webkit-datetime-edit{padding:0;overflow:hidden}
+.field{min-width:0;overflow:hidden}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.clear{border:0;background:none;color:var(--mute);font-weight:700;font-size:14px;padding:4px 0 12px;text-decoration:underline}
 .actions{display:flex;gap:10px;margin-top:8px}
 .btn{flex:1;padding:15px;border-radius:16px;border:0;font-weight:700;font-size:16px}
 .btn.main{background:var(--ink);color:var(--bg)}.btn.ghost{background:var(--line)}.btn.del{background:var(--e-soft);color:var(--e)}
@@ -235,6 +240,29 @@ h1{font-family:var(--serif);font-size:32px;line-height:1.1;margin:0 0 4px;font-w
 .lb .say::before{left:50%;margin-left:-9px}
 .lb .say .q{-webkit-line-clamp:unset;display:block}
 .lb .say .meta{color:rgba(255,255,255,.7)}
+
+/* Übergänge */
+.scrim{display:flex;visibility:hidden;opacity:0;transition:opacity .28s ease,visibility 0s linear .32s}
+.scrim.open{visibility:visible;opacity:1;transition:opacity .28s ease}
+.scrim .sheet{transform:translateY(105%);transition:transform .36s cubic-bezier(.2,.9,.25,1)}
+.scrim.open .sheet{transform:none}
+.lb{display:block;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s linear .28s}
+.lb.open{visibility:visible;opacity:1;transition:opacity .25s ease}
+.lb .pic{transform:scale(.94);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.lb.open .pic{transform:none}
+.view{animation:viewIn .32s cubic-bezier(.2,.9,.25,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slideL{animation:slideL .3s cubic-bezier(.2,.9,.25,1) both}.slideR{animation:slideR .3s cubic-bezier(.2,.9,.25,1) both}
+@keyframes slideL{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.day .n{transition:background .2s,color .2s}
+.tabs button{transition:background .25s,color .25s}
+.seg button{transition:background .2s,color .2s,box-shadow .2s}
+.story{display:flex;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s linear .28s}.story.open{visibility:visible;opacity:1;transition:opacity .25s}
+.intro{display:flex;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s linear .5s}.intro.open{visibility:visible;opacity:1;transition:opacity .5s}
+.ev .tm{display:flex;flex-direction:column;line-height:1.25}.ev .tm i{font-style:normal;font-weight:600;font-size:13px;opacity:.8}
 @media (max-width:360px){.sheet{padding-left:14px;padding-right:14px}.moods{gap:4px}.moods button small{letter-spacing:-.01em}.app{padding-left:14px;padding-right:14px}.duo{gap:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flake{display:none}}
 </style>
