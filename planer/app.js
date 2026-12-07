@@ -92,7 +92,7 @@ $('#file').addEventListener('change', async function () {
 async function boot() {
   var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen;
   var m = (location.search + location.hash).match(/join=([A-Za-z0-9]+)/);
-  if (m) { S.pending = S.code ? null : m[1]; history.replaceState(null, '', location.pathname); }
+  if (m) { S.pending = S.code ? null : m[1]; if (!(iphone && !standalone)) history.replaceState(null, '', location.pathname); }
   if (S.cloud) {
     try { S.uid = await V.init(CFG); }
     catch (e) { S.fatal = 'Die Verbindung zum Online-Speicher klappt gerade nicht. Prüfe dein Internet und versuch es nochmal.'; render(); return; }
@@ -106,7 +106,7 @@ async function boot() {
 function start() {
   if (!S.cloud) { S.uid = S.role; return; }
   if (S.unsub) S.unsub();
-  var cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 45);
+  var now = new Date(), cutoff = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   S.unsub = V.subscribe(S.code, ymd(cutoff),
     function (list) { list.forEach(function (p) { S.photos[p.id] = p; }); render(); },
     function (list) { var m = {}; list.forEach(function (e) { m[e.id] = e; }); S.events = m; render(); },
@@ -144,7 +144,7 @@ function photoCard(date, role) {
   var tag = act ? 'button' : 'div';
   var rx = p && p.reactions ? Object.keys(p.reactions).filter(function (k) { return p.reactions[k]; }).map(function (k) { return '<span>' + p.reactions[k] + '</span>'; }).join('') : '';
   var cap = p ? '<div class="cap">' + NAMES[role] + (role === S.role ? ' · du' : '') + '</div>' : '';
-  return '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + '" ' + act + '>' +
+  return '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + (mine ? ' has-plus' : '') + '" ' + act + '>' +
     (p ? '<img src="' + p.img + '" alt="Foto ' + NAMES[role] + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : NAMES[role] + ' fehlt noch') + '</div>') +
     '<div class="badge ' + role + '">' + role + '</div>' + (p && p.mood ? '<div class="mood">' + p.mood + '</div>' : '') + cap +
     (rx ? '<div class="rx' + (mine ? ' mine' : '') + '">' + rx + '</div>' : '') + (mine ? '<div class="plus">' + (p ? '↻' : '+') + '</div>' : '') + '</' + tag + '>';
@@ -155,10 +155,12 @@ function evRow(e) {
     '<div class="tm">' + (e.time ? esc(e.time) : 'Tag') + '</div><div style="flex:1;min-width:0"><div class="t">' + esc(e.title) + who + '</div>' +
     (e.note ? '<div class="m">' + esc(e.note) + '</div>' : '') + '</div></button>';
 }
-function daysTogether() { return Math.floor((parse(today()) - parse(SINCE)) / 86400000); }
+function daysTogether() { return Math.round((parse(today()) - parse(SINCE)) / 86400000); }
 function nextMonthday() {
-  var n = new Date(), d = parse(SINCE).getDate(), t = new Date(n.getFullYear(), n.getMonth(), d);
-  if (ymd(t) < today()) t = new Date(n.getFullYear(), n.getMonth() + 1, d);
+  var n = new Date(), d = parse(SINCE).getDate();
+  var at = function (y, m) { return new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate())); };
+  var t = at(n.getFullYear(), n.getMonth());
+  if (ymd(t) < today()) t = at(n.getFullYear(), n.getMonth() + 1);
   return Math.round((parse(ymd(t)) - parse(today())) / 86400000);
 }
 function viewHome() {
@@ -172,8 +174,8 @@ function viewHome() {
     '<h1>' + greeting() + ', ' + NAMES[S.role] + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
     '<div class="duo">' + photoCard(t, 'E') + photoCard(t, 'L') + '</div>' +
     '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
-    '<div class="sec"><span>Heute geplant</span></div>' +
-    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Nichts geplant. Tipp auf + im Kalender.</div>') + '</div>';
+    '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
+    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
 }
 function viewCal() {
   var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
@@ -191,10 +193,9 @@ function viewCal() {
   }).join('');
   return '<div class="seg">' + seg + '</div>' +
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
-    '<div class="card"><div class="grid">' + DOW.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('') + cells + '</div></div>' +
-    '<div class="sec"><span>' + fmtLong(S.sel) + '</span></div>' +
-    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Kein Eintrag an diesem Tag.</div>') + '</div>' +
-    '<button class="fab" data-act="add" aria-label="Neuer Eintrag">+</button>';
+    '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
+    '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
+    '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Kein Eintrag an diesem Tag.</div>') + '</div>';
 }
 function viewGal() {
   var dates = {}; Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
@@ -266,10 +267,10 @@ function openEvent(ev) {
   openSheet('<h3>' + (isNew ? 'Neuer Eintrag' : 'Eintrag bearbeiten') + '</h3>' +
     '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="priv" class="' + (e.scope === 'priv' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Nur für mich</button>' +
     '<button type="button" data-act="scope" data-s="shared" class="' + (e.scope === 'shared' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Für uns beide</button></div>' +
-    '<label class="field"><span>Titel</span><input id="eT" value="' + esc(e.title) + '" placeholder="z. B. Kino, Zahnarzt, Date"></label><div class="err" id="eErr"></div>' +
+    '<label class="field"><span>Titel</span><input id="eT" maxlength="60" value="' + esc(e.title) + '" placeholder="z. B. Kino, Zahnarzt, Date"></label><div class="err" id="eErr"></div>' +
     '<div class="two"><label class="field"><span>Datum</span><input id="eD" type="date" value="' + e.date + '"></label>' +
     '<label class="field"><span>Uhrzeit (optional)</span><input id="eTm" type="time" value="' + esc(e.time) + '"></label></div>' +
-    '<label class="field"><span>Notiz</span><textarea id="eN">' + esc(e.note) + '</textarea></label>' +
+    '<label class="field"><span>Notiz</span><textarea id="eN" maxlength="300">' + esc(e.note) + '</textarea></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button>' +
     (isNew ? '' : '<button class="btn del" id="eDel" data-act="del">Löschen</button>') +
     '<button class="btn main" data-act="saveEv">Speichern</button></div>');
@@ -347,12 +348,13 @@ function showIntro() {
 
 /* ---------- Klicks ---------- */
 var A = {
-  tab: function (t) { S.tab = t.dataset.t; render(); window.scrollTo(0, 0); },
+  tab: function (t) { S.tab = t.dataset.t; closeStory(); render(); window.scrollTo(0, 0); },
   filter: function (t) { S.filter = t.dataset.f; render(); },
-  sel: function (t) { S.sel = t.dataset.d; render(); },
-  mprev: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); render(); },
-  mnext: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); render(); },
+  sel: function (t) { S.sel = t.dataset.d; var d = parse(S.sel); if (d.getMonth() !== S.month.getMonth()) S.month = new Date(d.getFullYear(), d.getMonth(), 1); render(); },
+  mprev: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); S.sel = ymd(S.month); render(); },
+  mnext: function () { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); S.sel = ymd(S.month); render(); },
   add: function () { openEvent(null); },
+  addToday: function () { S.sel = today(); openEvent(null); },
   edit: function (t) { openEvent(S.events[t.dataset.id]); },
   scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
@@ -366,6 +368,7 @@ var A = {
   },
   mood: function (t) { S.mood = t.dataset.m; Array.prototype.forEach.call($('#moods').children, function (b) { b.classList.toggle('on', b === t); }); },
   post: function () {
+    if (!S.draft) return;
     if (!S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
     var d = today(), p = { id: d + '_' + S.role, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: Date.now() };
     S.photos[p.id] = p; S.draft = null; saveLocal(); closeSheet(); render();
@@ -410,6 +413,8 @@ document.addEventListener('click', function (e) {
   if (e.target.closest('#lb')) $('#lb').classList.remove('open');
 });
 
+var lastDay = today();
+document.addEventListener('visibilitychange', function () { if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 boot();
 })();
