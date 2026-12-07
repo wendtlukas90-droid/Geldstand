@@ -21,11 +21,11 @@ var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 var S = {
   role: null, code: null, uid: null, photos: {}, events: {}, tab: 'home', filter: 'all',
   month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: today(),
-  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null, draft: null, mood: '', introSeen: false, story: null, timer: null
+  couple: null, cloud: !!(CFG && V), pending: null, fatal: '', screen: '', unsub: null, edit: null, draft: null, mood: '', introSeen: false, key: null, keySaved: false, story: null, timer: null
 };
 
 /* ---------- Speicher ---------- */
-function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code, introSeen: S.introSeen })); } catch (e) {} }
+function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code, introSeen: S.introSeen, key: S.key, keySaved: S.keySaved })); } catch (e) {} }
 function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function saveLocal() {
   if (S.cloud) return;
@@ -53,7 +53,7 @@ function streak(role) {
 }
 function visibleEvents() {
   return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) {
-    return e.scope === 'shared' || e.owner === S.uid;
+    return e.scope === 'shared' || e.role === S.role;
   });
 }
 function filtered() {
@@ -91,7 +91,7 @@ $('#file').addEventListener('change', async function () {
 
 /* ---------- Start / Verbindung ---------- */
 async function boot() {
-  var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen;
+  var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen; S.key = st.key || null; S.keySaved = !!st.keySaved;
   var m = (location.search + location.hash).match(/join=([A-Za-z0-9]+)/);
   if (m) { S.pending = S.code ? null : m[1]; if (!(iphone && !standalone)) history.replaceState(null, '', location.pathname); }
   if (S.cloud) {
@@ -108,11 +108,28 @@ function start() {
   if (!S.cloud) { S.uid = S.role; return; }
   if (S.unsub) S.unsub();
   var now = new Date(), cutoff = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-  S.unsub = V.subscribe(S.code, ymd(cutoff),
+  ensureKey();
+  S.unsub = V.subscribe(S.code, S.role, ymd(cutoff),
     function (list) { list.forEach(function (p) { S.photos[p.id] = p; }); render(); if (S.lbId && $('#lb').classList.contains('open') && S.photos[S.lbId] && document.activeElement !== $('#rIn')) showPhoto(S.photos[S.lbId]); },
     function (list) { var m = {}; list.forEach(function (e) { m[e.id] = e; }); S.events = m; render(); },
     function (c) { S.couple = c; render(); },
     function (e) { toast(e && e.code === 'permission-denied' ? 'Kein Zugriff – Regeln im Online-Speicher prüfen.' : 'Verbindungsproblem.'); });
+}
+function ensureKey() {
+  if (!S.cloud || S.key || S.keyBusy || !S.code) return;
+  S.keyBusy = true;
+  V.makeKey(S.code, S.role).then(function (k) { S.key = k; S.keySaved = false; saveState(); render(); }, function () {}).then(function () { S.keyBusy = false; });
+}
+function rescueCode() { return (S.code + S.key).match(/.{1,4}/g).join('-'); }
+async function recoverPlace() {
+  var v = $('#rescueIn').value, b = $('#rescueBtn');
+  if (!v.trim()) { toast('Gib deinen Notfall-Code ein.'); return; }
+  b.disabled = true; b.textContent = 'Einen Moment …';
+  try {
+    var r = await V.recover(v);
+    S.role = r.role; S.code = r.code; S.key = r.key; S.keySaved = true; S.introSeen = true; S.pending = null; S.screen = '';
+    saveState(); start(); render(); toast('Willkommen zurück, ' + NAMES[S.role] + '!');
+  } catch (e) { b.disabled = false; b.textContent = 'Platz zurückholen'; toast(e.message || 'Das hat nicht geklappt.'); }
 }
 async function createCouple(role) {
   try {
@@ -194,6 +211,7 @@ function viewHome() {
   var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge;
   if (!meP) nudge = '<div class="nudge todo">Du hast heute noch kein Foto gepostet.</div>' + (otP ? '<div class="nudge partner">' + pn + ' hat schon gepostet.</div>' : '');
   else nudge = otP ? '<div class="nudge ok">Ihr habt heute beide gepostet. ✓</div>' : '<div class="nudge ok">Dein Foto ist da. ' + pn + ' fehlt noch.</div>';
+  if (S.cloud && S.key && !S.keySaved) nudge += '<button class="nudge key" data-act="rescue"><b>🔑 Sichere deinen Notfall-Code</b><span>Damit kommst du auch mit einem neuen Handy wieder rein.</span></button>';
   return '<div class="card together"><div class="num">' + daysTogether() + '</div><div class="tx"><b>Tage zusammen</b>seit ' +
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br>' +
     (nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
@@ -248,12 +266,18 @@ function viewWelcome() {
       '<label class="field"><span>Einladungs-Code</span><input id="codeIn" autocapitalize="none" autocomplete="off" placeholder="z. B. k3m9x2qa7bnp"></label>' +
       '<div class="actions"><button class="btn ghost" data-act="back">Zurück</button><button class="btn grad" data-act="join">Beitreten</button></div></div>';
   }
+  if (S.screen === 'rescue') {
+    return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Platz zurückholen</h1><p class="sub">Gib deinen Notfall-Code ein. Dann ist alles wieder da: Fotos, Termine, Kommentare.</p>' +
+      '<label class="field"><span>Notfall-Code</span><input id="rescueIn" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="abcd-efgh-…"></label>' +
+      '<div class="actions"><button class="btn ghost" data-act="back">Zurück</button><button class="btn grad" id="rescueBtn" data-act="recover">Platz zurückholen</button></div></div>';
+  }
   if (S.pending) {
     return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Du wurdest eingeladen</h1><p class="sub">Tipp auf Beitreten, dann seid ihr verbunden.</p>' +
       '<button class="btn grad" data-act="acceptInvite">Beitreten</button></div>';
   }
   return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto, ein Kalender für dich und einer für euch.</p>' +
-    '<div class="actions" style="flex-direction:column"><button class="btn grad" data-act="newplan">Neuen Planer starten</button><button class="btn ghost" data-act="havecode">Ich habe einen Code</button></div></div>';
+    '<div class="actions" style="flex-direction:column"><button class="btn grad" data-act="newplan">Neuen Planer starten</button><button class="btn ghost" data-act="havecode">Ich habe einen Code</button></div>' +
+    '<button class="link" data-act="rescueScreen">App neu installiert oder neues Handy?</button></div>';
 }
 var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
 function viewInstall() {
@@ -291,7 +315,7 @@ function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
 function openEvent(ev) {
   var isNew = !ev; S.edit = ev || null;
   var e = ev || { scope: S.filter === 'shared' ? 'shared' : 'priv', date: S.sel, time: '', end: '', title: '', note: '' };
-  var foreign = !isNew && e.owner !== S.uid;
+  var foreign = !isNew && e.role !== S.role;
   openSheet('<h3>' + (isNew ? 'Neuer Eintrag' : 'Eintrag bearbeiten') + '</h3>' +
     '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="priv" class="' + (e.scope === 'priv' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Nur für mich</button>' +
     '<button type="button" data-act="scope" data-s="shared" class="' + (e.scope === 'shared' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Für uns beide</button></div>' +
@@ -338,6 +362,14 @@ function openInvite(first) {
     '<p class="mute" style="margin-top:16px">Oder Code von Hand:</p><div class="code">' + esc(S.code) + '</div>' +
     '<button class="btn main" data-act="close">' + (first ? 'Weiter' : 'Fertig') + '</button></div>');
 }
+function openRescue() {
+  if (!S.key) { ensureKey(); toast('Der Notfall-Code wird gerade eingerichtet. Versuch es gleich nochmal.'); return; }
+  openSheet('<h3>Dein Notfall-Code</h3>' +
+    '<p class="mute" style="margin-bottom:12px">Neues Handy oder App gelöscht? Öffne den Planer, tipp auf „App neu installiert oder neues Handy?“ und gib diesen Code ein. Dann ist alles wieder da.</p>' +
+    '<div class="code" id="rescueCode">' + esc(rescueCode()) + '</div>' +
+    '<p class="mute" style="margin-bottom:14px">Mach einen Screenshot oder speicher ihn in deinen Notizen. Gib ihn niemandem außer dir selbst.</p>' +
+    '<div class="actions"><button class="btn ghost" data-act="copyKey">Kopieren</button><button class="btn grad" data-act="keyDone">Hab ich gesichert</button></div>');
+}
 function openSettings() {
   var members = S.couple && S.couple.members ? S.couple.members.length : 1;
   var status = !S.cloud ? 'Demo-Modus (nur dieses Handy)' : members >= 2 ? 'Verbunden mit ' + NAMES[other(S.role)] : 'Wartet noch auf ' + NAMES[other(S.role)];
@@ -346,6 +378,7 @@ function openSettings() {
     '<div class="mute" style="margin-top:6px">' + status + '</div></div>' +
     (S.cloud ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' :
       '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>') +
+    (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="rescue">🔑 Mein Notfall-Code</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="introPreview">Weihnachts-Intro ansehen</button>' +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" id="restartBtn" data-act="restart">Neu starten für ' + NAMES[other(S.role)] + '</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
@@ -434,7 +467,7 @@ var A = {
     var b = $('#restartBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Alles startet bei null.'; return; }
     try {
-      if (S.unsub) S.unsub(); S.photos = {}; S.events = {}; S.couple = null;
+      if (S.unsub) S.unsub(); S.photos = {}; S.events = {}; S.couple = null; S.key = null; S.keySaved = false;
       S.code = await V.createCouple(S.role); saveState(); start(); closeSheet(); render(); openInvite(true);
     } catch (e) { toast('Neu starten hat nicht geklappt.'); }
   },
@@ -446,11 +479,16 @@ var A = {
     var b = $('#leaveBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Daten bleiben online erhalten.'; return; }
     if (S.unsub) S.unsub();
-    S.role = null; S.code = null; S.photos = {}; S.events = {}; S.couple = null; saveState();
+    S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.events = {}; S.couple = null; saveState();
     if (!S.cloud) { try { localStorage.removeItem(LD); } catch (e) {} }
     closeSheet(); render();
   },
   lrole: function (t) { chooseLocalRole(t.dataset.r); },
+  rescue: function () { closeSheet(); setTimeout(openRescue, 0); },
+  rescueScreen: function () { S.screen = 'rescue'; render(); },
+  recover: recoverPlace,
+  copyKey: function () { (navigator.clipboard ? navigator.clipboard.writeText(rescueCode()) : Promise.reject()).then(function () { toast('Notfall-Code kopiert'); }, function () { toast('Kopieren geht hier nicht – mach einen Screenshot.'); }); },
+  keyDone: function () { S.keySaved = true; saveState(); closeSheet(); render(); toast('Super, dann bist du abgesichert.'); },
   newplan: function () { S.screen = 'role'; render(); },
   havecode: function () { S.screen = 'code'; render(); },
   back: function () { S.screen = ''; render(); },
