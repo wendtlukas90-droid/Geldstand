@@ -144,7 +144,7 @@ function photoCard(date, role) {
   var act = mine ? 'data-act="pick"' : (p ? 'data-act="zoom" data-d="' + date + '" data-r="' + role + '"' : '');
   var tag = act ? 'button' : 'div';
   var rx = p && p.reactions ? Object.keys(p.reactions).filter(function (k) { return p.reactions[k]; }).map(function (k) { return '<span>' + p.reactions[k] + '</span>'; }).join('') : '';
-  var cap = p ? '<div class="cap">' + NAMES[role] + (role === S.role ? ' · du' : '') + '</div>' : '';
+  var cap = p ? '<div class="cap">' + NAMES[role] + '</div>' : '';
   return '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + (mine ? ' has-plus' : '') + '" ' + act + '>' +
     (p ? '<img src="' + p.img + '" alt="Foto ' + NAMES[role] + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : NAMES[role] + ' fehlt noch') + '</div>') +
     '<div class="badge ' + role + '">' + role + '</div>' + (p && p.mood ? '<div class="mood">' + p.mood + '</div>' : '') + cap +
@@ -169,6 +169,16 @@ function bubble(role, text, ts, extra, act) {
   return '<' + (act ? 'button ' + act : 'div') + ' class="bub ' + role + (role === S.role ? ' me' : '') + '"><div class="av ' + role + '">' + role + '</div><div class="bx"><b>' + NAMES[role] + '</b>' + esc(text) +
     (ts || extra ? '<small>' + (ts ? hm(ts) : '') + (extra ? (ts ? ' · ' : '') + extra : '') + '</small>' : '') + '</div></' + (act ? 'button' : 'div') + '>';
 }
+function say(date, role) {
+  var p = photo(date, role); if (!p) return '';
+  var n = (p.comments || []).length;
+  var meta = '<span class="meta"><span>' + hm(p.ts) + '</span><span>' + (n ? '💬 ' + n : 'Antworten') + '</span></span>';
+  if (!p.text && !n) return '';
+  return '<button class="say ' + role + '" data-act="zoom" data-d="' + date + '" data-r="' + role + '"><span class="q">' + (p.text ? esc(p.text) : (p.mood || '')) + '</span>' + meta + '</button>';
+}
+function duo(date) {
+  return '<div class="duo">' + ['E', 'L'].map(function (r) { return '<div class="col">' + photoCard(date, r) + say(date, r) + '</div>'; }).join('') + '</div>';
+}
 function talkFor(date) {
   var order = ['E', 'L'].sort(function (x, y) { return ((photo(date, x) || {}).ts || 0) - ((photo(date, y) || {}).ts || 0); });
   var out = order.map(function (r) {
@@ -188,7 +198,7 @@ function viewHome() {
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br>' +
     (nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
     '<h1>' + greeting() + ', ' + NAMES[S.role] + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
-    '<div class="duo">' + photoCard(t, 'E') + photoCard(t, 'L') + '</div>' + talkFor(t) +
+    duo(t) +
     '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
     '<div class="card">' + (list.length ? list.map(evRow).join('') : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
@@ -220,7 +230,7 @@ function viewGal() {
   var months = {}; list.forEach(function (d) { months[d.slice(0, 7)] = 1; });
   var chips = Object.keys(months).sort().reverse().map(function (k) { return '<button class="chip" data-act="story" data-m="' + k + '">▶ Rückblick ' + MON[+k.slice(5, 7) - 1] + '</button>'; }).join('');
   return '<h1>Galerie</h1><p class="sub">Eure gemeinsamen Tage.</p><div class="chips">' + chips + '</div>' + list.map(function (d) {
-    return '<div class="gday"><h3>' + fmtLong(d) + '</h3><div class="duo">' + photoCard(d, 'E') + photoCard(d, 'L') + '</div>' + talkFor(d) + '</div>';
+    return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>';
   }).join('');
 }
 function viewWelcome() {
@@ -335,11 +345,11 @@ function showPhoto(p) {
   S.lbId = p.id;
   var others = p.role !== S.role, my = p.reactions && p.reactions[S.role];
   var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' : '';
-  var th = (p.text ? bubble(p.role, p.text, p.ts, p.mood || '') : '') +
-    (p.comments || []).slice().sort(function (x, y) { return x.ts - y.ts; }).map(function (c) { return bubble(c.role, c.text, c.ts); }).join('');
+  var cap = '<div class="say ' + p.role + '"><span class="q">' + (p.text ? esc(p.text) : 'Stimmung: ' + (p.mood || '')) + '</span><span class="meta"><span>' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span><span>' + (p.mood || '') + '</span></span></div>';
+  var th = (p.comments || []).slice().sort(function (x, y) { return x.ts - y.ts; }).map(function (c) { return bubble(c.role, c.text, c.ts); }).join('');
   var keep = $('#rIn') ? $('#rIn').value : '';
   $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + '</b><button data-act="lbclose" aria-label="Schließen">✕</button></div>' +
-    '<img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' + rr + (th ? '<div class="talk">' + th + '</div>' : '') +
+    '<img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' + cap + rr + (th ? '<div class="talk">' + th + '</div>' : '') +
     '<form class="reply" id="rForm"><input id="rIn" maxlength="200" autocomplete="off" placeholder="Antworten …"><button type="submit">Senden</button></form></div>';
   $('#rIn').value = keep;
   $('#rForm').onsubmit = function (e) { e.preventDefault(); sendComment(p.id); };
