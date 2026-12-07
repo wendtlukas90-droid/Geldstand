@@ -593,7 +593,7 @@ function showParty(o) {
   var icons = o.kind === 'bday' ? ['🎂', '🎉', '🎈', '✨', '💖'] : ['💖', '💞', '✨', '🥂', '💕'], f = '';
   var cols = ['#e0728a', '#5a84b8', '#c8993a', '#f3b4c2', '#a9c2e6'];
   for (var i = 0; i < 34; i++) {
-    var em = i % 3 === 0, st = 'left:' + Math.round(Math.random() * 100) + '%;animation-duration:' + (3.5 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * 4).toFixed(1) + 's;';
+    var em = i % 3 === 0, st = 'left:' + Math.round(Math.random() * 90) + '%;animation-duration:' + (3.5 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * 4).toFixed(1) + 's;';
     f += em ? '<span class="conf" style="' + st + 'font-size:' + Math.round(18 + Math.random() * 14) + 'px">' + icons[i % icons.length] + '</span>'
       : '<span class="conf bit" style="' + st + 'background:' + cols[i % cols.length] + '"></span>';
   }
