@@ -236,6 +236,8 @@ function holidays(y) {
   var add = function (n) { var x = new Date(E); x.setDate(x.getDate() + n); return ymd(x); }, o = {};
   o[y + '-01-01'] = 'Neujahr'; o[add(-2)] = 'Karfreitag'; o[add(0)] = 'Ostersonntag'; o[add(1)] = 'Ostermontag'; o[y + '-05-01'] = 'Tag der Arbeit';
   o[add(39)] = 'Christi Himmelfahrt'; o[add(49)] = 'Pfingstsonntag'; o[add(50)] = 'Pfingstmontag'; o[y + '-10-03'] = 'Tag der Deutschen Einheit';
+  o[y + '-10-31'] = 'Reformationstag';
+  var bb = new Date(y, 10, 22); while (bb.getDay() !== 3) bb.setDate(bb.getDate() - 1); o[ymd(bb)] = 'Buß- und Bettag';
   o[y + '-12-24'] = 'Heiligabend'; o[y + '-12-25'] = '1. Weihnachtstag'; o[y + '-12-26'] = '2. Weihnachtstag'; o[y + '-12-31'] = 'Silvester';
   return (HOL[y] = o);
 }
