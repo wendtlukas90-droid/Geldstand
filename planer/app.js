@@ -15,6 +15,8 @@ var NAMES = { E: 'Emma', L: 'Lukas' };
 var MOODS = [['🥰', 'Verliebt'], ['😊', 'Gut'], ['😐', 'Geht so'], ['😔', 'Mies'], ['😴', 'Müde']];
 var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
+var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
+var MILESTONES = [100, 500, 1000, 2000, 3000];
 var standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
@@ -215,6 +217,28 @@ function nextMonthday() {
   if (ymd(t) < today()) t = at(n.getFullYear(), n.getMonth() + 1);
   return Math.round((parse(ymd(t)) - parse(today())) / 86400000);
 }
+/* Besondere Tage: Jahrestage, runde Tage, Geburtstage */
+function specials(ds) {
+  var out = [], md = ds.slice(5), y = +ds.slice(0, 4) - +SINCE.slice(0, 4);
+  if (md === SINCE.slice(5) && y > 0) out.push({ kind: 'year', n: y, icon: '💞', title: y + (y === 1 ? ' Jahr' : ' Jahre') + ' zusammen' });
+  var dd = Math.round((parse(ds) - parse(SINCE)) / 86400000);
+  if (MILESTONES.indexOf(dd) >= 0) out.push({ kind: 'days', n: dd, icon: '✨', title: dd + ' Tage zusammen' });
+  ['E', 'L'].forEach(function (r) { if (BDAY[r] === md) out.push({ kind: 'bday', role: r, icon: '🎂', title: GEN[r] + ' Geburtstag' }); });
+  return out;
+}
+function nextBirthday() {
+  var best = null;
+  ['E', 'L'].forEach(function (r) {
+    var y = new Date().getFullYear(), d = parse(y + '-' + BDAY[r]);
+    if (ymd(d) < today()) d = parse((y + 1) + '-' + BDAY[r]);
+    var n = Math.round((d - parse(today())) / 86400000);
+    if (!best || n < best.n) best = { role: r, n: n };
+  });
+  return best;
+}
+function specRow(o) {
+  return '<div class="ev spec"><div class="bar" style="background:' + (o.kind === 'bday' ? colorOf(o.role) : 'linear-gradient(var(--e),var(--l))') + '"></div><div class="tm spi">' + o.icon + '</div><div class="evb"><div class="t">' + o.title + '</div></div></div>';
+}
 function hm(ts) { var d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 function bubble(role, text, ts, extra, act) {
   return '<' + (act ? 'button ' + act : 'div') + ' class="bub ' + role + (role === S.role ? ' me' : '') + '"><div class="av ' + role + '">' + role + '</div><div class="bx"><b>' + NAMES[role] + '</b>' + esc(text) +
@@ -242,13 +266,14 @@ function talkFor(date) {
 }
 function viewHome() {
   var t = today(), meP = photo(t, S.role), otP = photo(t, other(S.role)), pn = NAMES[other(S.role)];
-  var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge;
+  var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge, sp = specials(t).map(function (o) { return o.kind === 'bday' && o.role === S.role ? { icon: o.icon, title: 'dein Geburtstag' } : o; }), nb = nextBirthday();
   if (!meP) nudge = '<div class="nudge todo">Du hast heute noch kein Foto gepostet.</div>' + (otP ? '<div class="nudge partner">' + pn + ' hat schon gepostet.</div>' : '');
   else nudge = otP ? '<div class="nudge ok">Ihr habt heute beide gepostet. ✓</div>' : '<div class="nudge ok">Dein Foto ist da. ' + pn + ' fehlt noch.</div>';
   if (S.cloud && S.key && !S.keySaved) nudge += '<button class="nudge key" data-act="rescue"><b>🔑 Sichere deinen Notfall-Code</b><span>Damit kommst du auch mit einem neuen Handy wieder rein.</span></button>';
   return '<div class="card together"><div class="num">' + daysTogether() + '</div><div class="tx"><b>Tage zusammen</b>seit ' +
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br>' +
-    (nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
+    (sp.length ? sp[0].icon + ' Heute: ' + sp[0].title + '!' : nm === 0 ? 'Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</div></div>' +
+    (nb.n > 0 && nb.n <= 14 ? '<div class="soon">🎂 ' + (nb.role === S.role ? 'Dein Geburtstag' : GEN[nb.role] + ' Geburtstag') + ' ist in ' + nb.n + (nb.n === 1 ? ' Tag' : ' Tagen') + '</div>' : '') +
     '<h1>' + greeting() + ', ' + NAMES[S.role] + '</h1><p class="sub">' + fmtLong(t) + '</p>' +
     duo(t) +
     '<div class="streaks"><div class="streak"><b>' + streak('E') + '</b> ' + (streak('E') === 1 ? 'Tag' : 'Tage') + ' in Folge</div><div class="streak"><b>' + streak('L') + '</b> ' + (streak('L') === 1 ? 'Tag' : 'Tage') + ' in Folge</div></div>' + nudge +
@@ -262,7 +287,7 @@ function viewCal() {
   for (var i = 0; i < rows * 7; i++) {
     var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), s = ymd(d);
     var ev = eventsOn(s, all).slice(0, 3);
-    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span><span class="dots">' +
+    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
       ev.map(function (e) { return '<i style="background:' + evColor(e) + '"></i>'; }).join('') + '</span></button>';
   }
   var list = eventsOn(S.sel, all);
@@ -273,7 +298,7 @@ function viewCal() {
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
     '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
     '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
-    '<div class="card daylist">' + (list.length ? list.map(evRow).join('') : '<div class="none">Kein Eintrag an diesem Tag.</div>') + '</div>';
+    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + (list.length ? list.map(evRow).join('') : (specials(S.sel).length ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>';
 }
 function viewGal() {
   var dates = {}; Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
@@ -340,9 +365,10 @@ function render() {
   app.innerHTML = '<div class="top">' + wm + '<button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></div>' + banner + '<div class="' + (anim === 'view' ? 'view' : '') + '">' + body + '</div><nav class="tabs">' + tabs + '</nav>';
   if (anim === 'L' || anim === 'R') { var g = app.querySelector('.grid'); if (g) g.classList.add(anim === 'L' ? 'slideL' : 'slideR'); }
   if (anim === 'sel') { var n = app.querySelector('.day.sel .n'); if (n) n.classList.add('pop'); var l = app.querySelector('.daylist'); if (l) l.classList.add('fadeUp'); }
-  if (anim === 'view' && !reduce) { var tg = app.querySelector('.together .num'); if (tg && S.tab === 'home') countUp(tg); }
+  if (!S.counted && !reduce && S.tab === 'home') { var tg = app.querySelector('.together .num'); if (tg) { S.counted = true; countUp(tg); } }
   if (anim === 'post') { var c = app.querySelector('.ph.' + S.role); if (c) c.classList.add('pop'); }
   window.scrollTo(0, y);
+  if (!S.partyChecked) { S.partyChecked = true; setTimeout(checkParty, 600); }
 }
 
 /* ---------- Sheets ---------- */
@@ -357,9 +383,17 @@ function burst(emoji, rc) {
   }
 }
 function countUp(el) {
-  var to = +el.textContent, t0 = performance.now();
+  var to = +el.textContent, t0 = 0, last = -1;
   if (!(to > 0)) return;
-  (function f(t) { var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  el.style.minWidth = el.getBoundingClientRect().width + 'px';
+  function f(t) {
+    if (!t0) t0 = t;
+    var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 4), v = Math.round(to * e);
+    if (!el.isConnected) return;
+    if (v !== last) { el.textContent = v; last = v; }
+    if (k < 1) requestAnimationFrame(f);
+  }
+  el.textContent = 0; requestAnimationFrame(f);
 }
 function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>'; s.classList.add('open'); }
 function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
@@ -431,6 +465,7 @@ function openSettings() {
       '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>') +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="rescue">🔑 Mein Notfall-Code</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="introPreview">Weihnachts-Intro ansehen</button>' +
+    '<div class="two"><button class="btn ghost" data-act="partyYear">💞 Jahrestag ansehen</button><button class="btn ghost" data-act="partyBday">🎂 Geburtstag ansehen</button></div>' +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" id="restartBtn" data-act="restart">Neu starten für ' + NAMES[other(S.role)] + '</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
     '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button>');
@@ -474,6 +509,38 @@ function renderStory() {
   var texts = ['E', 'L'].map(function (r) { var p = photo(d, r); return p && p.text ? NAMES[r] + ': ' + esc(p.text) : ''; }).filter(Boolean).join('<br>');
   $('#story').innerHTML = '<div class="bars">' + bars + '</div><div class="sh"><b>' + fmtLong(d) + '</b><button class="x" data-act="sclose">✕</button></div>' +
     '<div class="pair">' + sp('E') + sp('L') + '<div class="zones"><button data-act="sprev"></button><button data-act="snext"></button></div></div><div class="tp">' + texts + '</div>';
+}
+function checkParty() {
+  if (!S.role || (iphone && !standalone)) return;
+  var t = today(), seen = {};
+  try { seen = JSON.parse(localStorage.getItem('el.party')) || {}; } catch (e) {}
+  var o = specials(t).filter(function (x) { return !seen[t + x.kind]; })[0];
+  if (!o || $('#intro').classList.contains('open')) return;
+  seen[t + o.kind] = 1; try { localStorage.setItem('el.party', JSON.stringify(seen)); } catch (e) {}
+  showParty(o);
+}
+function showParty(o) {
+  var icons = o.kind === 'bday' ? ['🎂', '🎉', '🎈', '✨', '💖'] : ['💖', '💞', '✨', '🥂', '💕'], f = '';
+  var cols = ['#e0728a', '#5a84b8', '#c8993a', '#f3b4c2', '#a9c2e6'];
+  for (var i = 0; i < 34; i++) {
+    var em = i % 3 === 0, st = 'left:' + Math.round(Math.random() * 100) + '%;animation-duration:' + (3.5 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * 4).toFixed(1) + 's;';
+    f += em ? '<span class="conf" style="' + st + 'font-size:' + Math.round(18 + Math.random() * 14) + 'px">' + icons[i % icons.length] + '</span>'
+      : '<span class="conf bit" style="' + st + 'background:' + cols[i % cols.length] + '"></span>';
+  }
+  var big, h, p;
+  if (o.kind === 'bday') {
+    big = '🎂';
+    h = o.role === S.role ? 'Alles Gute zum Geburtstag, ' + NAMES[o.role] + '!' : NAMES[o.role] + ' hat heute Geburtstag!';
+    p = o.role === S.role ? 'Von ' + NAMES[other(o.role)] + ' ♥' : 'Vergiss nicht, zu gratulieren ♥';
+  } else {
+    big = '<span class="pn">' + o.n + '</span>';
+    h = o.kind === 'year' ? (o.n === 1 ? 'Jahr' : 'Jahre') + ' zusammen' : 'Tage zusammen';
+    p = o.kind === 'year' ? 'Seit dem ' + parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + ' ♥' : 'Und jeder einzelne zählt ♥';
+  }
+  var el = $('#party');
+  el.className = 'party ' + (o.kind === 'bday' ? 'bd ' + o.role : 'love');
+  el.innerHTML = f + '<div class="pbody"><div class="pbig">' + big + '</div><h2>' + h + '</h2><p>' + p + '</p><button class="btn" data-act="partyClose">Weiter</button></div>';
+  requestAnimationFrame(function () { el.classList.add('open'); });
 }
 function showIntro() {
   var f = ''; for (var i = 0; i < 26; i++) f += '<span class="flake" style="left:' + Math.round(Math.random() * 100) + '%;font-size:' + Math.round(10 + Math.random() * 16) + 'px;animation-duration:' + Math.round(6 + Math.random() * 8) + 's;animation-delay:-' + Math.round(Math.random() * 10) + 's">❄</span>';
@@ -530,6 +597,9 @@ var A = {
   story: function (t) { openStory(t.dataset.m); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
   introClose: function () { $('#intro').classList.remove('open'); if (!S.introSeen) { S.introSeen = true; saveState(); } toast('Willkommen, ' + NAMES[S.role] + '!'); },
   introPreview: function () { closeSheet(); showIntro(); },
+  partyClose: function () { $('#party').classList.remove('open'); },
+  partyYear: function () { closeSheet(); showParty({ kind: 'year', n: 1 }); },
+  partyBday: function () { closeSheet(); showParty({ kind: 'bday', role: other(S.role) }); },
   restart: async function () {
     var b = $('#restartBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Alles startet bei null.'; return; }

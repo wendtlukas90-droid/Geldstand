@@ -314,6 +314,32 @@ button:active{transform:scale(.96);transition:transform .08s}
 .lb .lbw{transition:transform .35s cubic-bezier(.2,.9,.25,1)}
 .lb{transition:opacity .25s ease,visibility 0s linear .28s,background-color .2s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v11: Zähler ruhig, Feiertage */
+.together .num{font-variant-numeric:tabular-nums;display:inline-block;text-align:center;flex:none}
+.soon{margin:-8px 0 18px;padding:11px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+.day .sp{position:absolute;top:1px;right:1px;font-size:11px;line-height:1}
+.ev.spec{cursor:default}.ev.spec .spi{font-size:22px;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}.two .btn{font-size:14px;padding-left:8px;padding-right:8px}
+.party{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:30px;overflow:hidden;
+  background:radial-gradient(circle at 30% 20%,#e0728a,transparent 60%),radial-gradient(circle at 75% 80%,#5a84b8,transparent 60%),#2a1830;
+  visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s linear .5s}
+.party.bd.E{background:radial-gradient(circle at 30% 20%,#f08aa2,transparent 60%),radial-gradient(circle at 75% 80%,#c8993a,transparent 60%),#3a1a2a}
+.party.bd.L{background:radial-gradient(circle at 30% 20%,#7aa3d8,transparent 60%),radial-gradient(circle at 75% 80%,#c8993a,transparent 60%),#16213a}
+.party.open{visibility:visible;opacity:1;transition:opacity .5s}
+.pbody{position:relative;z-index:1;max-width:340px}
+.pbig{font-family:var(--serif);font-size:120px;font-weight:700;line-height:1;margin-bottom:8px;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.party.open .pbig{animation:bigIn 1s cubic-bezier(.3,1.5,.5,1) both,glow 2.4s 1s ease-in-out infinite}
+.party h2{font-family:var(--serif);font-size:34px;line-height:1.15;margin:0 0 10px;overflow-wrap:anywhere}
+.party p{font-size:17px;opacity:.92;margin:0 0 30px}
+.party .btn{background:#fff;color:#2a1830;max-width:240px;margin:0 auto}
+.party.open h2{animation:up .9s .35s both}.party.open p{animation:up .9s .6s both}.party.open .btn{animation:up .9s .9s both}
+@keyframes bigIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes glow{50%{transform:scale(1.06)}}
+.conf{position:absolute;top:-40px;pointer-events:none;will-change:transform;animation:confall linear infinite}
+.conf.bit{width:9px;height:14px;border-radius:2px}
+@keyframes confall{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(30px,110vh,0) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
 </style>
 </head>
 <body>
@@ -327,6 +353,7 @@ button:active{transform:scale(.96);transition:transform .08s}
 <div class="lb" id="lb"></div>
 <div class="story" id="story"></div>
 <div class="intro" id="intro"></div>
+<div class="party" id="party"></div>
 <div id="toast"></div>
 <script src="config.js"></script>
 <script src="vendor.js"></script>
