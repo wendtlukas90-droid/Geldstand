@@ -17,6 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var APPV = '19';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -273,7 +274,7 @@ function photoCard(date, role) {
   return '<div class="stackw' + (n > 1 ? ' multi' : '') + '" data-stack="' + key + '">' + back + card + plus + dots + '</div>';
 }
 function evRow(e) {
-  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 Treffen</span>' + (e.end ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '<span class="note">läuft gerade</span>') : e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
+  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + ((e.startTs || 0) > Date.now() ? 'Geplant' : 'Treffen') + '</span>' + ((e.startTs || 0) > Date.now() ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
   return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
     '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div class="evb"><div class="t">' + esc(e.title) + '</div>' +
     '<div class="m">' + who + (e.note ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</div></div></button>';
@@ -343,16 +344,35 @@ function duo(date) {
 }
 /* EmLu-Zeit: Treffen per Knopfdruck */
 function meets() { return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind === 'meet'; }).sort(function (a, b) { return (b.startTs || 0) - (a.startTs || 0); }); }
-function activeMeet() { return meets().filter(function (e) { return !e.endTs && Date.now() - (e.startTs || 0) < 20 * 3600000; })[0]; }
+function activeMeet() { var n = Date.now(); return meets().filter(function (e) { return (e.startTs || 0) <= n && (e.endTs ? n < e.endTs : n - (e.startTs || 0) < 20 * 3600000); })[0]; }
+function meetsDone() { var n = Date.now(); return meets().filter(function (e) { return e.endTs && e.endTs <= n; }); }
+function meetsPlanned() { var n = Date.now(); return meets().filter(function (e) { return (e.startTs || 0) > n; }).reverse(); }
+/* Ende eines Eintrags in ms (ganztägig = Tagesende); ohne „Bis“ zählt 1 Std nach Beginn */
+function evEndTs(e) {
+  if (e.kind === 'meet') { var a = activeMeet(); if (a && a.id === e.id) return Infinity; if (e.endTs) return e.endTs; }
+  var base = parse(e.date).getTime();
+  if (!e.time) return base + 86400000;
+  var st = base + (+e.time.slice(0, 2) * 60 + +e.time.slice(3)) * 60000;
+  if (!e.end) return st + 3600000;
+  var en = base + (+e.end.slice(0, 2) * 60 + +e.end.slice(3)) * 60000; return en > st ? en : en + 86400000;
+}
+function todayList() { var n = Date.now(), all = eventsOn(today(), visibleEvents()); return { all: all, left: all.filter(function (e) { return evEndTs(e) > n; }) }; }
 function dur(ms) { var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); m = m % 60; return h ? h + ' Std' + (m ? ' ' + m + ' Min' : '') : m + ' Min'; }
 function clock(ms) { var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(sec); }
-function tickSince() { document.querySelectorAll('[data-since]').forEach(function (i) { i.textContent = clock(Date.now() - +i.dataset.since); }); }
+function homeSig() { var a = activeMeet(); return todayList().left.map(function (e) { return e.id; }).join() + '|' + (a ? a.id : '') + '|' + meetsPlanned().length; }
+function tickSince() {
+  if (S.tab === 'home' && S.sig !== undefined && !$('#sheet').classList.contains('open') && Date.now() - (tickSince.last || 0) > 15000) { tickSince.last = Date.now(); if (homeSig() !== S.sig) render(); } document.querySelectorAll('[data-since]').forEach(function (i) { i.textContent = clock(Date.now() - +i.dataset.since); }); }
+function nextLabel(e) {
+  var tm = new Date(); tm.setDate(tm.getDate() + 1);
+  var d = e.date === today() ? 'heute' : e.date === ymd(tm) ? 'morgen' : parse(e.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
+  return d + ' ' + e.time;
+}
 function emluCard() {
-  var a = activeMeet(), all = meets(), tot = 0;
+  var a = activeMeet(), all = meetsDone(), pl = meetsPlanned(), tot = 0;
   all.forEach(function (e) { if (e.endTs) tot += e.endTs - e.startTs; });
   return '<button class="emlu' + (a ? ' on' : '') + '" data-act="emlu" id="emluBtn"><span class="otter">🦦</span><span class="et"><b>EmLu-Zeit</b><span id="emluSub">' +
-    (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
-    (all.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + all.length + (all.length === 1 ? ' Treffen' : ' Treffen') + (tot ? ' · ' + dur(tot) + ' zusammen' : '') + '</span><span>Alle ansehen ›</span></button>' : '');
+    (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : pl.length ? 'Nächstes: ' + nextLabel(pl[0]) : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
+    (all.length || pl.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + [all.length ? all.length + ' Treffen' + (tot ? ' · ' + dur(tot) : '') : '', pl.length ? pl.length + ' geplant' : ''].filter(Boolean).join(' · ') + '</span><span>Alle ansehen ›</span></button>' : '');
 }
 function streakCard() {
   var e = streak('E'), l = streak('L'), both = Math.min(e, l), hot = Math.max(e, l) > 0;
@@ -363,8 +383,9 @@ function streakCard() {
     '<div class="svs">' + col('E', e) + col('L', l) + '</div><div class="rec">Rekord: Emma ' + best('E') + ' · Lukas ' + best('L') + '</div></div>';
 }
 function viewHome() {
+  S.sig = homeSig();
   var t = today(), meP = photo(t, S.role), otP = photo(t, other(S.role)), pn = NAMES[other(S.role)];
-  var list = eventsOn(t, visibleEvents()), nm = nextMonthday(), nudge = '', sp = specials(t).map(function (o) { return o.kind === 'bday' && o.role === S.role ? { icon: o.icon, title: 'dein Geburtstag' } : o; }), nb = nextBirthday();
+  var tl = todayList(), list = tl.left, nm = nextMonthday(), nudge = '', sp = specials(t).map(function (o) { return o.kind === 'bday' && o.role === S.role ? { icon: o.icon, title: 'dein Geburtstag' } : o; }), nb = nextBirthday();
   if (!meP) nudge = '<div class="nudge todo">📸 Du hast heute noch kein Foto gepostet.' + (otP ? ' ' + pn + ' schon!' : '') + '</div>';
   if (S.cloud && S.key && !S.keySaved) nudge += '<button class="nudge key" data-act="rescue"><b>🔑 Sichere deinen Notfall-Code</b><span>Damit kommst du auch mit einem neuen Handy wieder rein.</span></button>';
   return '<div class="card together hero' + (S.bg ? ' has-bg' : '') + '">' + (S.bg ? '<img class="hbg" src="' + S.bg + '" alt="">' : '') + '<div class="hshade"></div>' +
@@ -376,7 +397,7 @@ function viewHome() {
     '<div class="sec"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
     duo(t) + nudge + streakCard() +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
-    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">Heute ist nichts geplant.</div>') + '</div>';
+    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>';
 }
 function viewCal() {
   var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
@@ -535,10 +556,12 @@ function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
 function openEvent(ev) {
   var isNew = !ev; S.edit = ev || null;
   var e = ev || { scope: S.filter === 'shared' ? 'shared' : 'priv', date: S.sel, time: '', end: '', title: '', note: '' };
+  var sc = e.kind === 'meet' ? 'meet' : e.scope;
   var foreign = !isNew && e.role !== S.role;
   openSheet('<h3>' + (isNew ? 'Neuer Eintrag' : 'Eintrag bearbeiten') + '</h3>' +
-    '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="priv" class="' + (e.scope === 'priv' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Nur für mich</button>' +
-    '<button type="button" data-act="scope" data-s="shared" class="' + (e.scope === 'shared' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Für uns beide</button></div>' +
+    '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="priv" class="' + (sc === 'priv' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Nur ich</button>' +
+    '<button type="button" data-act="scope" data-s="shared" class="' + (sc === 'shared' ? 'on' : '') + '"' + (foreign && sc !== 'meet' ? ' disabled' : '') + '>Wir beide</button>' +
+    '<button type="button" data-act="scope" data-s="meet" class="meetseg' + (sc === 'meet' ? ' on' : '') + '"' + (foreign && sc !== 'meet' ? ' disabled' : '') + '>🦦 EmLu</button></div>' +
     '<label class="field"><span>Titel</span><input id="eT" maxlength="60" value="' + esc(e.title) + '" placeholder="z. B. Kino, Zahnarzt, Date"></label><div class="err" id="eErr"></div>' +
     '<label class="field"><span>Datum</span><input id="eD" type="date" value="' + e.date + '"></label>' +
     '<div class="three"><label class="field"><span>Von</span><input id="eTm" type="time" value="' + esc(e.time) + '"></label>' +
@@ -548,7 +571,7 @@ function openEvent(ev) {
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button>' +
     (isNew ? '' : '<button class="btn del" id="eDel" data-act="del">Löschen</button>') +
     '<button class="btn main" data-act="saveEv">Speichern</button></div>');
-  $('#sheet').dataset.scope = e.scope;
+  $('#sheet').dataset.scope = sc;
   $('#eTm').addEventListener('change', function () {
     var v = this.value, en = $('#eEnd'); if (!v) return;
     if (!en.value || en.value <= v) { var h = (+v.slice(0, 2) + 1) % 24; en.value = h === 0 ? '23:59' : pad(h) + v.slice(2); }
@@ -559,9 +582,14 @@ function saveEvent() {
   var title = $('#eT').value.trim();
   if (!title) { $('#eErr').textContent = 'Bitte gib einen Titel ein.'; $('#eT').focus(); return; }
   var old = S.edit, id = old ? old.id : 'e' + Date.now() + Math.random().toString(36).slice(2, 6);
-  var ev = Object.assign({}, old || {}, { id: id, scope: $('#sheet').dataset.scope, owner: old ? old.owner : S.uid, role: old ? old.role : S.role,
+  var sc = $('#sheet').dataset.scope;
+  var ev = Object.assign({}, old || {}, { id: id, scope: sc === 'meet' ? 'shared' : sc, owner: old ? old.owner : S.uid, role: old ? old.role : S.role,
     title: title, date: $('#eD').value || today(), time: $('#eTm').value || '', end: $('#eEnd').value || '', note: $('#eN').value.trim(), ts: Date.now() });
-  if (ev.kind === 'meet') { ev.scope = 'shared'; if (ev.time) ev.startTs = parse(ev.date).getTime() + (+ev.time.slice(0, 2) * 60 + +ev.time.slice(3)) * 60000; if (ev.end) { var en = parse(ev.date).getTime() + (+ev.end.slice(0, 2) * 60 + +ev.end.slice(3)) * 60000; ev.endTs = en > ev.startTs ? en : en + 86400000; } }
+  if (sc === 'meet') {
+    if (!ev.time) { $('#eErr').textContent = 'Für eine EmLu-Zeit brauchst du eine Uhrzeit bei „Von“.'; $('#eTm').focus(); return; }
+    ev.kind = 'meet'; if (!old || old.kind !== 'meet') ev.startTs = 0;
+  } else if (ev.kind === 'meet') { ev.kind = ''; delete ev.startTs; delete ev.endTs; }
+  if (ev.kind === 'meet') { ev.endTs = 0; if (ev.time) ev.startTs = parse(ev.date).getTime() + (+ev.time.slice(0, 2) * 60 + +ev.time.slice(3)) * 60000; if (ev.end) { var en = parse(ev.date).getTime() + (+ev.end.slice(0, 2) * 60 + +ev.end.slice(3)) * 60000; ev.endTs = en > ev.startTs ? en : en + 86400000; } }
   if (!ev.time) ev.end = '';
   if (ev.kind !== 'meet' && ev.time && ev.end && ev.end <= ev.time) { $('#eErr').textContent = '„Bis“ muss nach „Von“ liegen.'; $('#eEnd').focus(); return; }
   S.events[id] = ev; S.sel = ev.date; S.month = new Date(parse(ev.date).getFullYear(), parse(ev.date).getMonth(), 1);
@@ -605,7 +633,7 @@ function openSettings() {
     '<div class="two"><button class="btn ghost" data-act="partyYear">💞 Jahrestag ansehen</button><button class="btn ghost" data-act="partyBday">🎂 Geburtstag ansehen</button></div>' +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" id="restartBtn" data-act="restart">Neu starten für ' + NAMES[other(S.role)] + '</button>' : '') +
     '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
-    '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button>');
+    '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button><p class="mute center" style="margin:12px 0 0;font-size:12px">Version ' + APPV + '</p>');
 }
 function showPhoto(p, keep) {
   S.lbId = p.id;
@@ -635,13 +663,15 @@ function openPost() {
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="post">Posten</button></div>');
 }
 function openMeets() {
-  var all = meets(), tot = 0, longest = 0, byM = {};
+  var all = meetsDone(), pl = meetsPlanned(), a = activeMeet(), nDone = all.length, tot = 0, longest = 0, byM = {};
+  if (a && !a.endTs) all = [a].concat(all);
   all.forEach(function (e) { if (e.endTs) { var d = e.endTs - e.startTs; tot += d; if (d > longest) longest = d; } (byM[e.date.slice(0, 7)] = byM[e.date.slice(0, 7)] || []).push(e); });
   var rows = Object.keys(byM).sort().reverse().map(function (m) {
     return '<div class="mm"><b>' + monthName(m) + '</b><span>' + byM[m].length + (byM[m].length === 1 ? ' Treffen' : ' Treffen') + '</span></div><div class="card">' + byM[m].map(evRow).join('') + '</div>';
   }).join('');
-  openSheet('<h3>🦦 Unsere Treffen</h3><div class="mstats"><div><i>' + all.length + '</i><small>Treffen</small></div><div><i>' + (tot ? Math.round(tot / 3600000) : 0) + '</i><small>Std. gesamt</small></div><div><i>' + (longest ? Math.round(longest / 3600000 * 10) / 10 : 0) + '</i><small>Std. längstes</small></div></div>' +
-    (rows || '<p class="mute center">Noch keine Treffen gespeichert.</p>') + '<button class="btn ghost" style="width:100%;margin-top:14px" data-act="close">Schließen</button>');
+  var plan = pl.length ? '<div class="mm"><b>Geplant</b><span>' + pl.length + '</span></div><div class="card">' + pl.map(evRow).join('') + '</div>' : '';
+  openSheet('<h3>🦦 Unsere Treffen</h3><div class="mstats"><div><i>' + nDone + '</i><small>Treffen</small></div><div><i>' + (tot ? Math.round(tot / 3600000) : 0) + '</i><small>Std. gesamt</small></div><div><i>' + (longest ? Math.round(longest / 3600000 * 10) / 10 : 0) + '</i><small>Std. längstes</small></div></div>' +
+    plan + (rows || (plan ? '' : '<p class="mute center">Noch keine Treffen gespeichert.</p>')) + '<button class="btn ghost" style="width:100%;margin-top:14px" data-act="close">Schließen</button>');
 }
 function storyDates(month) { var o = {}; Object.keys(S.photos).forEach(function (k) { var d = S.photos[k].date; if (d.slice(0, 7) === month) o[d] = 1; }); return Object.keys(o).sort(); }
 function storyTimer() { clearInterval(S.timer); S.timer = setInterval(function () { storyStep(1); }, 2800); }
@@ -724,7 +754,11 @@ var A = {
   allday: function () { $('#eTm').value = ''; $('#eEnd').value = ''; },
   addToday: function () { S.sel = today(); openEvent(null); },
   edit: function (t) { openEvent(S.events[t.dataset.id]); },
-  scope: function (t) { $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
+  scope: function (t) {
+    var tt = $('#eT');
+    if (t.dataset.s === 'meet' && !tt.value.trim()) tt.value = 'EmLu-Zeit 🦦';
+    else if (t.dataset.s !== 'meet' && tt.value === 'EmLu-Zeit 🦦') tt.value = '';
+    $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
   pick: function () { if (photosOf(today(), S.role).length >= MAXDAY) return toast('Heute sind schon ' + MAXDAY + ' Fotos drin. Morgen geht es weiter.'); openCamera(); },
   camClose: closeCamera, shoot: shoot, camNative: function () { closeCamera(); $('#file').click(); },
@@ -891,6 +925,11 @@ setInterval(tickSince, 1000);
 window.addEventListener('scroll', function () { var m = $('#mini'); if (m) m.classList.toggle('show', window.scrollY > 56); }, { passive: true });
 var lastDay = today();
 document.addEventListener('visibilitychange', function () { if (!document.hidden) tickSince(); if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+if ('serviceWorker' in navigator) {
+  var hadSW = !!navigator.serviceWorker.controller, swReloaded = false;
+  navigator.serviceWorker.register('sw.js').then(function (r) { document.addEventListener('visibilitychange', function () { if (!document.hidden) r.update().catch(function () {}); }); }, function () {});
+  // neue Version übernommen → einmal neu laden, damit sofort der neue Code läuft
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW && !swReloaded && !S.draft && !$('#sheet').classList.contains('open')) { swReloaded = true; location.reload(); } });
+}
 boot();
 })();
