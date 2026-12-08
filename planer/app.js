@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '20';
+var APPV = '21';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -35,11 +35,11 @@ function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.r
 function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function saveLocal() {
   if (S.cloud) return;
-  try { localStorage.setItem(LD, JSON.stringify({ photos: S.photos, events: S.events })); }
+  try { localStorage.setItem(LD, JSON.stringify({ photos: S.photos, events: S.events, couple: S.couple })); }
   catch (e) { toast('Speicher voll – bitte ältere Fotos weglassen.'); }
 }
 function loadLocal() {
-  try { var d = JSON.parse(localStorage.getItem(LD)) || {}; S.photos = d.photos || {}; S.events = d.events || {}; S.dirty = true; } catch (e) {}
+  try { var d = JSON.parse(localStorage.getItem(LD)) || {}; S.photos = d.photos || {}; S.events = d.events || {}; S.couple = d.couple || null; S.dirty = true; } catch (e) {}
 }
 
 /* ---------- Helfer ---------- */
@@ -156,20 +156,23 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
 function openCamera() {
   if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return $('#file').click();
   var el = $('#cam'), v = $('#camV');
+  el.classList.toggle('selfie', !!S.camMode); var hb = el.querySelector('.camhead b'); if (hb) hb.textContent = S.camMode ? 'Deine Reaktion' : 'Dein Foto heute';
   el.classList.add('open', 'loading');
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1440 }, height: { ideal: 1080 } }, audio: false }).then(function (st) {
     if (!el.classList.contains('open')) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
     cam.stream = st; v.srcObject = st; v.play().catch(function () {});
     v.onloadeddata = function () { el.classList.remove('loading'); };
-  }, function () { closeCamera(); $('#file').click(); });
+  }, function () { S.camKeep = true; closeCamera(); S.camKeep = false; $('#file').click(); });
 }
 function closeCamera() {
   var el = $('#cam'); el.classList.remove('open', 'loading');
+  if (!S.camKeep) S.camMode = null;
   if (cam.stream) { cam.stream.getTracks().forEach(function (t) { t.stop(); }); cam.stream = null; }
   $('#camV').srcObject = null;
 }
 function shoot() {
   var v = $('#camV'); if (!cam.stream || !v.videoWidth) return;
+  if (S.camMode) { var sid = S.camMode, sf = makeSelfie(v, v.videoWidth, v.videoHeight, true); $('#cam').classList.add('snap'); setTimeout(function () { $('#cam').classList.remove('snap'); closeCamera(); saveSelfie(sid, sf); }, 220); return; }
   var img = drawPhoto(v, v.videoWidth, v.videoHeight);
   var el = $('#cam'); el.classList.add('snap');
   setTimeout(function () { el.classList.remove('snap'); closeCamera(); S.draft = img; S.mood = ''; openPost(); }, 220);
@@ -183,7 +186,8 @@ $('#bgFile').addEventListener('change', async function () {
   } catch (e) { toast('Das Bild konnte nicht gelesen werden.'); }
 });
 $('#file').addEventListener('change', async function () {
-  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  var f = this.files && this.files[0]; this.value = ''; if (!f) { S.camMode = null; return; }
+  if (S.camMode) { var sid = S.camMode; S.camMode = null; try { var bm = await createImageBitmap(f, { imageOrientation: 'from-image' }); saveSelfie(sid, makeSelfie(bm, bm.width, bm.height, false)); } catch (e) { toast('Das Foto konnte nicht gelesen werden.'); } return; }
   try { S.draft = await compress(f); S.mood = ''; openPost(); }
   catch (e) { toast('Das Foto konnte nicht gelesen werden.'); }
 });
@@ -211,9 +215,9 @@ function start() {
   ensureKey();
   V.getBg(S.code).then(function (img) { if (img && img !== S.bg) setBgImg(img); else if (img === '' && S.bg) setBgImg(null); else if (img === null && S.bg) V.setBg(S.code, S.bg).catch(function () {}); }, function () {});
   S.unsub = V.subscribe(S.code, S.role, ymd(cutoff),
-    function (list) { list.forEach(setPhoto); render(); if (S.lbId && $('#lb').classList.contains('open') && S.photos[S.lbId]) showPhoto(S.photos[S.lbId], true); },
+    function (list) { list.forEach(setPhoto); S.loaded = true; render(); clearTimeout(S.logT); S.logT = setTimeout(syncLog, 2500); if (S.lbId && $('#lb').classList.contains('open') && S.photos[S.lbId]) showPhoto(S.photos[S.lbId], true); },
     function (list) { var m = {}; list.forEach(function (e) { m[e.id] = e; }); S.events = m; render(); },
-    function (c) { S.couple = c; render(); },
+    function (c) { S.couple = c; render(); setTimeout(checkThink, 400); },
     function (e) { toast(e && e.code === 'permission-denied' ? 'Kein Zugriff – Regeln im Online-Speicher prüfen.' : 'Verbindungsproblem.'); });
 }
 function ensureKey() {
@@ -261,10 +265,12 @@ function photoCard(date, role) {
   var st = stackAt(date, role), p = st.p, n = st.list.length, mine = role === S.role && date === today(), key = date + '_' + role;
   var act = p ? 'data-act="zoom" data-d="' + date + '" data-r="' + role + '" data-i="' + st.i + '"' : (mine ? 'data-act="pick"' : '');
   var tag = act ? 'button' : 'div';
-  var rx = p && p.reactions ? Object.keys(p.reactions).filter(function (k) { return p.reactions[k]; }).map(function (k) { return '<span>' + p.reactions[k] + '</span>'; }).join('') : '';
+  var rx = (p && p.reactions ? Object.keys(p.reactions).filter(function (k) { return p.reactions[k]; }).map(function (k) { return '<span>' + p.reactions[k] + '</span>'; }).join('') : '') +
+    selfies(p).map(function (x) { return '<span class="sf"><img src="' + x.img + '" alt=""></span>'; }).join('');
+  if (!p && S.cloud && !S.loaded) return '<div class="stackw"><div class="ph sk"></div></div>';
   var back = '';
   if (n > 1) back = '<div class="sback b1"><img src="' + st.list[(st.i + 1) % n].img + '" alt=""></div>' + (n > 2 ? '<div class="sback b2"><img src="' + st.list[(st.i + 2) % n].img + '" alt=""></div>' : '');
-  var card = '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + '" ' + act + '>' +
+  var card = '<' + tag + ' class="ph ' + (p ? '' : 'empty ') + role + '" ' + act + (p && role !== S.role ? ' data-dbl="' + p.id + '"' : '') + '>' +
     (p ? '<img src="' + p.img + '" alt="Foto ' + NAMES[role] + '">' : '<div class="big">' + role + '</div><div class="cap">' + (mine ? 'Zeig dich heute' : NAMES[role] + ' fehlt noch') + '</div>') +
     '<div class="badge ' + role + '">' + role + '</div>' + (p ? '<div class="cap">' + NAMES[role] + '</div>' : '') +
     (n > 1 ? '<div class="cnt">' + (st.i + 1) + '/' + n + '</div>' : '') +
@@ -364,7 +370,7 @@ function dur(ms) { var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m
 function clock(ms) { var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(sec); }
 function homeSig() { var a = activeMeet(); return todayList().left.map(function (e) { return e.id; }).join() + '|' + (a ? a.id : '') + '|' + meetsPlanned().length; }
 function tickSince() {
-  if (S.tab === 'home' && S.sig !== undefined && !$('#sheet').classList.contains('open') && Date.now() - (tickSince.last || 0) > 15000) { tickSince.last = Date.now(); if (homeSig() !== S.sig) render(); } document.querySelectorAll('[data-since]').forEach(function (i) { i.textContent = clock(Date.now() - +i.dataset.since); }); }
+  if (S.tab === 'home' && S.sig !== undefined && !$('#sheet').classList.contains('open') && Date.now() - (tickSince.last || 0) > 15000) { tickSince.last = Date.now(); if (homeSig() !== S.sig) render(); } document.querySelectorAll('[data-since]').forEach(function (i) { i.textContent = clock(Date.now() - +i.dataset.since); }); document.querySelectorAll('[data-until]').forEach(function (i) { i.textContent = '⏳ ' + cdText(+i.dataset.until - Date.now()); }); }
 function nextLabel(e) {
   var tm = new Date(); tm.setDate(tm.getDate() + 1);
   var d = e.date === today() ? 'heute' : e.date === ymd(tm) ? 'morgen' : parse(e.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' });
@@ -374,7 +380,7 @@ function emluCard() {
   var a = activeMeet(), all = meetsDone(), pl = meetsPlanned(), tot = 0;
   all.forEach(function (e) { if (e.endTs) tot += e.endTs - e.startTs; });
   return '<button class="emlu' + (a ? ' on' : '') + '" data-act="emlu" id="emluBtn"><span class="otter">🦦</span><span class="et"><b>EmLu-Zeit</b><span id="emluSub">' +
-    (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : pl.length ? 'Nächstes: ' + nextLabel(pl[0]) : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
+    (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : pl.length ? nextLabel(pl[0]) + ' <i class="cdn" data-until="' + pl[0].startTs + '">⏳ ' + cdText(pl[0].startTs - Date.now()) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
     (all.length || pl.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + [all.length ? all.length + ' Treffen' + (tot ? ' · ' + dur(tot) : '') : '', pl.length ? pl.length + ' geplant' : ''].filter(Boolean).join(' · ') + '</span><span>Alle ansehen ›</span></button>' : '');
 }
 function streakCard() {
@@ -396,9 +402,9 @@ function viewHome() {
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span><span>' +
     (sp.length ? sp[0].icon + ' Heute: ' + sp[0].title + '!' : nm === 0 ? '💞 Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</span></div></div></div>' +
     (nb.n > 0 && nb.n <= 14 ? '<div class="soon">🎂 ' + (nb.role === S.role ? 'Dein Geburtstag' : GEN[nb.role] + ' Geburtstag') + ' ist in ' + nb.n + (nb.n === 1 ? ' Tag' : ' Tagen') + '</div>' : '') +
-    emluCard() +
+    emluCard() + thinkCard() +
     '<div class="sec"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
-    duo(t) + nudge + streakCard() +
+    duo(t) + nudge + streakCard() + memoryCard() +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
     '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>';
 }
@@ -419,6 +425,7 @@ function viewCal() {
   return '<div class="seg">' + seg + '</div>' +
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
     '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
+    '<button class="jarrow" data-act="jar"><span class="jic">🫙</span><span class="jtx"><b>Date-Glas</b><small>' + (jarList().length ? jarList().length + (jarList().length === 1 ? ' Idee' : ' Ideen') + ' · schütteln für ein Date' : 'Sammelt Ideen für eure Dates') + '</small></span><span class="chev">›</span></button>' +
     '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
     '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + holRow(S.sel) + (list.length ? list.map(evRow).join('') : (specials(S.sel).length || holiday(S.sel) ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>';
 }
@@ -454,14 +461,16 @@ function viewGal() {
   Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
   var recent = Object.keys(dates).filter(function (d) { return d.slice(0, 7) === cur; }).sort().reverse();
   var months = pastMonths(); loadMonths(months);
-  var top = '<div class="sec first"><span>' + MON[+cur.slice(5, 7) - 1] + '</span></div>' +
+  var yn = yearNo(), yrs = '<button class="wchip now" data-act="wrapOpen" data-n="' + (yn + 1) + '" data-s="1"><b>✨ Euer Jahr bisher</b><small>Jahr ' + (yn + 1) + ' als Story</small></button>';
+  for (var k = yn; k >= 1; k--) yrs += '<button class="wchip" data-act="wrapOpen" data-n="' + k + '"><b>💞 ' + (k === 1 ? 'Euer erstes Jahr' : 'Jahr ' + k) + '</b><small>' + yearRange(k)[0].slice(0, 4) + '/' + yearRange(k)[1].slice(2, 4) + '</small></button>';
+  var top = '<div class="wrow">' + yrs + '</div>' + '<div class="sec first"><span>' + MON[+cur.slice(5, 7) - 1] + '</span></div>' + moodCal(cur) +
     (recent.length ? recent.map(function (d) { return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>'; }).join('')
       : '<div class="card"><div class="none">Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>');
   var rb = months.map(function (m) {
     var ds = storyDates(m), st = S.mload[m];
     return '<div class="card rb"><div class="rbh"><div><b>' + monthName(m) + '</b><span>' + (ds.length ? ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos' : st === 'done' ? 'Keine Fotos' : 'Lädt …') + '</span></div>' +
       (ds.length ? '<button class="chip" data-act="story" data-m="' + m + '">▶ Abspielen</button>' : '') + '</div>' +
-      (ds.length ? '<div class="rbg">' + ds.map(function (d) { return rbTile(m, d); }).join('') + '</div>' : '') + '</div>';
+      (ds.length ? '<div class="rbg">' + ds.map(function (d) { return rbTile(m, d); }).join('') + '</div>' : st === 'loading' ? '<div class="rbg"><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i></div>' : '') + '</div>';
   }).join('');
   return top + (months.length ? '<div class="sec rbsec"><span>Rückblick</span></div>' + rb : '');
 }
@@ -519,15 +528,15 @@ function render() {
   var y = window.scrollY, anim = S.anim; S.anim = '';
   var title = S.tab === 'home' ? greeting() + ', ' + NAMES[S.role] : S.tab === 'cal' ? 'Kalender' : 'Galerie';
   app.innerHTML = '<div class="mini' + (y > 56 ? ' show' : '') + '" id="mini"><b>' + (S.tab === 'home' ? 'Heute' : title) + '</b></div>' +
-    '<header class="hdr"><div class="hl"><span class="hd">' + fmtLong(today()) + '</span><h1>' + title + '</h1></div><button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></header>' +
-    banner + '<div class="' + (anim === 'view' ? 'view' : '') + '">' + body + '</div><nav class="tabs">' + tabs + '</nav>';
+    '<div id="pw"><header class="hdr"><div class="hl"><span class="hd">' + fmtLong(today()) + '</span><h1>' + title + '</h1></div><button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + IC.gear + '</button></header>' +
+    banner + '<div class="' + (anim === 'view' ? 'view' : '') + '">' + body + '</div></div><nav class="tabs' + (S.tabSmall ? ' small' : '') + '">' + tabs + '</nav>';
   if (anim && anim.indexOf('stack:') === 0) { var sw = app.querySelector('[data-stack="' + anim.split(':')[1] + '"] .ph'); if (sw) sw.classList.add(anim.split(':')[2] === 'n' ? 'swN' : 'swP'); }
   if (anim === 'L' || anim === 'R') { var g = app.querySelector('.grid'); if (g) g.classList.add(anim === 'L' ? 'slideL' : 'slideR'); }
   if (anim === 'sel') { var n = app.querySelector('.day.sel .n'); if (n) n.classList.add('pop'); var l = app.querySelector('.daylist'); if (l) l.classList.add('fadeUp'); }
   if (!S.counted && !reduce && S.tab === 'home') { var tg = app.querySelector('.together .num'); if (tg) { S.counted = true; countUp(tg); } }
   if (anim === 'post') { var c = app.querySelector('.ph.' + S.role); if (c) c.classList.add('pop'); }
   window.scrollTo(0, y);
-  if (!S.partyChecked) { S.partyChecked = true; setTimeout(checkParty, 600); setTimeout(checkRecap, 2500); setTimeout(checkRecap, 7000); }
+  if (!S.partyChecked) { S.partyChecked = true; setTimeout(checkParty, 600); setTimeout(checkWrap, 1500); setTimeout(checkRecap, 2500); setTimeout(checkRecap, 7000); setTimeout(checkThink, 1800); }
 }
 
 /* ---------- Sheets ---------- */
@@ -554,8 +563,8 @@ function countUp(el) {
   }
   el.textContent = 0; requestAnimationFrame(f);
 }
-function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>'; s.classList.add('open'); }
-function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; }
+function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>'; s.classList.add('open'); lockScroll('sheet'); }
+function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; S.jarPlan = null; unlockScroll('sheet'); }
 function openEvent(ev) {
   var isNew = !ev; S.edit = ev || null;
   var e = ev || { scope: S.filter === 'shared' ? 'shared' : 'priv', date: S.sel, time: '', end: '', title: '', note: '' };
@@ -595,6 +604,7 @@ function saveEvent() {
   if (ev.kind === 'meet') { ev.endTs = 0; if (ev.time) ev.startTs = parse(ev.date).getTime() + (+ev.time.slice(0, 2) * 60 + +ev.time.slice(3)) * 60000; if (ev.end) { var en = parse(ev.date).getTime() + (+ev.end.slice(0, 2) * 60 + +ev.end.slice(3)) * 60000; ev.endTs = en > ev.startTs ? en : en + 86400000; } }
   if (!ev.time) ev.end = '';
   if (ev.kind !== 'meet' && ev.time && ev.end && ev.end <= ev.time) { $('#eErr').textContent = '„Bis“ muss nach „Von“ liegen.'; $('#eEnd').focus(); return; }
+  if (S.jarPlan) { if (ev.kind === 'meet') cset('ideas.' + S.jarPlan, null); S.jarPlan = null; }
   S.events[id] = ev; S.sel = ev.date; S.month = new Date(parse(ev.date).getFullYear(), parse(ev.date).getMonth(), 1);
   saveLocal(); closeSheet(); render();
   if (S.cloud) V.saveEvent(S.code, ev).catch(function () { toast('Speichern hat nicht geklappt.'); });
@@ -643,13 +653,14 @@ function showPhoto(p, keep) {
   var list = photosOf(p.date, p.role), i = Math.max(0, list.indexOf(p)), n = list.length;
   var others = p.role !== S.role, my = p.reactions && p.reactions[S.role];
   var m = MOODS.filter(function (x) { return x[0] === p.mood; })[0];
-  var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' : '';
+  var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '<button class="sfb" data-act="selfie" data-id="' + p.id + '" aria-label="Selfie-Reaktion">🤳</button></div>' : '';
+  var sfl = selfies(p), sfs = sfl.length ? '<div class="sfs">' + sfl.map(function (x) { return '<span class="sfi ' + x.r + '"><img src="' + x.img + '" alt="Selfie ' + NAMES[x.r] + '"><small>' + NAMES[x.r] + '</small></span>'; }).join('') + '</div>' : '';
   var cap = '<div class="say big ' + p.role + '"><span class="se">' + (p.mood || '💬') + '</span><span class="sq"><span class="q">' + (p.text ? esc(p.text) : (m ? m[1] : '')) + '</span><span class="st">' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span></span></div>';
   var dots = n > 1 ? '<div class="sdots lbd">' + list.map(function (x, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '';
   $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + (n > 1 ? ' · ' + (i + 1) + '/' + n : '') + '</b><div class="lbb"><button class="xb" data-act="dl" data-id="' + p.id + '" aria-label="In Fotos sichern">' + DLI + '</button><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div></div>' +
-    '<div class="picw"><img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '">' +
-    (n > 1 ? '<button class="pnav l" data-act="lbprev" aria-label="Neueres Foto">‹</button><button class="pnav r" data-act="lbnext" aria-label="Älteres Foto">›</button>' : '') + '</div>' + dots + cap + rr + '</div>';
-  $('#lb').classList.add('open');
+    '<div class="picw"><img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '"' + (others ? ' data-dbl="' + p.id + '"' : '') + '>' +
+    (n > 1 ? '<button class="pnav l" data-act="lbprev" aria-label="Neueres Foto">‹</button><button class="pnav r" data-act="lbnext" aria-label="Älteres Foto">›</button>' : '') + '</div>' + dots + cap + sfs + rr + '</div>';
+  $('#lb').classList.add('open'); lockScroll('lb');
 }
 function lbStep(d) {
   var p = S.photos[S.lbId]; if (!p) return;
@@ -684,7 +695,7 @@ function openStory(month, at) {
   S.story = { ds: ds, i: i, m: month, min: at ? 0 : -1 }; $('#story').classList.add('open'); renderStory(); storyTimer();
 }
 function checkRecap() {
-  if (!S.role || (iphone && !standalone) || $('#party').classList.contains('open') || $('#intro').classList.contains('open') || S.story) return;
+  if (!S.role || (iphone && !standalone) || $('#party').classList.contains('open') || $('#intro').classList.contains('open') || S.story || S.wrap) return;
   var prev = monthAdd(today().slice(0, 7), -1), seen = '';
   try { seen = localStorage.getItem('el.recap') || ''; } catch (e) {}
   if (seen >= prev || !storyDates(prev).length) return;
@@ -747,6 +758,262 @@ function showIntro() {
 }
 
 /* ---------- Klicks ---------- */
+/* ================= v21: Otter-Gedanken, Countdown, Selfies, Erinnerungen, Stimmungen, Date-Glas, Euer Jahr ================= */
+/* --- Paar-Daten im Paar-Dokument (gemeinsam, live) --- */
+function cget(path) { var o = S.couple || {}; path.split('.').forEach(function (k) { o = o == null ? undefined : o[k]; }); return o; }
+function cset(path, val) {
+  S.couple = S.couple || {};
+  var ks = path.split('.'), o = S.couple;
+  for (var i = 0; i < ks.length - 1; i++) { if (!o[ks[i]] || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
+  o[ks[ks.length - 1]] = val;
+  if (S.cloud) { var f = {}; f[path] = val; return V.setCouple(S.code, f).catch(function () { toast('Speichern hat nicht geklappt.'); }); }
+  saveLocal(); return Promise.resolve();
+}
+/* --- Scroll sperren, solange ein Fenster offen ist (Hintergrund wandert nicht mit) --- */
+S.locks = {};
+function lockScroll(src) {
+  var first = !Object.keys(S.locks).length; S.locks[src] = 1; if (!first) return;
+  S.lockY = window.scrollY; var b = document.body.style;
+  b.position = 'fixed'; b.top = -S.lockY + 'px'; b.left = '0'; b.right = '0'; b.width = '100%';
+}
+function unlockScroll(src) {
+  if (!S.locks[src]) return; delete S.locks[src]; if (Object.keys(S.locks).length) return;
+  var b = document.body.style, y = S.lockY || 0; b.position = b.top = b.left = b.right = b.width = ''; S.lockY = null; window.scrollTo(0, y);
+}
+function scrollY0() { return S.lockY != null ? S.lockY : window.scrollY; }
+/* --- Tipp-Feedback: kleiner Hüpfer statt Vibration --- */
+function popEl(el) { if (!el || reduce || !el.animate) return; el.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }
+function hearts(rc, n, set) {
+  if (reduce) return; set = set || ['💗', '💖', '💕', '❤️'];
+  for (var i = 0; i < (n || 7); i++) {
+    var f = document.createElement('span'); f.className = 'flyh'; f.textContent = set[i % set.length];
+    f.style.left = (rc.left + rc.width / 2 - 12) + 'px'; f.style.top = (rc.top + rc.height / 2 - 12) + 'px';
+    f.style.setProperty('--x', (Math.random() * 180 - 90) + 'px'); f.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg'); f.style.animationDelay = (i * 55) + 'ms';
+    document.body.appendChild(f); setTimeout(function (x) { x.remove(); }.bind(null, f), 1900);
+  }
+}
+/* --- Tages-Log: Stimmung + Anzahl Fotos pro Tag (klein, für Stimmungs-Kalender und „Euer Jahr“) --- */
+var MOODC = { '🦦': '#8a63d2', '🥰': '#e0728a', '😊': '#f0b45c', '😐': '#b9ada6', '😔': '#7d8fa8', '😴': '#9db6d6' };
+function dkey(d) { return 'd' + d.replace(/-/g, ''); }
+function dayEntry(d, r) {
+  var ps = photosOf(d, r);
+  if (ps.length) return { m: ps[0].mood || '', n: ps.length };
+  var l = (cget('log') || {})[dkey(d)]; return l && l[r] ? l[r] : null;
+}
+/* Eigene Fotos ins Log nachtragen (nur die eigene Rolle, damit sich nichts überschreibt) */
+function syncLog() {
+  if (!S.role) return;
+  var log = cget('log') || {}, seen = {};
+  Object.keys(S.photos).forEach(function (k) { var p = S.photos[k]; if (p.role === S.role) seen[p.date] = 1; });
+  Object.keys(seen).forEach(function (d) {
+    var ps = photosOf(d, S.role), cur = log[dkey(d)] && log[dkey(d)][S.role], want = { m: ps[0].mood || '', n: ps.length };
+    if (!cur || cur.n < want.n || (cur.m !== want.m && cur.n === want.n)) cset('log.' + dkey(d) + '.' + S.role, want);
+  });
+}
+/* --- „Ich denk an dich“-Otter --- */
+function thinkOf(r) { var t = cget('think.' + r); return t && t.d === today() ? t : null; }
+function thinkCard() {
+  var o = other(S.role), pn = NAMES[o], his = thinkOf(o), mine = thinkOf(S.role);
+  var txt = his ? '<b>' + pn + ' denkt an dich</b><span>' + (his.n > 1 ? his.n + '× heute 💭' : 'heute 💭') + '</span>'
+    : mine ? '<b>Du denkst an ' + pn + '</b><span>' + mine.n + '× heute geschickt</span>'
+    : '<b>Ich denk an dich</b><span>Tipp, wenn ' + pn + ' dir einfällt</span>';
+  return '<div class="think' + (his ? ' got' : '') + '"><span class="tot">🦦</span><div class="tbub">' + txt + '</div><button class="tbtn" data-act="thinkSend" aria-label="Ich denk an dich senden">💭</button></div>';
+}
+function checkThink() {
+  if (!S.role || S.thinkShowing || $('#party').classList.contains('open') || S.story || S.wrap) return;
+  var his = thinkOf(other(S.role)); if (!his) return;
+  var seen = 0; try { seen = +localStorage.getItem('el.think') || 0; } catch (e) {}
+  if (his.ts <= seen) return;
+  try { localStorage.setItem('el.think', his.ts); } catch (e) {}
+  showThink(his);
+}
+function showThink(his) {
+  S.thinkShowing = true;
+  var el = document.createElement('div'); el.className = 'thinkov';
+  el.innerHTML = '<div class="tov"><div class="tsay">Ich denk an dich! 💭<small>' + NAMES[other(S.role)] + (his.n > 1 ? ' · heute schon ' + his.n + '×' : '') + '</small></div><div class="totter">🦦</div></div>';
+  document.body.appendChild(el);
+  requestAnimationFrame(function () { el.classList.add('on'); var r = el.querySelector('.totter').getBoundingClientRect(); setTimeout(function () { hearts(r, 9); }, 350); });
+  var done = function () { if (!el.isConnected) return; el.classList.remove('on'); setTimeout(function () { el.remove(); S.thinkShowing = false; }, 400); };
+  el.addEventListener('click', done); setTimeout(done, 3600);
+}
+/* --- Countdown bis zur nächsten EmLu-Zeit --- */
+function cdText(ms) {
+  var t = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(t / 86400), h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, s = t % 60;
+  return (d ? d + ' T ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
+}
+/* --- Selfie-Reaktion --- */
+function makeSelfie(v, w, h, mirror) {
+  var S0 = 260, c = document.createElement('canvas'); c.width = c.height = S0;
+  var x = c.getContext('2d'), s = Math.min(w, h);
+  if (mirror) { x.translate(S0, 0); x.scale(-1, 1); }
+  x.drawImage(v, (w - s) / 2, (h - s) / 2, s, s, 0, 0, S0, S0);
+  return c.toDataURL('image/jpeg', 0.75);
+}
+function selfies(p) { var o = p && p.selfies || {}; return ['E', 'L'].filter(function (r) { return o[r] && o[r].img; }).map(function (r) { return { r: r, img: o[r].img, ts: o[r].ts }; }); }
+function saveSelfie(id, img) {
+  var p = S.photos[id]; if (!p) return;
+  p.selfies = p.selfies || {}; p.selfies[S.role] = { img: img, ts: Date.now() }; S.dirty = true; saveLocal();
+  render(); showPhoto(p, true);
+  var b = $('#lb .sfs'); if (b) { popEl(b); hearts(b.getBoundingClientRect(), 5, ['✨', '💗']); }
+  if (S.cloud) V.patchPhoto(S.code, id, { ['selfies.' + S.role]: { img: img, ts: Date.now() } }).catch(function () { toast('Selfie nicht gesendet.'); });
+}
+/* --- Erinnerungen: „Heute vor einem Jahr / Monat“ --- */
+function memDates() {
+  var t = new Date(), y = new Date(t.getFullYear() - 1, t.getMonth(), t.getDate()), m = new Date(t.getFullYear(), t.getMonth() - 1, t.getDate());
+  var out = [];
+  if (y.getDate() === t.getDate()) out.push([ymd(y), 'Heute vor einem Jahr']);
+  if (m.getDate() === t.getDate()) out.push([ymd(m), 'Heute vor einem Monat']);
+  return out;
+}
+function memoryCard() {
+  S.memLoad = S.memLoad || {};
+  var ds = memDates(), pick = null;
+  ds.forEach(function (x) {
+    if (S.cloud && !S.memLoad[x[0]] && x[0] < ymd(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1))) {
+      S.memLoad[x[0]] = 1; var nx = new Date(parse(x[0]).getTime() + 86400000);
+      V.loadPhotos(S.code, x[0], ymd(nx)).then(function (l) { if (l.length) { l.forEach(setPhoto); if (S.tab === 'home') render(); } }, function () {});
+    }
+    if (pick) return;
+    var o = other(S.role), r = photosOf(x[0], o).length ? o : photosOf(x[0], S.role).length ? S.role : null;
+    if (r) pick = { d: x[0], r: r, label: x[1], p: photosOf(x[0], r)[0] };
+  });
+  if (!pick) return '';
+  var p = pick.p, m = MOODS.filter(function (x) { return x[0] === p.mood; })[0];
+  return '<button class="mem" data-act="zoom" data-d="' + pick.d + '" data-r="' + pick.r + '" data-i="0"><span class="pol"><img src="' + p.img + '" alt=""></span><span class="mtx"><b>' + pick.label + '</b><span>' +
+    parse(pick.d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + ' · ' + NAMES[pick.r] + '</span><i>' + (p.mood || '') + ' ' + (p.text ? '„' + esc(p.text) + '“' : (m ? m[1] : '')) + '</i></span></button>';
+}
+/* --- Stimmungs-Kalender (Galerie) --- */
+function moodDot(d) {
+  var e = dayEntry(d, 'E'), l = dayEntry(d, 'L'), ce = e && MOODC[e.m], cl = l && MOODC[l.m];
+  if (!ce && !cl) return '';
+  if (ce && cl) return 'background:linear-gradient(90deg,' + ce + ' 50%,' + cl + ' 50%)';
+  return 'background:' + (ce || cl);
+}
+function moodCal(month) {
+  var y = +month.slice(0, 4), mo = +month.slice(5, 7) - 1, first = new Date(y, mo, 1), off = (first.getDay() + 6) % 7, nd = new Date(y, mo + 1, 0).getDate(), used = {}, cells = '', t = today();
+  for (var i = 0; i < off; i++) cells += '<i class="x"></i>';
+  for (var d = 1; d <= nd; d++) {
+    var ds = month + '-' + pad(d), st = moodDot(ds);
+    ['E', 'L'].forEach(function (r) { var x = dayEntry(ds, r); if (x && MOODC[x.m]) used[x.m] = 1; });
+    cells += '<' + (st ? 'button data-act="storyAt" data-m="' + month + '" data-d="' + ds + '"' : 'i') + ' class="md' + (ds === t ? ' t' : '') + (ds > t ? ' fut' : '') + '" style="' + st + '"><span>' + d + '</span></' + (st ? 'button' : 'i') + '>';
+  }
+  var leg = MOODS.filter(function (m) { return used[m[0]]; }).map(function (m) { return '<span><b style="background:' + MOODC[m[0]] + '"></b>' + m[0] + ' ' + m[1] + '</span>'; }).join('');
+  return '<div class="card moodc"><div class="mch"><b>Stimmungen</b><span>links Emma · rechts Lukas</span></div><div class="mgrid">' + DOW.map(function (x) { return '<em>' + x[0] + '</em>'; }).join('') + cells + '</div>' +
+    (leg ? '<div class="mleg">' + leg + '</div>' : '<p class="mute center" style="margin:8px 0 0;font-size:13px">Sobald ihr Fotos postet, färben sich die Tage.</p>') + '</div>';
+}
+/* --- Date-Glas --- */
+var JAR_IDEAS = ['Pizza selber machen 🍕', 'Sonnenuntergang anschauen 🌅', 'Kino-Abend mit Decke 🎬', 'Weihnachtsmarkt + Glühwein 🎄', 'Picknick im Park 🧺', 'Neues Rezept zusammen kochen 👩‍🍳', 'Schlittschuhlaufen ⛸️', 'Spieleabend 🎲', 'Spaziergang ohne Handy 🍂', 'Frühstück im Bett 🥐', 'Therme / Sauna 🧖', 'Fotos von früher anschauen 📸'];
+function jarList() { var o = cget('ideas') || {}; return Object.keys(o).filter(function (k) { return o[k] && o[k].t; }).map(function (k) { return Object.assign({ id: k }, o[k]); }).sort(function (a, b) { return a.ts - b.ts; }); }
+function jarBalls(n) {
+  var cols = ['#e0728a', '#5a84b8', '#8a63d2', '#f0b45c', '#7cc0a0'], h = '';
+  for (var j = 0; j < Math.min(n, 18); j++) h += '<i style="background:' + cols[j % 5] + ';left:' + (8 + (j % 4) * 24 + (Math.floor(j / 4) % 2) * 11) + 'px;bottom:' + (6 + Math.floor(j / 4) * 20) + 'px"></i>';
+  return h;
+}
+function openJar(keepIdea) {
+  var l = jarList();
+  openSheet('<h3>🫙 Date-Glas</h3><p class="mute" style="margin:-6px 0 6px">Sammelt hier Ideen. Keine Ahnung, was ihr macht? Glas schütteln.</p>' +
+    '<button class="jar" id="jar" data-act="jarShake" aria-label="Schütteln">' + jarBalls(l.length) + '</button>' +
+    '<div class="jidea" id="jidea">' + (keepIdea ? jideaHtml(keepIdea) : '') + '</div>' +
+    (l.length ? '<button class="btn grad" style="width:100%" data-act="jarShake">Schütteln</button>' : '<button class="btn grad" style="width:100%" data-act="jarSeed">12 Vorschläge reinlegen</button>') +
+    '<div class="jadd"><input id="jIn" maxlength="60" placeholder="Neue Idee, z. B. Bowling 🎳" enterkeyhint="done"><button class="btn main" data-act="jarAdd">+</button></div>' +
+    (l.length ? '<details class="jlist"><summary>Alle Ideen (' + l.length + ')</summary>' + l.map(function (i) { return '<div class="ji"><span>' + esc(i.t) + '</span><button data-act="jarDel" data-id="' + i.id + '" aria-label="Entfernen">' + XI + '</button></div>'; }).join('') + '</details>' : '') +
+    '<button class="btn ghost" style="width:100%;margin-top:12px" data-act="close">Schließen</button>');
+  var inp = $('#jIn'); if (inp) inp.addEventListener('keydown', function (k) { if (k.key === 'Enter') { k.preventDefault(); A.jarAdd(); } });
+}
+function jideaHtml(i) { return '<b>' + esc(i.t) + '</b><div class="row2"><button class="btn ghost" data-act="jarShake">Andere</button><button class="btn lila" data-act="jarPlan" data-id="' + i.id + '">🦦 Einplanen</button></div>'; }
+/* --- Euer Jahr (wie Spotify Wrapped): jedes Jahr am Jahrestag, plus „bisher“ in der Galerie --- */
+function yearNo() { var s = parse(SINCE), t = parse(today()), n = t.getFullYear() - s.getFullYear(); if (t < new Date(t.getFullYear(), s.getMonth(), s.getDate())) n--; return Math.max(0, n); }
+function yearRange(n) { var s = parse(SINCE); return [ymd(new Date(s.getFullYear() + n - 1, s.getMonth(), s.getDate())), ymd(new Date(s.getFullYear() + n, s.getMonth(), s.getDate()))]; }
+function addD(d, n) { var x = parse(d); x.setDate(x.getDate() + n); return ymd(x); }
+function yearStats(from, to) {
+  var end = to < today() ? to : addD(today(), 1), st = { days: 0, tot: 0, E: 0, L: 0, both: 0, moods: {}, moodE: {}, moodL: {}, months: {}, run: 0, best: 0, first: null, last: null, good: [], dates: [] };
+  for (var d = from; d < end; d = addD(d, 1)) {
+    st.days++;
+    var e = dayEntry(d, 'E'), l = dayEntry(d, 'L');
+    [['E', e], ['L', l]].forEach(function (x) { if (!x[1]) return; st[x[0]] += x[1].n || 1; st.tot += x[1].n || 1; st.months[d.slice(0, 7)] = (st.months[d.slice(0, 7)] || 0) + (x[1].n || 1); if (x[1].m) { st.moods[x[1].m] = (st.moods[x[1].m] || 0) + 1; st['mood' + x[0]][x[1].m] = (st['mood' + x[0]][x[1].m] || 0) + 1; } });
+    if (e || l) { st.dates.push(d); if (!st.first) st.first = d; st.last = d; if ((e && e.m === '🦦') || (l && l.m === '🦦') || (e && e.m === '🥰') || (l && l.m === '🥰')) st.good.push(d); }
+    if (e && l) { st.both++; st.run++; st.best = Math.max(st.best, st.run); } else if (d !== today()) st.run = 0;
+  }
+  var ms = meets().filter(function (m) { return m.date >= from && m.date < end && m.endTs && m.endTs <= Date.now(); }), hrs = 0, lon = 0, wd = {};
+  ms.forEach(function (m) { var x = m.endTs - m.startTs; hrs += x; lon = Math.max(lon, x); var k = (parse(m.date).getDay() + 6) % 7; wd[k] = (wd[k] || 0) + 1; });
+  st.meets = ms.length; st.hrs = hrs; st.longest = lon; st.wd = Object.keys(wd).sort(function (a, b) { return wd[b] - wd[a]; })[0];
+  st.shared = Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind !== 'meet' && e.scope === 'shared' && e.date >= from && e.date < end; }).length;
+  st.topMonth = Object.keys(st.months).sort(function (a, b) { return st.months[b] - st.months[a]; })[0];
+  return st;
+}
+function pickDates(st) {
+  var want = {}, spread = st.dates.length ? st.dates.filter(function (_, i) { return i % Math.max(1, Math.floor(st.dates.length / 9)) === 0; }).slice(0, 9) : [];
+  spread.concat(st.good.slice(-6), st.first ? [st.first] : [], st.last ? [st.last] : []).forEach(function (d) { want[d] = 1; });
+  if (st.topMonth) st.dates.filter(function (d) { return d.slice(0, 7) === st.topMonth; }).slice(0, 4).forEach(function (d) { want[d] = 1; });
+  return Object.keys(want);
+}
+function loadDates(ds) {
+  if (!S.cloud) return Promise.resolve();
+  var need = ds.filter(function (d) { return !photosOf(d, 'E').length && !photosOf(d, 'L').length; });
+  var all = Promise.all(need.map(function (d) { return V.loadPhotos(S.code, d, addD(d, 1)).then(function (l) { l.forEach(setPhoto); }, function () {}); }));
+  return Promise.race([all, new Promise(function (r) { setTimeout(r, 9000); })]);
+}
+function img1(d) { var p = photosOf(d, 'E')[0] || photosOf(d, 'L')[0]; return p ? p.img : ''; }
+function imgs(ds, n) { var out = []; ds.forEach(function (d) { ['E', 'L'].forEach(function (r) { var p = photosOf(d, r)[0]; if (p && out.length < n) out.push(p.img); }); }); return out; }
+function openWrap(n, sofar) {
+  var rg = yearRange(n), el = document.createElement('div'); el.className = 'wrap open'; el.id = 'wrap';
+  el.innerHTML = '<div class="wload"><span class="wotter">🦦</span><b>Euer Jahr wird gepackt …</b></div>'; document.body.appendChild(el); lockScroll('wrap');
+  S.wrap = { n: n, i: 0, sofar: sofar, rg: rg };
+  var st0 = yearStats(rg[0], rg[1]);
+  loadDates(pickDates(st0)).then(function () { if (!S.wrap) return; S.wrap.st = yearStats(rg[0], rg[1]); S.wrap.slides = wrapSlides(S.wrap); wrapShow(0); });
+}
+function wrapSlides(w) {
+  var st = w.st, n = w.n, fmtD = function (d) { return parse(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  var col = imgs(st.dates.filter(function (_, i) { return i % Math.max(1, Math.floor(st.dates.length / 9)) === 0; }), 9);
+  var collage = function (list, cls) { return list.length ? '<div class="wcol ' + (cls || '') + '">' + list.map(function (s) { return '<img src="' + s + '" alt="">'; }).join('') + '</div>' : ''; };
+  var topM = st.topMonth ? imgs(st.dates.filter(function (d) { return d.slice(0, 7) === st.topMonth; }), 4) : [];
+  var moodTop = Object.keys(st.moods).sort(function (a, b) { return st.moods[b] - st.moods[a]; }), mx = moodTop.length ? st.moods[moodTop[0]] : 1;
+  var fav = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0] || '–'; };
+  var mlabel = function (e) { var m = MOODS.filter(function (x) { return x[0] === e; })[0]; return m ? m[1] : ''; };
+  var WD = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  var title = w.sofar ? 'Euer Jahr bisher' : (n === 1 ? 'Euer erstes Jahr' : 'Euer ' + n + '. Jahr');
+  var s = [];
+  s.push(['linear-gradient(160deg,#e0728a,#8a63d2)', collage(col, 'bgc') + '<div class="wz"><h3>' + (w.sofar ? 'Jahr ' + n + ' · bis heute' : n + (n === 1 ? ' Jahr' : ' Jahre') + ' E/L') + '</h3><div class="whuge sm">' + title + '</div><p>' + fmtD(w.rg[0]) + ' – ' + (w.sofar ? 'heute' : fmtD(addD(w.rg[1], -1))) + '</p><p class="wtap">Tippen zum Weiterblättern ›</p></div>']);
+  s.push(['linear-gradient(160deg,#f08aa0,#c24d72)', '<div class="wz"><h3>Ihr seid jetzt</h3><div class="whuge">' + daysTogether() + '</div><p>Tage zusammen. Das sind ' + (daysTogether() * 24).toLocaleString('de-DE') + ' Stunden. 💞</p></div>']);
+  s.push(['linear-gradient(160deg,#5a84b8,#2c3e66)', '<div class="wz"><h3>Ihr habt gepostet</h3><div class="whuge">' + st.tot + '</div><p>' + (st.tot === 1 ? 'Foto' : 'Fotos') + ' in diesem Jahr.</p><div class="wbar"><i class="E" style="flex:' + (st.E || 0.01) + '">Emma ' + st.E + '</i><i class="L" style="flex:' + (st.L || 0.01) + '">Lukas ' + st.L + '</i></div><p>An <b>' + st.both + '</b> ' + (st.both === 1 ? 'Tag' : 'Tagen') + ' wart ihr beide dabei.' + (st.E !== st.L ? ' ' + (st.E > st.L ? 'Emma' : 'Lukas') + ' liegt vorne. 😏' : ' Unentschieden! 🤝') + '</p></div>']);
+  if (st.topMonth) s.push(['linear-gradient(160deg,#f0b45c,#e0728a)', '<div class="wz"><h3>Euer Foto-Monat</h3><div class="whuge sm">' + MON[+st.topMonth.slice(5, 7) - 1] + '</div><p>' + st.months[st.topMonth] + (st.months[st.topMonth] === 1 ? ' Foto' : ' Fotos') + ' – so viele wie nie.</p>' + collage(topM, 'grid4') + '</div>']);
+  s.push(['linear-gradient(160deg,#9d78e0,#4b2d8a)', '<div class="wz"><h3>EmLu-Zeit 🦦</h3>' + (st.meets ? '<div class="whuge">' + st.meets + '</div><p>' + 'Treffen' + ', zusammen <b>' + Math.round(st.hrs / 3600000) + (Math.round(st.hrs / 3600000) === 1 ? ' Stunde' : ' Stunden') + '</b>.</p><p>Längstes: ' + dur(st.longest) + '.' + (st.wd != null ? '<br>Lieblingstag: ' + WD[st.wd] + '.' : '') + '</p>' : '<div class="whuge sm">Noch keine</div><p>Drückt beim nächsten Treffen auf den Otter-Knopf, dann steht hier nächstes Jahr eure Zahl.</p>') + '</div>']);
+  if (moodTop.length) s.push(['linear-gradient(160deg,#7cc0a0,#2f7a6a)', '<div class="wz"><h3>Eure Lieblings-Stimmung</h3><div class="whuge">' + moodTop[0] + '</div><p>„' + mlabel(moodTop[0]) + '“ – ' + st.moods[moodTop[0]] + '×</p><div class="wmb">' + moodTop.map(function (m) { return '<div><span>' + m + '</span><i style="width:' + Math.max(6, st.moods[m] / mx * 100) + '%;background:' + (MOODC[m] || '#fff') + '"></i><b>' + st.moods[m] + '</b></div>'; }).join('') + '</div><p>Emma meistens ' + fav(st.moodE) + ' · Lukas meistens ' + fav(st.moodL) + '</p></div>']);
+  var px = ''; for (var d = w.rg[0]; d < w.rg[1]; d = addD(d, 1)) { var dot = d <= today() ? moodDot(d) : ''; px += '<i style="' + dot + '"></i>'; }
+  s.push(['linear-gradient(160deg,#2b2327,#4a3b44)', '<div class="wz"><h3>Euer Jahr in Farben</h3><p>Jedes Kästchen ein Tag, gefärbt nach eurer Stimmung.</p><div class="wpx">' + px + '</div></div>']);
+  s.push(['linear-gradient(160deg,#ff8a5c,#d9432f)', '<div class="wz"><h3>Längste Serie</h3><div class="whuge">🔥 ' + st.best + '</div><p>' + (st.best === 1 ? 'Tag' : 'Tage') + ' am Stück, an denen ihr beide ein Foto gepostet habt.</p>' + (st.shared ? '<p>Und ihr hattet <b>' + st.shared + '</b> ' + (st.shared === 1 ? 'gemeinsamen Termin' : 'gemeinsame Termine') + ' im Kalender.</p>' : '') + '</div>']);
+  if (st.first && st.last && st.first !== st.last) s.push(['linear-gradient(160deg,#5a84b8,#e0728a)', '<div class="wz"><h3>Vom ersten bis zum neuesten Foto</h3><div class="wtwo"><figure><img src="' + img1(st.first) + '" alt=""><figcaption>' + fmtD(st.first) + '</figcaption></figure><figure><img src="' + img1(st.last) + '" alt=""><figcaption>' + fmtD(st.last) + '</figcaption></figure></div></div>']);
+  var good = imgs(st.good.slice(-6), 6);
+  if (good.length >= 2) s.push(['linear-gradient(160deg,#8a63d2,#e0728a)', '<div class="wz"><h3>Eure Hammer-gut-Momente 🦦</h3>' + collage(good, 'grid6') + '</div>']);
+  s.push(['linear-gradient(160deg,#e0728a,#5a84b8)', collage(col, 'bgc') + '<div class="wz"><div class="whuge sm">' + (w.sofar ? 'Und es geht weiter 💞' : 'Auf Jahr ' + (n + 1) + ' 💞') + '</div><p>Mach einen Screenshot und schick ihn ' + NAMES[other(S.role)] + '. 🦦</p></div>']);
+  return s;
+}
+function wrapShow(i) {
+  var w = S.wrap, el = $('#wrap'); if (!w || !el) return;
+  if (i < 0) i = 0;
+  if (i >= w.slides.length) return closeWrap();
+  w.i = i; el.style.background = w.slides[i][0];
+  el.innerHTML = '<div class="bars">' + w.slides.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'run' : '') + '"><b></b></i>'; }).join('') + '</div>' +
+    '<button class="x xb" data-act="wclose" aria-label="Schließen">' + XI + '</button><div class="wsl">' + w.slides[i][1] + '</div>';
+  clearTimeout(w.t); w.t = setTimeout(function () { wrapShow(w.i + 1); }, 6500);
+}
+function closeWrap() { if (!S.wrap) return; clearTimeout(S.wrap.t); S.wrap = null; var el = $('#wrap'); if (el) { el.classList.add('out'); setTimeout(function () { el.remove(); }, 300); } unlockScroll('wrap'); }
+function checkWrap() {
+  var n = yearNo(); if (!n || S.wrap || $('#party').classList.contains('open') || S.story) return;
+  var rg = yearRange(n + 1); if (today() >= addD(rg[0], 30)) return;
+  var seen = 0; try { seen = +localStorage.getItem('el.wrap') || 0; } catch (e) {}
+  if (seen >= n) return;
+  try { localStorage.setItem('el.wrap', n); } catch (e) {}
+  openWrap(n, false);
+}
+/* --- Runterziehen zum Aktualisieren --- */
+function refreshAll() {
+  if (S.cloud && S.code && S.role) start();
+  if (S.cloud) { S.mload = {}; S.memLoad = {}; }
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); });
+  return new Promise(function (r) { setTimeout(r, 1100); });
+}
+
 var A = {
   tab: function (t) { if (S.tab === t.dataset.t) return window.scrollTo({ top: 0, behavior: 'smooth' }); S.tab = t.dataset.t; S.anim = 'view'; closeStory(); window.scrollTo(0, 0); render(); },
   filter: function (t) { S.filter = t.dataset.f; render(); },
@@ -764,7 +1031,7 @@ var A = {
     $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
   pick: function () { if (photosOf(today(), S.role).length >= MAXDAY) return toast('Heute sind schon ' + MAXDAY + ' Fotos drin. Morgen geht es weiter.'); openCamera(); },
-  camClose: closeCamera, shoot: shoot, camNative: function () { closeCamera(); $('#file').click(); },
+  camClose: closeCamera, shoot: shoot, camNative: function () { S.camKeep = true; closeCamera(); S.camKeep = false; $('#file').click(); },
   zoom: function (t) {
     var p = photosOf(t.dataset.d, t.dataset.r)[+t.dataset.i || 0]; if (!p) return;
     var from = (t.querySelector('img') || t).getBoundingClientRect();
@@ -786,7 +1053,17 @@ var A = {
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Bild wird gespeichert');
   },
   lbprev: function () { lbStep(-1); }, lbnext: function () { lbStep(1); },
-  lbclose: function () { $('#lb').classList.remove('open'); S.lbId = null; },
+  lbclose: function () {
+    var lb = $('#lb'), p = S.photos[S.lbId], pic = $('#lb .pic');
+    var done = function () { lb.classList.remove('open', 'closing'); if (pic) pic.style.visibility = ''; S.lbId = null; unlockScroll('lb'); };
+    var card = p && pic && !reduce && pic.animate ? document.querySelector('#app .ph[data-d="' + p.date + '"][data-r="' + p.role + '"] img') : null;
+    if (!card) return done();
+    var to = card.getBoundingClientRect(), from = pic.getBoundingClientRect();
+    if (!from.width || to.bottom < 0 || to.top > innerHeight) return done();
+    lb.classList.add('closing');
+    var a = pic.animate([{ transform: 'none', transformOrigin: '0 0', borderRadius: '22px' }, { transform: 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + (to.width / from.width) + ',' + (to.height / from.height) + ')', transformOrigin: '0 0', borderRadius: '24px' }], { duration: 340, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' });
+    a.onfinish = function () { done(); a.cancel(); };
+  },
   react: function (t) {
     var p = S.photos[t.dataset.id]; if (!p) return;
     var cur = p.reactions && p.reactions[S.role], val = cur === t.dataset.e ? '' : t.dataset.e;
@@ -800,7 +1077,7 @@ var A = {
     if (!S.draft) return;
     if (!S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
     var d = today(), now = Date.now(), p = { id: d + '_' + S.role + '_' + now, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: now };
-    setPhoto(p); S.si[d + '_' + S.role] = 0; S.draft = null; saveLocal(); closeSheet(); S.anim = 'post'; render();
+    setPhoto(p); S.si[d + '_' + S.role] = 0; S.draft = null; saveLocal(); closeSheet(); S.anim = 'post'; render(); setTimeout(syncLog, 300);
     if (S.cloud) {
       var prev = S.couple && S.couple.streak && S.couple.streak[S.role], n = localStreak(S.role);
       if (prev && prev.last === d) n = Math.max(n, prev.n);
@@ -813,7 +1090,7 @@ var A = {
   story: function (t) { openStory(t.dataset.m); }, storyAt: function (t) { openStory(t.dataset.m, t.dataset.d); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
   introClose: function () { $('#intro').classList.remove('open'); if (!S.introSeen) { S.introSeen = true; saveState(); } toast('Willkommen, ' + NAMES[S.role] + '!'); },
   introPreview: function () { closeSheet(); showIntro(); },
-  partyClose: function () { $('#party').classList.remove('open'); },
+  partyClose: function () { $('#party').classList.remove('open'); setTimeout(checkWrap, 600); },
   partyYear: function () { closeSheet(); showParty({ kind: 'year', n: 1 }); },
   partyBday: function () { closeSheet(); showParty({ kind: 'bday', role: other(S.role) }); },
   restart: async function () {
@@ -876,19 +1153,76 @@ var A = {
   acceptInvite: function () { joinCouple(S.pending); },
   retry: function () { S.fatal = ''; boot(); }
 };
+
+Object.assign(A, {
+  thinkSend: function (t) {
+    var r = S.role, cur = thinkOf(r), rc = t.getBoundingClientRect(), tot = $('#app .think .tot');
+    cset('think.' + r, { d: today(), n: (cur ? cur.n : 0) + 1, ts: Date.now() });
+    hearts(rc, 7); render(); var nt = $('#app .think .tot'); if (nt) nt.classList.add('wave');
+    toast(NAMES[other(r)] + ' sieht gleich deinen Otter 💭');
+  },
+  selfie: function (t) { S.camMode = t.dataset.id; openCamera(); },
+  wrapOpen: function (t) { openWrap(+t.dataset.n, t.dataset.s === '1'); },
+  wclose: closeWrap,
+  jar: function () { openJar(); },
+  jarSeed: function () { var now = Date.now(); JAR_IDEAS.forEach(function (x, i) { cset('ideas.i' + (now + i).toString(36), { t: x, by: S.role, ts: now + i }); }); openJar(); },
+  jarAdd: function () { var v = ($('#jIn') || {}).value; v = (v || '').trim(); if (!v) return; cset('ideas.i' + Date.now().toString(36), { t: v, by: S.role, ts: Date.now() }); openJar(); toast('Ab ins Glas 🫙'); },
+  jarDel: function (t) { cset('ideas.' + t.dataset.id, null); openJar(); },
+  jarShake: function () {
+    var l = jarList(); if (!l.length) return toast('Das Glas ist noch leer.');
+    var j = $('#jar'); if (j) { j.classList.remove('shake'); void j.offsetWidth; j.classList.add('shake'); }
+    var last = S.jarLast, pick = l[Math.floor(Math.random() * l.length)];
+    if (l.length > 1) while (pick.id === last) pick = l[Math.floor(Math.random() * l.length)];
+    S.jarLast = pick.id;
+    setTimeout(function () { var b = $('#jidea'); if (!b) return; b.innerHTML = jideaHtml(pick); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }, reduce ? 0 : 650);
+  },
+  jarPlan: function (t) {
+    var i = (cget('ideas') || {})[t.dataset.id]; if (!i) return;
+    closeSheet(); S.jarPlan = t.dataset.id; if (S.sel < today()) S.sel = today();
+    setTimeout(function () { openEvent(null); var b = $('#scopeSeg [data-s=meet]'); if (b) A.scope(b); $('#eT').value = i.t; }, 0);
+  }
+});
+function dblHeart(id, e) {
+  var p = S.photos[id]; if (!p || p.role === S.role) return;
+  var h = document.createElement('div'); h.className = 'bigheart'; h.textContent = '❤️'; h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+  document.body.appendChild(h); setTimeout(function () { h.remove(); }, 1000);
+  p.reactions = p.reactions || {};
+  if (p.reactions[S.role] !== '❤️') { p.reactions[S.role] = '❤️'; saveLocal(); render(); if (S.lbId === id) showPhoto(p, true); if (S.cloud) V.react(S.code, id, S.role, '❤️').catch(function () { toast('Reaktion nicht gesendet.'); }); }
+}
 document.addEventListener('click', function (e) {
   if (S.noClick && Date.now() - S.noClick < 400) return;
   if (e.target.id === 'sheet') return closeSheet();
   var t = e.target.closest('[data-act]');
+  if (S.wrap && e.target.closest('#wrap')) { if (t && t.dataset.act === 'wclose') return closeWrap(); if (!S.wrap.slides) return; return wrapShow(S.wrap.i + (e.clientX < innerWidth / 3 ? -1 : 1)); }
+  var dt = e.target.closest('[data-dbl]');
+  if (dt) {
+    var now = Date.now(), id = dt.dataset.dbl;
+    if (S.lastTap && S.lastTap.id === id && now - S.lastTap.t < 320) { clearTimeout(S.tapTimer); S.lastTap = null; return dblHeart(id, e); }
+    S.lastTap = { id: id, t: now };
+    if (t && A[t.dataset.act]) { var act = t.dataset.act, sel = '#app [data-dbl="' + id + '"]'; clearTimeout(S.tapTimer); S.tapTimer = setTimeout(function () { var f = t.isConnected ? t : document.querySelector(sel); if (f) A[act](f); }, 270); }
+    return;
+  }
   if (t && A[t.dataset.act]) return A[t.dataset.act](t);
-  if (e.target.id === 'lb') { $('#lb').classList.remove('open'); S.lbId = null; }
+  if (e.target.id === 'lb') A.lbclose();
 });
 
 /* Gesten: Kalender wischen = Monat wechseln, Blatt nach unten wischen = schließen */
 var tx = null;
-document.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = { x: t.clientX, y: t.clientY, el: e.target, top: (e.target.closest('.sheet') || {}).scrollTop || 0 }; }, { passive: true });
+document.addEventListener('touchstart', function (e) {
+  var t = e.touches[0]; tx = { x: t.clientX, y: t.clientY, el: e.target, top: (e.target.closest('.sheet') || {}).scrollTop || 0 };
+  tx.pullOk = !S.refreshing && window.scrollY <= 0 && !Object.keys(S.locks).length && !S.wrap && !S.story && !!e.target.closest('#app') && !e.target.closest('.tabs,input,textarea') && !$('#cam').classList.contains('open') && !$('#party').classList.contains('open') && !!$('#pw');
+}, { passive: true });
 document.addEventListener('touchmove', function (e) {
   if (!tx) return; var t = e.touches[0], dy = t.clientY - tx.y, dx = t.clientX - tx.x;
+  if (tx.pullOk && !tx.pull && !tx.drag && dy > 6 && Math.abs(dy) > Math.abs(dx) * 1.4 && window.scrollY <= 0) { tx.pull = $('#pw'); tx.py = t.clientY; tx.pull.style.transition = 'none'; ptrEl().classList.add('on'); }
+  if (tx.pull) {
+    var pd = Math.min(120, Math.max(0, t.clientY - tx.py) * 0.45), o = ptrEl(); tx.pd = pd;
+    tx.pull.style.transform = 'translateY(' + pd + 'px)';
+    o.style.transform = 'translate(-50%,' + (pd - 50) + 'px) rotate(' + (pd * 3) + 'deg) scale(' + Math.min(1, .4 + pd / 110) + ')'; o.style.opacity = Math.min(1, pd / 50);
+    if (pd >= 64 && !tx.armed) { tx.armed = true; popEl(o.firstChild); }
+    if (pd < 64) tx.armed = false;
+    return;
+  }
   if (!tx.drag) {
     var sh = tx.el.closest('.sheet'), lb = tx.el.closest('.lb.open');
     if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.3 && !tx.el.closest('input,textarea')) {
@@ -904,6 +1238,15 @@ document.addEventListener('touchmove', function (e) {
   }
 }, { passive: true });
 document.addEventListener('touchend', function (e) {
+  if (tx && tx.pull) {
+    var pw = tx.pull, o = ptrEl(), go = (tx.pd || 0) >= 64; tx = null;
+    pw.style.transition = 'transform .4s cubic-bezier(.2,.9,.25,1)'; o.style.transition = 'transform .4s cubic-bezier(.2,.9,.25,1), opacity .3s';
+    var reset = function () { pw.style.transform = ''; o.style.transform = ''; o.style.opacity = ''; o.classList.remove('spin', 'on'); setTimeout(function () { pw.style.transition = ''; o.style.transition = ''; }, 420); };
+    if (!go) return reset();
+    S.refreshing = true; pw.style.transform = 'translateY(58px)'; o.style.transform = 'translate(-50%,8px)'; o.style.opacity = 1; o.classList.add('spin');
+    refreshAll().then(function () { S.refreshing = false; reset(); render(); toast('Alles aktuell ✓'); });
+    return;
+  }
   if (tx && tx.drag) {
     var el = tx.drag, d = tx.dd || 0, v = d / Math.max(1, Date.now() - tx.t0), isLb = el.classList.contains('lbw'); tx = null;
     var close = d > 110 || v > 0.6;
@@ -924,8 +1267,21 @@ document.addEventListener('touchend', function (e) {
   if (el.closest('.lb .picw') && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { S.noClick = Date.now(); lbStep(dx < 0 ? 1 : -1); }
 }, { passive: true });
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+/* Beim Runterziehen/Fenster-Wischen nichts anderes mitscrollen lassen */
+document.addEventListener('touchmove', function (e) { if (tx && (tx.drag || tx.pull)) e.preventDefault(); }, { passive: false });
+function ptrEl() { var o = $('#ptr'); if (!o) { o = document.createElement('div'); o.id = 'ptr'; o.innerHTML = '<span>🦦</span>'; document.body.appendChild(o); } return o; }
+/* Kleiner Hüpfer auf wichtigen Knöpfen */
+document.addEventListener('click', function (e) { var b = e.target.closest('.btn,.emlu,.tbtn,.chip,.add,.icon-btn,.plus,.wchip,.jarrow,.rrow button,.moods button,.seg button'); if (b) popEl(b); }, true);
 setInterval(tickSince, 1000);
-window.addEventListener('scroll', function () { var m = $('#mini'); if (m) m.classList.toggle('show', window.scrollY > 56); }, { passive: true });
+var lastSY = 0;
+window.addEventListener('scroll', function () {
+  var y = window.scrollY, m = $('#mini'); if (m) m.classList.toggle('show', y > 56);
+  if (S.lockY == null) {
+    var sm = y > lastSY + 4 && y > 140 ? true : (y < lastSY - 4 || y < 80) ? false : !!S.tabSmall;
+    if (sm !== !!S.tabSmall) { S.tabSmall = sm; var tb = document.querySelector('.tabs'); if (tb) tb.classList.toggle('small', sm); }
+  }
+  lastSY = y;
+}, { passive: true });
 var lastDay = today();
 document.addEventListener('visibilitychange', function () { if (!document.hidden) tickSince(); if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
 if ('serviceWorker' in navigator) {
@@ -934,5 +1290,6 @@ if ('serviceWorker' in navigator) {
   // neue Version übernommen → einmal neu laden, damit sofort der neue Code läuft
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW && !swReloaded && !S.draft && !$('#sheet').classList.contains('open')) { swReloaded = true; location.reload(); } });
 }
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__EL = { S: S, render: render, jarList: jarList, $: $ };
 boot();
 })();
