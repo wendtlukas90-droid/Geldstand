@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '21';
+var APPV = '22';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -383,12 +383,24 @@ function emluCard() {
     (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : pl.length ? nextLabel(pl[0]) + ' <i class="cdn" data-until="' + pl[0].startTs + '">⏳ ' + cdText(pl[0].startTs - Date.now()) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
     (all.length || pl.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + [all.length ? all.length + ' Treffen' + (tot ? ' · ' + dur(tot) : '') : '', pl.length ? pl.length + ' geplant' : ''].filter(Boolean).join(' · ') + '</span><span>Alle ansehen ›</span></button>' : '');
 }
+/* Flamme: wächst bis 1 Jahr, ab 50 Tagen alle 50 Tage neue Farbe, ab 350 nur noch rot */
+var FLAME = [[0, '#ffd35c', '#ff7a1a'], [50, '#ffc2d6', '#e0457b'], [100, '#dcc6ff', '#8a4fe0'], [150, '#b5e0ff', '#3b78d8'], [200, '#a6f0d8', '#17a37f'], [250, '#fff1a0', '#dc9a00'], [300, '#ffffff', '#8f9bb5'], [350, '#ff9a7a', '#c8102e']];
+function flameTier(n) { var t = FLAME[0]; FLAME.forEach(function (f) { if (n >= f[0]) t = f; }); return t; }
+function flameSize(n) { return Math.round(40 + 56 * Math.min(n, 365) / 365); }
+function flameSvg(n, px) {
+  var t = flameTier(n), id = 'fg' + (++flameSvg.k);
+  return '<svg class="flame" viewBox="0 0 64 80" width="' + Math.round(px * 0.8) + '" height="' + px + '" aria-hidden="true" style="--fc:' + t[2] + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t[2] + '"/><stop offset="1" stop-color="' + t[1] + '"/></linearGradient></defs>' +
+    '<path fill="url(#' + id + ')" d="M32 2C36 18 54 28 54 50C54 66 44 78 32 78C20 78 10 66 10 50C10 38 17 30 22 24C22 32 25 37 30 38C27 26 28 12 32 2Z"/>' +
+    '<path fill="' + t[1] + '" opacity=".9" d="M32 40C35 48 44 53 44 62C44 70 38 76 32 76C26 76 20 70 20 62C20 56 24 52 26 49C26 54 28 57 31 57C29 51 30 45 32 40Z"/></svg>';
+}
+flameSvg.k = 0;
+function flameNext(n) { if (n >= 350) return 'Rote Flamme erreicht ❤️‍🔥'; var nx = (Math.floor(n / 50) + 1) * 50; return 'Neue Farbe in ' + (nx - n) + (nx - n === 1 ? ' Tag' : ' Tagen'); }
 function streakCard() {
   var e = streak('E'), l = streak('L'), both = Math.min(e, l), hot = Math.max(e, l) > 0;
   function best(r) { var c = S.couple && S.couple.streak && S.couple.streak[r]; return Math.max(streak(r), c && c.best || 0); }
   function col(r, n) { return '<div class="sv ' + r + (photo(today(), r) ? ' done' : '') + '"><i>' + n + '</i><small>' + NAMES[r] + (photo(today(), r) ? ' ✓' : '') + '</small></div>'; }
-  return '<div class="streakc' + (hot ? ' hot' : '') + (both >= 7 ? ' gold' : '') + '"><div class="sh2"><span class="fl">🔥</span><div><b>Tage in Folge</b><span>' +
-    (both > 0 ? 'Ihr beide seit ' + both + (both === 1 ? ' Tag' : ' Tagen') : 'Jeden Tag ein Foto, dann wächst die Flamme') + '</span></div></div>' +
+  return '<div class="streakc' + (hot ? ' hot' : '') + '"><div class="sh2"><span class="fl" style="width:' + flameSize(both) + 'px">' + flameSvg(both, flameSize(both)) + '</span><div><b>Tage in Folge</b><span>' +
+    (both > 0 ? 'Ihr beide seit ' + both + (both === 1 ? ' Tag' : ' Tagen') + '</span><span class="fnx">' + flameNext(both) : 'Jeden Tag ein Foto, dann wächst die Flamme') + '</span></div></div>' +
     '<div class="svs">' + col('E', e) + col('L', l) + '</div><div class="rec">Rekord: Emma ' + best('E') + ' · Lukas ' + best('L') + '</div></div>';
 }
 function viewHome() {
@@ -402,11 +414,11 @@ function viewHome() {
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span><span>' +
     (sp.length ? sp[0].icon + ' Heute: ' + sp[0].title + '!' : nm === 0 ? '💞 Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</span></div></div></div>' +
     (nb.n > 0 && nb.n <= 14 ? '<div class="soon">🎂 ' + (nb.role === S.role ? 'Dein Geburtstag' : GEN[nb.role] + ' Geburtstag') + ' ist in ' + nb.n + (nb.n === 1 ? ' Tag' : ' Tagen') + '</div>' : '') +
-    emluCard() + thinkCard() +
-    '<div class="sec"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
-    duo(t) + nudge + streakCard() + memoryCard() +
+    '<div class="sec first"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
+    duo(t) + nudge + streakCard() +
+    '<div class="sec"><span>Zusammen</span></div>' + emluCard() + thinkCard() +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
-    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>';
+    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>' + memoryCard();
 }
 function viewCal() {
   var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
@@ -425,9 +437,9 @@ function viewCal() {
   return '<div class="seg">' + seg + '</div>' +
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
     '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
-    '<button class="jarrow" data-act="jar"><span class="jic">🫙</span><span class="jtx"><b>Date-Glas</b><small>' + (jarList().length ? jarList().length + (jarList().length === 1 ? ' Idee' : ' Ideen') + ' · schütteln für ein Date' : 'Sammelt Ideen für eure Dates') + '</small></span><span class="chev">›</span></button>' +
     '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
-    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + holRow(S.sel) + (list.length ? list.map(evRow).join('') : (specials(S.sel).length || holiday(S.sel) ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>';
+    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + holRow(S.sel) + (list.length ? list.map(evRow).join('') : (specials(S.sel).length || holiday(S.sel) ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>' +
+    '<button class="jarrow" data-act="jar"><span class="jic">🫙</span><span class="jtx"><b>Date-Glas</b><small>' + (jarList().length ? jarList().length + (jarList().length === 1 ? ' Idee' : ' Ideen') + ' · schütteln für ein Date' : 'Noch leer · sammelt eure Date-Ideen') + '</small></span><span class="chev">›</span></button>';
 }
 function monthAdd(m, n) { var d = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
 function monthName(m) { return MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
@@ -463,16 +475,16 @@ function viewGal() {
   var months = pastMonths(); loadMonths(months);
   var yn = yearNo(), yrs = '<button class="wchip now" data-act="wrapOpen" data-n="' + (yn + 1) + '" data-s="1"><b>✨ Euer Jahr bisher</b><small>Jahr ' + (yn + 1) + ' als Story</small></button>';
   for (var k = yn; k >= 1; k--) yrs += '<button class="wchip" data-act="wrapOpen" data-n="' + k + '"><b>💞 ' + (k === 1 ? 'Euer erstes Jahr' : 'Jahr ' + k) + '</b><small>' + yearRange(k)[0].slice(0, 4) + '/' + yearRange(k)[1].slice(2, 4) + '</small></button>';
-  var top = '<div class="wrow">' + yrs + '</div>' + '<div class="sec first"><span>' + MON[+cur.slice(5, 7) - 1] + '</span></div>' + moodCal(cur) +
+  var top = '<div class="sec first"><span>' + MON[+cur.slice(5, 7) - 1] + '</span></div>' + moodCal(cur) +
     (recent.length ? recent.map(function (d) { return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>'; }).join('')
       : '<div class="card"><div class="none">Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>');
-  var rb = months.map(function (m) {
+  var rb = months.filter(function (m) { return storyDates(m).length || S.mload[m] !== 'done'; }).map(function (m) {
     var ds = storyDates(m), st = S.mload[m];
     return '<div class="card rb"><div class="rbh"><div><b>' + monthName(m) + '</b><span>' + (ds.length ? ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos' : st === 'done' ? 'Keine Fotos' : 'Lädt …') + '</span></div>' +
       (ds.length ? '<button class="chip" data-act="story" data-m="' + m + '">▶ Abspielen</button>' : '') + '</div>' +
       (ds.length ? '<div class="rbg">' + ds.map(function (d) { return rbTile(m, d); }).join('') + '</div>' : st === 'loading' ? '<div class="rbg"><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i></div>' : '') + '</div>';
   }).join('');
-  return top + (months.length ? '<div class="sec rbsec"><span>Rückblick</span></div>' + rb : '');
+  return top + '<div class="sec rbsec"><span>Rückblick</span></div><div class="wrow">' + yrs + '</div>' + rb;
 }
 function viewWelcome() {
   if (!S.cloud) {
@@ -793,7 +805,7 @@ function hearts(rc, n, set) {
   }
 }
 /* --- Tages-Log: Stimmung + Anzahl Fotos pro Tag (klein, für Stimmungs-Kalender und „Euer Jahr“) --- */
-var MOODC = { '🦦': '#8a63d2', '🥰': '#e0728a', '😊': '#f0b45c', '😐': '#b9ada6', '😔': '#7d8fa8', '😴': '#9db6d6' };
+var MOODC = { '🦦': '#8e6bd8', '🥰': '#e0728a', '😊': '#eeb3c0', '😐': '#c9bfc4', '😔': '#5a84b8', '😴': '#a9c0dc' };
 function dkey(d) { return 'd' + d.replace(/-/g, ''); }
 function dayEntry(d, r) {
   var ps = photosOf(d, r);
@@ -898,14 +910,13 @@ function moodCal(month) {
     cells += '<' + (st ? 'button data-act="storyAt" data-m="' + month + '" data-d="' + ds + '"' : 'i') + ' class="md' + (ds === t ? ' t' : '') + (ds > t ? ' fut' : '') + '" style="' + st + '"><span>' + d + '</span></' + (st ? 'button' : 'i') + '>';
   }
   var leg = MOODS.filter(function (m) { return used[m[0]]; }).map(function (m) { return '<span><b style="background:' + MOODC[m[0]] + '"></b>' + m[0] + ' ' + m[1] + '</span>'; }).join('');
-  return '<div class="card moodc"><div class="mch"><b>Stimmungen</b><span>links Emma · rechts Lukas</span></div><div class="mgrid">' + DOW.map(function (x) { return '<em>' + x[0] + '</em>'; }).join('') + cells + '</div>' +
+  return '<div class="card moodc"><div class="mch"><b>Stimmungen</b><span><i class="hd"></i>Emma links · Lukas rechts</span></div><div class="mgrid">' + DOW.map(function (x) { return '<em>' + x[0] + '</em>'; }).join('') + cells + '</div>' +
     (leg ? '<div class="mleg">' + leg + '</div>' : '<p class="mute center" style="margin:8px 0 0;font-size:13px">Sobald ihr Fotos postet, färben sich die Tage.</p>') + '</div>';
 }
 /* --- Date-Glas --- */
-var JAR_IDEAS = ['Pizza selber machen 🍕', 'Sonnenuntergang anschauen 🌅', 'Kino-Abend mit Decke 🎬', 'Weihnachtsmarkt + Glühwein 🎄', 'Picknick im Park 🧺', 'Neues Rezept zusammen kochen 👩‍🍳', 'Schlittschuhlaufen ⛸️', 'Spieleabend 🎲', 'Spaziergang ohne Handy 🍂', 'Frühstück im Bett 🥐', 'Therme / Sauna 🧖', 'Fotos von früher anschauen 📸'];
 function jarList() { var o = cget('ideas') || {}; return Object.keys(o).filter(function (k) { return o[k] && o[k].t; }).map(function (k) { return Object.assign({ id: k }, o[k]); }).sort(function (a, b) { return a.ts - b.ts; }); }
 function jarBalls(n) {
-  var cols = ['#e0728a', '#5a84b8', '#8a63d2', '#f0b45c', '#7cc0a0'], h = '';
+  var cols = ['#e0728a', '#5a84b8', '#8e6bd8', '#eeb3c0', '#a9c0dc'], h = '';
   for (var j = 0; j < Math.min(n, 18); j++) h += '<i style="background:' + cols[j % 5] + ';left:' + (8 + (j % 4) * 24 + (Math.floor(j / 4) % 2) * 11) + 'px;bottom:' + (6 + Math.floor(j / 4) * 20) + 'px"></i>';
   return h;
 }
@@ -914,7 +925,7 @@ function openJar(keepIdea) {
   openSheet('<h3>🫙 Date-Glas</h3><p class="mute" style="margin:-6px 0 6px">Sammelt hier Ideen. Keine Ahnung, was ihr macht? Glas schütteln.</p>' +
     '<button class="jar" id="jar" data-act="jarShake" aria-label="Schütteln">' + jarBalls(l.length) + '</button>' +
     '<div class="jidea" id="jidea">' + (keepIdea ? jideaHtml(keepIdea) : '') + '</div>' +
-    (l.length ? '<button class="btn grad" style="width:100%" data-act="jarShake">Schütteln</button>' : '<button class="btn grad" style="width:100%" data-act="jarSeed">12 Vorschläge reinlegen</button>') +
+    (l.length ? '<button class="btn grad" style="width:100%" data-act="jarShake">Schütteln</button>' : '<p class="jempty">Noch leer. Schreibt eure erste Idee rein 💭</p>') +
     '<div class="jadd"><input id="jIn" maxlength="60" placeholder="Neue Idee, z. B. Bowling 🎳" enterkeyhint="done"><button class="btn main" data-act="jarAdd">+</button></div>' +
     (l.length ? '<details class="jlist"><summary>Alle Ideen (' + l.length + ')</summary>' + l.map(function (i) { return '<div class="ji"><span>' + esc(i.t) + '</span><button data-act="jarDel" data-id="' + i.id + '" aria-label="Entfernen">' + XI + '</button></div>'; }).join('') + '</details>' : '') +
     '<button class="btn ghost" style="width:100%;margin-top:12px" data-act="close">Schließen</button>');
@@ -973,19 +984,19 @@ function wrapSlides(w) {
   var WD = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
   var title = w.sofar ? 'Euer Jahr bisher' : (n === 1 ? 'Euer erstes Jahr' : 'Euer ' + n + '. Jahr');
   var s = [];
-  s.push(['linear-gradient(160deg,#e0728a,#8a63d2)', collage(col, 'bgc') + '<div class="wz"><h3>' + (w.sofar ? 'Jahr ' + n + ' · bis heute' : n + (n === 1 ? ' Jahr' : ' Jahre') + ' E/L') + '</h3><div class="whuge sm">' + title + '</div><p>' + fmtD(w.rg[0]) + ' – ' + (w.sofar ? 'heute' : fmtD(addD(w.rg[1], -1))) + '</p><p class="wtap">Tippen zum Weiterblättern ›</p></div>']);
-  s.push(['linear-gradient(160deg,#f08aa0,#c24d72)', '<div class="wz"><h3>Ihr seid jetzt</h3><div class="whuge">' + daysTogether() + '</div><p>Tage zusammen. Das sind ' + (daysTogether() * 24).toLocaleString('de-DE') + ' Stunden. 💞</p></div>']);
+  s.push(['linear-gradient(160deg,#9d78e0,#4b2d8a)', collage(col, 'bgc') + '<div class="wz"><h3>' + (w.sofar ? 'Jahr ' + n + ' · bis heute' : n + (n === 1 ? ' Jahr' : ' Jahre') + ' E/L') + '</h3><div class="whuge sm">' + title + '</div><p>' + fmtD(w.rg[0]) + ' – ' + (w.sofar ? 'heute' : fmtD(addD(w.rg[1], -1))) + '</p><p class="wtap">Tippen zum Weiterblättern ›</p></div>']);
+  s.push(['linear-gradient(160deg,#e98aa0,#b54d70)', '<div class="wz"><h3>Ihr seid jetzt</h3><div class="whuge">' + daysTogether() + '</div><p>Tage zusammen. Das sind ' + (daysTogether() * 24).toLocaleString('de-DE') + ' Stunden. 💞</p></div>']);
   s.push(['linear-gradient(160deg,#5a84b8,#2c3e66)', '<div class="wz"><h3>Ihr habt gepostet</h3><div class="whuge">' + st.tot + '</div><p>' + (st.tot === 1 ? 'Foto' : 'Fotos') + ' in diesem Jahr.</p><div class="wbar"><i class="E" style="flex:' + (st.E || 0.01) + '">Emma ' + st.E + '</i><i class="L" style="flex:' + (st.L || 0.01) + '">Lukas ' + st.L + '</i></div><p>An <b>' + st.both + '</b> ' + (st.both === 1 ? 'Tag' : 'Tagen') + ' wart ihr beide dabei.' + (st.E !== st.L ? ' ' + (st.E > st.L ? 'Emma' : 'Lukas') + ' liegt vorne. 😏' : ' Unentschieden! 🤝') + '</p></div>']);
-  if (st.topMonth) s.push(['linear-gradient(160deg,#f0b45c,#e0728a)', '<div class="wz"><h3>Euer Foto-Monat</h3><div class="whuge sm">' + MON[+st.topMonth.slice(5, 7) - 1] + '</div><p>' + st.months[st.topMonth] + (st.months[st.topMonth] === 1 ? ' Foto' : ' Fotos') + ' – so viele wie nie.</p>' + collage(topM, 'grid4') + '</div>']);
+  if (st.topMonth) s.push(['linear-gradient(160deg,#e98aa0,#b54d70)', '<div class="wz"><h3>Euer Foto-Monat</h3><div class="whuge sm">' + MON[+st.topMonth.slice(5, 7) - 1] + '</div><p>' + st.months[st.topMonth] + (st.months[st.topMonth] === 1 ? ' Foto' : ' Fotos') + ' – so viele wie nie.</p>' + collage(topM, 'grid4') + '</div>']);
   s.push(['linear-gradient(160deg,#9d78e0,#4b2d8a)', '<div class="wz"><h3>EmLu-Zeit 🦦</h3>' + (st.meets ? '<div class="whuge">' + st.meets + '</div><p>' + 'Treffen' + ', zusammen <b>' + Math.round(st.hrs / 3600000) + (Math.round(st.hrs / 3600000) === 1 ? ' Stunde' : ' Stunden') + '</b>.</p><p>Längstes: ' + dur(st.longest) + '.' + (st.wd != null ? '<br>Lieblingstag: ' + WD[st.wd] + '.' : '') + '</p>' : '<div class="whuge sm">Noch keine</div><p>Drückt beim nächsten Treffen auf den Otter-Knopf, dann steht hier nächstes Jahr eure Zahl.</p>') + '</div>']);
-  if (moodTop.length) s.push(['linear-gradient(160deg,#7cc0a0,#2f7a6a)', '<div class="wz"><h3>Eure Lieblings-Stimmung</h3><div class="whuge">' + moodTop[0] + '</div><p>„' + mlabel(moodTop[0]) + '“ – ' + st.moods[moodTop[0]] + '×</p><div class="wmb">' + moodTop.map(function (m) { return '<div><span>' + m + '</span><i style="width:' + Math.max(6, st.moods[m] / mx * 100) + '%;background:' + (MOODC[m] || '#fff') + '"></i><b>' + st.moods[m] + '</b></div>'; }).join('') + '</div><p>Emma meistens ' + fav(st.moodE) + ' · Lukas meistens ' + fav(st.moodL) + '</p></div>']);
+  if (moodTop.length) s.push(['linear-gradient(160deg,#5a84b8,#2c3e66)', '<div class="wz"><h3>Eure Lieblings-Stimmung</h3><div class="whuge">' + moodTop[0] + '</div><p>„' + mlabel(moodTop[0]) + '“ – ' + st.moods[moodTop[0]] + '×</p><div class="wmb">' + moodTop.map(function (m) { return '<div><span>' + m + '</span><i style="width:' + Math.max(6, st.moods[m] / mx * 100) + '%;background:' + (MOODC[m] || '#fff') + '"></i><b>' + st.moods[m] + '</b></div>'; }).join('') + '</div><p>Emma meistens ' + fav(st.moodE) + ' · Lukas meistens ' + fav(st.moodL) + '</p></div>']);
   var px = ''; for (var d = w.rg[0]; d < w.rg[1]; d = addD(d, 1)) { var dot = d <= today() ? moodDot(d) : ''; px += '<i style="' + dot + '"></i>'; }
   s.push(['linear-gradient(160deg,#2b2327,#4a3b44)', '<div class="wz"><h3>Euer Jahr in Farben</h3><p>Jedes Kästchen ein Tag, gefärbt nach eurer Stimmung.</p><div class="wpx">' + px + '</div></div>']);
-  s.push(['linear-gradient(160deg,#ff8a5c,#d9432f)', '<div class="wz"><h3>Längste Serie</h3><div class="whuge">🔥 ' + st.best + '</div><p>' + (st.best === 1 ? 'Tag' : 'Tage') + ' am Stück, an denen ihr beide ein Foto gepostet habt.</p>' + (st.shared ? '<p>Und ihr hattet <b>' + st.shared + '</b> ' + (st.shared === 1 ? 'gemeinsamen Termin' : 'gemeinsame Termine') + ' im Kalender.</p>' : '') + '</div>']);
-  if (st.first && st.last && st.first !== st.last) s.push(['linear-gradient(160deg,#5a84b8,#e0728a)', '<div class="wz"><h3>Vom ersten bis zum neuesten Foto</h3><div class="wtwo"><figure><img src="' + img1(st.first) + '" alt=""><figcaption>' + fmtD(st.first) + '</figcaption></figure><figure><img src="' + img1(st.last) + '" alt=""><figcaption>' + fmtD(st.last) + '</figcaption></figure></div></div>']);
+  s.push(['linear-gradient(160deg,#e98aa0,#b54d70)', '<div class="wz"><h3>Längste Serie</h3><div class="whuge">🔥 ' + st.best + '</div><p>' + (st.best === 1 ? 'Tag' : 'Tage') + ' am Stück, an denen ihr beide ein Foto gepostet habt.</p>' + (st.shared ? '<p>Und ihr hattet <b>' + st.shared + '</b> ' + (st.shared === 1 ? 'gemeinsamen Termin' : 'gemeinsame Termine') + ' im Kalender.</p>' : '') + '</div>']);
+  if (st.first && st.last && st.first !== st.last) s.push(['linear-gradient(160deg,#5a84b8,#2c3e66)', '<div class="wz"><h3>Vom ersten bis zum neuesten Foto</h3><div class="wtwo"><figure><img src="' + img1(st.first) + '" alt=""><figcaption>' + fmtD(st.first) + '</figcaption></figure><figure><img src="' + img1(st.last) + '" alt=""><figcaption>' + fmtD(st.last) + '</figcaption></figure></div></div>']);
   var good = imgs(st.good.slice(-6), 6);
-  if (good.length >= 2) s.push(['linear-gradient(160deg,#8a63d2,#e0728a)', '<div class="wz"><h3>Eure Hammer-gut-Momente 🦦</h3>' + collage(good, 'grid6') + '</div>']);
-  s.push(['linear-gradient(160deg,#e0728a,#5a84b8)', collage(col, 'bgc') + '<div class="wz"><div class="whuge sm">' + (w.sofar ? 'Und es geht weiter 💞' : 'Auf Jahr ' + (n + 1) + ' 💞') + '</div><p>Mach einen Screenshot und schick ihn ' + NAMES[other(S.role)] + '. 🦦</p></div>']);
+  if (good.length >= 2) s.push(['linear-gradient(160deg,#9d78e0,#4b2d8a)', '<div class="wz"><h3>Eure Hammer-gut-Momente 🦦</h3>' + collage(good, 'grid6') + '</div>']);
+  s.push(['linear-gradient(160deg,#9d78e0,#4b2d8a)', collage(col, 'bgc') + '<div class="wz"><div class="whuge sm">' + (w.sofar ? 'Und es geht weiter 💞' : 'Auf Jahr ' + (n + 1) + ' 💞') + '</div><p>Mach einen Screenshot und schick ihn ' + NAMES[other(S.role)] + '. 🦦</p></div>']);
   return s;
 }
 function wrapShow(i) {
@@ -1165,7 +1176,6 @@ Object.assign(A, {
   wrapOpen: function (t) { openWrap(+t.dataset.n, t.dataset.s === '1'); },
   wclose: closeWrap,
   jar: function () { openJar(); },
-  jarSeed: function () { var now = Date.now(); JAR_IDEAS.forEach(function (x, i) { cset('ideas.i' + (now + i).toString(36), { t: x, by: S.role, ts: now + i }); }); openJar(); },
   jarAdd: function () { var v = ($('#jIn') || {}).value; v = (v || '').trim(); if (!v) return; cset('ideas.i' + Date.now().toString(36), { t: v, by: S.role, ts: Date.now() }); openJar(); toast('Ab ins Glas 🫙'); },
   jarDel: function (t) { cset('ideas.' + t.dataset.id, null); openJar(); },
   jarShake: function () {
@@ -1290,6 +1300,6 @@ if ('serviceWorker' in navigator) {
   // neue Version übernommen → einmal neu laden, damit sofort der neue Code läuft
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW && !swReloaded && !S.draft && !$('#sheet').classList.contains('open')) { swReloaded = true; location.reload(); } });
 }
-if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__EL = { S: S, render: render, jarList: jarList, $: $ };
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) { window.__EL = { S: S, render: render, jarList: jarList, $: $ }; window.__FL = function (n) { return flameSvg(n, flameSize(n)); }; }
 boot();
 })();

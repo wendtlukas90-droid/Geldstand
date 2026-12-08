@@ -635,6 +635,32 @@ button{-webkit-tap-highlight-color:transparent}
 .wtwo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .wtwo figcaption{font-size:13px;margin-top:6px;opacity:.9;font-weight:600}
 @media (prefers-reduced-motion:reduce){.think .tot.wave,.totter,.wotter,#ptr.spin span,.jar.shake,.sk{animation:none!important}}
+
+/* v22: ruhigere Farben (Rosa = Emma, Blau = Lukas, Lila = zusammen), neue Flamme */
+:root{--both:var(--meet);--both-soft:var(--meet-soft)}
+.streakc,.streakc.gold{background:var(--card);color:var(--ink)}
+@media (prefers-color-scheme:dark){.streakc,.streakc.gold{background:var(--card);color:var(--ink)}}
+.streakc .sh2 .fl{flex:none;display:grid;place-items:end center;font-size:0;filter:grayscale(1);opacity:.45}
+.streakc.hot .sh2 .fl{filter:none;opacity:1}
+.streakc .flame{display:block;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--fc) 45%,transparent))}
+.streakc .sh2 span.fnx{display:block;font-size:12px;font-weight:700;color:var(--mute);opacity:1;margin-top:1px}
+.sv{background:var(--bg)}
+@media (prefers-color-scheme:dark){.sv{background:rgba(255,255,255,.05)}}
+.sv.done{box-shadow:inset 0 0 0 2px var(--line)}
+.sv.E.done{box-shadow:inset 0 0 0 2px var(--e-soft)}.sv.L.done{box-shadow:inset 0 0 0 2px var(--l-soft)}
+.mch{display:block}.mch b{display:block}
+.mch span{display:flex;align-items:center;gap:6px;margin-top:2px}
+.mch .hd{flex:none;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--e) 50%,var(--l) 50%)}
+.jempty{text-align:center;color:var(--mute);font-weight:600;font-size:14px;margin:4px 0 10px}
+.emlu{background:linear-gradient(135deg,#9a78e6,#7b5fd0 60%,#6a53c4)}
+.wchip.now{background:linear-gradient(135deg,#9a78e6,#6a53c4)}
+.think .tot{background:var(--bg)}
+.gday h3{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--mute)}
+.day.hol .n{background:transparent;color:var(--e);font-weight:800}
+.wrow{margin-bottom:12px}
+.wrow{flex-wrap:wrap;overflow:visible;margin:0 0 14px;padding:0}
+.emlu-all{align-items:center}.emlu-all span:first-child{white-space:normal;overflow:visible;text-overflow:clip;text-align:left}
+.jadd .btn{flex:none;width:52px;min-width:52px}
 </style>
 </head>
 <body>
@@ -651,8 +677,8 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="intro" id="intro"></div>
 <div class="party" id="party"></div>
 <div id="toast"></div>
-<script src="config.js?v=21"></script>
-<script src="vendor.js?v=21"></script>
-<script src="app.js?v=21"></script>
+<script src="config.js?v=22"></script>
+<script src="vendor.js?v=22"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
