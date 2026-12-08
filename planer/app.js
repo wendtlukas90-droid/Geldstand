@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '27';
+var APPV = '28';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -31,6 +31,8 @@ var S = {
 };
 
 /* ---------- Speicher ---------- */
+/* Handy wie neu: Intro, Feiern, Rückblick-Merker vergessen */
+function forgetDevice(keepBg) { ['el.party', 'el.recap', 'el.think', 'el.wrap'].concat(keepBg ? [] : ['el.bg']).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); S.introSeen = false; }
 function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code, introSeen: S.introSeen, key: S.key, keySaved: S.keySaved })); } catch (e) {} }
 function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function saveLocal() {
@@ -1131,7 +1133,7 @@ var A = {
     var b = $('#restartBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Wirklich? Alle Fotos und Termine sind dann weg.'; return; }
     try {
-      if (S.unsub) S.unsub(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false;
+      if (S.unsub) S.unsub(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false; forgetDevice(true);
       S.code = await V.createCouple(S.role); saveState(); if (S.bg) await V.setBg(S.code, S.bg).catch(function () {}); start(); closeSheet(); render(); openInvite(true);
     } catch (e) { toast('Neu starten hat nicht geklappt.'); }
   },
@@ -1172,7 +1174,7 @@ var A = {
     var b = $('#leaveBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Daten bleiben online erhalten.'; return; }
     if (S.unsub) S.unsub();
-    S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; saveState();
+    S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; forgetDevice(); if (S.bg) setBgImg(null); saveState();
     if (!S.cloud) { try { localStorage.removeItem(LD); } catch (e) {} }
     closeSheet(); render();
   },
