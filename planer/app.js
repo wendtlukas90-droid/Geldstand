@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '26';
+var APPV = '27';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -666,15 +666,14 @@ function openSettings() {
   openSheet('<h3>Einstellungen</h3>' +
     '<div class="card" style="padding:16px;margin-bottom:14px"><div class="mute">Du bist</div><div style="font-family:var(--serif);font-size:30px;font-weight:700;color:' + colorOf(S.role) + '">' + NAMES[S.role] + '</div>' +
     '<div class="mute" style="margin-top:6px">' + status + '</div></div>' +
-    (S.cloud ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' :
-      '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>') +
+    (S.cloud && members < 2 ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' : '') +
+    (!S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>' : '') +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="rescue">🔑 Mein Notfall-Code</button>' : '') +
-    '<div class="two"><button class="btn ghost" data-act="bgPick">🖼️ ' + (S.bg ? 'Hintergrund ändern' : 'Hintergrund wählen') + '</button>' + (S.bg ? '<button class="btn ghost" data-act="bgDel">Hintergrund entfernen</button>' : '<button class="btn ghost" data-act="meets">🦦 Unsere Treffen</button>') + '</div>' +
-    '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="introPreview">Weihnachts-Intro ansehen</button>' +
-    '<div class="two"><button class="btn ghost" data-act="partyYear">💞 Jahrestag ansehen</button><button class="btn ghost" data-act="partyBday">🎂 Geburtstag ansehen</button></div>' +
-    (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" id="restartBtn" data-act="restart">Neu starten für ' + NAMES[other(S.role)] + '</button>' : '') +
-    '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="close">Schließen</button>' +
-    '<button class="btn del" style="width:100%" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button><p class="mute center" style="margin:12px 0 0;font-size:12px">Version ' + APPV + '</p>');
+    (S.bg ? '<div class="two"><button class="btn ghost" data-act="bgPick">🖼️ Hintergrund ändern</button><button class="btn ghost" data-act="bgDel">Entfernen</button></div>'
+      : '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="bgPick">🖼️ Hintergrund wählen</button>') +
+    '<button class="btn main" style="width:100%;margin-top:4px" data-act="close">Fertig</button>' +
+    '<div class="setfoot"><button class="linkbtn" data-act="leave" id="leaveBtn">Von diesem Handy abmelden</button><button class="linkbtn ver" data-act="ver">Version ' + APPV + '</button>' +
+    (S.cloud ? '<button class="btn del" style="width:100%;margin-top:10px;display:none" id="restartBtn" data-act="restart">Alles löschen und neu starten</button>' : '') + '</div>');
 }
 function showPhoto(p, keep) {
   S.lbId = p.id;
@@ -1126,13 +1125,11 @@ var A = {
   },
   story: function (t) { openStory(t.dataset.m); }, storyAt: function (t) { openStory(t.dataset.m, t.dataset.d); }, snext: function () { storyStep(1); }, sprev: function () { storyStep(-1); }, sclose: closeStory,
   introClose: function () { $('#intro').classList.remove('open'); if (!S.introSeen) { S.introSeen = true; saveState(); } toast('Willkommen, ' + NAMES[S.role] + '!'); },
-  introPreview: function () { closeSheet(); showIntro(); },
   partyClose: function () { $('#party').classList.remove('open'); setTimeout(checkWrap, 600); },
-  partyYear: function () { closeSheet(); showParty({ kind: 'year', n: 1 }); },
-  partyBday: function () { closeSheet(); showParty({ kind: 'bday', role: other(S.role) }); },
+  ver: function () { S.verTaps = (S.verTaps || 0) + 1; var r = $('#restartBtn'); if (S.verTaps >= 7 && r) { r.style.display = ''; S.verTaps = 0; } },
   restart: async function () {
     var b = $('#restartBtn');
-    if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Alles startet bei null.'; return; }
+    if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Wirklich? Alle Fotos und Termine sind dann weg.'; return; }
     try {
       if (S.unsub) S.unsub(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false;
       S.code = await V.createCouple(S.role); saveState(); if (S.bg) await V.setBg(S.code, S.bg).catch(function () {}); start(); closeSheet(); render(); openInvite(true);
