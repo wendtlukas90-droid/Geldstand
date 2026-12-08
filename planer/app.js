@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '24';
+var APPV = '25';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -61,6 +61,8 @@ function photosOf(date, role) {
   return S.idx[date + '_' + role] || [];
 }
 function photo(date, role) { return photosOf(date, role)[0]; }
+/* Stimmung + Text gibt es nur beim ersten Foto des Tages */
+function moodPhoto(date, role) { var l = photosOf(date, role), m = l.filter(function (p) { return p.mood || p.text; }); return m.length ? m[m.length - 1] : l[l.length - 1]; }
 function stackAt(date, role) { var l = photosOf(date, role), i = Math.min(S.si[date + '_' + role] || 0, Math.max(0, l.length - 1)); return { list: l, i: i, p: l[i] }; }
 function yesterday() { var d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); }
 function localStreak(role) {
@@ -336,9 +338,9 @@ function bubble(role, text, ts, extra, act) {
     (ts || extra ? '<small>' + (ts ? hm(ts) : '') + (extra ? (ts ? ' · ' : '') + extra : '') + '</small>' : '') + '</div></' + (act ? 'button' : 'div') + '>';
 }
 function say(date, role) {
-  var p = stackAt(date, role).p; if (!p) return '';
+  var p = moodPhoto(date, role); if (!p || !(p.mood || p.text)) return '';
   var m = MOODS.filter(function (x) { return x[0] === p.mood; })[0];
-  return '<button class="say ' + role + '" data-act="zoom" data-d="' + date + '" data-r="' + role + '" data-i="' + stackAt(date, role).i + '">' +
+  return '<button class="say ' + role + '" data-act="zoom" data-d="' + date + '" data-r="' + role + '" data-i="' + photosOf(date, role).indexOf(p) + '">' +
     '<span class="se">' + (p.mood || '💬') + '</span><span class="sq"><span class="q">' + (p.text ? esc(p.text) : (m ? m[1] : '')) + '</span><span class="st">' + hm(p.ts) + '</span></span></button>';
 }
 function duo(date) {
@@ -456,8 +458,12 @@ function loadMonths(months) {
   });
 }
 function rbTile(m, d, sel) {
-  function half(r) { var p = photo(d, r); return '<i class="' + r + '">' + (p ? '<img src="' + p.img + '" alt="" loading="lazy">' : r) + '</i>'; }
-  return '<button class="rbt' + (sel === d ? ' sel' : '') + '" data-act="' + (sel !== undefined ? 'gday' : 'storyAt') + '" data-m="' + m + '" data-d="' + d + '">' + half('E') + half('L') + '<span>' + (+d.slice(8)) + '.</span></button>';
+  if (sel === undefined) {
+    var h1 = function (r) { var p = photo(d, r); return '<i class="' + r + '">' + (p ? '<img src="' + p.img + '" alt="" loading="lazy">' : r) + '</i>'; };
+    return '<button class="rbt" data-act="storyAt" data-m="' + m + '" data-d="' + d + '">' + h1('E') + h1('L') + '<span>' + (+d.slice(8)) + '.</span></button>';
+  }
+  function half(r) { var p = photo(d, r), n = photosOf(d, r).length; return p ? '<button class="' + r + '" data-act="zoom" data-d="' + d + '" data-r="' + r + '" data-i="0" aria-label="Foto ' + NAMES[r] + ' ansehen"><img src="' + p.img + '" alt="" loading="lazy">' + (n > 1 ? '<em>' + n + '</em>' : '') + '</button>' : '<i class="' + r + '">' + r + '</i>'; }
+  return '<div class="rbt">' + half('E') + half('L') + '<span>' + (+d.slice(8)) + '.</span></div>';
 }
 function viewGal() {
   var cur = today().slice(0, 7), months = [cur].concat(pastMonths()), first = months[months.length - 1];
@@ -661,7 +667,7 @@ function showPhoto(p, keep) {
   var m = MOODS.filter(function (x) { return x[0] === p.mood; })[0];
   var rr = others ? '<div class="rrow">' + REACTS.map(function (e) { return '<button data-act="react" data-e="' + e + '" data-id="' + p.id + '" class="' + (my === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '<button class="sfb" data-act="selfie" data-id="' + p.id + '" aria-label="Selfie-Reaktion">🤳</button></div>' : '';
   var sfl = selfies(p), sfs = sfl.length ? '<div class="sfs">' + sfl.map(function (x) { return '<span class="sfi ' + x.r + '"><img src="' + x.img + '" alt="Selfie ' + NAMES[x.r] + '"><small>' + NAMES[x.r] + '</small></span>'; }).join('') + '</div>' : '';
-  var cap = '<div class="say big ' + p.role + '"><span class="se">' + (p.mood || '💬') + '</span><span class="sq"><span class="q">' + (p.text ? esc(p.text) : (m ? m[1] : '')) + '</span><span class="st">' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span></span></div>';
+  var cap = !(p.mood || p.text) ? '' : '<div class="say big ' + p.role + '"><span class="se">' + (p.mood || '💬') + '</span><span class="sq"><span class="q">' + (p.text ? esc(p.text) : (m ? m[1] : '')) + '</span><span class="st">' + NAMES[p.role] + ' · ' + hm(p.ts) + '</span></span></div>';
   var dots = n > 1 ? '<div class="sdots lbd">' + list.map(function (x, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '';
   $('#lb').innerHTML = '<div class="lbw"><div class="lbh"><b>' + NAMES[p.role] + ', ' + parse(p.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + (n > 1 ? ' · ' + (i + 1) + '/' + n : '') + '</b><div class="lbb"><button class="xb" data-act="dl" data-id="' + p.id + '" aria-label="In Fotos sichern">' + DLI + '</button><button class="xb" data-act="lbclose" aria-label="Schließen">' + XI + '</button></div></div>' +
     '<div class="picw"><img class="pic" src="' + p.img + '" alt="Foto ' + NAMES[p.role] + '"' + (others ? ' data-dbl="' + p.id + '"' : '') + '>' +
@@ -677,7 +683,9 @@ function lbStep(d) {
 function openPost() {
   var moods = MOODS.map(function (m) { return '<button type="button" data-act="mood" data-m="' + m[0] + '" class="' + (S.mood === m[0] ? 'on' : '') + '">' + m[0] + '<small>' + m[1] + '</small></button>'; }).join('');
   var n = photosOf(today(), S.role).length;
-  openSheet('<h3>Wie geht\'s dir?</h3><img class="prev" src="' + S.draft + '">' + (n ? '<p class="mute center" style="margin:-6px 0 10px">Foto ' + (n + 1) + ' von heute, landet oben auf deinem Stapel</p>' : '') +
+  if (n) return openSheet('<h3>Noch ein Foto</h3><img class="prev" src="' + S.draft + '"><p class="mute center" style="margin:-6px 0 14px">Foto ' + (n + 1) + ' von heute. Kommt oben auf deinen Stapel, deine Stimmung von heute bleibt.</p>' +
+    '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="post">Posten</button></div>');
+  openSheet('<h3>Wie geht\'s dir?</h3><img class="prev" src="' + S.draft + '">' +
     '<div class="moods" id="moods">' + moods + '</div><div class="err" id="pErr"></div>' +
     '<label class="field"><span>Deine Sprechblase</span><input id="pT" enterkeyhint="send" maxlength="80" placeholder="z. B. Endlich Feierabend und ich vermiss dich"></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="post">Posten</button></div>');
@@ -803,7 +811,7 @@ var MOODC = { '🦦': '#8e6bd8', '🥰': '#e0728a', '😊': '#eeb3c0', '😐': '
 function dkey(d) { return 'd' + d.replace(/-/g, ''); }
 function dayEntry(d, r) {
   var ps = photosOf(d, r);
-  if (ps.length) return { m: ps[0].mood || '', n: ps.length };
+  if (ps.length) return { m: moodPhoto(d, r).mood || '', n: ps.length };
   var l = (cget('log') || {})[dkey(d)]; return l && l[r] ? l[r] : null;
 }
 /* Eigene Fotos ins Log nachtragen (nur die eigene Rolle, damit sich nichts überschreibt) */
@@ -812,7 +820,7 @@ function syncLog() {
   var log = cget('log') || {}, seen = {};
   Object.keys(S.photos).forEach(function (k) { var p = S.photos[k]; if (p.role === S.role) seen[p.date] = 1; });
   Object.keys(seen).forEach(function (d) {
-    var ps = photosOf(d, S.role), cur = log[dkey(d)] && log[dkey(d)][S.role], want = { m: ps[0].mood || '', n: ps.length };
+    var ps = photosOf(d, S.role), cur = log[dkey(d)] && log[dkey(d)][S.role], want = { m: moodPhoto(d, S.role).mood || '', n: ps.length };
     if (!cur || cur.n < want.n || (cur.m !== want.m && cur.n === want.n)) cset('log.' + dkey(d) + '.' + S.role, want);
   });
 }
@@ -1086,8 +1094,9 @@ var A = {
   mood: function (t) { S.mood = t.dataset.m; Array.prototype.forEach.call($('#moods').children, function (b) { b.classList.toggle('on', b === t); }); },
   post: function () {
     if (!S.draft) return;
-    if (!S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
-    var d = today(), now = Date.now(), p = { id: d + '_' + S.role + '_' + now, date: d, role: S.role, img: S.draft, mood: S.mood, text: $('#pT').value.trim(), ts: now };
+    var first = !photosOf(today(), S.role).length;
+    if (first && !S.mood) { $('#pErr').textContent = 'Wähle bitte eine Stimmung.'; return; }
+    var d = today(), now = Date.now(), p = { id: d + '_' + S.role + '_' + now, date: d, role: S.role, img: S.draft, mood: first ? S.mood : '', text: first ? $('#pT').value.trim() : '', ts: now };
     setPhoto(p); S.si[d + '_' + S.role] = 0; S.draft = null; saveLocal(); closeSheet(); S.anim = 'post'; render(); setTimeout(syncLog, 300);
     if (S.cloud) {
       var prev = S.couple && S.couple.streak && S.couple.streak[S.role], n = localStreak(S.role);
