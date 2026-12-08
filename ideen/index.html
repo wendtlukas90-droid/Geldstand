@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>E/L Ideen-Demo</title>
+<style>
+:root{--bg:#f7f2ec;--card:#fffdfa;--ink:#2b2327;--mute:#8a7f84;--line:#eadfd6;--e:#e0728a;--l:#5a84b8;--meet:#8a63d2;--meet-soft:#efe8fb;--both:#c8993a;
+--shadow:0 10px 30px rgba(90,50,70,.09);--serif:ui-serif,"New York",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body{padding:calc(env(safe-area-inset-top) + 14px) 16px 140px;-webkit-user-select:none;user-select:none}
+h1{font-family:var(--serif);font-size:34px;margin:6px 4px 4px}
+.lead{color:var(--mute);margin:0 4px 18px;font-size:15px;line-height:1.45}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.no{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.card h2{font-family:var(--serif);font-size:22px;margin:0 0 4px}
+.card p.d{color:var(--mute);font-size:14px;line-height:1.45;margin:0 0 14px}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.t{font-size:11px;font-weight:800;border-radius:12px;padding:3px 8px;background:var(--line);color:var(--ink)}
+.t.s{background:#dff3e4;color:#2f7a45}.t.m{background:#fff0d4;color:#9a6a12}.t.l{background:#fbe0e0;color:#a33}
+button{font:inherit;border:0;cursor:pointer}
+.btn{background:var(--ink);color:var(--bg);font-weight:700;border-radius:16px;padding:12px 16px;width:100%;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.soft{background:var(--line);color:var(--ink)}
+.btn.lila{background:linear-gradient(135deg,#9d78e0,#7651c4);color:#fff}
+.row{display:flex;gap:10px}
+.mute{color:var(--mute);font-size:13px}
+/* 2 Foto */
+.ph{height:260px;border-radius:20px;background:linear-gradient(160deg,#f0a58f,#c95b7d);position:relative;display:flex;align-items:center;justify-content:center;font-size:90px;view-transition-name:foto;cursor:pointer}
+.big{position:fixed;inset:0;z-index:50;background:#0d0a0f;display:flex;align-items:center;justify-content:center}
+.big .ph{width:100%;height:78vh;border-radius:0}
+.heart{position:absolute;font-size:110px;pointer-events:none;animation:pop 900ms cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{0%{transform:scale(0) rotate(-15deg);opacity:0}25%{transform:scale(1.25) rotate(8deg);opacity:1}55%{transform:scale(1) rotate(0)}100%{transform:scale(1.1) translateY(-90px);opacity:0}}
+/* 3 Sheet */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:28px 28px 0 0;padding:10px 20px calc(30px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.sheet.on{transform:none}.sheet.drag{transition:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 16px}
+/* 4 Tabbar */
+.tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:30px;z-index:40;
+background:rgba(255,253,250,.55);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.7);
+box-shadow:0 10px 30px rgba(60,30,50,.15),inset 0 1px 0 rgba(255,255,255,.8);transition:all .4s cubic-bezier(.2,.9,.25,1)}
+.tabs button{background:none;border-radius:24px;padding:8px 16px;font-size:12px;font-weight:700;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .4s cubic-bezier(.2,.9,.25,1)}
+.tabs button i{font-style:normal;font-size:20px}
+.tabs button.on{background:linear-gradient(135deg,var(--e),var(--l));color:#fff}
+.tabs.small button{padding:6px 10px;font-size:0}
+.tabs.small button i{font-size:17px}
+/* 5 Pull */
+.pullwrap{height:190px;border-radius:18px;background:var(--bg);overflow:hidden;position:relative;touch-action:none}
+.pullin{position:absolute;inset:0;padding:14px;transition:transform .4s cubic-bezier(.2,.9,.25,1)}
+.pullin.drag{transition:none}
+.otterp{position:absolute;top:-56px;left:50%;font-size:40px;transform:translateX(-50%)}
+.otterp.spin{animation:swim 1s ease-in-out infinite}
+@keyframes swim{0%,100%{transform:translateX(-50%) rotate(-12deg)}50%{transform:translateX(-50%) rotate(12deg)}}
+.li{height:40px;border-radius:12px;background:var(--card);margin-bottom:8px;display:flex;align-items:center;padding:0 12px;font-size:14px}
+/* 6 Frage */
+.q{font-family:var(--serif);font-size:20px;line-height:1.3;margin:0 0 12px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ans div{border-radius:18px;padding:12px;min-height:96px;font-size:14px;line-height:1.4;position:relative;overflow:hidden}
+.ans .me{background:#e3edf8}.ans .her{background:#fbe6ea}
+.ans b{display:block;font-size:12px;margin-bottom:4px}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(251,230,234,.6);font-size:13px;font-weight:700;color:var(--e);transition:opacity .6s,transform .6s}
+.lock.gone{opacity:0;transform:scale(1.3);pointer-events:none}
+textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);resize:none;margin-bottom:10px}
+/* 7 Brief */
+.env{height:170px;position:relative;perspective:800px;margin:6px 0 12px;cursor:pointer}
+.env .body{position:absolute;inset:40px 10px 0;background:#f4d9c6;border-radius:12px;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-weight:700;color:#8a5a3a;font-size:14px}
+.env .flap{position:absolute;left:10px;right:10px;top:40px;height:80px;background:#e9c3a8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.env .seal{position:absolute;left:50%;top:98px;transform:translateX(-50%);z-index:4;font-size:30px;transition:opacity .3s}
+.env .letter{position:absolute;left:28px;right:28px;top:52px;height:120px;background:#fffdfa;border-radius:8px;z-index:1;padding:12px;font-family:var(--serif);font-size:15px;line-height:1.35;transition:transform .8s .35s cubic-bezier(.2,1.2,.3,1);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-62px)}
+.envlist{display:flex;gap:8px;overflow-x:auto;margin-bottom:6px}
+.envlist span{flex:none;background:var(--bg);border-radius:14px;padding:8px 10px;font-size:13px;font-weight:600}
+.envlist span.x{opacity:.45}
+/* 8 Denk */
+.thinkb{width:120px;height:120px;border-radius:50%;margin:6px auto 10px;display:flex;align-items:center;justify-content:center;font-size:54px;background:radial-gradient(circle at 35% 30%,#ffd1dc,#e0728a);box-shadow:0 12px 30px rgba(224,114,138,.4);transition:transform .15s}
+.thinkb:active{transform:scale(.9)}
+.fly{position:fixed;font-size:26px;pointer-events:none;z-index:70;animation:fly 1.6s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--x),-260px) scale(1.3) rotate(var(--r));opacity:0}}
+.toastb{background:var(--e);color:#fff;border-radius:16px;padding:12px 14px;font-weight:700;font-size:14px;text-align:center;transform:translateY(10px);opacity:0;transition:all .4s}
+.toastb.on{transform:none;opacity:1}
+/* 9 Countdown */
+.cd{background:linear-gradient(135deg,#9d78e0,#7651c4);color:#fff;border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px}
+.cd .ot{font-size:44px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+.cd b{font-family:var(--serif);font-size:20px;display:block}
+.digits{display:flex;gap:6px;margin-top:6px}
+.digits span{background:rgba(255,255,255,.2);border-radius:10px;padding:4px 8px;font-weight:800;font-variant-numeric:tabular-nums;font-size:18px}
+.digits small{display:block;font-size:10px;font-weight:600;opacity:.8;text-align:center}
+.ring{height:8px;border-radius:5px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}.ring i{display:block;height:100%;background:#fff;border-radius:5px;width:0;transition:width 1s}
+/* 10 Realmoji */
+.rm{display:flex;gap:-8px;align-items:center;margin-top:10px}
+.rm span{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#f7c9b6,#e98da4);animation:rin .5s cubic-bezier(.2,1.5,.4,1) both}
+.rm span:first-child{margin-left:0}
+@keyframes rin{from{transform:scale(0)}to{transform:scale(1)}}
+.rmpick{display:flex;justify-content:space-between;margin-top:10px}
+.rmpick button{font-size:28px;background:var(--bg);width:52px;height:52px;border-radius:50%}
+/* 11 Skeleton */
+.sk{border-radius:14px;background:linear-gradient(100deg,var(--line) 40%,#f7efe8 50%,var(--line) 60%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.skg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skg .sk{height:150px}
+.fade{animation:fin .5s ease both}@keyframes fin{from{opacity:0;transform:scale(.97)}}
+/* 12 Erinnerung */
+.mem{display:flex;gap:12px;align-items:center}
+.mem .pol{width:96px;height:112px;background:#fff;padding:6px 6px 22px;box-shadow:0 6px 16px rgba(0,0,0,.12);transform:rotate(-4deg);flex:none}
+.mem .pol div{width:100%;height:100%;background:linear-gradient(160deg,#9fc3e6,#5a84b8);display:flex;align-items:center;justify-content:center;font-size:36px}
+/* 13 Wrapped */
+.wr{position:fixed;inset:0;z-index:80;display:none;color:#fff;font-family:var(--serif)}
+.wr.on{display:block}
+.wr .sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:40px 30px;opacity:0;transform:scale(1.06);transition:opacity .5s,transform .7s}
+.wr .sl.on{opacity:1;transform:none}
+.wr .bars{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;gap:4px;z-index:2}
+.wr .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.wr .bars i b{display:block;height:100%;width:0;background:#fff}
+.wr .bars i.done b{width:100%}.wr .bars i.run b{animation:bar 4s linear forwards}
+@keyframes bar{to{width:100%}}
+.wr h3{font-size:22px;font-weight:400;margin:0 0 8px;opacity:.85}
+.wr .huge{font-size:96px;font-weight:700;line-height:1;animation:up .8s cubic-bezier(.2,1.3,.4,1) both}
+.wr p{font-family:var(--sans);font-size:18px;line-height:1.4;opacity:.9}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+/* 14 Pixel */
+.px{display:grid;grid-template-columns:repeat(31,1fr);gap:2px}
+.px i{aspect-ratio:1;border-radius:2px;background:var(--line)}
+.pxl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+.pxl b{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+/* 15 Jar */
+.jar{width:130px;height:160px;margin:4px auto 12px;border:4px solid #cbb8a8;border-top-width:14px;border-radius:20px 20px 36px 36px;position:relative;background:rgba(255,255,255,.5);overflow:hidden}
+.jar i{position:absolute;width:26px;height:26px;border-radius:50%;bottom:6px}
+.jar.shake{animation:shake .7s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.idea{text-align:center;font-family:var(--serif);font-size:19px;min-height:28px;margin-bottom:10px}
+.idea.pop{animation:up .6s cubic-bezier(.2,1.3,.4,1)}
+/* 16 Haptik */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden-switch{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+/* View transition */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:20px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>Ideen-Demo 🦦</h1>
+<p class="lead">Zum Ausprobieren am iPhone. Alles hier ist nur Spielerei mit Fake-Daten, nichts wird gespeichert und Emma sieht davon nichts. Grün = schnell gemacht, Gelb = mittel, Rot = groß.</p>
+
+<div class="card"><span class="no">1 · Gefühl</span><h2>Vibration beim Tippen</h2><div class="tagrow"><span class="t s">klein</span><span class="t">ab iOS 18</span></div>
+<p class="d">Ganz leichtes „Klick“-Gefühl wie bei echten Apps, z. B. bei EmLu-Start, Posten, Herz. Safari hat dafür offiziell nichts, aber es gibt einen bekannten Trick über einen versteckten Schalter. Teste, ob dein iPhone vibriert:</p>
+<div class="hgrid"><button class="btn" data-h="1">Einmal tippen</button><button class="btn soft" data-h="2">Doppelt</button></div>
+<p class="mute" id="hres" style="margin:10px 0 0">Spürst du nix? Dann klappt's auf deinem iOS nicht. Ist dann auch nicht schlimm, es fällt einfach weg.</p></div>
+
+<div class="card"><span class="no">2 · Animation</span><h2>Foto groß zoomen + Doppeltipp-Herz</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Einmal tippen: Das Foto „wächst“ fließend aus der Kachel in die Großansicht, wie in der Fotos-App. Zweimal schnell tippen: großes Herz wie bei Insta, das direkt als Reaktion zählt.</p>
+<div class="ph" id="ph">🧑‍🤝‍🧑</div></div>
+
+<div class="card"><span class="no">3 · Gefühl</span><h2>Fenster mit dem Finger runterwischen</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Alle Fenster (Einstellungen, Eintrag, Treffen) kann man wie bei iOS am Griff nach unten wegziehen. Mit Gummiband-Effekt.</p>
+<button class="btn" id="openSheet">Fenster öffnen</button></div>
+
+<div class="card"><span class="no">4 · Look</span><h2>Glas-Tab-Leiste (iOS 26 Stil)</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Die Leiste unten ist durchsichtig wie Glas, man sieht die Inhalte verschwommen dahinter. Beim Runterscrollen wird sie kleiner (nur Symbole), beim Hochscrollen wieder groß. Scroll mal auf dieser Seite und schau nach unten.</p></div>
+
+<div class="card"><span class="no">5 · Animation</span><h2>Runterziehen zum Aktualisieren</h2><div class="tagrow"><span class="t m">mittel</span></div>
+<p class="d">Im Kasten nach unten ziehen: Der Otter schwimmt rein und lädt neu. In der echten App holt das die neuesten Fotos.</p>
+<div class="pullwrap" id="pull"><div class="pullin" id="pullin"><div class="otterp" id="otterp">🦦</div><div class="li">📸 Emma hat ein Foto gepostet</div><div class="li">🦦 EmLu-Zeit Samstag 18:00</div><div class="li">💞 Monatstag in 4 Tagen</div></div></div></div>
+
+<div class="card"><span class="no">6 · Funktion</span><h2>Frage des Tages</h2><div class="tagrow"><span class="t m">mittel</span><span class="t">wie „Paired“</span></div>
+<p class="d">Jeden Tag eine neue Frage für euch beide. Die Antwort vom anderen bleibt verschwommen, bis du selbst geantwortet hast. Gibt Gesprächsstoff und macht süchtig.</p>
+<p class="q">„Was war der Moment, in dem du wusstest, dass du mich magst?“</p>
+<div class="ans"><div class="me"><b>Du</b><span id="myA" class="mute">noch offen…</span></div><div class="her"><b>Emma</b>Als du beim ersten Date so nervös warst und mir trotzdem die Tür aufgehalten hast 🥹<div class="lock" id="lock">🔒<span>Erst antworten</span></div></div></div>
+<textarea id="qIn" rows="2" placeholder="Deine Antwort…"></textarea><button class="btn" id="qBtn">Antworten &amp; aufdecken</button></div>
+
+<div class="card"><span class="no">7 · Funktion · Weihnachts-Tipp</span><h2>„Öffne, wenn…“-Briefe</h2><div class="tagrow"><span class="t m">mittel</span></div>
+<p class="d">Du schreibst Emma vorab Briefe, die sich erst an einem Datum oder in einer Situation öffnen lassen („Öffne, wenn du mich vermisst“, „…an unserem Jahrestag“). Perfekt als Extra zum Geschenk: Sie findet am 24.12. schon ein paar versiegelte Umschläge. Tipp auf den Umschlag:</p>
+<div class="envlist"><span>💌 …wenn du mich vermisst</span><span class="x">🔒 …am 12.05.2027</span><span class="x">🔒 …wenn du nicht schlafen kannst</span></div>
+<div class="env" id="env"><div class="letter">Liebe Emma, wenn du das liest, vermisst du mich gerade. Ich dich auch. Ganz doll. Dein Lukas ♥</div><div class="flap"></div><div class="seal">❤️</div><div class="body">Öffne, wenn du mich vermisst</div></div></div>
+
+<div class="card"><span class="no">8 · Funktion</span><h2>„Ich denk an dich“-Knopf</h2><div class="tagrow"><span class="t s">klein</span><span class="t">ohne Benachrichtigungen</span></div>
+<p class="d">Ein Tipp = ein Herz für den anderen. Wenn Emma das nächste Mal die App öffnet, fliegen die Herzen hoch und da steht „Lukas hat heute 5× an dich gedacht“. Total simpel, aber genau das, was bei Paar-Gadgets auf TikTok so gut ankommt.</p>
+<button class="thinkb" id="think">💗</button>
+<div class="toastb" id="thinkT">Emma sieht gleich: „Lukas hat 1× an dich gedacht“</div></div>
+
+<div class="card"><span class="no">9 · Funktion</span><h2>Countdown zur nächsten EmLu-Zeit</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Wenn ein Treffen geplant ist, zeigt die Karte live, wie lange es noch dauert. Der Balken füllt sich, je näher es kommt.</p>
+<div class="cd"><span class="ot">🦦</span><div style="flex:1"><b>Noch bis Samstag</b><div class="digits" id="digits"></div><div class="ring"><i id="ringI"></i></div></div></div></div>
+
+<div class="card"><span class="no">10 · Funktion</span><h2>Selfie-Reaktionen</h2><div class="tagrow"><span class="t m">mittel</span><span class="t">wie BeReal „RealMoji“</span></div>
+<p class="d">Statt nur Herz: Du reagierst mit einem kleinen Selfie von deinem Gesicht (lachend, verliebt, schockiert…). Erscheint als runde Bläschen am Foto. Die Kamera ist ja schon eingebaut. Hier als Emoji-Platzhalter:</p>
+<div class="rmpick"><button data-rm="😂">😂</button><button data-rm="😍">😍</button><button data-rm="😮">😮</button><button data-rm="🥺">🥺</button><button data-rm="🔥">🔥</button></div>
+<div class="rm" id="rm"></div></div>
+
+<div class="card"><span class="no">11 · Look</span><h2>Schimmer-Platzhalter beim Laden</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Statt kurz leerer Fläche sieht man schimmernde Kacheln, bis die Fotos da sind. Wirkt schneller und hochwertiger.</p>
+<div class="skg" id="skg"><div class="sk"></div><div class="sk"></div></div><button class="btn soft" id="skBtn" style="margin-top:10px">Nochmal laden</button></div>
+
+<div class="card"><span class="no">12 · Funktion</span><h2>„Heute vor einem Monat“</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Auf „Heute“ taucht ab und zu ein altes Foto auf, wie bei den Erinnerungen in Fotos. Tippen öffnet den Tag.</p>
+<div class="mem"><div class="pol"><div>🎄</div></div><div><b style="font-family:var(--serif);font-size:18px">Heute vor einem Monat</b><p class="mute" style="margin:4px 0 0">8. November · Emma: „Erster Glühwein dieses Jahr 🥰“</p></div></div></div>
+
+<div class="card"><span class="no">13 · Funktion</span><h2>„Euer Jahr“ wie Spotify Wrapped</h2><div class="tagrow"><span class="t l">groß</span></div>
+<p class="d">Zum Jahrestag am 12.05. (oder an Silvester) eine Story mit euren Zahlen: Fotos, Treffen, Stunden zusammen, Lieblings-Stimmung, längste Serie. Hochkant und bildschirmfüllend, so dass man's als Screenshot teilen kann.</p>
+<button class="btn lila" id="wrBtn">Vorschau ansehen</button></div>
+
+<div class="card"><span class="no">14 · Funktion</span><h2>Stimmungs-Kalender</h2><div class="tagrow"><span class="t s">klein</span></div>
+<p class="d">Jeder Tag ist ein Kästchen in der Farbe eurer Stimmung (aus den Sprechblasen). Übers Jahr entsteht ein buntes Muster. Hier Dezember, fiktiv:</p>
+<div class="px" id="px"></div>
+<div class="pxl"><span><b style="background:#8a63d2"></b>🦦 Hammer gut</span><span><b style="background:#e0728a"></b>🥰 Verliebt</span><span><b style="background:#f0b45c"></b>😊 Gut</span><span><b style="background:#9db6d6"></b>😴 Müde</span></div></div>
+
+<div class="card"><span class="no">15 · Funktion</span><h2>Date-Glas</h2><div class="tagrow"><span class="t m">mittel</span></div>
+<p class="d">Ihr sammelt Date-Ideen in einem Glas. Keine Idee, was ihr macht? Schütteln oder tippen, eine Idee fällt raus, mit einem Tipp wird sie direkt als EmLu-Zeit eingeplant.</p>
+<div class="jar" id="jar"></div><div class="idea" id="idea"></div><button class="btn" id="jarBtn">Schütteln 🫙</button></div>
+
+<p class="foot">Nicht möglich als Web-App (ehrlich gesagt): echte Widgets auf dem Home-Bildschirm, Live-Aktivitäten auf dem Sperrbildschirm. Das geht nur mit einer App aus dem App Store.</p>
+
+<nav class="tabs" id="tabs"><button class="on"><i>⌂</i>Heute</button><button><i>▦</i>Kalender</button><button><i>◫</i>Galerie</button></nav>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><h2 style="font-family:var(--serif);margin:0 0 6px">Zieh mich runter 👇</h2><p class="mute" style="font-size:15px;line-height:1.5">Fass mich irgendwo oben an und zieh nach unten. Wenn du nur ein bisschen ziehst, springe ich zurück. Ziehst du weit oder schnell, gehe ich zu. Nach oben gibt's Widerstand wie ein Gummiband.</p><button class="btn soft" id="closeSheet" style="margin-top:10px">Schließen</button></div>
+<div class="wr" id="wr"><div class="bars" id="bars"></div></div>
+<label class="hidden-switch"><input type="checkbox" switch id="hsw"></label>
+
+<script>
+var $ = function (s) { return document.querySelector(s); };
+/* 1 Haptik (Safari-Trick: Schalter umlegen löst Vibration aus) */
+function haptic() {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(12); return; }
+    var l = document.createElement('label'), i = document.createElement('input');
+    i.type = 'checkbox'; i.setAttribute('switch', ''); l.appendChild(i); l.className = 'hidden-switch';
+    document.body.appendChild(l); l.click(); l.remove();
+  } catch (e) {}
+}
+document.querySelectorAll('[data-h]').forEach(function (b) { b.addEventListener('click', function () { haptic(); if (b.dataset.h === '2') setTimeout(haptic, 120); }); });
+/* 2 Foto */
+var ph = $('#ph'), lastTap = 0, tapT;
+function vt(fn) { if (document.startViewTransition) document.startViewTransition(fn); else fn(); }
+ph.addEventListener('click', function (ev) {
+  var now = Date.now();
+  if (now - lastTap < 300) { clearTimeout(tapT); lastTap = 0; var r = ph.getBoundingClientRect(), h = document.createElement('div'); h.className = 'heart'; h.textContent = '❤️'; h.style.left = (ev.clientX - r.left - 55) + 'px'; h.style.top = (ev.clientY - r.top - 70) + 'px'; ph.appendChild(h); haptic(); setTimeout(function () { h.remove(); }, 950); return; }
+  lastTap = now;
+  tapT = setTimeout(function () {
+    vt(function () { var b = document.createElement('div'); b.className = 'big'; b.id = 'big'; ph.style.viewTransitionName = 'none'; var c = ph.cloneNode(true); c.style.viewTransitionName = 'foto'; b.appendChild(c); document.body.appendChild(b);
+      b.addEventListener('click', function () { vt(function () { b.remove(); ph.style.viewTransitionName = 'foto'; }); }); });
+  }, 300);
+});
+/* 3 Sheet */
+var sh = $('#sheet'), sd = $('#shade');
+function openS() { sh.classList.add('on'); sd.classList.add('on'); haptic(); }
+function closeS() { sh.style.transform = ''; sh.classList.remove('on'); sd.classList.remove('on'); }
+$('#openSheet').onclick = openS; $('#closeSheet').onclick = closeS; sd.onclick = closeS;
+var sy = 0, dy = 0, st = 0;
+sh.addEventListener('touchstart', function (e) { sy = e.touches[0].clientY; dy = 0; st = Date.now(); sh.classList.add('drag'); }, { passive: true });
+sh.addEventListener('touchmove', function (e) { dy = e.touches[0].clientY - sy; var y = dy > 0 ? dy : -Math.sqrt(-dy) * 3; sh.style.transform = 'translateY(' + y + 'px)'; sd.style.opacity = Math.max(0, 1 - dy / 400); }, { passive: true });
+sh.addEventListener('touchend', function () { sh.classList.remove('drag'); sd.style.opacity = ''; var v = dy / (Date.now() - st); if (dy > 120 || v > 0.6) closeS(); else sh.style.transform = ''; });
+/* 4 Tabbar */
+var ly = 0; addEventListener('scroll', function () { var y = scrollY; $('#tabs').classList.toggle('small', y > ly && y > 80); ly = y; }, { passive: true });
+document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); haptic(); }; });
+/* 5 Pull */
+var pin = $('#pullin'), ot = $('#otterp'), py = 0, pd = 0, busy = false;
+$('#pull').addEventListener('touchstart', function (e) { if (busy) return; py = e.touches[0].clientY; pin.classList.add('drag'); }, { passive: true });
+$('#pull').addEventListener('touchmove', function (e) { if (busy) return; pd = Math.max(0, e.touches[0].clientY - py); var d = Math.min(110, pd * 0.5); pin.style.transform = 'translateY(' + d + 'px)'; ot.style.transform = 'translateX(-50%) rotate(' + d * 2 + 'deg) scale(' + Math.min(1, d / 70) + ')'; if (d >= 70 && !pin.dataset.armed) { pin.dataset.armed = 1; haptic(); } }, { passive: true });
+$('#pull').addEventListener('touchend', function () { pin.classList.remove('drag'); delete pin.dataset.armed; if (pd * 0.5 >= 70 && !busy) { busy = true; pin.style.transform = 'translateY(70px)'; ot.style.transform = ''; ot.classList.add('spin'); setTimeout(function () { ot.classList.remove('spin'); pin.style.transform = ''; busy = false; }, 1500); } else { pin.style.transform = ''; ot.style.transform = ''; } pd = 0; });
+/* 6 Frage */
+$('#qBtn').onclick = function () { var v = $('#qIn').value.trim() || 'Als du mich das erste Mal zum Lachen gebracht hast 😄'; $('#myA').textContent = v; $('#myA').className = ''; $('#lock').classList.add('gone'); haptic(); };
+/* 7 Brief */
+$('#env').onclick = function () { this.classList.toggle('open'); haptic(); };
+/* 8 Denk */
+var thinkN = 0;
+$('#think').onclick = function (e) {
+  thinkN++; haptic(); var r = this.getBoundingClientRect();
+  for (var i = 0; i < 7; i++) { var f = document.createElement('span'); f.className = 'fly'; f.textContent = ['💗', '💖', '💕', '❤️'][i % 4]; f.style.left = (r.left + r.width / 2 - 13) + 'px'; f.style.top = (r.top + 30) + 'px'; f.style.setProperty('--x', (Math.random() * 200 - 100) + 'px'); f.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg'); f.style.animationDelay = (i * 60) + 'ms'; document.body.appendChild(f); setTimeout(function (x) { x.remove(); }.bind(null, f), 1800); }
+  var t = $('#thinkT'); t.textContent = 'Emma sieht gleich: „Lukas hat heute ' + thinkN + '× an dich gedacht“'; t.classList.add('on');
+};
+/* 9 Countdown */
+var target = new Date(); target.setDate(target.getDate() + ((6 - target.getDay() + 7) % 7 || 7)); target.setHours(18, 0, 0, 0);
+var startC = Date.now() - 3 * 86400000;
+function cd() { var ms = Math.max(0, target - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+  $('#digits').innerHTML = [[d, 'Tage'], [h, 'Std'], [m, 'Min'], [s, 'Sek']].map(function (x) { return '<span>' + String(x[0]).padStart(2, '0') + '<small>' + x[1] + '</small></span>'; }).join('');
+  $('#ringI').style.width = Math.min(100, (Date.now() - startC) / (target - startC) * 100) + '%'; }
+cd(); setInterval(cd, 1000);
+/* 10 Realmoji */
+document.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { var s = document.createElement('span'); s.textContent = b.dataset.rm; $('#rm').appendChild(s); haptic(); if ($('#rm').children.length > 6) $('#rm').firstChild.remove(); }; });
+/* 11 Skeleton */
+function sk() { var g = $('#skg'); g.innerHTML = '<div class="sk"></div><div class="sk"></div>'; setTimeout(function () { g.innerHTML = '<div class="ph fade" style="height:150px;font-size:50px;view-transition-name:none;background:linear-gradient(160deg,#f0a58f,#c95b7d)">🙋‍♀️</div><div class="ph fade" style="height:150px;font-size:50px;view-transition-name:none;background:linear-gradient(160deg,#9fc3e6,#5a84b8);animation-delay:.1s">🙋‍♂️</div>'; }, 1600); }
+sk(); $('#skBtn').onclick = sk;
+/* 13 Wrapped */
+var slides = [
+  ['linear-gradient(160deg,#e0728a,#8a63d2)', '<h3>Euer erstes Jahr</h3><div class="huge">365</div><p>Tage zusammen. Und jeder einzelne hat gezählt. 💞</p>'],
+  ['linear-gradient(160deg,#5a84b8,#2c3e66)', '<h3>Ihr habt gepostet</h3><div class="huge">512</div><p>Fotos. Emma 268, Lukas 244. Knapp, Lukas. 😏</p>'],
+  ['linear-gradient(160deg,#9d78e0,#4b2d8a)', '<h3>EmLu-Zeit</h3><div class="huge">87</div><p>Treffen, zusammen 412 Stunden. Längstes: ein ganzes Wochenende (52 Std).</p>'],
+  ['linear-gradient(160deg,#f0b45c,#e0728a)', '<h3>Eure Lieblings-Stimmung</h3><div class="huge">🦦</div><p>„Hammer gut“ – 143 Mal. Ihr seid offiziell Otter-Menschen.</p>'],
+  ['linear-gradient(160deg,#ff8a5c,#d9432f)', '<h3>Längste Serie</h3><div class="huge">🔥 61</div><p>Tage am Stück, an denen ihr beide ein Foto gepostet habt.</p>']
+];
+var wi = 0, wt;
+function wShow(i) { var w = $('#wr'); if (i >= slides.length || i < 0) { w.classList.remove('on'); clearTimeout(wt); return; } wi = i; w.style.background = slides[i][0];
+  w.querySelectorAll('.sl').forEach(function (x) { x.remove(); }); var s = document.createElement('div'); s.className = 'sl'; s.innerHTML = slides[i][1]; w.appendChild(s); requestAnimationFrame(function () { s.classList.add('on'); });
+  $('#bars').innerHTML = slides.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'run' : '') + '"><b></b></i>'; }).join(''); clearTimeout(wt); wt = setTimeout(function () { wShow(wi + 1); }, 4000); }
+$('#wrBtn').onclick = function () { $('#wr').classList.add('on'); wShow(0); haptic(); };
+$('#wr').onclick = function (e) { haptic(); wShow(e.clientX < innerWidth / 3 ? wi - 1 : wi + 1); };
+/* 14 Pixel */
+var cols = ['#8a63d2', '#e0728a', '#f0b45c', '#9db6d6'], pxh = '';
+for (var i = 0; i < 31; i++) pxh += '<i style="' + (i < 8 ? 'background:' + cols[[1, 0, 2, 0, 3, 1, 0, 2][i]] : '') + '"></i>';
+$('#px').innerHTML = pxh;
+/* 15 Jar */
+var ideas = ['Pizza selber machen 🍕', 'Sonnenuntergang auf dem Berg 🌄', 'Kino-Abend mit Decke 🎬', 'Weihnachtsmarkt + Glühwein 🎄', 'Picknick im Park 🧺', 'Zusammen kochen, neues Rezept 👩‍🍳', 'Schlittschuhlaufen ⛸️', 'Spieleabend 🎲'];
+var jar = $('#jar'), bc = ['#e0728a', '#5a84b8', '#8a63d2', '#f0b45c', '#7cc0a0'];
+for (var j = 0; j < 14; j++) { var b = document.createElement('i'); b.style.background = bc[j % 5]; b.style.left = (6 + (j % 4) * 26 + (Math.floor(j / 4) % 2) * 12) + 'px'; b.style.bottom = (4 + Math.floor(j / 4) * 22) + 'px'; jar.appendChild(b); }
+function shakeJar() { jar.classList.remove('shake'); void jar.offsetWidth; jar.classList.add('shake'); haptic(); setTimeout(function () { var el = $('#idea'); el.textContent = ideas[Math.floor(Math.random() * ideas.length)]; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); haptic(); }, 700); }
+$('#jarBtn').onclick = shakeJar; jar.onclick = shakeJar;
+</script>
+</body>
+</html>
