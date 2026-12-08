@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '23';
+var APPV = '24';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -382,7 +382,7 @@ function emluCard() {
 /* Flamme: wächst bis 1 Jahr, ab 50 Tagen alle 50 Tage neue Farbe, ab 350 nur noch rot */
 var FLAME = [[0, '#ffd35c', '#ff7a1a'], [50, '#ffc2d6', '#e0457b'], [100, '#dcc6ff', '#8a4fe0'], [150, '#b5e0ff', '#3b78d8'], [200, '#a6f0d8', '#17a37f'], [250, '#fff1a0', '#dc9a00'], [300, '#ffffff', '#8f9bb5'], [350, '#ff9a7a', '#c8102e']];
 function flameTier(n) { var t = FLAME[0]; FLAME.forEach(function (f) { if (n >= f[0]) t = f; }); return t; }
-function flameSize(n) { return Math.round(40 + 56 * Math.min(n, 365) / 365); }
+function flameSize(n) { return Math.round(30 + 26 * Math.min(n, 365) / 365); }
 function flameSvg(n, px) {
   var t = flameTier(n), id = 'fg' + (++flameSvg.k);
   return '<svg class="flame" viewBox="0 0 64 80" width="' + Math.round(px * 0.8) + '" height="' + px + '" aria-hidden="true" style="--fc:' + t[2] + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t[2] + '"/><stop offset="1" stop-color="' + t[1] + '"/></linearGradient></defs>' +
@@ -394,10 +394,11 @@ function flameNext(n) { if (n >= 350) return 'Rote Flamme erreicht ❤️‍🔥
 function streakCard() {
   var e = streak('E'), l = streak('L'), both = Math.min(e, l), hot = Math.max(e, l) > 0;
   function best(r) { var c = S.couple && S.couple.streak && S.couple.streak[r]; return Math.max(streak(r), c && c.best || 0); }
-  function col(r, n) { return '<div class="sv ' + r + (photo(today(), r) ? ' done' : '') + '"><i>' + n + '</i><small>' + NAMES[r] + (photo(today(), r) ? ' ✓' : '') + '</small></div>'; }
-  return '<div class="streakc' + (hot ? ' hot' : '') + '"><div class="sh2"><span class="fl" style="width:' + flameSize(both) + 'px">' + flameSvg(both, flameSize(both)) + '</span><div><b>Tage in Folge</b><span>' +
-    (both > 0 ? 'Ihr beide seit ' + both + (both === 1 ? ' Tag' : ' Tagen') + '</span><span class="fnx">' + flameNext(both) : 'Jeden Tag ein Foto, dann wächst die Flamme') + '</span></div></div>' +
-    '<div class="svs">' + col('E', e) + col('L', l) + '</div><div class="rec">Rekord: Emma ' + best('E') + ' · Lukas ' + best('L') + '</div></div>';
+  function col(r, n) { return '<span class="sv ' + r + (photo(today(), r) ? ' done' : '') + '"><i>' + n + '</i><small>' + NAMES[r] + (photo(today(), r) ? ' ✓' : '') + '</small></span>'; }
+  var fs = flameSize(both), rec = Math.max(best('E'), best('L'));
+  return '<div class="streakc' + (hot ? ' hot' : '') + '"><span class="fl" style="width:' + Math.round(fs * 0.8) + 'px">' + flameSvg(both, fs) + '</span><div class="stx"><b>' +
+    (both > 0 ? both + (both === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Tage in Folge') + '</b><span>' + (both > 0 ? flameNext(both) : 'Jeden Tag ein Foto') + (rec > 0 ? ' · Rekord ' + rec : '') + '</span></div>' +
+    '<div class="svs">' + col('E', e) + col('L', l) + '</div></div>';
 }
 function viewHome() {
   S.sig = homeSig();
@@ -412,9 +413,7 @@ function viewHome() {
     (nb.n > 0 && nb.n <= 14 ? '<div class="soon">🎂 ' + (nb.role === S.role ? 'Dein Geburtstag' : GEN[nb.role] + ' Geburtstag') + ' ist in ' + nb.n + (nb.n === 1 ? ' Tag' : ' Tagen') + '</div>' : '') +
     '<div class="quick"><div class="qcol">' + emluCard() + '</div>' + thinkCard() + '</div>' +
     '<div class="sec"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
-    duo(t) + nudge +
-    '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
-    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>' + streakCard() + memoryCard();
+    duo(t) + streakCard() + nudge + memoryCard();
 }
 function viewCal() {
   var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
@@ -466,7 +465,7 @@ function viewGal() {
   var gm = S.gm, gy = gm.slice(0, 4), years = [];
   months.forEach(function (m) { if (years.indexOf(m.slice(0, 4)) < 0) years.push(m.slice(0, 4)); });
   loadMonths([gm]);
-  var yr = years.length > 1 ? '<div class="gyr">' + years.map(function (y) { return '<button class="' + (y === gy ? 'on' : '') + '" data-act="gy" data-y="' + y + '">' + y + '</button>'; }).join('') + '</div>' : '';
+  var yr = '<div class="gyr">' + years.map(function (y) { return '<button class="' + (y === gy ? 'on' : '') + '" data-act="gy" data-y="' + y + '">' + y + '</button>'; }).join('') + '<button class="wy" data-act="wrapOpen" data-n="' + (yearNo() + 1) + '" data-s="1">✨ Euer Jahr</button></div>';
   var mo = '<div class="gmo">' + MON.map(function (n, i) {
     var m = gy + '-' + pad(i + 1), ok = m <= cur && m >= first, has = storyDates(m).length;
     return '<button class="' + (m === gm ? 'on' : '') + (has ? ' has' : '') + '" data-act="gm" data-m="' + m + '"' + (ok ? '' : ' disabled') + '>' + n.slice(0, 3) + '</button>';
@@ -478,9 +477,9 @@ function viewGal() {
     : '<div class="card"><div class="none">' + (gm === cur ? 'Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.' : 'In diesem Monat gibt es keine Fotos.') + '</div></div>';
   var yn = yearNo(), yrs = '<button class="wchip now" data-act="wrapOpen" data-n="' + (yn + 1) + '" data-s="1"><b>✨ Euer Jahr bisher</b><small>Jahr ' + (yn + 1) + ' als Story</small></button>';
   for (var k = yn; k >= 1; k--) yrs += '<button class="wchip" data-act="wrapOpen" data-n="' + k + '"><b>💞 ' + (k === 1 ? 'Euer erstes Jahr' : 'Jahr ' + k) + '</b><small>' + yearRange(k)[0].slice(0, 4) + '/' + yearRange(k)[1].slice(2, 4) + '</small></button>';
-  return '<div class="wrow">' + yrs + '</div>' + yr + mo +
-    '<div class="sec first"><span>' + monthName(gm) + '</span>' + (ds.length ? '<button class="chip" data-act="story" data-m="' + gm + '">▶ Abspielen</button>' : '') + '</div>' +
-    moodCal(gm) + (ds.length ? '<div class="gcount">' + ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos</div>' : '') + body;
+  return yr + mo +
+    '<div class="gmh"><div><b>' + monthName(gm) + '</b><span>' + (ds.length ? ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos' : 'Keine Fotos') + '</span></div>' + (ds.length ? '<button class="chip" data-act="story" data-m="' + gm + '">▶ Abspielen</button>' : '') + '</div>' +
+    moodCal(gm) + body + (yn ? '<div class="sec"><span>Eure Jahre</span></div><div class="wrow">' + yrs.replace(/^<button class="wchip now"[\s\S]*?<\/button>/, '') + '</div>' : '');
 }
 function viewWelcome() {
   if (!S.cloud) {
@@ -531,7 +530,8 @@ function render() {
   var body = S.tab === 'home' ? viewHome() : S.tab === 'cal' ? viewCal() : viewGal();
   var banner = !S.cloud ? '<div class="banner">Demo-Modus: Die Daten bleiben nur auf diesem Handy. Der Online-Speicher ist noch nicht verbunden.</div>' : '';
   var tabs = [['home', 'Heute', IC.home], ['cal', 'Kalender', IC.cal], ['gal', 'Galerie', IC.gal]].map(function (t) {
-    return '<button data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' + (S.anim === 'view' ? ' just' : '') : '') + '">' + t[2] + t[1] + '</button>';
+    var bd = t[0] === 'cal' && S.role ? todayList().left.length : 0;
+    return '<button data-act="tab" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' + (S.anim === 'view' ? ' just' : '') : '') + '">' + (bd ? '<span class="tbadge" aria-label="' + bd + ' heute">' + bd + '</span>' : '') + t[2] + t[1] + '</button>';
   }).join('');
   var y = window.scrollY, anim = S.anim; S.anim = '';
   var title = S.tab === 'home' ? greeting() + ', ' + NAMES[S.role] : S.tab === 'cal' ? 'Kalender' : 'Galerie';
@@ -823,7 +823,7 @@ function thinkCard() {
   var txt = his ? '<b>' + pn + ' denkt an dich</b><span>' + (his.n > 1 ? his.n + '× heute 💭' : 'heute 💭') + '</span>'
     : mine ? '<b>Du denkst an ' + pn + '</b><span>' + mine.n + '× heute</span>'
     : '<b>Ich denk an dich</b><span>an ' + pn + ' schicken</span>';
-  return '<button class="think' + (his ? ' got' : '') + '" data-act="thinkSend" aria-label="Ich denk an dich senden"><span class="tbub">' + txt + '</span><span class="tbot"><span class="tot">🦦</span><span class="tbtn">💭<i> senden</i></span></span></button>';
+  return '<button class="think' + (his ? ' got' : '') + '" data-act="thinkSend" aria-label="Ich denk an dich senden"><span class="tbub">' + txt + '</span><span class="tbot"><span class="tot">🦦<em>💗</em></span><span class="tbtn">💭</span></span></button>';
 }
 function checkThink() {
   if (!S.role || S.thinkShowing || $('#party').classList.contains('open') || S.story || S.wrap) return;

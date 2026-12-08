@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="E/L Planer">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f7f2ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17131a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f2ec">
+<meta name="color-scheme" content="light only">
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <script>
 (function(){try{
@@ -38,12 +38,9 @@
   --shadow:0 10px 30px rgba(90,50,70,.09);
   --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
-  color-scheme:light;
+  color-scheme:light only;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#17131a;--card:#221c26;--ink:#f3ecef;--mute:#a1949b;--line:#32293a;
-  --e:#ee8aa0;--l:#7fa5d6;--both:#dcb25a;
-  --e-soft:#3a2229;--l-soft:#202c3d;--both-soft:#38301c;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 img{max-width:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -373,7 +370,7 @@ button:active{transform:scale(.96);transition:transform .08s}
 
 /* ===== v17: App-Design ===== */
 :root{--meet:#8e6bd8;--meet-soft:#ece4fb;--shadow2:0 1px 2px rgba(60,30,50,.05),0 10px 28px rgba(90,50,70,.10)}
-@media (prefers-color-scheme:dark){:root{--meet:#b296f0;--meet-soft:#2c2340;--shadow2:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4)}}
+
 body{background-image:none}
 .app{padding-top:calc(env(safe-area-inset-top) + 8px)}
 .card{border:0;box-shadow:var(--shadow2);border-radius:24px}
@@ -460,7 +457,7 @@ body{background-image:none}
 .sdots.lbd{margin-top:-4px}.sdots.lbd i{background:rgba(255,255,255,.3)}.sdots.lbd i.on{background:#fff}
 /* Tage in Folge */
 .streakc{margin-top:18px;border-radius:26px;padding:16px;background:linear-gradient(145deg,#fff3e6,#ffe1cf);color:#5a2e14;box-shadow:var(--shadow2)}
-@media (prefers-color-scheme:dark){.streakc{background:linear-gradient(145deg,#3a2418,#2c1a14);color:#ffd9bf}}
+
 .streakc .sh2{display:flex;align-items:center;gap:12px}
 .streakc .sh2 .fl{font-size:46px;line-height:1;filter:grayscale(.8);opacity:.7}
 .streakc.hot .fl{filter:none;opacity:1;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
@@ -469,14 +466,14 @@ body{background-image:none}
 .streakc .sh2 span{font-size:13px;font-weight:600;opacity:.8}
 .svs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
 .sv{background:rgba(255,255,255,.65);border-radius:18px;padding:10px 8px;text-align:center}
-@media (prefers-color-scheme:dark){.sv{background:rgba(255,255,255,.07)}}
+
 .sv i{display:block;font-style:normal;font-family:var(--serif);font-size:40px;font-weight:700;line-height:1}
 .sv.E i{color:var(--e)}.sv.L i{color:var(--l)}
 .sv small{font-size:13px;font-weight:700;opacity:.8}
 .sv.done{box-shadow:inset 0 0 0 2px rgba(240,120,40,.35)}
 .streakc .rec{font-size:12px;font-weight:700;opacity:.65;text-align:center;margin-top:10px}
 .streakc.gold{background:linear-gradient(145deg,#ffe9b8,#ffc98a)}
-@media (prefers-color-scheme:dark){.streakc.gold{background:linear-gradient(145deg,#4a3415,#3a2410)}}
+
 /* Hinweise */
 .nudge{box-shadow:none}
 .nudge.todo{margin-top:14px}
@@ -505,7 +502,7 @@ body{background-image:none}
 button{-webkit-tap-highlight-color:transparent}
 /* Glas-Leiste, schrumpft beim Runterscrollen */
 .tabs{background:color-mix(in srgb,var(--card) 58%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid color-mix(in srgb,#fff 55%,transparent);box-shadow:0 12px 34px rgba(60,30,50,.18),inset 0 1px 0 rgba(255,255,255,.6);transition:padding .4s cubic-bezier(.2,.9,.25,1),bottom .4s cubic-bezier(.2,.9,.25,1)}
-@media (prefers-color-scheme:dark){.tabs{border-color:rgba(255,255,255,.10);box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}}
+
 .tabs button{transition:background .25s,color .25s,min-width .4s cubic-bezier(.2,.9,.25,1),padding .4s cubic-bezier(.2,.9,.25,1),font-size .3s}
 .tabs.small{padding:4px}
 .tabs.small button{min-width:54px;padding:7px 10px;font-size:0;gap:0}
@@ -639,13 +636,13 @@ button{-webkit-tap-highlight-color:transparent}
 /* v22: ruhigere Farben (Rosa = Emma, Blau = Lukas, Lila = zusammen), neue Flamme */
 :root{--both:var(--meet);--both-soft:var(--meet-soft)}
 .streakc,.streakc.gold{background:var(--card);color:var(--ink)}
-@media (prefers-color-scheme:dark){.streakc,.streakc.gold{background:var(--card);color:var(--ink)}}
+
 .streakc .sh2 .fl{flex:none;display:grid;place-items:end center;font-size:0;filter:grayscale(1);opacity:.45}
 .streakc.hot .sh2 .fl{filter:none;opacity:1}
 .streakc .flame{display:block;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--fc) 45%,transparent))}
 .streakc .sh2 span.fnx{display:block;font-size:12px;font-weight:700;color:var(--mute);opacity:1;margin-top:1px}
 .sv{background:var(--bg)}
-@media (prefers-color-scheme:dark){.sv{background:rgba(255,255,255,.05)}}
+
 .sv.done{box-shadow:inset 0 0 0 2px var(--line)}
 .sv.E.done{box-shadow:inset 0 0 0 2px var(--e-soft)}.sv.L.done{box-shadow:inset 0 0 0 2px var(--l-soft)}
 .mch{display:block}.mch b{display:block}
@@ -690,7 +687,7 @@ button{-webkit-tap-highlight-color:transparent}
 .jarb{width:100%;display:flex;align-items:center;gap:12px;border:0;text-align:left;margin:0 0 14px;padding:12px 12px 12px 14px;border-radius:22px;color:var(--ink);
   background:linear-gradient(135deg,var(--meet-soft),var(--e-soft));box-shadow:var(--shadow2);font:inherit}
 .jmini{position:relative;flex:none;width:44px;height:52px;border-radius:10px 10px 14px 14px;border:2.5px solid color-mix(in srgb,var(--meet) 45%,transparent);border-top-width:6px;background:rgba(255,255,255,.55);overflow:hidden}
-@media (prefers-color-scheme:dark){.jmini{background:rgba(255,255,255,.08)}}
+
 .jmini i{position:absolute;width:10px;height:10px;border-radius:50%}
 .jbt{flex:1;min-width:0}.jbt b{display:block;font-family:var(--serif);font-size:18px;line-height:1.15}.jbt small{display:block;color:var(--mute);font-size:12px;font-weight:600;line-height:1.3;margin-top:2px}
 .jgo{flex:none;background:var(--meet);color:#fff;font-weight:800;font-size:13px;padding:8px 11px;border-radius:14px}
@@ -713,6 +710,47 @@ button{-webkit-tap-highlight-color:transparent}
 @media (max-width:360px){.quick .think .tbtn i{display:none}.quick .think .tbtn{font-size:16px;padding:6px 10px}}
 .rbt.sel{box-shadow:0 0 0 3px var(--meet)}
 .gcount+.gday{margin-top:0}
+
+/* v24 */
+.streakc{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px 8px 12px;border-radius:20px}
+.streakc .fl{flex:none;display:grid;place-items:end center;filter:grayscale(1);opacity:.45}
+.streakc.hot .fl{filter:none;opacity:1;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.streakc .stx{flex:1;min-width:0}.streakc .stx b{display:block;font-family:var(--serif);font-size:16px;line-height:1.2}
+.streakc .stx span{display:block;font-size:11.5px;font-weight:700;color:var(--mute);line-height:1.3}
+.streakc .svs{flex:none;display:flex;gap:6px;margin:0}
+.streakc .sv{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 6px;border-radius:12px}
+.streakc .sv i{font-size:18px;line-height:1.1}.streakc .sv small{font-size:10px;font-weight:700;opacity:.75;white-space:nowrap}
+.tabs button{position:relative}
+.tbadge{position:absolute;top:2px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--e);color:#fff;font-size:10.5px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--card)}
+.quick .think{position:relative;overflow:hidden;justify-content:space-between;background:linear-gradient(160deg,var(--e-soft),var(--card) 75%);box-shadow:0 8px 20px rgba(224,114,138,.18)}
+.quick .think::after{content:"💗";position:absolute;right:10px;top:8px;font-size:12px;opacity:.5}
+.quick .think .tbub{background:var(--card);box-shadow:0 2px 8px rgba(90,50,70,.08);padding:8px 10px;margin-right:14px}
+.quick .think .tbub::before{border-top-color:var(--card)!important}
+.quick .think.got .tbub{background:var(--card)}
+.quick .think .tbub b{font-size:13.5px}
+.quick .think .tbot{align-items:flex-end}
+.quick .think .tot{position:relative;width:auto;height:auto;background:none;font-size:42px;line-height:1;padding-left:2px}
+.quick .think .tot em{position:absolute;right:-6px;top:-4px;font-style:normal;font-size:15px;animation:tbeat 1.6s ease-in-out infinite}
+@keyframes tbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.quick .think .tbtn{width:54px;height:54px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 35% 30%,#ffc6d3,var(--e));box-shadow:0 8px 18px rgba(224,114,138,.4)}
+.quick .think.got{animation:tglow 2.4s ease-in-out infinite}
+@keyframes tglow{0%,100%{box-shadow:0 8px 20px rgba(224,114,138,.18)}50%{box-shadow:0 8px 26px rgba(224,114,138,.45)}}
+.gyr{align-items:center;margin-bottom:8px}.gyr button{padding:6px 12px;font-size:13px}
+.gyr .wy{margin-left:auto;background:linear-gradient(135deg,#9a78e6,#6a53c4);color:#fff}
+.gmo{gap:5px}.gmo button{padding:6px 0;font-size:12px;border-radius:10px}
+.gmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 4px 8px}
+.gmh b{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em}.gmh span{font-size:12px;font-weight:600;color:var(--mute)}
+.gmh .chip{margin:0;flex:none}
+.moodc{padding:12px 14px}
+.mch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}.mch b{font-size:15px}.mch span{margin:0;font-size:11px}
+.mgrid{gap:3px 4px}
+.mgrid em{font-size:10px}
+.md{aspect-ratio:1.7;border-radius:9px}.md span{font-size:10px}
+.mleg{margin-top:8px;gap:4px 10px;font-size:11px}
+.gday{margin:12px 0 10px}.gday h3{margin:0 4px 6px;font-size:13px}
+.gday .ph{aspect-ratio:1}
+.rbg.g3{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rbg.g3 .rbt{border-radius:12px}
+.moodc+.card{margin-top:10px}
 </style>
 </head>
 <body>
@@ -729,8 +767,8 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="intro" id="intro"></div>
 <div class="party" id="party"></div>
 <div id="toast"></div>
-<script src="config.js?v=23"></script>
-<script src="vendor.js?v=23"></script>
-<script src="app.js?v=23"></script>
+<script src="config.js?v=24"></script>
+<script src="vendor.js?v=24"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
