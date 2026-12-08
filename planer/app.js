@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '22';
+var APPV = '23';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -77,19 +77,15 @@ function storedStreak(role) {
 function streak(role) { return Math.max(localStreak(role), storedStreak(role)); }
 function visibleEvents() {
   return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) {
-    return e.scope === 'shared' || e.role === S.role;
+    return true;
   });
 }
-function filtered() {
-  return visibleEvents().filter(function (e) {
-    return S.filter === 'all' || (S.filter === 'mine' ? e.scope === 'priv' : e.scope === 'shared');
-  });
-}
+function filtered() { return visibleEvents(); }
 function eventsOn(date, list) {
   return (list || filtered()).filter(function (e) { return e.date === date; })
     .sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; });
 }
-function evColor(e) { return e.kind === 'meet' ? 'var(--meet)' : e.scope === 'shared' ? 'var(--both)' : colorOf(e.role); }
+function evColor(e) { return e.kind === 'meet' ? 'var(--meet)' : colorOf(e.role); }
 function inviteLink() { return location.origin + location.pathname + '?join=' + S.code; }
 
 /* ---------- Fotos ---------- */
@@ -280,7 +276,7 @@ function photoCard(date, role) {
   return '<div class="stackw' + (n > 1 ? ' multi' : '') + '" data-stack="' + key + '">' + back + card + plus + dots + '</div>';
 }
 function evRow(e) {
-  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + (isPlanned(e) ? 'Geplant' : 'Treffen') + '</span>' + (isPlanned(e) ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : e.scope === 'shared' ? '<span class="tag shared">Gemeinsam</span>' : '<span class="tag priv ' + e.role + '">Privat</span>';
+  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + (isPlanned(e) ? 'Geplant' : 'Treffen') + '</span>' + (isPlanned(e) ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : '<span class="tag priv ' + e.role + '">' + NAMES[e.role] + '</span>';
   return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
     '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div class="evb"><div class="t">' + esc(e.title) + '</div>' +
     '<div class="m">' + who + (e.note ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</div></div></button>';
@@ -379,9 +375,9 @@ function nextLabel(e) {
 function emluCard() {
   var a = activeMeet(), all = meetsDone(), pl = meetsPlanned(), tot = 0;
   all.forEach(function (e) { if (e.endTs) tot += e.endTs - e.startTs; });
-  return '<button class="emlu' + (a ? ' on' : '') + '" data-act="emlu" id="emluBtn"><span class="otter">🦦</span><span class="et"><b>EmLu-Zeit</b><span id="emluSub">' +
-    (a ? 'Seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : pl.length ? nextLabel(pl[0]) + ' <i class="cdn" data-until="' + pl[0].startTs + '">⏳ ' + cdText(pl[0].startTs - Date.now()) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></button>' +
-    (all.length || pl.length ? '<button class="emlu-all" data-act="meets"><span>💜 ' + [all.length ? all.length + ' Treffen' + (tot ? ' · ' + dur(tot) : '') : '', pl.length ? pl.length + ' geplant' : ''].filter(Boolean).join(' · ') + '</span><span>Alle ansehen ›</span></button>' : '');
+  return '<button class="emlu' + (a ? ' on' : '') + '" data-act="emlu" id="emluBtn"><span class="etop"><span class="otter">🦦</span><span class="ego">' + (a ? 'Beenden' : 'Start') + '</span></span><span class="et"><b>EmLu-Zeit</b><span id="emluSub">' +
+    (a ? 'seit ' + a.time + ' · <i class="tick" data-since="' + a.startTs + '">' + clock(Date.now() - a.startTs) + '</i>' : pl.length ? nextLabel(pl[0]) + ' <i class="cdn" data-until="' + pl[0].startTs + '">⏳ ' + cdText(pl[0].startTs - Date.now()) + '</i>' : 'Tippen, wenn ihr euch seht') + '</span></span></button>' +
+    '<button class="emlu-all" data-act="meets"><span>💜 ' + (all.length ? all.length + ' Treffen' : pl.length ? pl.length + ' geplant' : 'Eure Treffen') + '</span><span>›</span></button>';
 }
 /* Flamme: wächst bis 1 Jahr, ab 50 Tagen alle 50 Tage neue Farbe, ab 350 nur noch rot */
 var FLAME = [[0, '#ffd35c', '#ff7a1a'], [50, '#ffc2d6', '#e0457b'], [100, '#dcc6ff', '#8a4fe0'], [150, '#b5e0ff', '#3b78d8'], [200, '#a6f0d8', '#17a37f'], [250, '#fff1a0', '#dc9a00'], [300, '#ffffff', '#8f9bb5'], [350, '#ff9a7a', '#c8102e']];
@@ -414,11 +410,11 @@ function viewHome() {
     parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span><span>' +
     (sp.length ? sp[0].icon + ' Heute: ' + sp[0].title + '!' : nm === 0 ? '💞 Heute ist euer Monatstag!' : 'Monatstag in ' + nm + (nm === 1 ? ' Tag' : ' Tagen')) + '</span></div></div></div>' +
     (nb.n > 0 && nb.n <= 14 ? '<div class="soon">🎂 ' + (nb.role === S.role ? 'Dein Geburtstag' : GEN[nb.role] + ' Geburtstag') + ' ist in ' + nb.n + (nb.n === 1 ? ' Tag' : ' Tagen') + '</div>' : '') +
-    '<div class="sec first"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
-    duo(t) + nudge + streakCard() +
-    '<div class="sec"><span>Zusammen</span></div>' + emluCard() + thinkCard() +
+    '<div class="quick"><div class="qcol">' + emluCard() + '</div>' + thinkCard() + '</div>' +
+    '<div class="sec"><span>Eure Fotos heute</span>' + (meP && otP ? '<span class="secok">Beide da ✓</span>' : '') + '</div>' +
+    duo(t) + nudge +
     '<div class="sec"><span>Heute geplant</span><button class="add" data-act="addToday">+ Eintrag</button></div>' +
-    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>' + memoryCard();
+    '<div class="card">' + holRow(t) + (list.length ? list.map(evRow).join('') : holiday(t) ? '' : '<div class="none">' + (tl.all.length ? 'Für heute ist nichts mehr geplant.' : 'Heute ist nichts geplant.') + '</div>') + '</div>' + streakCard() + memoryCard();
 }
 function viewCal() {
   var y = S.month.getFullYear(), m = S.month.getMonth(), first = new Date(y, m, 1);
@@ -431,15 +427,11 @@ function viewCal() {
       ev.map(function (e) { return '<i style="background:' + evColor(e) + '"></i>'; }).join('') + '</span></button>';
   }
   var list = eventsOn(S.sel, all);
-  var seg = [['all', 'Alles'], ['mine', 'Privat'], ['shared', 'Gemeinsam']].map(function (x) {
-    return '<button data-act="filter" data-f="' + x[0] + '" class="' + (S.filter === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
-  }).join('');
-  return '<div class="seg">' + seg + '</div>' +
+  return jarBanner() +
     '<div class="mhead"><h2>' + MON[m] + ' ' + y + '</h2><div class="nav"><button data-act="mprev" aria-label="Zurück">‹</button><button data-act="mnext" aria-label="Weiter">›</button></div></div>' +
     '<div class="card"><div class="grid">' + DOW.map(function (d, i) { return '<div class="dow' + (i > 4 ? ' we' : '') + '">' + d + '</div>'; }).join('') + cells + '</div></div>' +
     '<div class="sec"><span>' + fmtLong(S.sel) + '</span><button class="add" data-act="add">+ Eintrag</button></div>' +
-    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + holRow(S.sel) + (list.length ? list.map(evRow).join('') : (specials(S.sel).length || holiday(S.sel) ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>' +
-    '<button class="jarrow" data-act="jar"><span class="jic">🫙</span><span class="jtx"><b>Date-Glas</b><small>' + (jarList().length ? jarList().length + (jarList().length === 1 ? ' Idee' : ' Ideen') + ' · schütteln für ein Date' : 'Noch leer · sammelt eure Date-Ideen') + '</small></span><span class="chev">›</span></button>';
+    '<div class="card daylist">' + specials(S.sel).map(specRow).join('') + holRow(S.sel) + (list.length ? list.map(evRow).join('') : (specials(S.sel).length || holiday(S.sel) ? '' : '<div class="none">Kein Eintrag an diesem Tag.</div>')) + '</div>';
 }
 function monthAdd(m, n) { var d = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
 function monthName(m) { return MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
@@ -464,27 +456,31 @@ function loadMonths(months) {
     }, function () { S.mload[m] = ''; });
   });
 }
-function rbTile(m, d) {
+function rbTile(m, d, sel) {
   function half(r) { var p = photo(d, r); return '<i class="' + r + '">' + (p ? '<img src="' + p.img + '" alt="" loading="lazy">' : r) + '</i>'; }
-  return '<button class="rbt" data-act="storyAt" data-m="' + m + '" data-d="' + d + '">' + half('E') + half('L') + '<span>' + (+d.slice(8)) + '.</span></button>';
+  return '<button class="rbt' + (sel === d ? ' sel' : '') + '" data-act="' + (sel !== undefined ? 'gday' : 'storyAt') + '" data-m="' + m + '" data-d="' + d + '">' + half('E') + half('L') + '<span>' + (+d.slice(8)) + '.</span></button>';
 }
 function viewGal() {
-  var cur = today().slice(0, 7), dates = {};
-  Object.keys(S.photos).forEach(function (k) { dates[S.photos[k].date] = 1; });
-  var recent = Object.keys(dates).filter(function (d) { return d.slice(0, 7) === cur; }).sort().reverse();
-  var months = pastMonths(); loadMonths(months);
+  var cur = today().slice(0, 7), months = [cur].concat(pastMonths()), first = months[months.length - 1];
+  if (!S.gm || S.gm > cur || S.gm < first) S.gm = cur;
+  var gm = S.gm, gy = gm.slice(0, 4), years = [];
+  months.forEach(function (m) { if (years.indexOf(m.slice(0, 4)) < 0) years.push(m.slice(0, 4)); });
+  loadMonths([gm]);
+  var yr = years.length > 1 ? '<div class="gyr">' + years.map(function (y) { return '<button class="' + (y === gy ? 'on' : '') + '" data-act="gy" data-y="' + y + '">' + y + '</button>'; }).join('') + '</div>' : '';
+  var mo = '<div class="gmo">' + MON.map(function (n, i) {
+    var m = gy + '-' + pad(i + 1), ok = m <= cur && m >= first, has = storyDates(m).length;
+    return '<button class="' + (m === gm ? 'on' : '') + (has ? ' has' : '') + '" data-act="gm" data-m="' + m + '"' + (ok ? '' : ' disabled') + '>' + n.slice(0, 3) + '</button>';
+  }).join('') + '</div>';
+  var ds = storyDates(gm), st = S.mload[gm];
+  if (ds.indexOf(S.gd) < 0) S.gd = ds[ds.length - 1] || '';
+  var body = ds.length ? '<div class="gday"><h3>' + fmtLong(S.gd) + '</h3>' + duo(S.gd) + '</div><div class="rbg g3">' + ds.slice().reverse().map(function (d) { return rbTile(gm, d, S.gd); }).join('') + '</div>'
+    : st === 'loading' ? '<div class="rbg g3"><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i></div>'
+    : '<div class="card"><div class="none">' + (gm === cur ? 'Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.' : 'In diesem Monat gibt es keine Fotos.') + '</div></div>';
   var yn = yearNo(), yrs = '<button class="wchip now" data-act="wrapOpen" data-n="' + (yn + 1) + '" data-s="1"><b>✨ Euer Jahr bisher</b><small>Jahr ' + (yn + 1) + ' als Story</small></button>';
   for (var k = yn; k >= 1; k--) yrs += '<button class="wchip" data-act="wrapOpen" data-n="' + k + '"><b>💞 ' + (k === 1 ? 'Euer erstes Jahr' : 'Jahr ' + k) + '</b><small>' + yearRange(k)[0].slice(0, 4) + '/' + yearRange(k)[1].slice(2, 4) + '</small></button>';
-  var top = '<div class="sec first"><span>' + MON[+cur.slice(5, 7) - 1] + '</span></div>' + moodCal(cur) +
-    (recent.length ? recent.map(function (d) { return '<div class="gday"><h3>' + fmtLong(d) + '</h3>' + duo(d) + '</div>'; }).join('')
-      : '<div class="card"><div class="none">Diesen Monat noch keine Fotos. Mach das erste auf dem Heute-Tab.</div></div>');
-  var rb = months.filter(function (m) { return storyDates(m).length || S.mload[m] !== 'done'; }).map(function (m) {
-    var ds = storyDates(m), st = S.mload[m];
-    return '<div class="card rb"><div class="rbh"><div><b>' + monthName(m) + '</b><span>' + (ds.length ? ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos' : st === 'done' ? 'Keine Fotos' : 'Lädt …') + '</span></div>' +
-      (ds.length ? '<button class="chip" data-act="story" data-m="' + m + '">▶ Abspielen</button>' : '') + '</div>' +
-      (ds.length ? '<div class="rbg">' + ds.map(function (d) { return rbTile(m, d); }).join('') + '</div>' : st === 'loading' ? '<div class="rbg"><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i><i class="rbt sk"></i></div>' : '') + '</div>';
-  }).join('');
-  return top + '<div class="sec rbsec"><span>Rückblick</span></div><div class="wrow">' + yrs + '</div>' + rb;
+  return '<div class="wrow">' + yrs + '</div>' + yr + mo +
+    '<div class="sec first"><span>' + monthName(gm) + '</span>' + (ds.length ? '<button class="chip" data-act="story" data-m="' + gm + '">▶ Abspielen</button>' : '') + '</div>' +
+    moodCal(gm) + (ds.length ? '<div class="gcount">' + ds.length + (ds.length === 1 ? ' Tag' : ' Tage') + ' mit Fotos</div>' : '') + body;
 }
 function viewWelcome() {
   if (!S.cloud) {
@@ -579,13 +575,11 @@ function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet
 function closeSheet() { $('#sheet').classList.remove('open'); S.edit = null; S.jarPlan = null; unlockScroll('sheet'); }
 function openEvent(ev) {
   var isNew = !ev; S.edit = ev || null;
-  var e = ev || { scope: S.filter === 'shared' ? 'shared' : 'priv', date: S.sel, time: '', end: '', title: '', note: '' };
-  var sc = e.kind === 'meet' ? 'meet' : e.scope;
-  var foreign = !isNew && e.role !== S.role;
+  var e = ev || { scope: 'shared', date: S.sel, time: '', end: '', title: '', note: '' };
+  var sc = e.kind === 'meet' ? 'meet' : 'shared';
   openSheet('<h3>' + (isNew ? 'Neuer Eintrag' : 'Eintrag bearbeiten') + '</h3>' +
-    '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="priv" class="' + (sc === 'priv' ? 'on' : '') + '"' + (foreign ? ' disabled' : '') + '>Nur ich</button>' +
-    '<button type="button" data-act="scope" data-s="shared" class="' + (sc === 'shared' ? 'on' : '') + '"' + (foreign && sc !== 'meet' ? ' disabled' : '') + '>Wir beide</button>' +
-    '<button type="button" data-act="scope" data-s="meet" class="meetseg' + (sc === 'meet' ? ' on' : '') + '"' + (foreign && sc !== 'meet' ? ' disabled' : '') + '>🦦 EmLu</button></div>' +
+    '<div class="seg" id="scopeSeg"><button type="button" data-act="scope" data-s="shared" class="' + (sc === 'shared' ? 'on' : '') + '">📅 Termin</button>' +
+    '<button type="button" data-act="scope" data-s="meet" class="meetseg' + (sc === 'meet' ? ' on' : '') + '">🦦 EmLu-Zeit</button></div>' +
     '<label class="field"><span>Titel</span><input id="eT" maxlength="60" value="' + esc(e.title) + '" placeholder="z. B. Kino, Zahnarzt, Date"></label><div class="err" id="eErr"></div>' +
     '<label class="field"><span>Datum</span><input id="eD" type="date" value="' + e.date + '"></label>' +
     '<div class="three"><label class="field"><span>Von</span><input id="eTm" type="time" value="' + esc(e.time) + '"></label>' +
@@ -827,9 +821,9 @@ function thinkOf(r) { var t = cget('think.' + r); return t && t.d === today() ? 
 function thinkCard() {
   var o = other(S.role), pn = NAMES[o], his = thinkOf(o), mine = thinkOf(S.role);
   var txt = his ? '<b>' + pn + ' denkt an dich</b><span>' + (his.n > 1 ? his.n + '× heute 💭' : 'heute 💭') + '</span>'
-    : mine ? '<b>Du denkst an ' + pn + '</b><span>' + mine.n + '× heute geschickt</span>'
-    : '<b>Ich denk an dich</b><span>Tipp, wenn ' + pn + ' dir einfällt</span>';
-  return '<div class="think' + (his ? ' got' : '') + '"><span class="tot">🦦</span><div class="tbub">' + txt + '</div><button class="tbtn" data-act="thinkSend" aria-label="Ich denk an dich senden">💭</button></div>';
+    : mine ? '<b>Du denkst an ' + pn + '</b><span>' + mine.n + '× heute</span>'
+    : '<b>Ich denk an dich</b><span>an ' + pn + ' schicken</span>';
+  return '<button class="think' + (his ? ' got' : '') + '" data-act="thinkSend" aria-label="Ich denk an dich senden"><span class="tbub">' + txt + '</span><span class="tbot"><span class="tot">🦦</span><span class="tbtn">💭<i> senden</i></span></span></button>';
 }
 function checkThink() {
   if (!S.role || S.thinkShowing || $('#party').classList.contains('open') || S.story || S.wrap) return;
@@ -915,7 +909,13 @@ function moodCal(month) {
 }
 /* --- Date-Glas --- */
 function jarList() { var o = cget('ideas') || {}; return Object.keys(o).filter(function (k) { return o[k] && o[k].t; }).map(function (k) { return Object.assign({ id: k }, o[k]); }).sort(function (a, b) { return a.ts - b.ts; }); }
-function jarBalls(n) {
+function jarBanner() {
+  var n = jarList().length;
+  return '<button class="jarb" data-act="jar"><span class="jmini">' + jarBalls(n, true) + '</span><span class="jbt"><b>Date-Glas</b><small>' +
+    (n ? n + (n === 1 ? ' Idee' : ' Ideen') + ' drin · keine Ahnung, was ihr macht?' : 'Sammelt hier eure Date-Ideen') + '</small></span><span class="jgo">' + (n ? '🎲 Ziehen' : '+ Idee') + '</span></button>';
+}
+function jarBalls(n, mini) {
+  if (mini) { var cm = ['#e0728a', '#5a84b8', '#8e6bd8', '#eeb3c0', '#a9c0dc'], hm2 = ''; for (var q = 0; q < Math.min(n, 9); q++) hm2 += '<i style="background:' + cm[q % 5] + ';left:' + (5 + (q % 3) * 11) + 'px;bottom:' + (4 + Math.floor(q / 3) * 10) + 'px"></i>'; return hm2; }
   var cols = ['#e0728a', '#5a84b8', '#8e6bd8', '#eeb3c0', '#a9c0dc'], h = '';
   for (var j = 0; j < Math.min(n, 18); j++) h += '<i style="background:' + cols[j % 5] + ';left:' + (8 + (j % 4) * 24 + (Math.floor(j / 4) % 2) * 11) + 'px;bottom:' + (6 + Math.floor(j / 4) * 20) + 'px"></i>';
   return h;
@@ -1126,6 +1126,9 @@ var A = {
     if (S.cloud) V.saveEvent(S.code, ev).catch(function () { toast('Speichern hat nicht geklappt.'); });
   },
   meets: openMeets,
+  gy: function (t) { var y = t.dataset.y, cur = today().slice(0, 7), ms = [cur].concat(pastMonths()).filter(function (m) { return m.slice(0, 4) === y; }); S.gm = ms[0] || S.gm; render(); },
+  gm: function (t) { S.gm = t.dataset.m; S.gd = ''; render(); },
+  gday: function (t) { S.gd = t.dataset.d; render(); var g = $('#app .gday'); if (g) g.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); },
   bgPick: function () { closeSheet(); $('#bgFile').click(); },
   bgRot: function () {
     var b = S.bgSrc, c = document.createElement('canvas'); c.width = b.height; c.height = b.width;
@@ -1281,7 +1284,7 @@ document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 document.addEventListener('touchmove', function (e) { if (tx && (tx.drag || tx.pull)) e.preventDefault(); }, { passive: false });
 function ptrEl() { var o = $('#ptr'); if (!o) { o = document.createElement('div'); o.id = 'ptr'; o.innerHTML = '<span>🦦</span>'; document.body.appendChild(o); } return o; }
 /* Kleiner Hüpfer auf wichtigen Knöpfen */
-document.addEventListener('click', function (e) { var b = e.target.closest('.btn,.emlu,.tbtn,.chip,.add,.icon-btn,.plus,.wchip,.jarrow,.rrow button,.moods button,.seg button'); if (b) popEl(b); }, true);
+document.addEventListener('click', function (e) { var b = e.target.closest('.btn,.emlu,.think,.jarb,.gmo button,.gyr button,.chip,.add,.icon-btn,.plus,.wchip,.jarrow,.rrow button,.moods button,.seg button'); if (b) popEl(b); }, true);
 setInterval(tickSince, 1000);
 var lastSY = 0;
 window.addEventListener('scroll', function () {

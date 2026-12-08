@@ -661,6 +661,58 @@ button{-webkit-tap-highlight-color:transparent}
 .wrow{flex-wrap:wrap;overflow:visible;margin:0 0 14px;padding:0}
 .emlu-all{align-items:center}.emlu-all span:first-child{white-space:normal;overflow:visible;text-overflow:clip;text-align:left}
 .jadd .btn{flex:none;width:52px;min-width:52px}
+
+/* v23: kompakter */
+.hero{min-height:150px}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:4px}
+.qcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.quick .emlu{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border-radius:22px;box-shadow:0 8px 20px rgba(110,80,200,.28)}
+.quick .emlu::after{right:-40px;top:-50px;width:110px;height:110px}
+.quick .emlu::before{border-radius:22px}
+.quick .etop{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;z-index:1}
+.quick .emlu .otter{width:40px;height:40px;border-radius:14px;font-size:26px}
+.quick .emlu .ego{font-size:12px;padding:6px 10px;border-radius:14px}
+.quick .emlu .et b{font-size:17px}
+.quick .emlu .et span{font-size:12px;line-height:1.35;margin-top:2px}
+.quick .emlu .et .cdn{display:block;width:max-content;max-width:100%;margin-top:4px;font-size:12px;padding:1px 7px}
+.quick .emlu-all{margin:0;padding:8px 12px;border-radius:14px;font-size:12px}
+.quick .think{margin:0;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;border:0;text-align:left;padding:12px;border-radius:22px;color:var(--ink);font:inherit}
+.quick .think .tbub{display:block;flex:none;background:var(--bg);border-radius:14px;padding:8px 10px;font-size:12px}
+.quick .think .tbub::before{left:18px;top:auto;bottom:-6px;margin:0;border:6px solid transparent;border-bottom:0;border-top-color:var(--bg)}
+.quick .think.got .tbub::before{border-top-color:var(--e-soft);border-right-color:transparent}
+.quick .think .tbub b{font-size:13px;line-height:1.25}.quick .think .tbub span{display:block}
+.quick .think .tbot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.quick .think .tot{width:40px;height:40px;border-radius:14px;font-size:26px}
+.quick .think .tbtn{width:auto;height:auto;border-radius:14px;padding:7px 10px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ee8aa0,var(--e));box-shadow:0 6px 14px rgba(224,114,138,.3)}
+.sec{margin-top:20px}
+.streakc{margin-top:14px;padding:14px}
+.streakc .svs{margin-top:10px}.sv{padding:6px}.sv i{font-size:28px}.sv small{font-size:12px}
+.jarb{width:100%;display:flex;align-items:center;gap:12px;border:0;text-align:left;margin:0 0 14px;padding:12px 12px 12px 14px;border-radius:22px;color:var(--ink);
+  background:linear-gradient(135deg,var(--meet-soft),var(--e-soft));box-shadow:var(--shadow2);font:inherit}
+.jmini{position:relative;flex:none;width:44px;height:52px;border-radius:10px 10px 14px 14px;border:2.5px solid color-mix(in srgb,var(--meet) 45%,transparent);border-top-width:6px;background:rgba(255,255,255,.55);overflow:hidden}
+@media (prefers-color-scheme:dark){.jmini{background:rgba(255,255,255,.08)}}
+.jmini i{position:absolute;width:10px;height:10px;border-radius:50%}
+.jbt{flex:1;min-width:0}.jbt b{display:block;font-family:var(--serif);font-size:18px;line-height:1.15}.jbt small{display:block;color:var(--mute);font-size:12px;font-weight:600;line-height:1.3;margin-top:2px}
+.jgo{flex:none;background:var(--meet);color:#fff;font-weight:800;font-size:13px;padding:8px 11px;border-radius:14px}
+.gyr{display:flex;gap:8px;margin:0 0 10px}
+.gyr button{border:0;border-radius:14px;padding:7px 14px;font-weight:800;font-size:14px;background:var(--card);color:var(--mute);box-shadow:var(--shadow2)}
+.gyr button.on{background:var(--ink);color:var(--bg)}
+.gmo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:4px}
+.gmo button{position:relative;border:0;border-radius:12px;padding:9px 0;font-size:13px;font-weight:700;background:var(--card);color:var(--ink);box-shadow:var(--shadow2)}
+.gmo button.has::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--meet)}
+.gmo button.on{background:var(--meet);color:#fff}.gmo button.on::after{background:#fff}
+.gmo button:disabled{opacity:.35;box-shadow:none;background:transparent}
+.gcount{font-size:12px;font-weight:700;color:var(--mute);margin:12px 4px 8px}
+.rbg.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rbg.g3 .rbt{border-radius:14px}
+.quick .think{justify-content:center}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.wrow .wchip{min-width:0}.wrow .wchip b{font-size:13px}
+.none{padding:16px}
+.quick .think .tbtn i{font-style:normal}
+@media (max-width:360px){.quick .think .tbtn i{display:none}.quick .think .tbtn{font-size:16px;padding:6px 10px}}
+.rbt.sel{box-shadow:0 0 0 3px var(--meet)}
+.gcount+.gday{margin-top:0}
 </style>
 </head>
 <body>
@@ -677,8 +729,8 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="intro" id="intro"></div>
 <div class="party" id="party"></div>
 <div id="toast"></div>
-<script src="config.js?v=22"></script>
-<script src="vendor.js?v=22"></script>
-<script src="app.js?v=22"></script>
+<script src="config.js?v=23"></script>
+<script src="vendor.js?v=23"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
