@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '25';
+var APPV = '26';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -84,8 +84,23 @@ function visibleEvents() {
 }
 function filtered() { return visibleEvents(); }
 function eventsOn(date, list) {
-  return (list || filtered()).filter(function (e) { return e.date === date; })
+  var out = [];
+  (list || filtered()).forEach(function (e) { if (e.date === date) out.push(e); else if (repeatsOn(e, date)) out.push(Object.assign({}, e, { date: date, occ: true })); });
+  return out
     .sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; });
+}
+/* Wiederholungen: täglich, wöchentlich, monatlich, jährlich (ab dem Startdatum) */
+var REP = { d: 'Täglich', w: 'Wöchentlich', m: 'Monatlich', y: 'Jährlich' };
+function repeatsOn(e, date) {
+  if (!e.rep || e.kind === 'meet' || date <= e.date) return false;
+  if (e.rep === 'd') return true;
+  var a = parse(e.date), b = parse(date);
+  if (e.rep === 'w') return a.getDay() === b.getDay();
+  function last(x) { return new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); }
+  var dayOk = b.getDate() === Math.min(a.getDate(), last(b));
+  if (e.rep === 'm') return dayOk;
+  if (e.rep === 'y') return a.getMonth() === b.getMonth() && dayOk;
+  return false;
 }
 function evColor(e) { return e.kind === 'meet' ? 'var(--meet)' : colorOf(e.role); }
 function inviteLink() { return location.origin + location.pathname + '?join=' + S.code; }
@@ -278,7 +293,7 @@ function photoCard(date, role) {
   return '<div class="stackw' + (n > 1 ? ' multi' : '') + '" data-stack="' + key + '">' + back + card + plus + dots + '</div>';
 }
 function evRow(e) {
-  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + (isPlanned(e) ? 'Geplant' : 'Treffen') + '</span>' + (isPlanned(e) ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : '<span class="tag priv ' + e.role + '">' + NAMES[e.role] + '</span>';
+  var who = e.kind === 'meet' ? '<span class="tag meet">🦦 ' + (isPlanned(e) ? 'Geplant' : 'Treffen') + '</span>' + (isPlanned(e) ? (e.date !== today() ? '<span class="note">' + nextLabel(e).replace(' ' + e.time, '') + '</span>' : '') : activeMeet() && activeMeet().id === e.id ? '<span class="note">läuft gerade</span>' : e.endTs ? '<span class="note">' + dur(e.endTs - e.startTs) + '</span>' : '') : '<span class="tag priv ' + e.role + '">' + NAMES[e.role] + '</span>' + (e.rep && REP[e.rep] ? '<span class="note">🔁 ' + REP[e.rep] + '</span>' : '');
   return '<button class="ev" data-act="edit" data-id="' + esc(e.id) + '"><div class="bar" style="background:' + evColor(e) + '"></div>' +
     '<div class="tm">' + (e.time ? esc(e.time) + (e.end ? '<i>bis ' + esc(e.end) + '</i>' : '') : 'Ganzer<i>Tag</i>') + '</div><div class="evb"><div class="t">' + esc(e.title) + '</div>' +
     '<div class="m">' + who + (e.note ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</div></div></button>';
@@ -591,6 +606,7 @@ function openEvent(ev) {
     '<div class="three"><label class="field"><span>Von</span><input id="eTm" type="time" value="' + esc(e.time) + '"></label>' +
     '<label class="field"><span>Bis</span><input id="eEnd" type="time" value="' + esc(e.end || '') + '"></label></div>' +
     '<button type="button" class="clear" data-act="allday">Ganzer Tag (ohne Uhrzeit)</button>' +
+    '<label class="field" id="repF"' + (sc === 'meet' ? ' style="display:none"' : '') + '><span>Wiederholen</span><select id="eR">' + [['', 'Nie'], ['d', 'Täglich'], ['w', 'Wöchentlich'], ['m', 'Monatlich'], ['y', 'Jährlich']].map(function (o) { return '<option value="' + o[0] + '"' + ((e.rep || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + (!isNew && e.rep ? '<small class="mute" style="display:block;margin-top:5px;font-size:12px">Änderungen und Löschen gelten für alle Wiederholungen.</small>' : '') + '</label>' +
     '<label class="field"><span>Notiz</span><textarea id="eN" maxlength="300">' + esc(e.note) + '</textarea></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button>' +
     (isNew ? '' : '<button class="btn del" id="eDel" data-act="del">Löschen</button>') +
@@ -608,7 +624,7 @@ function saveEvent() {
   var old = S.edit, id = old ? old.id : 'e' + Date.now() + Math.random().toString(36).slice(2, 6);
   var sc = $('#sheet').dataset.scope;
   var ev = Object.assign({}, old || {}, { id: id, scope: sc === 'meet' ? 'shared' : sc, owner: old ? old.owner : S.uid, role: old ? old.role : S.role,
-    title: title, date: $('#eD').value || today(), time: $('#eTm').value || '', end: $('#eEnd').value || '', note: $('#eN').value.trim(), ts: Date.now() });
+    rep: sc === 'meet' ? '' : $('#eR').value, title: title, date: $('#eD').value || today(), time: $('#eTm').value || '', end: $('#eEnd').value || '', note: $('#eN').value.trim(), ts: Date.now() });
   if (sc === 'meet') {
     if (!ev.time) { $('#eErr').textContent = 'Für eine EmLu-Zeit brauchst du eine Uhrzeit bei „Von“.'; $('#eTm').focus(); return; }
     ev.kind = 'meet'; if (!old || old.kind !== 'meet') ev.startTs = 0;
@@ -1047,6 +1063,7 @@ var A = {
     var tt = $('#eT');
     if (t.dataset.s === 'meet' && !tt.value.trim()) tt.value = 'EmLu-Zeit 🦦';
     else if (t.dataset.s !== 'meet' && tt.value === 'EmLu-Zeit 🦦') tt.value = '';
+    var rf = $('#repF'); if (rf) rf.style.display = t.dataset.s === 'meet' ? 'none' : '';
     $('#sheet').dataset.scope = t.dataset.s; Array.prototype.forEach.call($('#scopeSeg').children, function (b) { b.classList.toggle('on', b === t); }); },
   saveEv: saveEvent, del: delEvent, close: closeSheet,
   pick: function () { if (photosOf(today(), S.role).length >= MAXDAY) return toast('Heute sind schon ' + MAXDAY + ' Fotos drin. Morgen geht es weiter.'); openCamera(); },
