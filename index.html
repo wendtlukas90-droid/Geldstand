@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Geldstand</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -195,6 +195,19 @@ button:active{transform:scale(.96);transition:transform .08s}
 #pList{margin:0 -16px}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-90px);background:#fff;color:#000;padding:10px 18px;border-radius:20px;font-weight:700;font-size:14px;z-index:30;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 #toast.show{transform:translate(-50%,0)}
+/* Kein Doppeltipp-Zoom, deutlicheres Tipp-Feedback */
+html,body,button,*{touch-action:manipulation}
+button{-webkit-touch-callout:none}
+button:active{transform:scale(.94);filter:brightness(1.35);transition:transform .06s,filter .06s}
+.key:active{background:rgba(255,255,255,.22)}
+.chip.on{animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
+.chart:active,.recent .row:active,.rhead:active{background:rgba(255,255,255,.08)}
+.fab:active{transform:scale(.88)}
+.shake{animation:shake .38s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.disp.bump{animation:bump .18s ease-out}
+@keyframes bump{50%{transform:scale(1.06)}}
+#hap{position:absolute;opacity:0;pointer-events:none;width:0;height:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -227,6 +240,7 @@ button:active{transform:scale(.96);transition:transform .08s}
   <div class="note" id="note"></div>
 </div>
 <div id="toast"></div>
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
 <button class="fab" id="add" aria-label="Neuer Eintrag">+</button>
 
 <div class="scrim" id="panel">
@@ -351,6 +365,10 @@ button:active{transform:scale(.96);transition:transform .08s}
     root.querySelectorAll("[data-w]").forEach(function(x){x.style.width=x.dataset.w});
     root.querySelectorAll("[data-d]").forEach(function(x){x.setAttribute("stroke-dasharray",x.dataset.d)});
   }); }); }
+  /* Vibration beim Tippen: iPhone (Safari 18+) über den versteckten Schalter-Trick, sonst vibrate() */
+  function haptic(){ try{ if(navigator.vibrate) navigator.vibrate(8); else $("hap").click(); }catch(e){} }
+  document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("button")) haptic(); },true);
+  function shake(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
   function toast(t){ var el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove("show")},1600); }
 
   /* ---------- Daten für die Übersicht ---------- */
@@ -495,7 +513,7 @@ button:active{transform:scale(.96);transition:transform .08s}
           if(amtStr.replace(",","").length>=7) return;
           amtStr+=k;
         }
-        $("fErr").textContent=""; drawDisp();
+        $("fErr").textContent=""; drawDisp(); var d=$("disp"); d.classList.remove("bump"); void d.offsetWidth; d.classList.add("bump");
       };
       $("keys").appendChild(b);
     });
@@ -518,8 +536,8 @@ button:active{transform:scale(.96);transition:transform .08s}
   function closeSheet(){ $("scrim").classList.remove("open"); }
   function save(){
     var amt=parseFloat((amtStr||"").replace(",","."));
-    if(!(amt>0)){ $("fErr").textContent="Erst einen Betrag eintippen."; return; }
-    if(!cat){ $("fErr").textContent="Noch eine Kategorie antippen."; return; }
+    if(!(amt>0)){ $("fErr").textContent="Erst einen Betrag eintippen."; shake($("disp")); return; }
+    if(!cat){ $("fErr").textContent="Noch eine Kategorie antippen."; shake($("cats")); return; }
     var obj={id:editId||("t"+Date.now()),type:type,amount:Math.round(amt*100)/100,cat:cat,
       title:$("fTitle").value.trim()||CAT[cat].n,date:$("fDate").value||todayIso(),repeat:rep};
     items=editId?items.map(function(x){return x.id===editId?obj:x}):items.concat([obj]);
