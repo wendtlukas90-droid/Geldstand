@@ -19,27 +19,48 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);
   font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
-body{min-height:100svh;padding:max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
-  background:radial-gradient(120% 60% at 50% 0%,#2a2a2a 0%,#000 60%)}
+body{min-height:100svh;padding:max(24px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));
+  background:
+    radial-gradient(90% 45% at 50% -5%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 70%),
+    radial-gradient(60% 40% at 100% 100%,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 70%),
+    #050505;background-attachment:fixed}
+main{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 main{max-width:460px;margin:0 auto}
 h1{font-size:30px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.02em}
 h2{font-size:18px;margin:26px 0 10px}
 p{margin:0 0 10px}
 .muted{color:var(--muted)}
 .small{font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.center{text-align:center}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 12px;border-radius:99px;background:#fff;color:#000;margin-top:14px}
+.info .irow{display:flex;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.info .irow:first-child{border-top:0;padding-top:0}
+.info .irow>span:first-child{flex:0 0 72px;font-size:14px}
+.done{text-align:left}
+.tick{width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:12px}
+.pc{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px}
+.pc>span{font-size:26px;line-height:1}
 .big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
-button,.btn{appearance:none;border:0;border-radius:16px;min-height:52px;padding:14px 16px;width:100%;
+button,.btn{appearance:none;border:0;border-radius:18px;min-height:54px;box-shadow:0 6px 20px rgba(0,0,0,.3);padding:14px 16px;width:100%;
   font:600 17px/1.2 inherit;font-family:inherit;color:#000;background:var(--accent);cursor:pointer;
   display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .08s}
 button:active,.btn:active{transform:scale(.97)}
 button.ghost,.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
 button:disabled{opacity:.35}
 .stack>*+*{margin-top:10px}
-.lock{width:64px;height:64px;border-radius:20px;background:var(--card2);display:grid;place-items:center;
-  font-size:30px;border:1px solid var(--line);margin:16px 0 6px}
+.lock{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;font-size:36px;margin:18px auto 0;color:#fff;
+  background:linear-gradient(160deg,#2b2b2b,#0d0d0d);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 0 0 8px rgba(255,255,255,.03),0 0 60px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.15);
+  animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(255,255,255,.04),0 0 80px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.15)}}
+h1{font-weight:800}
 .ring{position:relative;width:120px;height:120px;margin:8px auto}
 .ring svg{transform:rotate(-90deg)}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -50,6 +71,7 @@ button:disabled{opacity:.35}
 .seg{display:flex;gap:6px;margin-top:8px}
 .seg button{min-height:42px;font-size:15px;padding:8px;background:var(--card2);color:var(--text);border:1px solid var(--line)}
 .seg button.on{background:#fff;color:#000}
+.seg button,.chip{box-shadow:none}
 .seg.wrap{flex-wrap:wrap}.seg.wrap button{width:auto;flex:1 1 40%}
 details summary{cursor:pointer;padding:6px 0}
 .blk{padding:12px 0;border-top:1px solid var(--line)}
@@ -81,6 +103,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const pad = n => String(n).padStart(2, "0");
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+const LOCK = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>`;
 
 /* ---------- Speicher (localStorage von Safari) ---------- */
 function load(){ try { return JSON.parse(localStorage.getItem("fokus") || "{}"); } catch { return {}; } }
@@ -133,13 +156,16 @@ function viewBlocker(){
   const rest = minutesUntil(bis);
   const WAIT = 30;
   $("#app").innerHTML = `
-    <div class="lock" aria-hidden="true">🔒</div>
-    <p class="muted small">Gerade ist Fokus-Zeit</p>
-    <h1>${esc(block)}</h1>
-    ${bis ? `<p class="muted">bis ${esc(bis)} Uhr · noch <b style="color:#fff">${fmtMin(rest)}</b></p>` : ""}
-    <div class="card">
-      <p>Heute schon <b>${t.blocked}×</b> gesperrt, <b>${t.pass}×</b> trotzdem rein.</p>
-      <p class="muted small" style="margin:0">${tip(block)}</p>
+    <div class="center">
+      <div class="lock" aria-hidden="true">${LOCK}</div>
+      <span class="pill">Gesperrt</span>
+      <h1 style="margin-top:14px">${esc(why(block))}</h1>
+    </div>
+    <div class="card info">
+      <div class="irow"><span class="muted">Warum</span><span>Im Kalender steht gerade <b>„${esc(block)}“</b></span></div>
+      ${bis ? `<div class="irow"><span class="muted">Bis wann</span><span><b>${esc(bis)} Uhr</b> · noch ${fmtMin(rest)}</span></div>` : ""}
+      <div class="irow"><span class="muted">Heute</span><span>${t.blocked}× gesperrt · ${t.pass}× trotzdem rein</span></div>
+      <p class="muted small" style="margin:12px 0 0">${tip(block)}</p>
     </div>
     <div class="ring" aria-live="polite">
       <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="8"/>
@@ -168,6 +194,16 @@ function viewBlocker(){
     const s2 = load(); today(s2).pass++; save(s2);
     runShortcut("Fokus Pass", null, BASE + "?pass=ok");
   };
+}
+function why(block){
+  const b = block.toLowerCase();
+  if (/schlaf|handy weg/.test(b)) return "Schlafenszeit, Handy weg";
+  if (/powernap/.test(b)) return "Powernap läuft";
+  if (/facharbeit/.test(b)) return "Facharbeit-Zeit";
+  if (/bewerbung/.test(b)) return "Bewerbungs-Zeit";
+  if (/lesen/.test(b)) return "Lese-Zeit";
+  if (/lernen/.test(b)) return "Lern-Zeit";
+  return "Fokus-Zeit";
 }
 function tip(block){
   const b = block.toLowerCase();
@@ -285,10 +321,13 @@ function viewCheck(){
 
 /* Check heute schon erledigt */
 function doneCard(){
-  return `<div class="card note">
-    <p style="margin:0 0 4px"><b>✅ Check für heute erledigt</b></p>
-    <p class="muted small" style="margin:0 0 12px">Morgen wieder. Jetzt Claude planen lassen: schreib ihm einfach „Check“.</p>
-    <a class="btn" href="https://claude.ai/new">Claude planen lassen</a></div>`;
+  return `<div class="card done">
+    <div class="tick">✓</div>
+    <p style="margin:0 0 2px;font-weight:700;font-size:18px">Check für heute erledigt</p>
+    <p class="muted small" style="margin:0 0 14px">Der nächste geht morgen Abend auf.</p>
+    <div class="pc"><span aria-hidden="true">🖥️</span><div><b>Jetzt an den PC</b><br>
+      <span class="muted small">Claude öffnen und „Check“ schreiben, dann plant er mit Untis, Kalender und deinen Regeln.</span></div></div>
+  </div>`;
 }
 function viewDone(){
   $("#app").innerHTML = `<h1>Abend-Check</h1>${doneCard()}
@@ -305,8 +344,9 @@ function viewHome(){
   const sent = P.get("sent");
   $("#app").innerHTML = `
     ${sent === "abbruch" ? `<div class="card note">Senden abgebrochen. Probier „Stattdessen Mail-Fenster öffnen“.</div>` : ""}
-    <h1>Fokus</h1>
-    <p class="muted">Sperrt TikTok und Instagram in deinen Lern- und Schlafzeiten aus dem Kalender.</p>
+    <div class="center"><div class="lock" aria-hidden="true">${LOCK}</div>
+    <h1 style="margin-top:16px">Fokus</h1>
+    <p class="muted">Sperrt TikTok und Instagram in deinen Lern- und Schlafzeiten aus dem Kalender.</p></div>
     <div class="card">
       <div class="row">
         <div><div class="big">${t.blocked}</div><div class="muted small">heute gesperrt</div></div>
