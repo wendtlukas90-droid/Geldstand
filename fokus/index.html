@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fokus</title>
+<!-- Absichtlich KEIN apple-mobile-web-app-capable: die Seite soll in Safari laufen,
+     damit Blocker (von Kurzbefehlen geöffnet) und Check denselben Speicher nutzen. -->
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#000; --card:#141414; --card2:#1f1f1f; --line:#2c2c2c;
+  --text:#f2f2f2; --muted:#9a9a9a; --accent:#ffffff; --good:#d8d8d8; --warn:#bdbdbd;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+body{min-height:100svh;padding:max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 60% at 50% 0%,#2a2a2a 0%,#000 60%)}
+main{max-width:460px;margin:0 auto}
+h1{font-size:30px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.02em}
+h2{font-size:18px;margin:26px 0 10px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0}
+.big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+button,.btn{appearance:none;border:0;border-radius:16px;min-height:52px;padding:14px 16px;width:100%;
+  font:600 17px/1.2 inherit;font-family:inherit;color:#000;background:var(--accent);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .08s}
+button:active,.btn:active{transform:scale(.97)}
+button.ghost,.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.35}
+.stack>*+*{margin-top:10px}
+.lock{width:64px;height:64px;border-radius:20px;background:var(--card2);display:grid;place-items:center;
+  font-size:30px;border:1px solid var(--line);margin:16px 0 6px}
+.ring{position:relative;width:120px;height:120px;margin:8px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:52px;min-height:48px;border-radius:14px;background:var(--card2);border:1px solid var(--line);
+  color:var(--text);font-size:22px;padding:8px}
+.chip.on{background:#fff;color:#000}
+.seg{display:flex;gap:6px;margin-top:8px}
+.seg button{min-height:42px;font-size:15px;padding:8px;background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.seg button.on{background:#fff;color:#000}
+.blk{padding:12px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0;padding-top:0}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea,input{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;font:16px/1.4 inherit;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px;margin-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.bar i{display:block;width:100%;border-radius:6px;background:#fff;min-height:3px}
+.bar i.p{background:#666}
+ol{padding-left:22px;margin:6px 0}
+ol li{margin:6px 0}
+code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-all}
+.note{border-left:3px solid #fff;padding-left:12px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const BASE = location.origin + location.pathname;
+const P = new URLSearchParams(location.search);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+
+/* ---------- Speicher (localStorage von Safari) ---------- */
+function load(){ try { return JSON.parse(localStorage.getItem("fokus") || "{}"); } catch { return {}; } }
+function save(s){ localStorage.setItem("fokus", JSON.stringify(s)); }
+function today(s){
+  s.days = s.days || {};
+  const k = dayKey();
+  s.days[k] = s.days[k] || { blocked: 0, pass: 0, blocks: {} };
+  // alte Tage nach 60 Tagen aufräumen
+  const keys = Object.keys(s.days).sort();
+  while (keys.length > 60) delete s.days[keys.shift()];
+  return s.days[k];
+}
+
+/* ---------- Kurzbefehle-Links ---------- */
+function runShortcut(name, text, back){
+  let u = "shortcuts://x-callback-url/run-shortcut?name=" + encodeURIComponent(name);
+  if (text != null) u += "&input=text&text=" + encodeURIComponent(text);
+  if (back) u += "&x-success=" + encodeURIComponent(back) + "&x-cancel=" + encodeURIComponent(back.replace(/ok|1$/, "abbruch"));
+  location.href = u;
+}
+
+/* Restminuten bis "HH:MM" (heute; liegt die Zeit vor jetzt, dann morgen) */
+function minutesUntil(hhmm){
+  const m = /^(\d{1,2})[:.](\d{2})/.exec(hhmm || "");
+  if (!m) return null;
+  const now = new Date(), end = new Date();
+  end.setHours(+m[1], +m[2], 0, 0);
+  if (end < now) end.setDate(end.getDate() + 1);
+  return Math.max(0, Math.round((end - now) / 60000));
+}
+function fmtMin(min){
+  if (min == null) return "";
+  if (min < 60) return min + " min";
+  const h = Math.floor(min/60), r = min % 60;
+  return h + " h" + (r ? " " + r + " min" : "");
+}
+
+/* ===================== 1) BLOCKER ===================== */
+function viewBlocker(){
+  const block = (P.get("block") || "Fokus-Zeit").trim();
+  const bis = (P.get("bis") || "").trim();
+  const s = load(), t = today(s);
+  // Nur einmal pro Aufruf zählen (nicht beim Neuladen)
+  const stamp = "seen:" + location.search;
+  if (!sessionStorage.getItem(stamp)) {
+    sessionStorage.setItem(stamp, "1");
+    t.blocked++; t.blocks[block] = (t.blocks[block] || 0) + 1; save(s);
+  }
+  const rest = minutesUntil(bis);
+  const WAIT = 30;
+  $("#app").innerHTML = `
+    <div class="lock" aria-hidden="true">🔒</div>
+    <p class="muted small">Gerade ist Fokus-Zeit</p>
+    <h1>${esc(block)}</h1>
+    ${bis ? `<p class="muted">bis ${esc(bis)} Uhr · noch <b style="color:#fff">${fmtMin(rest)}</b></p>` : ""}
+    <div class="card">
+      <p>Heute schon <b>${t.blocked}×</b> gesperrt, <b>${t.pass}×</b> trotzdem rein.</p>
+      <p class="muted small" style="margin:0">${tip(block)}</p>
+    </div>
+    <div class="ring" aria-live="polite">
+      <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="8"/>
+      <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"
+        stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+      <span id="sec">${WAIT}</span>
+    </div>
+    <div class="stack">
+      <button class="ghost" id="back">Okay, Handy weg 👍</button>
+      <button id="pass" disabled>Trotzdem 5 min (wird gezählt)</button>
+    </div>
+    <p class="muted small" style="margin-top:14px;text-align:center">Nach 30 Sekunden kannst du trotzdem rein.</p>`;
+  let left = WAIT;
+  const arc = $("#arc"), sec = $("#sec");
+  const timer = setInterval(() => {
+    left--; sec.textContent = Math.max(left, 0);
+    arc.style.strokeDashoffset = String(326.7 * (1 - left / WAIT));
+    if (left <= 0) { clearInterval(timer); $("#pass").disabled = false; sec.textContent = "✓"; }
+  }, 1000);
+  $("#back").onclick = () => {
+    $("#app").innerHTML = `<div class="lock">💪</div><h1>Stark.</h1>
+      <p class="muted">${esc(block)}${bis ? " läuft noch bis " + esc(bis) + " Uhr" : ""}. Leg das Handy weg, du kannst die Seite einfach zu lassen.</p>
+      <a class="btn ghost" href="${BASE}" style="margin-top:20px">Zur Übersicht</a>`;
+  };
+  $("#pass").onclick = () => {
+    const s2 = load(); today(s2).pass++; save(s2);
+    runShortcut("Fokus Pass", null, BASE + "?pass=ok");
+  };
+}
+function tip(block){
+  const b = block.toLowerCase();
+  if (/schlaf|handy weg/.test(b)) return "Morgen ist Schule. Jede Minute Scrollen jetzt fehlt dir morgen früh.";
+  if (/powernap/.test(b)) return "Der Nap wirkt nur ohne Bildschirm. Augen zu, Wecker steht.";
+  if (/lernen|lesen/.test(b)) return "Erst den Block fertig, danach ist die Zeit frei, ohne schlechtes Gewissen.";
+  if (/facharbeit/.test(b)) return "Ein kleiner Schritt an der Facharbeit zählt mehr als ein langer Feed.";
+  if (/bewerbung/.test(b)) return "Bewerbung jetzt, Feed danach.";
+  return "Kurz durchatmen, dann weiter.";
+}
+
+/* Nach dem Kurzbefehl „Fokus Pass“ */
+function viewPass(){
+  const ok = P.get("pass") === "ok";
+  if (!ok) {
+    $("#app").innerHTML = `<div class="lock">⚠️</div><h1>Hat nicht geklappt</h1>
+      <p class="muted">Der Kurzbefehl „Fokus Pass“ lief nicht durch. Prüf, ob er genau so heißt (siehe Anleitung).</p>
+      <a class="btn ghost" href="${BASE}?v=anleitung">Anleitung</a>`;
+    return;
+  }
+  $("#app").innerHTML = `<div class="lock">⏱️</div><h1>5 Minuten frei</h1>
+    <p class="muted">Danach sperrt es wieder. Die Freigabe steht im Abend-Check.</p>
+    <div class="stack" style="margin-top:20px">
+      <a class="btn" href="snssdk1233://">TikTok öffnen</a>
+      <a class="btn" href="instagram://">Instagram öffnen</a>
+    </div>`;
+}
+
+/* ===================== 2) ABEND-CHECK ===================== */
+const SKIP = /aufstehen|fertig machen|schule|frühstück|essen|duschen|bett machen|packen|schlafen|handy weg|abholung|weg |fahrt/i;
+function viewCheck(){
+  const raw = P.get("events") || "";
+  let events = raw.split(/\||\n/).map(x => x.trim()).filter(Boolean);
+  events = [...new Set(events)].filter(e => !SKIP.test(e));
+  const s = load(), t = today(s);
+  const st = { mood: "", tired: "", res: {} };
+  const moods = ["😄","🙂","😐","😕","😫"];
+  $("#app").innerHTML = `
+    <p class="muted small">${WD[new Date().getDay()]}, ${new Date().toLocaleDateString("de-DE")}</p>
+    <h1>Abend-Check</h1>
+    <p class="muted">2 Minuten. Geht automatisch per Mail an Claude.</p>
+
+    <label>Wie war der Tag?</label>
+    <div class="chips" id="mood">${moods.map(m => `<button class="chip" data-v="${m}" aria-label="${m}">${m}</button>`).join("")}</div>
+
+    <label>Wie müde bist du? <span class="muted small">(1 = fit, 5 = tot)</span></label>
+    <div class="chips" id="tired">${[1,2,3,4,5].map(n => `<button class="chip" data-v="${n}" style="font-size:18px">${n}</button>`).join("")}</div>
+
+    ${events.length ? `<label>Was hast du heute geschafft?</label>
+    <div class="card" id="blocks">${events.map((e,i) => `
+      <div class="blk"><div>${esc(e)}</div>
+        <div class="seg" data-i="${i}">
+          <button data-v="geschafft">✅ ja</button><button data-v="teilweise">½ halb</button><button data-v="nicht">❌ nein</button>
+        </div></div>`).join("")}</div>` :
+    `<p class="muted small" style="margin-top:16px">Keine Termine übergeben. Schreib unten einfach, was du geschafft hast.</p>`}
+
+    <div class="row">
+      <div><label for="st">Bildschirmzeit</label><input id="st" inputmode="decimal" placeholder="z. B. 4,5 h"></div>
+      <div><label for="tt">TikTok</label><input id="tt" inputmode="numeric" placeholder="Minuten"></div>
+    </div>
+    <p class="muted small">Steht oben im Widget links neben deinem Homescreen.</p>
+
+    <label for="good">Was lief gut?</label>
+    <textarea id="good" placeholder="optional"></textarea>
+    <label for="bad">Was kam dazwischen / was soll ich am Plan ändern?</label>
+    <textarea id="bad" placeholder="z. B. Lernen um 15 Uhr war zu früh"></textarea>
+    <label for="next">Was steht an? (Tests, Hausaufgaben, Termine)</label>
+    <textarea id="next" placeholder="z. B. Mathe-Test Do 17.12., Geburtstag Sa"></textarea>
+
+    <div class="card small">Blocker heute: <b>${t.blocked}× gesperrt</b>, <b>${t.pass}× trotzdem</b>. Kommt automatisch mit.</div>
+    <div class="stack">
+      <button id="send">Abschicken</button>
+      <button class="ghost" id="mail">Stattdessen Mail-Fenster öffnen</button>
+    </div>`;
+  const pick = (id, key) => document.querySelectorAll(`#${id} .chip`).forEach(b => b.onclick = () => {
+    document.querySelectorAll(`#${id} .chip`).forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); st[key] = b.dataset.v;
+  });
+  pick("mood", "mood"); pick("tired", "tired");
+  document.querySelectorAll(".seg").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); st.res[events[+seg.dataset.i]] = b.dataset.v;
+  }));
+  const build = () => {
+    const d = new Date();
+    const lines = [
+      `FOKUS-CHECK ${WD[d.getDay()]} ${d.toLocaleDateString("de-DE")} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+      `Stimmung: ${st.mood || "-"}`,
+      `Müde (1-5): ${st.tired || "-"}`,
+      `Bildschirmzeit: ${$("#st").value.trim() || "-"} | TikTok: ${$("#tt").value.trim() || "-"} min`,
+      `Blocker: ${t.blocked}x gesperrt, ${t.pass}x trotzdem` + (Object.keys(t.blocks).length ? ` (${Object.entries(t.blocks).map(([k,v]) => k + ": " + v + "x").join(", ")})` : ""),
+      "",
+      "Blöcke:",
+      ...(events.length ? events.map(e => `- ${e}: ${st.res[e] || "keine Angabe"}`) : ["- (keine übergeben)"]),
+      "",
+      `Gut lief: ${$("#good").value.trim() || "-"}`,
+      `Kam dazwischen / ändern: ${$("#bad").value.trim() || "-"}`,
+      `Steht an: ${$("#next").value.trim() || "-"}`
+    ];
+    return lines.join("\n");
+  };
+  const remember = text => { const s2 = load(); s2.lastCheck = dayKey(); s2.checks = (s2.checks || []).slice(-29); s2.checks.push({ d: dayKey(), text }); save(s2); };
+  $("#send").onclick = () => { const text = build(); remember(text); runShortcut("Fokus Check senden", text, BASE + "?sent=1"); };
+  $("#mail").onclick = () => { const text = build(); remember(text);
+    location.href = "mailto:?subject=" + encodeURIComponent("Fokus-Check " + new Date().toLocaleDateString("de-DE")) + "&body=" + encodeURIComponent(text); };
+}
+
+/* ===================== 3) ÜBERSICHT ===================== */
+function viewHome(){
+  const s = load(); const t = today(s); save(s);
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d);
+    days.push({ wd: WD[d.getDay()], ...(s.days[k] || { blocked: 0, pass: 0 }) }); }
+  const max = Math.max(1, ...days.map(d => d.blocked));
+  const sent = P.get("sent");
+  $("#app").innerHTML = `
+    ${sent === "1" ? `<div class="card note">✅ Check ist raus. Schreib Claude „Check“, dann geht er ihn mit dir durch.</div>` : ""}
+    ${sent === "abbruch" ? `<div class="card note">Senden abgebrochen. Probier „Stattdessen Mail-Fenster öffnen“.</div>` : ""}
+    <h1>Fokus</h1>
+    <p class="muted">Sperrt TikTok und Instagram in deinen Lern- und Schlafzeiten aus dem Kalender.</p>
+    <div class="card">
+      <div class="row">
+        <div><div class="big">${t.blocked}</div><div class="muted small">heute gesperrt</div></div>
+        <div><div class="big">${t.pass}</div><div class="muted small">trotzdem rein</div></div>
+      </div>
+      <div class="bars" aria-label="Letzte 7 Tage">
+        ${days.map(d => `<div class="bar"><i style="height:${Math.round(80 * d.blocked / max)}px"></i>${d.wd}</div>`).join("")}
+      </div>
+      <p class="muted small" style="margin:8px 0 0">Balken = wie oft gesperrt, letzte 7 Tage</p>
+    </div>
+    <div class="stack">
+      <a class="btn" href="${BASE}?v=check">Abend-Check jetzt machen</a>
+      <a class="btn ghost" href="${BASE}?v=anleitung">Einrichten (Kurzbefehle)</a>
+      <a class="btn ghost" href="${BASE}?block=Test%3A%20Lernen&bis=${pad((new Date().getHours()+1)%24)}:00">Blocker testen</a>
+    </div>
+    <p class="muted small" style="margin-top:16px">Letzter Check: ${s.lastCheck ? esc(s.lastCheck) : "noch keiner"}</p>`;
+}
+
+/* ===================== 4) ANLEITUNG ===================== */
+function viewGuide(){
+  const U = BASE;
+  $("#app").innerHTML = `
+    <a href="${BASE}" class="muted small">← Übersicht</a>
+    <h1>Einrichten</h1>
+    <p class="muted">Einmalig ca. 15 Minuten in der App <b>Kurzbefehle</b>. Namen genau so schreiben, sonst finden sich die Teile nicht.</p>
+
+    <div class="card"><h2 style="margin-top:0">1 · Kurzbefehl „Fokus Pass“</h2>
+    <p class="muted small">Gibt dir 5 Minuten frei, wenn du „Trotzdem“ drückst.</p>
+    <ol>
+      <li>Kurzbefehle → <b>+</b> → Name <code>Fokus Pass</code></li>
+      <li>Aktion <b>Datum anpassen</b>: <i>Aktuelles Datum</i>, <b>Addieren</b> 5 Minuten</li>
+      <li>Aktion <b>Datum formatieren</b>: Angepasstes Datum, Datumsformat <b>ISO 8601</b>, „Uhrzeit einschließen“ an</li>
+      <li>Aktion <b>Datei sichern</b>: Formatiertes Datum. „Fragen, wo gesichert werden soll“ <b>aus</b>, Unterpfad <code>/fokus-pass.txt</code>, „Überschreiben“ <b>an</b></li>
+    </ol></div>
+
+    <div class="card"><h2 style="margin-top:0">2 · Kurzbefehl „Fokus Wächter“</h2>
+    <p class="muted small">Schaut in den Kalender, ob gerade Lernen, Lesen, Facharbeit, Powernap, Bewerbung oder „Handy weg“ ist.</p>
+    <ol>
+      <li>Neuer Kurzbefehl <code>Fokus Wächter</code></li>
+      <li><b>Datei abrufen</b>: Unterpfad <code>/fokus-pass.txt</code>, „Fehler, falls nicht gefunden“ <b>aus</b></li>
+      <li><b>Wenn</b> Datei <i>hat beliebigen Wert</i>:
+        <ol>
+          <li><b>Datumsangaben aus Eingabe abrufen</b> (Eingabe: Datei)</li>
+          <li><b>Zeit zwischen Daten abrufen</b>: zwischen <i>Aktuelles Datum</i> und <i>Datumsangaben</i>, in <b>Sekunden</b></li>
+          <li><b>Wenn</b> Zeit zwischen <i>ist größer als</i> 0 → <b>Kurzbefehl stoppen</b>. Ende Wenn</li>
+        </ol>Ende Wenn</li>
+      <li><b>Kalenderereignisse suchen</b>: Filter <i>Startdatum ist vor</i> Aktuelles Datum <b>und</b> <i>Enddatum ist nach</i> Aktuelles Datum</li>
+      <li><b>Wiederholen mit jedem</b> Objekt in Kalenderereignisse:
+        <ol>
+          <li><b>Text abgleichen</b>: Muster <code>(?i)lernen|facharbeit|lesen|powernap|bewerbung|handy weg</code> in <i>Wiederholungsobjekt → Titel</i></li>
+          <li><b>Wenn</b> Übereinstimmungen <i>hat beliebigen Wert</i>:
+            <ol>
+              <li><b>URL-codieren</b>: Wiederholungsobjekt → Titel</li>
+              <li><b>Datum formatieren</b>: Wiederholungsobjekt → Enddatum, Datum <b>Ohne</b>, Uhrzeit <b>Kurz</b></li>
+              <li><b>URL öffnen</b>: <code>${esc(U)}?block=</code>[URL-codierter Text]<code>&amp;bis=</code>[Formatiertes Datum]</li>
+              <li><b>Kurzbefehl stoppen</b></li>
+            </ol>Ende Wenn</li>
+        </ol>Ende Wiederholen</li>
+    </ol></div>
+
+    <div class="card"><h2 style="margin-top:0">3 · Automation: Apps sperren</h2>
+    <ol>
+      <li>Kurzbefehle → Tab <b>Automation</b> → <b>+</b> → <b>App</b></li>
+      <li>Apps: <b>TikTok</b> und <b>Instagram</b>, „Wird geöffnet“ an</li>
+      <li><b>Sofort ausführen</b> wählen, „Bei Ausführung benachrichtigen“ <b>aus</b></li>
+      <li>Aktion: <b>Kurzbefehl ausführen</b> → <i>Fokus Wächter</i></li>
+    </ol></div>
+
+    <div class="card"><h2 style="margin-top:0">4 · Kurzbefehl „Fokus Check senden“</h2>
+    <p class="muted small">Schickt den Abend-Check automatisch per Mail. Dafür muss dein Gmail-Konto in der iPhone-App <b>Mail</b> eingerichtet sein (Einstellungen → Apps → Mail → Accounts).</p>
+    <ol>
+      <li>Neuer Kurzbefehl <code>Fokus Check senden</code></li>
+      <li>Oben auf <b>ⓘ</b> → „Im Teilen-Menü anzeigen“ an, Eingabe: <b>Text</b></li>
+      <li>Aktion <b>E-Mail senden</b>: Empfänger = deine eigene Gmail-Adresse, Betreff <code>Fokus-Check</code>, Nachricht = <i>Kurzbefehleingabe</i></li>
+      <li>Auf den Pfeil der Aktion → „Beim Ausführen anzeigen“ <b>aus</b> (dann geht sie ohne Nachfrage raus)</li>
+    </ol></div>
+
+    <div class="card"><h2 style="margin-top:0">5 · Automation: Check um 21:30</h2>
+    <ol>
+      <li>Automation → <b>+</b> → <b>Tageszeit</b> 21:30, <b>Täglich</b>, <b>Sofort ausführen</b></li>
+      <li><b>Kalenderereignisse suchen</b>: <i>Startdatum ist heute</i>, sortiert nach Startdatum</li>
+      <li><b>Wiederholen mit jedem</b>: darin nur <b>Text</b> mit <i>Wiederholungsobjekt → Titel</i></li>
+      <li><b>Text kombinieren</b>: Wiederholungsergebnisse, Trennzeichen <b>Eigenes</b> <code>|</code></li>
+      <li><b>URL-codieren</b>: Kombinierter Text</li>
+      <li><b>URL öffnen</b>: <code>${esc(U)}?v=check&amp;events=</code>[URL-codierter Text]</li>
+    </ol></div>
+
+    <div class="card note small">Testen: Blocker-Test auf der Übersicht drücken → nach 30 s „Trotzdem“ → der Kurzbefehl „Fokus Pass“ muss laufen und dich zurückbringen. Danach in TikTok: in einem Lernblock muss die Sperre kommen.</div>
+    <a class="btn ghost" href="${BASE}">Zur Übersicht</a>`;
+}
+
+/* ---------- Router ---------- */
+if (P.has("block")) viewBlocker();
+else if (P.has("pass")) viewPass();
+else if (P.get("v") === "check") viewCheck();
+else if (P.get("v") === "anleitung") viewGuide();
+else viewHome();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
