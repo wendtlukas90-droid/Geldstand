@@ -203,6 +203,7 @@ function viewCheck(){
   let events = raw.split(/\||\n/).map(x => x.trim()).filter(Boolean);
   events = [...new Set(events)].filter(e => !SKIP.test(e));
   const s = load(), t = today(s);
+  if (s.lastCheck === dayKey() && P.get("nochmal") !== "1") { viewDone(); return; }
   const st = { mood: "", tired: "", res: {} };
   const moods = ["😄","🙂","😐","😕","😫"];
   $("#app").innerHTML = `
@@ -282,6 +283,18 @@ function viewCheck(){
     location.href = "mailto:?subject=" + encodeURIComponent("Fokus-Check " + new Date().toLocaleDateString("de-DE")) + "&body=" + encodeURIComponent(text); };
 }
 
+/* Check heute schon erledigt */
+function doneCard(){
+  return `<div class="card note">
+    <p style="margin:0 0 4px"><b>✅ Check für heute erledigt</b></p>
+    <p class="muted small" style="margin:0 0 12px">Morgen wieder. Jetzt Claude planen lassen: schreib ihm einfach „Check“.</p>
+    <a class="btn" href="https://claude.ai/new">Claude planen lassen</a></div>`;
+}
+function viewDone(){
+  $("#app").innerHTML = `<h1>Abend-Check</h1>${doneCard()}
+    <a class="btn ghost" href="${BASE}" style="margin-top:12px">Zur Übersicht</a>`;
+}
+
 /* ===================== 3) ÜBERSICHT ===================== */
 function viewHome(){
   const s = load(); const t = today(s); save(s);
@@ -291,7 +304,6 @@ function viewHome(){
   const max = Math.max(1, ...days.map(d => d.blocked));
   const sent = P.get("sent");
   $("#app").innerHTML = `
-    ${sent === "1" ? `<div class="card note">✅ Check ist raus. Schreib Claude „Check“, dann geht er ihn mit dir durch.</div>` : ""}
     ${sent === "abbruch" ? `<div class="card note">Senden abgebrochen. Probier „Stattdessen Mail-Fenster öffnen“.</div>` : ""}
     <h1>Fokus</h1>
     <p class="muted">Sperrt TikTok und Instagram in deinen Lern- und Schlafzeiten aus dem Kalender.</p>
@@ -306,7 +318,7 @@ function viewHome(){
       <p class="muted small" style="margin:8px 0 0">Balken = wie oft gesperrt, letzte 7 Tage</p>
     </div>
     <div class="stack">
-      <a class="btn" href="${BASE}?v=check">Abend-Check jetzt machen</a>
+      ${s.lastCheck === dayKey() ? doneCard() : `<a class="btn" href="${BASE}?v=check">Abend-Check jetzt machen</a>`}
     </div>
     <p class="muted small" style="margin-top:16px">Letzter Check: ${s.lastCheck ? esc(s.lastCheck) : "noch keiner"}</p>`;
 }
