@@ -307,9 +307,6 @@ function viewHome(){
     </div>
     <div class="stack">
       <a class="btn" href="${BASE}?v=check">Abend-Check jetzt machen</a>
-      <a class="btn ghost" href="${BASE}?v=anleitung">Tutorial: Sperre einrichten</a>
-      <a class="btn ghost" href="${BASE}?v=layout">Tutorial: Handy-Layout</a>
-      <a class="btn ghost" href="${BASE}?block=Test%3A%20Lernen&bis=${pad((new Date().getHours()+1)%24)}:00">Blocker testen</a>
     </div>
     <p class="muted small" style="margin-top:16px">Letzter Check: ${s.lastCheck ? esc(s.lastCheck) : "noch keiner"}</p>`;
 }
