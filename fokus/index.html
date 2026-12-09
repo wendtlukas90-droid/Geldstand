@@ -298,82 +298,113 @@ function viewHome(){
     </div>
     <div class="stack">
       <a class="btn" href="${BASE}?v=check">Abend-Check jetzt machen</a>
-      <a class="btn ghost" href="${BASE}?v=anleitung">Einrichten (Kurzbefehle)</a>
+      <a class="btn ghost" href="${BASE}?v=anleitung">Tutorial: Sperre einrichten</a>
+      <a class="btn ghost" href="${BASE}?v=layout">Tutorial: Handy-Layout</a>
       <a class="btn ghost" href="${BASE}?block=Test%3A%20Lernen&bis=${pad((new Date().getHours()+1)%24)}:00">Blocker testen</a>
     </div>
     <p class="muted small" style="margin-top:16px">Letzter Check: ${s.lastCheck ? esc(s.lastCheck) : "noch keiner"}</p>`;
 }
 
-/* ===================== 4) ANLEITUNG ===================== */
+/* ===================== 4) TUTORIALS ===================== */
+/* Tutorial-Bausteine */
+function step(n, title, body){ return `<div class="card"><p class="muted small" style="margin:0 0 4px">Schritt ${n}</p><h2 style="margin:0 0 8px">${title}</h2>${body}</div>`; }
 function viewGuide(){
   const U = BASE;
+  let n = 0; const S = (t, b) => step(++n, t, b);
   $("#app").innerHTML = `
     <a href="${BASE}" class="muted small">← Übersicht</a>
-    <h1>Einrichten</h1>
-    <p class="muted">Einmalig ca. 15 Minuten in der App <b>Kurzbefehle</b>. Namen genau so schreiben, sonst finden sich die Teile nicht.</p>
+    <h1>Tutorial: TikTok &amp; Instagram sperren</h1>
+    <p class="muted">Nur diese zwei Apps werden gesperrt, und nur wenn im Kalender gerade Lernen, Lesen, Facharbeit, Powernap, Bewerbung oder „Handy weg“ läuft. Sonst merkst du nichts.</p>
+    <div class="card note small">Du baust 3 Kurzbefehle und 2 Automationen in der App <b>Kurzbefehle</b> (blaues Symbol, ist vorinstalliert). Dauer: ca. 20 Minuten. Namen <b>genau</b> so schreiben. Aktionen findest du immer über die Suchleiste unten („Nach Aktionen suchen“).</div>
 
-    <div class="card"><h2 style="margin-top:0">1 · Kurzbefehl „Fokus Pass“</h2>
+    <h2>Teil A · Kurzbefehl „Fokus Pass“</h2>
     <p class="muted small">Gibt dir 5 Minuten frei, wenn du „Trotzdem“ drückst.</p>
-    <ol>
-      <li>Kurzbefehle → <b>+</b> → Name <code>Fokus Pass</code></li>
-      <li>Aktion <b>Datum anpassen</b>: <i>Aktuelles Datum</i>, <b>Addieren</b> 5 Minuten</li>
-      <li>Aktion <b>Datum formatieren</b>: Angepasstes Datum, Datumsformat <b>ISO 8601</b>, „Uhrzeit einschließen“ an</li>
-      <li>Aktion <b>Datei sichern</b>: Formatiertes Datum. „Fragen, wo gesichert werden soll“ <b>aus</b>, Unterpfad <code>/fokus-pass.txt</code>, „Überschreiben“ <b>an</b></li>
-    </ol></div>
+    ${S("Neuen Kurzbefehl anlegen", `<ol><li>Kurzbefehle öffnen → unten <b>Kurzbefehle</b> → oben rechts <b>+</b></li><li>Oben auf den Namen tippen → <b>Umbenennen</b> → <code>Fokus Pass</code></li></ol>`)}
+    ${S("5 Minuten dazurechnen", `<ol><li>Suche: <b>Datum anpassen</b> → antippen</li><li>Steht da „0 Sekunden zu Datum addieren“: auf <b>0</b> tippen → <b>5</b>, auf <b>Sekunden</b> → <b>Minuten</b></li><li>„Datum“ muss <b>Aktuelles Datum</b> sein (draufdrücken → Aktuelles Datum)</li></ol>`)}
+    ${S("Als Text umwandeln", `<ol><li>Suche: <b>Datum formatieren</b></li><li>Auf den Pfeil <b>›</b> der Aktion → Datumsformat: <b>ISO 8601</b>, „Uhrzeit einschließen“ <b>an</b></li></ol>`)}
+    ${S("In Datei speichern", `<ol><li>Suche: <b>Datei sichern</b></li><li>Pfeil <b>›</b> → „Fragen, wo gesichert werden soll“ <b>aus</b></li><li>Unterpfad: <code>/fokus-pass.txt</code></li><li>„Überschreiben, falls vorhanden“ <b>an</b></li><li>Oben <b>Fertig</b></li></ol>`)}
 
-    <div class="card"><h2 style="margin-top:0">2 · Kurzbefehl „Fokus Wächter“</h2>
-    <p class="muted small">Schaut in den Kalender, ob gerade Lernen, Lesen, Facharbeit, Powernap, Bewerbung oder „Handy weg“ ist.</p>
-    <ol>
-      <li>Neuer Kurzbefehl <code>Fokus Wächter</code></li>
-      <li><b>Datei abrufen</b>: Unterpfad <code>/fokus-pass.txt</code>, „Fehler, falls nicht gefunden“ <b>aus</b></li>
-      <li><b>Wenn</b> Datei <i>hat beliebigen Wert</i>:
-        <ol>
-          <li><b>Datumsangaben aus Eingabe abrufen</b> (Eingabe: Datei)</li>
-          <li><b>Zeit zwischen Daten abrufen</b>: zwischen <i>Aktuelles Datum</i> und <i>Datumsangaben</i>, in <b>Sekunden</b></li>
-          <li><b>Wenn</b> Zeit zwischen <i>ist größer als</i> 0 → <b>Kurzbefehl stoppen</b>. Ende Wenn</li>
-        </ol>Ende Wenn</li>
-      <li><b>Kalenderereignisse suchen</b>: Filter <i>Startdatum ist vor</i> Aktuelles Datum <b>und</b> <i>Enddatum ist nach</i> Aktuelles Datum</li>
-      <li><b>Wiederholen mit jedem</b> Objekt in Kalenderereignisse:
-        <ol>
-          <li><b>Text abgleichen</b>: Muster <code>(?i)lernen|facharbeit|lesen|powernap|bewerbung|handy weg</code> in <i>Wiederholungsobjekt → Titel</i></li>
-          <li><b>Wenn</b> Übereinstimmungen <i>hat beliebigen Wert</i>:
-            <ol>
-              <li><b>URL-codieren</b>: Wiederholungsobjekt → Titel</li>
-              <li><b>Datum formatieren</b>: Wiederholungsobjekt → Enddatum, Datum <b>Ohne</b>, Uhrzeit <b>Kurz</b></li>
-              <li><b>URL öffnen</b>: <code>${esc(U)}?block=</code>[URL-codierter Text]<code>&amp;bis=</code>[Formatiertes Datum]</li>
-              <li><b>Kurzbefehl stoppen</b></li>
-            </ol>Ende Wenn</li>
-        </ol>Ende Wiederholen</li>
-    </ol></div>
+    <h2>Teil B · Kurzbefehl „Fokus Wächter“</h2>
+    <p class="muted small">Schaut in den Kalender und entscheidet: sperren oder durchlassen.</p>
+    ${S("Anlegen", `<p>Neuer Kurzbefehl, Name <code>Fokus Wächter</code></p>`)}
+    ${S("Freigabe prüfen", `<ol>
+      <li>Suche: <b>Datei abrufen</b> → Pfeil <b>›</b>: „Dokumentauswahl anzeigen“ aus, Dateipfad <code>/fokus-pass.txt</code>, „Fehler, falls nicht gefunden“ <b>aus</b></li>
+      <li>Suche: <b>Wenn</b> → Bedingung: <i>Datei</i> · <b>hat beliebigen Wert</b></li>
+      <li>In das Wenn hinein ziehen: <b>Datumsangaben aus Eingabe abrufen</b> (Eingabe = Datei)</li>
+      <li>Darunter (noch im Wenn): <b>Zeit zwischen Daten abrufen</b> → zwischen <b>Aktuelles Datum</b> und <b>Datumsangaben</b>, Einheit <b>Sekunden</b></li>
+      <li>Darunter: noch ein <b>Wenn</b>: <i>Zeit zwischen Daten</i> · <b>ist größer als</b> · <code>0</code></li>
+      <li>In dieses innere Wenn: <b>Kurzbefehl stoppen</b></li>
+      <li>Die „Sonst“-Zeilen bleiben leer</li></ol>`)}
+    ${S("Kalender abfragen", `<ol>
+      <li>Ganz unten (nach beiden „Ende Wenn“): <b>Kalenderereignisse suchen</b></li>
+      <li><b>Filter hinzufügen</b>: <i>Startdatum</i> · <b>ist vor</b> · <b>Aktuelles Datum</b></li>
+      <li>Noch einen Filter: <i>Enddatum</i> · <b>ist nach</b> · <b>Aktuelles Datum</b></li>
+      <li>Oben muss „<b>Alle</b> der folgenden“ stehen</li></ol>`)}
+    ${S("Jeden laufenden Termin prüfen", `<ol>
+      <li>Suche: <b>Wiederholen mit jedem</b> (Objekte = Kalenderereignisse)</li>
+      <li>Hinein: <b>Text abgleichen</b>. Muster:<br><code>(?i)lernen|facharbeit|lesen|powernap|bewerbung|handy weg</code><br>Text: auf das Feld tippen → <b>Wiederholungsobjekt</b> → dann nochmal drauf tippen → <b>Titel</b></li>
+      <li>Darunter: <b>Wenn</b> · <i>Übereinstimmungen</i> · <b>hat beliebigen Wert</b></li></ol>`)}
+    ${S("Sperr-Seite öffnen", `<p>Alles hier kommt <b>in dieses Wenn</b>:</p><ol>
+      <li><b>URL-codieren</b> → Text: <i>Wiederholungsobjekt</i> → <b>Titel</b></li>
+      <li><b>Datum formatieren</b> → Datum: <i>Wiederholungsobjekt</i> → <b>Enddatum</b>; Pfeil <b>›</b>: Datumsformat <b>Ohne</b>, Uhrzeitformat <b>Kurz</b></li>
+      <li><b>URL öffnen</b> → ins Feld tippen und zusammenbauen:<br><code>${esc(U)}?block=</code> + Variable <b>URL-codierter Text</b> + <code>&amp;bis=</code> + Variable <b>Formatiertes Datum</b></li>
+      <li><b>Kurzbefehl stoppen</b></li>
+      <li>Oben <b>Fertig</b></li></ol>`)}
 
-    <div class="card"><h2 style="margin-top:0">3 · Automation: Apps sperren</h2>
-    <ol>
-      <li>Kurzbefehle → Tab <b>Automation</b> → <b>+</b> → <b>App</b></li>
-      <li>Apps: <b>TikTok</b> und <b>Instagram</b>, „Wird geöffnet“ an</li>
-      <li><b>Sofort ausführen</b> wählen, „Bei Ausführung benachrichtigen“ <b>aus</b></li>
-      <li>Aktion: <b>Kurzbefehl ausführen</b> → <i>Fokus Wächter</i></li>
-    </ol></div>
+    <h2>Teil C · Automation: die Sperre scharf schalten</h2>
+    ${S("App-Automation", `<ol>
+      <li>Kurzbefehle → unten <b>Automation</b> → <b>+</b> (oder „Neue Automation“)</li>
+      <li>Runterscrollen → <b>App</b></li>
+      <li><b>Auswählen</b> → <b>TikTok</b> und <b>Instagram</b> anhaken → Fertig</li>
+      <li>„<b>Wird geöffnet</b>“ an, „Wird geschlossen“ aus</li>
+      <li><b>Sofort ausführen</b> wählen, „Bei Ausführung benachrichtigen“ <b>aus</b> → Weiter</li>
+      <li><b>Neuer leerer Kurzbefehl</b> → Suche <b>Kurzbefehl ausführen</b> → <i>Fokus Wächter</i> wählen → Fertig</li></ol>`)}
 
-    <div class="card"><h2 style="margin-top:0">4 · Kurzbefehl „Fokus Check senden“</h2>
-    <p class="muted small">Schickt den Abend-Check automatisch per Mail. Dafür muss dein Gmail-Konto in der iPhone-App <b>Mail</b> eingerichtet sein (Einstellungen → Apps → Mail → Accounts).</p>
-    <ol>
+    <h2>Teil D · Abend-Check automatisch per Mail</h2>
+    ${S("Kurzbefehl „Fokus Check senden“", `<ol>
       <li>Neuer Kurzbefehl <code>Fokus Check senden</code></li>
-      <li>Oben auf <b>ⓘ</b> → „Im Teilen-Menü anzeigen“ an, Eingabe: <b>Text</b></li>
-      <li>Aktion <b>E-Mail senden</b>: Empfänger = deine eigene Gmail-Adresse, Betreff <code>Fokus-Check</code>, Nachricht = <i>Kurzbefehleingabe</i></li>
-      <li>Auf den Pfeil der Aktion → „Beim Ausführen anzeigen“ <b>aus</b> (dann geht sie ohne Nachfrage raus)</li>
-    </ol></div>
+      <li>Unten <b>ⓘ</b> (Details) → „Im Teilen-Menü anzeigen“ an → zurück. Oben steht jetzt „Empfängt … von Teilen-Menü“: auf die Eingabearten tippen, nur <b>Text</b> anhaken</li>
+      <li>Suche: <b>E-Mail senden</b> → Empfänger: deine Gmail-Adresse, Betreff <code>Fokus-Check</code>, Nachricht: Variable <b>Kurzbefehleingabe</b></li>
+      <li>Pfeil <b>›</b> der Aktion → „<b>Beim Ausführen anzeigen</b>“ aus</li></ol>
+      <p class="muted small">Voraussetzung: In Einstellungen → Apps → Mail → Accounts ist dein Gmail drin und „Mail“ an.</p>`)}
+    ${S("Automation 21:30", `<ol>
+      <li>Automation → <b>+</b> → <b>Tageszeit</b> → 21:30, <b>Täglich</b>, <b>Sofort ausführen</b> → Weiter → Neuer leerer Kurzbefehl</li>
+      <li><b>Kalenderereignisse suchen</b> → Filter <i>Startdatum</i> · <b>ist heute</b>; „Sortieren nach“ Startdatum</li>
+      <li><b>Wiederholen mit jedem</b> → hinein <b>Text</b> mit Variable <i>Wiederholungsobjekt</i> → <b>Titel</b></li>
+      <li>Nach „Ende Wiederholen“: <b>Text kombinieren</b> → <i>Wiederholungsergebnisse</i>, Trennzeichen <b>Eigenes</b>: <code>|</code></li>
+      <li><b>URL-codieren</b> → Kombinierter Text</li>
+      <li><b>URL öffnen</b> → <code>${esc(U)}?v=check&amp;events=</code> + Variable <b>URL-codierter Text</b></li></ol>`)}
 
-    <div class="card"><h2 style="margin-top:0">5 · Automation: Check um 21:30</h2>
-    <ol>
-      <li>Automation → <b>+</b> → <b>Tageszeit</b> 21:30, <b>Täglich</b>, <b>Sofort ausführen</b></li>
-      <li><b>Kalenderereignisse suchen</b>: <i>Startdatum ist heute</i>, sortiert nach Startdatum</li>
-      <li><b>Wiederholen mit jedem</b>: darin nur <b>Text</b> mit <i>Wiederholungsobjekt → Titel</i></li>
-      <li><b>Text kombinieren</b>: Wiederholungsergebnisse, Trennzeichen <b>Eigenes</b> <code>|</code></li>
-      <li><b>URL-codieren</b>: Kombinierter Text</li>
-      <li><b>URL öffnen</b>: <code>${esc(U)}?v=check&amp;events=</code>[URL-codierter Text]</li>
-    </ol></div>
+    <h2>Teil E · Testen</h2>
+    ${S("Funktioniert es?", `<ol>
+      <li>Auf der Übersicht <b>Blocker testen</b> → 30 s warten → <b>Trotzdem</b>. Kurzbefehle fragt einmal um Erlaubnis → <b>Erlauben</b>. Du landest bei „5 Minuten frei“ = Teil A klappt</li>
+      <li>Im Kalender einen Test-Termin „Lernen Test“ von jetzt bis in 10 min anlegen → TikTok öffnen → die Sperr-Seite muss kommen = Teil B + C klappen</li>
+      <li>Kommt nach „Trotzdem“ trotzdem wieder die Sperre: in „Fokus Wächter“ bei <i>Zeit zwischen Daten</i> die beiden Daten tauschen</li>
+      <li>Test-Termin wieder löschen</li></ol>`)}
+    <a class="btn" href="${BASE}?v=layout">Weiter: Handy-Layout</a>
+    <a class="btn ghost" href="${BASE}" style="margin-top:10px">Zur Übersicht</a>`;
+}
 
-    <div class="card note small">Testen: Blocker-Test auf der Übersicht drücken → nach 30 s „Trotzdem“ → der Kurzbefehl „Fokus Pass“ muss laufen und dich zurückbringen. Danach in TikTok: in einem Lernblock muss die Sperre kommen.</div>
+function viewLayout(){
+  let n = 0; const S = (t, b) => step(++n, t, b);
+  $("#app").innerHTML = `
+    <a href="${BASE}" class="muted small">← Übersicht</a>
+    <h1>Tutorial: Handy-Layout</h1>
+    <p class="muted">Dein Look (schwarz-weiß, deine Bilder) bleibt. Nur die Ablenkung fliegt nach hinten. Dauer: ca. 10 Minuten. Apple lässt das Verschieben nur von Hand zu.</p>
+    <div class="card small">
+      <b>Vorher</b><br>Seite 1: Porsche-Bild · Kalender · Dock<br>Seite 2: Leclerc · <b>Social-Ordner oben rechts</b> · Gmail (388) · Untis · …<br><br>
+      <b>Nachher</b><br>Seite 1: <b>Kalender oben</b> · Fokus · Untis · Kalender · Erinnerungen · Porsche klein · Telefon · Kamera · Uhr · Fotos<br>Dock: WhatsApp · Claude · Spotify · Fokus<br>Seite 2: Leclerc · Dybala · Safari · Gmail · Geldstand · Rest<br><b>TikTok, Instagram, Snapchat, YouTube: nur noch über die Suche</b>
+    </div>
+    ${S("Fokus aufs Handy", `<ol><li>Diese Seite in <b>Safari</b> → Teilen (Quadrat mit Pfeil) → <b>Zum Home-Bildschirm</b></li><li>Name <code>Fokus</code> → Hinzufügen</li></ol>`)}
+    ${S("Social vom Homescreen nehmen", `<ol><li>Auf Seite 2 den Ordner mit Snapchat, Instagram, TikTok, YouTube öffnen</li><li>Jede App lange drücken → <b>App entfernen</b> → <b>Vom Home-Bildschirm entfernen</b> (nicht „App löschen“!)</li><li>Die Apps sind weiter da: nach unten wischen → Name eintippen</li></ol>`)}
+    ${S("Wackelmodus", `<p>Auf Seite 1 auf eine leere Stelle lange drücken, bis alles wackelt.</p>`)}
+    ${S("Kalender nach oben", `<p>Das Kalender-Widget nach ganz oben ziehen.</p>`)}
+    ${S("Porsche-Bild kleiner", `<ol><li>Wackelmodus beenden → Porsche-Widget lange drücken → Größe <b>klein</b> wählen (wenn angeboten)</li><li>Sonst: Widget entfernen und über <b>Bearbeiten → Widget hinzufügen → Fotos</b> in klein neu anlegen</li></ol>`)}
+    ${S("Wichtige Apps auf Seite 1", `<p>Von Seite 2 im Wackelmodus an den rechten Rand ziehen und auf Seite 1 ablegen: <b>Untis</b>, <b>Fokus</b>, Kalender, Erinnerungen, Telefon, Kamera, Uhr, Fotos.</p>`)}
+    ${S("Dock", `<ol><li>Geldstand (€) aus dem Dock auf Seite 2 ziehen</li><li><b>Fokus</b> ins Dock ziehen</li></ol>`)}
+    ${S("Gmail-Zahl weg", `<p>Einstellungen → Mitteilungen → Gmail → <b>Kennzeichen</b> aus. Die 388 verschwindet, die Mails bleiben.</p>`)}
+    ${S("TikTok &amp; Instagram leise", `<p>Einstellungen → Mitteilungen → TikTok → <b>Mitteilungen erlauben</b> aus. Genauso bei Instagram. Dann lockt dich nichts mehr rein.</p>`)}
+    ${S("Fertig", `<p>Schick Claude einen Screenshot, dann prüft er, ob alles passt.</p>`)}
     <a class="btn ghost" href="${BASE}">Zur Übersicht</a>`;
 }
 
@@ -382,6 +413,7 @@ if (P.has("block")) viewBlocker();
 else if (P.has("pass")) viewPass();
 else if (P.get("v") === "check") viewCheck();
 else if (P.get("v") === "anleitung") viewGuide();
+else if (P.get("v") === "layout") viewLayout();
 else viewHome();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
