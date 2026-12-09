@@ -399,10 +399,16 @@ button:active{transform:scale(.94);filter:brightness(1.35);transition:transform 
     var monthEnd=iso(new Date(now.getFullYear(),now.getMonth()+1,0)), eom=balanceAt(monthEnd);
     $("today").textContent="Heute · "+WD[now.getDay()]+", "+now.getDate()+". "+MON[now.getMonth()];
     var b=$("balance"); b.className="balance"+(bal<0?" neg":""); countUp(b,bal);
-    var prevEnd=balanceAt(iso(new Date(now.getFullYear(),now.getMonth(),0))), room=eom-prevEnd;
-    var hasPrev=items.some(function(it){return it.date<iso(new Date(now.getFullYear(),now.getMonth(),1))});
-    $("fore").innerHTML=!hasPrev ? '<span class="label">Monatsende</span><b>'+money(eom)+'</b>'
-      : '<span class="label">Ziel &gt; '+money(prevEnd)+'</span>'+(room>0?'<span class="status ok pop">✓ noch '+money(room)+'</span>':'<span class="status bad pop">✗ '+money(-room+0.01)+' fehlen</span>');
+    /* Ziel gilt für den angezeigten Monat: Ende dieses Monats > Ende Vormonat */
+    var cmpM=(view.getFullYear()-now.getFullYear())*12+view.getMonth()-now.getMonth(); /* <0 vorbei, 0 jetzt, >0 Zukunft */
+    var vEnd=balanceAt(iso(new Date(view.getFullYear(),view.getMonth()+1,0))), prevEnd=balanceAt(iso(new Date(view.getFullYear(),view.getMonth(),0))), room=vEnd-prevEnd;
+    var hasPrev=items.some(function(it){return it.date<iso(view)});
+    var mn3=MON[view.getMonth()].slice(0,3)+".", pill;
+    if(cmpM<0) pill=room>0?'<span class="status ok pop">✓ geschafft +'+money(room)+'</span>':'<span class="status bad pop">✗ verfehlt −'+money(-room)+'</span>';
+    else if(cmpM===0) pill=room>0?'<span class="status ok pop">✓ noch '+money(room)+'</span>':'<span class="status bad pop">✗ '+money(-room+0.01)+' fehlen</span>';
+    else pill=room>0?'<span class="status ok pop">Prognose ✓ +'+money(room)+'</span>':'<span class="status bad pop">Prognose ✗ −'+money(-room)+'</span>';
+    $("fore").innerHTML=!hasPrev ? '<span class="label">Ende '+mn3+'</span><b>'+money(vEnd)+'</b>'
+      : '<span class="label">'+(cmpM===0?'':mn3+' ')+'Ziel &gt; '+money(prevEnd)+'</span>'+pill;
 
     var rows=monthRows(view), sIn=0, sOut=0;
     rows.forEach(function(r){ if(r.it.type==="in") sIn+=r.it.amount; else sOut+=r.it.amount; });
@@ -424,7 +430,7 @@ button:active{transform:scale(.94);filter:brightness(1.35);transition:transform 
     if(view.getMonth()!==now.getMonth()||view.getFullYear()!==now.getFullYear()) recent=rows.slice().sort(function(a,b2){return a.date<b2.date?1:-1});
     if(!recent.length) list.innerHTML='<div class="empty">Noch nichts. Tipp auf <b>+</b>.</div>';
     recent.slice(0,4).forEach(function(r,i){ list.appendChild(rowEl(r,today,i)); });
-    if(dir){ var d=document.querySelectorAll(".mrow .mname,.charts,.recent"); d.forEach(function(x){x.classList.remove("slideL","slideR"); void x.offsetWidth; x.classList.add(dir>0?"slideL":"slideR");}); }
+    if(dir){ var d=document.querySelectorAll(".fore,.mrow .mname,.charts,.recent"); d.forEach(function(x){x.classList.remove("slideL","slideR"); void x.offsetWidth; x.classList.add(dir>0?"slideL":"slideR");}); }
     grow(document);
   }
   function rowEl(r,today,i){
