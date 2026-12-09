@@ -106,6 +106,35 @@ input{-webkit-user-select:text;user-select:text}
 .btn.main{background:#fff;color:#000}
 .btn.ghost{background:rgba(255,255,255,.07);color:var(--text)}
 .btn.del{background:rgba(255,90,82,.15);color:var(--neg)}
+/* kompakter + Ziel */
+.app{padding-top:calc(env(safe-area-inset-top) + 12px)}
+.top{margin:2px 4px 8px}
+.card{padding:16px;margin-bottom:10px}
+.balance{font-size:38px;margin-top:2px}
+.fore{margin-top:12px;padding-top:10px}
+.goal{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.goal b{font-size:15px}
+.status{margin-top:8px;padding:9px 12px;border-radius:12px;font-size:14px}
+.status b{font-size:14px}
+.status.ok{background:rgba(52,210,123,.12);color:var(--pos)}
+.status.bad{background:rgba(255,90,82,.12);color:var(--neg)}
+.neg{color:var(--neg)}
+.planned{margin-top:8px}
+.tabs{margin-bottom:8px}.tabs button{padding:9px}
+.months{margin:4px 4px 8px}.months h2{font-size:19px}
+.nav button{width:36px;height:36px}
+.sums{gap:8px;margin-bottom:10px}
+.sum{padding:10px 14px;border-radius:16px}.sum b{font-size:17px}
+.day{padding:10px 16px 2px;font-size:11.5px}
+.row{padding:8px 16px;gap:10px}
+.ic{width:34px;height:34px;border-radius:11px;font-size:17px}
+.mid .s{font-size:12px}
+.bar{margin:9px 0}.bar .h{font-size:14px;margin-bottom:4px}.track{height:8px}
+.hist{display:flex;gap:6px;margin-top:8px}
+.hm{flex:1;text-align:center;padding:8px 2px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:11.5px;color:var(--muted);min-width:0}
+.hm b{display:block;color:var(--text);font-size:12.5px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm i{font-style:normal;font-size:11px}
+.hm.cur{border-color:rgba(255,255,255,.35)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -234,6 +263,7 @@ input{-webkit-user-select:text;user-select:text}
     return out;
   }
   function signed(it){return it.type==="in"?it.amount:-it.amount}
+  function balanceAt(day){ var b=0; items.forEach(function(it){ b+=occurrences(it,day).length*signed(it); }); return b; }
   function monthRows(first){
     var ms=iso(first), me=iso(new Date(first.getFullYear(),first.getMonth()+1,0)), rows=[];
     items.forEach(function(it){ occurrences(it,me).forEach(function(d){ if(d>=ms) rows.push({it:it,date:d}); }); });
@@ -249,14 +279,18 @@ input{-webkit-user-select:text;user-select:text}
     });
     $("today").textContent=WD[now.getDay()]+", "+now.getDate()+". "+MON[now.getMonth()];
     var b=$("balance"); b.textContent=money(bal); b.className="balance"+(bal<0?" neg":"");
-    var left=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate();
-    var pIn=0,pOut=0; planned.forEach(function(p){ if(p.it.type==="in") pIn+=p.it.amount; else pOut+=p.it.amount; });
-    $("fore").innerHTML='<div class="label">Bis Monatsende übrig (noch '+left+' Tage)</div>'+
-      '<b class="'+(eom<0?"out":"")+'" style="'+(eom<0?"color:var(--neg)":"")+'">'+money(eom)+'</b>'+
-      (planned.length?'<div class="planned">Schon eingeplant: '+(pIn?'<span class="in">+'+money(pIn)+'</span> ':'')+(pOut?'<span style="color:var(--neg)">−'+money(pOut)+'</span>':'')+
-        ' · '+planned.slice(0,3).map(function(p){return CAT[guessCat(p.it)].e+" "+label(p.it)}).join(", ")+(planned.length>3?" …":"")+'</div>'
-        :'<div class="planned">Nichts mehr eingeplant diesen Monat.</div>')+
-      (eom>0&&left>0?'<div class="planned">≈ <b style="font-size:14px;color:var(--text)">'+money(eom/left)+'</b> pro Tag drin</div>':"");
+    /* Ziel: Ende dieses Monats mehr als Ende letzten Monats */
+    var prevEnd=balanceAt(iso(new Date(now.getFullYear(),now.getMonth(),0)));
+    var room=eom-prevEnd, pm=MON[(now.getMonth()+11)%12];
+    var hasPrev=items.some(function(it){return it.date<iso(new Date(now.getFullYear(),now.getMonth(),1))});
+    var plan=planned.length?'<div class="planned">Eingeplant: '+planned.slice(0,3).map(function(p){
+        return CAT[guessCat(p.it)].e+" "+label(p.it)+' <span class="'+(p.it.type==="in"?"in":"neg")+'">'+(p.it.type==="in"?"+":"−")+money(p.it.amount)+'</span>'}).join(" · ")+(planned.length>3?" …":"")+'</div>':"";
+    $("fore").innerHTML=!hasPrev
+      ? '<div class="goal"><span class="label">Monatsende voraussichtlich</span><b>'+money(eom)+'</b></div>'+plan
+      : '<div class="goal"><span class="label">Ziel: mehr als Ende '+pm+'</span><b>'+money(prevEnd)+'</b></div>'+
+        (room>0
+          ? '<div class="status ok">✓ Du liegst <b>'+money(room)+'</b> drüber. So viel kannst du noch ausgeben.</div>'
+          : '<div class="status bad">✗ Noch <b>'+money(-room+0.01)+'</b> fehlen bis zum Ziel.</div>')+plan;
 
     var rows=monthRows(view), sIn=0, sOut=0;
     rows.forEach(function(r){ if(r.it.type==="in") sIn+=r.it.amount; else sOut+=r.it.amount; });
@@ -299,7 +333,20 @@ input{-webkit-user-select:text;user-select:text}
     else if(!pOut) cmp="Im "+MON[prev.getMonth()]+" gab es keine Ausgaben zum Vergleichen.";
     else cmp=diff>0?'<b style="color:var(--neg)">'+money(diff)+' mehr</b> ausgegeben als im '+MON[prev.getMonth()]+'.'
       :'<b style="color:var(--pos)">'+money(-diff)+' weniger</b> ausgegeben als im '+MON[prev.getMonth()]+'. Stark.';
-    var html='<div class="label" style="margin-bottom:4px">Wofür ging\'s drauf?</div>';
+    /* Verlauf der Monatsend-Stände (Ziel: jeden Monat mehr) */
+    var now=new Date(), first=items.reduce(function(m,it){return it.date<m?it.date:m}, iso(now)), months=[];
+    for(var i=5;i>=0;i--){
+      var m0=new Date(now.getFullYear(),now.getMonth()-i,1);
+      if(iso(new Date(m0.getFullYear(),m0.getMonth()+1,0))<first) continue;
+      months.push({m:m0,v:balanceAt(iso(new Date(m0.getFullYear(),m0.getMonth()+1,0))),now:i===0});
+    }
+    var streak=0; for(var j=months.length-1;j>0;j--){ if(months[j].v>months[j-1].v) streak++; else break; }
+    var html='<div class="label">Stand am Monatsende</div><div class="hist">'+months.map(function(o,k){
+        var up=k>0&&o.v>months[k-1].v, down=k>0&&!up;
+        return '<div class="hm'+(o.now?' cur':'')+'"><span>'+MON[o.m.getMonth()].slice(0,3)+(o.now?' *':'')+'</span><b>'+money(o.v).replace(/,\d\d\s?€/," €")+'</b><i class="'+(up?"in":down?"neg":"")+'">'+(up?"▲":down?"▼":"·")+'</i></div>';
+      }).join("")+'</div>'+
+      (months.length>1?'<p class="cmp" style="margin:6px 0 14px">'+(streak?'🔥 <b>'+streak+(streak===1?' Monat':' Monate')+'</b> in Folge mehr als davor.':'Noch keine Serie. Diesen Monat geht\'s los.')+' <span class="label">* = voraussichtlich</span></p>':'<p class="cmp" style="margin:6px 0 14px">Ab nächstem Monat siehst du hier deine Serie.</p>')+
+      '<div class="label" style="margin-bottom:2px">Wofür ging\'s drauf?</div>';
     if(!keys.length) html+='<div class="empty" style="padding:18px 0">Keine Ausgaben in diesem Monat.</div>';
     keys.forEach(function(k){
       var pct=sOut?Math.round(by[k]/sOut*100):0;
