@@ -207,6 +207,18 @@ button:active{transform:scale(.94);filter:brightness(1.35);transition:transform 
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .disp.bump{animation:bump .18s ease-out}
 @keyframes bump{50%{transform:scale(1.06)}}
+.lockscreen{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#1a1a1a,#050505 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.25,1)}
+.lockscreen[hidden]{display:none}
+.lockscreen.out{opacity:0;transform:scale(1.06)}
+.lk-ic{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.lk-t{font:700 26px var(--serif)}
+.lk-b{flex:none!important;height:auto!important;width:100%;max-width:300px;margin-top:10px;padding:15px}
+.lk-reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+body.is-locked .app,body.is-locked .fab{visibility:hidden}
+.lockrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.sw{width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw.on{background:var(--pos)}.sw.on::after{transform:translateX(18px)}
 #hap{position:absolute;opacity:0;pointer-events:none;width:0;height:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -254,8 +266,19 @@ button:active{transform:scale(.94);filter:brightness(1.35);transition:transform 
         <button type="button" id="imp">Laden</button>
         <input type="file" id="impFile" accept="application/json,.json" hidden>
       </div>
+      <h3 class="ph" style="margin-top:18px">Face ID</h3>
+      <button type="button" class="lockrow" id="lockToggle"><span>🔒 Beim Öffnen Face ID verlangen</span><i class="sw" id="lockSw"></i></button>
+      <p class="psub" id="lockMsg" style="margin-top:8px"></p>
     </div>
   </div>
+</div>
+
+<div class="lockscreen" id="lockscreen" hidden>
+  <div class="lk-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></div>
+  <b class="lk-t">Geldstand</b>
+  <button type="button" class="btn main lk-b" id="unlock">Mit Face ID entsperren</button>
+  <p class="psub" id="lkMsg" style="text-align:center;min-height:20px"></p>
+  <button type="button" class="lk-reset" id="lkReset" hidden>Face ID neu einrichten</button>
 </div>
 
 <div class="scrim" id="scrim">
@@ -606,6 +629,65 @@ button:active{transform:scale(.94);filter:brightness(1.35);transition:transform 
   var standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
   if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent)) $("install").classList.add("show");
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+  /* ---------- Face-ID-Sperre (Passkey/WebAuthn, nur auf diesem iPhone) ---------- */
+  var LK="geldstand-lock", locked=false, hiddenAt=0;
+  function b64(buf){ return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function unb64(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  function rnd(n){ var u=new Uint8Array(n); crypto.getRandomValues(u); return u; }
+  function lockId(){ return localStorage.getItem(LK); }
+  function canLock(){ return !!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext); }
+  function createKey(){
+    return navigator.credentials.create({publicKey:{
+      challenge:rnd(32), rp:{name:"Geldstand"},
+      user:{id:rnd(16),name:"Geldstand",displayName:"Geldstand"},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},
+      timeout:60000}}).then(function(c){ localStorage.setItem(LK,b64(c.rawId)); });
+  }
+  function verify(){
+    return navigator.credentials.get({publicKey:{challenge:rnd(32),
+      allowCredentials:[{type:"public-key",id:unb64(lockId()),transports:["internal","hybrid"]}],
+      userVerification:"required",timeout:60000}});
+  }
+  function drawLockSw(){ $("lockSw").classList.toggle("on",!!lockId()); }
+  function showLock(){ locked=true; $("lockscreen").hidden=false; document.body.classList.add("is-locked"); $("lkMsg").textContent=""; $("lkReset").hidden=true; }
+  function unlockNow(auto){
+    $("lkMsg").textContent="";
+    verify().then(function(){
+      locked=false; document.body.classList.remove("is-locked");
+      $("lockscreen").classList.add("out"); setTimeout(function(){ $("lockscreen").hidden=true; $("lockscreen").classList.remove("out"); },350);
+      render();
+    }).catch(function(e){
+      if(auto) return; /* automatischer Versuch beim Öffnen: still bleiben, Knopf reicht */
+      $("lkMsg").textContent=e&&e.name==="NotAllowedError"?"Nicht erkannt oder abgebrochen. Nochmal tippen.":"Face ID ging nicht.";
+      $("lkReset").hidden=false; shake($("lockscreen").querySelector(".lk-ic"));
+    });
+  }
+  $("unlock").addEventListener("click",function(){unlockNow(false)});
+  /* Falls der Passkey in der Passwörter-App gelöscht wurde: neuer Passkey, iPhone fragt dabei selbst Face ID/Code ab */
+  $("lkReset").addEventListener("click",function(){
+    createKey().then(function(){ $("lkMsg").textContent="Neu eingerichtet. Jetzt entsperren."; $("lkReset").hidden=true; })
+      .catch(function(){ $("lkMsg").textContent="Hat nicht geklappt."; });
+  });
+  $("lockToggle").addEventListener("click",function(){
+    if(!canLock()){ $("lockMsg").textContent="Geht hier nicht (nur in der App auf dem iPhone)."; return; }
+    if(lockId()){
+      verify().then(function(){ localStorage.removeItem(LK); drawLockSw(); $("lockMsg").textContent="Face ID-Sperre ist aus."; })
+        .catch(function(){ $("lockMsg").textContent="Zum Ausschalten erst Face ID bestätigen."; });
+    } else {
+      createKey().then(function(){ drawLockSw(); $("lockMsg").textContent="✓ An. Ab jetzt fragt die App beim Öffnen nach Face ID."; toast("🔒 Face ID an"); })
+        .catch(function(e){ $("lockMsg").textContent=e&&e.name==="NotAllowedError"?"Abgebrochen.":"Ging nicht: "+(e&&e.name||"Fehler"); });
+    }
+  });
+  /* Wieder sperren, wenn die App länger als 20 s im Hintergrund war */
+  document.addEventListener("visibilitychange",function(){
+    if(!lockId()) return;
+    if(document.hidden) hiddenAt=Date.now();
+    else if(!locked&&hiddenAt&&Date.now()-hiddenAt>20000){ showLock(); unlockNow(true); }
+  });
+  drawLockSw();
+  if(lockId()&&canLock()){ showLock(); unlockNow(true); }
+
   load();
 })();
 </script>
