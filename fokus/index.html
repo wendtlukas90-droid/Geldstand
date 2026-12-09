@@ -328,7 +328,7 @@ function viewGuide(){
     <p class="muted small">Schaut in den Kalender und entscheidet: sperren oder durchlassen.</p>
     ${S("Anlegen", `<p>Neuer Kurzbefehl, Name <code>Fokus Wächter</code></p>`)}
     ${S("Freigabe prüfen", `<ol>
-      <li>Suche: <b>Datei abrufen</b> → Pfeil <b>›</b>: „Dokumentauswahl anzeigen“ aus, Dateipfad <code>/fokus-pass.txt</code>, „Fehler, falls nicht gefunden“ <b>aus</b></li>
+      <li>Suche: <code>aus Ordner</code> → <b>Datei aus Ordner laden</b> → Ordner <b>Shortcuts</b>, Pfad <code>fokus-pass.txt</code>, „Fehler, falls Datei nicht gefunden wird“ <b>aus</b></li>
       <li>Suche: <b>Wenn</b> → Bedingung: <i>Datei</i> · <b>hat beliebigen Wert</b></li>
       <li>In das Wenn hinein ziehen: <b>Datumsangaben aus Eingabe abrufen</b> (Eingabe = Datei)</li>
       <li>Darunter (noch im Wenn): <b>Zeit zwischen Daten abrufen</b> → zwischen <b>Aktuelles Datum</b> und <b>Datumsangaben</b>, Einheit <b>Sekunden</b></li>
@@ -337,17 +337,18 @@ function viewGuide(){
       <li>Die „Sonst“-Zeilen bleiben leer</li></ol>`)}
     ${S("Kalender abfragen", `<ol>
       <li>Ganz unten (nach beiden „Ende Wenn“): <b>Kalenderereignisse suchen</b></li>
-      <li><b>Filter hinzufügen</b>: <i>Startdatum</i> · <b>ist vor</b> · <b>Aktuelles Datum</b></li>
-      <li>Noch einen Filter: <i>Enddatum</i> · <b>ist nach</b> · <b>Aktuelles Datum</b></li>
+      <li><b>Filter hinzufügen</b>: <i>Startdatum</i> · <b>ist innerhalb der letzten</b> · <code>24</code> <b>Stunden</b></li>
+      <li>Noch einen Filter (falls „Kalender“ erscheint, darauf tippen und auf <i>Enddatum</i> umstellen): <i>Enddatum</i> · <b>ist innerhalb der nächsten</b> · <code>24</code> <b>Stunden</b></li>
       <li>Oben muss „<b>Alle</b> der folgenden“ stehen</li></ol>`)}
     ${S("Jeden laufenden Termin prüfen", `<ol>
       <li>Suche: <b>Wiederholen mit jedem</b> (Objekte = Kalenderereignisse)</li>
       <li>Hinein: <b>Text abgleichen</b>. Muster:<br><code>(?i)lernen|facharbeit|lesen|powernap|bewerbung|handy weg</code><br>Text: auf das Feld tippen → <b>Wiederholungsobjekt</b> → dann nochmal drauf tippen → <b>Titel</b></li>
       <li>Darunter: <b>Wenn</b> · <i>Übereinstimmungen</i> · <b>hat beliebigen Wert</b></li></ol>`)}
     ${S("Sperr-Seite öffnen", `<p>Alles hier kommt <b>in dieses Wenn</b>:</p><ol>
-      <li><b>URL-codieren</b> → Text: <i>Wiederholungsobjekt</i> → <b>Titel</b></li>
-      <li><b>Datum formatieren</b> → Datum: <i>Wiederholungsobjekt</i> → <b>Enddatum</b>; Pfeil <b>›</b>: Datumsformat <b>Ohne</b>, Uhrzeitformat <b>Kurz</b></li>
-      <li><b>URL öffnen</b> → ins Feld tippen und zusammenbauen:<br><code>${esc(U)}?block=</code> + Variable <b>URL-codierter Text</b> + <code>&amp;bis=</code> + Variable <b>Formatiertes Datum</b></li>
+      <li><b>URL codieren</b> → Variable <b>Treffer</b> (steht meist schon drin, passt so)</li>
+      <li><b>Datum formatieren</b> → Feld: Variable entfernen → Variable auswählen → oben auf <i>Objekt wiederholen</i> tippen → nochmal drauf → <b>Enddatum</b>; Pfeil: Datumsformat <b>Ohne</b>, Zeitformat <b>Kurz</b></li>
+      <li><b>Text</b> (gelbe Aktion, nur „Text“) → eintippen <code>${esc(U)}?block=</code> + Variable <b>Text der codierten URL</b> + <code>&amp;bis=</code> + Variable <b>Formatiertes Datum</b></li>
+      <li><b>URLs öffnen</b> → Feld: Variable entfernen → Variable auswählen → die <b>Text</b>-Aktion antippen</li>
       <li><b>Kurzbefehl stoppen</b></li>
       <li>Oben <b>Fertig</b></li></ol>`)}
 
