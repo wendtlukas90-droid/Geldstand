@@ -50,6 +50,8 @@ button:disabled{opacity:.35}
 .seg{display:flex;gap:6px;margin-top:8px}
 .seg button{min-height:42px;font-size:15px;padding:8px;background:var(--card2);color:var(--text);border:1px solid var(--line)}
 .seg button.on{background:#fff;color:#000}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{width:auto;flex:1 1 40%}
+details summary{cursor:pointer;padding:6px 0}
 .blk{padding:12px 0;border-top:1px solid var(--line)}
 .blk:first-child{border-top:0;padding-top:0}
 label{display:block;font-weight:600;margin:16px 0 6px}
@@ -206,7 +208,7 @@ function viewCheck(){
   $("#app").innerHTML = `
     <p class="muted small">${WD[new Date().getDay()]}, ${new Date().toLocaleDateString("de-DE")}</p>
     <h1>Abend-Check</h1>
-    <p class="muted">2 Minuten. Geht automatisch per Mail an Claude.</p>
+    <p class="muted">Nur antippen, 30 Sekunden. Geht automatisch per Mail an Claude.</p>
 
     <label>Wie war der Tag?</label>
     <div class="chips" id="mood">${moods.map(m => `<button class="chip" data-v="${m}" aria-label="${m}">${m}</button>`).join("")}</div>
@@ -222,18 +224,20 @@ function viewCheck(){
         </div></div>`).join("")}</div>` :
     `<p class="muted small" style="margin-top:16px">Keine Termine übergeben. Schreib unten einfach, was du geschafft hast.</p>`}
 
-    <div class="row">
-      <div><label for="st">Bildschirmzeit</label><input id="st" inputmode="decimal" placeholder="z. B. 4,5 h"></div>
-      <div><label for="tt">TikTok</label><input id="tt" inputmode="numeric" placeholder="Minuten"></div>
-    </div>
-    <p class="muted small">Steht oben im Widget links neben deinem Homescreen.</p>
+    <label>Bildschirmzeit heute? <span class="muted small">(Widget links vom Homescreen)</span></label>
+    <div class="seg one" id="st">${["unter 2 h","2–4 h","4–6 h","über 6 h"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
 
-    <label for="good">Was lief gut?</label>
-    <textarea id="good" placeholder="optional"></textarea>
-    <label for="bad">Was kam dazwischen / was soll ich am Plan ändern?</label>
-    <textarea id="bad" placeholder="z. B. Lernen um 15 Uhr war zu früh"></textarea>
-    <label for="next">Was steht an? (Tests, Hausaufgaben, Termine)</label>
-    <textarea id="next" placeholder="z. B. Mathe-Test Do 17.12., Geburtstag Sa"></textarea>
+    <label>Davon TikTok?</label>
+    <div class="seg one" id="tt">${["0","unter 30 min","30–60 min","über 1 h"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
+
+    <label>Was kam dazwischen? <span class="muted small">(mehrere gehen)</span></label>
+    <div class="seg multi wrap" id="bad">${["Nichts, lief gut","Zu müde","Zu viel Handy","Hausaufgaben länger","Termin dazwischen","Plan zu voll","Kein Bock"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
+
+    <label>Was steht die nächsten Tage an?</label>
+    <div class="seg multi wrap" id="next">${["Nix Besonderes","Test/Klausur","Viele Hausaufgaben","Facharbeit","Termin","Treffen mit Emma"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
+
+    <details style="margin-top:14px"><summary class="muted small">Noch was dazu schreiben (optional)</summary>
+      <textarea id="note" placeholder="z. B. Mathe-Test Do 17.12."></textarea></details>
 
     <div class="card small">Blocker heute: <b>${t.blocked}× gesperrt</b>, <b>${t.pass}× trotzdem</b>. Kommt automatisch mit.</div>
     <div class="stack">
@@ -245,7 +249,14 @@ function viewCheck(){
     b.classList.add("on"); st[key] = b.dataset.v;
   });
   pick("mood", "mood"); pick("tired", "tired");
-  document.querySelectorAll(".seg").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+  const sel = {};
+  document.querySelectorAll(".seg.one, .seg.multi").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    if (seg.classList.contains("one")) seg.querySelectorAll("button").forEach(x => x !== b && x.classList.remove("on"));
+    b.classList.toggle("on");
+    sel[seg.id] = [...seg.querySelectorAll("button.on")].map(x => x.dataset.v).join(", ");
+  }));
+  const v = id => sel[id] || "-";
+  document.querySelectorAll(".seg[data-i]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
     seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
     b.classList.add("on"); st.res[events[+seg.dataset.i]] = b.dataset.v;
   }));
@@ -255,15 +266,15 @@ function viewCheck(){
       `FOKUS-CHECK ${WD[d.getDay()]} ${d.toLocaleDateString("de-DE")} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
       `Stimmung: ${st.mood || "-"}`,
       `Müde (1-5): ${st.tired || "-"}`,
-      `Bildschirmzeit: ${$("#st").value.trim() || "-"} | TikTok: ${$("#tt").value.trim() || "-"} min`,
+      `Bildschirmzeit: ${v("st")} | TikTok: ${v("tt")}`,
       `Blocker: ${t.blocked}x gesperrt, ${t.pass}x trotzdem` + (Object.keys(t.blocks).length ? ` (${Object.entries(t.blocks).map(([k,v]) => k + ": " + v + "x").join(", ")})` : ""),
       "",
       "Blöcke:",
       ...(events.length ? events.map(e => `- ${e}: ${st.res[e] || "keine Angabe"}`) : ["- (keine übergeben)"]),
       "",
-      `Gut lief: ${$("#good").value.trim() || "-"}`,
-      `Kam dazwischen / ändern: ${$("#bad").value.trim() || "-"}`,
-      `Steht an: ${$("#next").value.trim() || "-"}`
+      `Kam dazwischen: ${v("bad")}`,
+      `Steht an: ${v("next")}`,
+      `Notiz: ${$("#note").value.trim() || "-"}`
     ];
     return lines.join("\n");
   };
