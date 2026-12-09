@@ -135,6 +135,9 @@ input{-webkit-user-select:text;user-select:text}
 .hm b{display:block;color:var(--text);font-size:12.5px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm i{font-style:normal;font-size:11px}
 .hm.cur{border-color:rgba(255,255,255,.35)}
+.fore{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fore b{font-size:15px}
+.status{margin:0;padding:5px 10px;border-radius:99px;font-weight:700;font-size:13.5px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -144,7 +147,7 @@ input{-webkit-user-select:text;user-select:text}
   <div class="top"><span class="brand">Geldstand</span><span class="label" id="today"></span></div>
 
   <section class="card">
-    <div class="label">Kontostand heute</div>
+    <div class="label">Heute</div>
     <div class="balance" id="balance">0,00 €</div>
     <div class="fore" id="fore"></div>
   </section>
@@ -283,14 +286,11 @@ input{-webkit-user-select:text;user-select:text}
     var prevEnd=balanceAt(iso(new Date(now.getFullYear(),now.getMonth(),0)));
     var room=eom-prevEnd, pm=MON[(now.getMonth()+11)%12];
     var hasPrev=items.some(function(it){return it.date<iso(new Date(now.getFullYear(),now.getMonth(),1))});
-    var plan=planned.length?'<div class="planned">Eingeplant: '+planned.slice(0,3).map(function(p){
-        return CAT[guessCat(p.it)].e+" "+label(p.it)+' <span class="'+(p.it.type==="in"?"in":"neg")+'">'+(p.it.type==="in"?"+":"−")+money(p.it.amount)+'</span>'}).join(" · ")+(planned.length>3?" …":"")+'</div>':"";
     $("fore").innerHTML=!hasPrev
-      ? '<div class="goal"><span class="label">Monatsende voraussichtlich</span><b>'+money(eom)+'</b></div>'+plan
-      : '<div class="goal"><span class="label">Ziel: mehr als Ende '+pm+'</span><b>'+money(prevEnd)+'</b></div>'+
-        (room>0
-          ? '<div class="status ok">✓ Du liegst <b>'+money(room)+'</b> drüber. So viel kannst du noch ausgeben.</div>'
-          : '<div class="status bad">✗ Noch <b>'+money(-room+0.01)+'</b> fehlen bis zum Ziel.</div>')+plan;
+      ? '<span class="label">Monatsende</span><b>'+money(eom)+'</b>'
+      : '<span class="label">Ziel &gt; '+money(prevEnd)+'</span>'+
+        (room>0 ? '<span class="status ok">✓ noch '+money(room)+'</span>'
+                : '<span class="status bad">✗ '+money(-room+0.01)+' fehlen</span>');
 
     var rows=monthRows(view), sIn=0, sOut=0;
     rows.forEach(function(r){ if(r.it.type==="in") sIn+=r.it.amount; else sOut+=r.it.amount; });
@@ -316,7 +316,8 @@ input{-webkit-user-select:text;user-select:text}
       row.innerHTML='<div class="ic"></div><div class="mid"><div class="t"></div><div class="s"></div></div><div class="amt '+it.type+'"></div>';
       row.querySelector(".ic").textContent=c.e;
       row.querySelector(".t").textContent=label(it);
-      row.querySelector(".s").textContent=c.n+(it.repeat!=="none"?" · ↻ "+REP[it.repeat]:"");
+      row.querySelector(".s").textContent=it.repeat!=="none"?"↻ "+REP[it.repeat]:"";
+      if(it.repeat==="none") row.querySelector(".s").remove();
       row.querySelector(".amt").textContent=(it.type==="in"?"+":"−")+money(it.amount);
       row.addEventListener("click",function(){openSheet(it)});
       list.appendChild(row);
@@ -329,10 +330,8 @@ input{-webkit-user-select:text;user-select:text}
     var prev=new Date(view.getFullYear(),view.getMonth()-1,1), pOut=0;
     monthRows(prev).forEach(function(r){ if(r.it.type==="out") pOut+=r.it.amount; });
     var diff=sOut-pOut, cmp;
-    if(!pOut&&!sOut) cmp="Noch keine Ausgaben.";
-    else if(!pOut) cmp="Im "+MON[prev.getMonth()]+" gab es keine Ausgaben zum Vergleichen.";
-    else cmp=diff>0?'<b style="color:var(--neg)">'+money(diff)+' mehr</b> ausgegeben als im '+MON[prev.getMonth()]+'.'
-      :'<b style="color:var(--pos)">'+money(-diff)+' weniger</b> ausgegeben als im '+MON[prev.getMonth()]+'. Stark.';
+    if(!pOut) cmp="";
+    else cmp=(diff>0?'<b class="neg">+'+money(diff)+'</b>':'<b class="in">−'+money(-diff)+'</b>')+' Ausgaben vs. '+MON[prev.getMonth()].slice(0,3);
     /* Verlauf der Monatsend-Stände (Ziel: jeden Monat mehr) */
     var now=new Date(), first=items.reduce(function(m,it){return it.date<m?it.date:m}, iso(now)), months=[];
     for(var i=5;i>=0;i--){
@@ -343,17 +342,17 @@ input{-webkit-user-select:text;user-select:text}
     var streak=0; for(var j=months.length-1;j>0;j--){ if(months[j].v>months[j-1].v) streak++; else break; }
     var html='<div class="label">Stand am Monatsende</div><div class="hist">'+months.map(function(o,k){
         var up=k>0&&o.v>months[k-1].v, down=k>0&&!up;
-        return '<div class="hm'+(o.now?' cur':'')+'"><span>'+MON[o.m.getMonth()].slice(0,3)+(o.now?' *':'')+'</span><b>'+money(o.v).replace(/,\d\d\s?€/," €")+'</b><i class="'+(up?"in":down?"neg":"")+'">'+(up?"▲":down?"▼":"·")+'</i></div>';
+        return '<div class="hm'+(o.now?' cur':'')+'"><span>'+MON[o.m.getMonth()].slice(0,3)+'</span><b>'+money(o.v).replace(/,\d\d\s?€/," €")+'</b><i class="'+(up?"in":down?"neg":"")+'">'+(up?"▲":down?"▼":"·")+'</i></div>';
       }).join("")+'</div>'+
-      (months.length>1?'<p class="cmp" style="margin:6px 0 14px">'+(streak?'🔥 <b>'+streak+(streak===1?' Monat':' Monate')+'</b> in Folge mehr als davor.':'Noch keine Serie. Diesen Monat geht\'s los.')+' <span class="label">* = voraussichtlich</span></p>':'<p class="cmp" style="margin:6px 0 14px">Ab nächstem Monat siehst du hier deine Serie.</p>')+
-      '<div class="label" style="margin-bottom:2px">Wofür ging\'s drauf?</div>';
+      (streak?'<p class="cmp" style="margin:6px 0 0">🔥 <b>'+streak+'</b> in Folge</p>':'')+
+      '<div class="label" style="margin:14px 0 2px">Ausgaben</div>';
     if(!keys.length) html+='<div class="empty" style="padding:18px 0">Keine Ausgaben in diesem Monat.</div>';
     keys.forEach(function(k){
       var pct=sOut?Math.round(by[k]/sOut*100):0;
       html+='<div class="bar"><div class="h"><span>'+CAT[k].e+' '+CAT[k].n+'</span><span>'+money(by[k])+' <span class="label">· '+pct+' %</span></span></div>'+
         '<div class="track"><i style="width:'+Math.max(3,Math.round(by[k]/max*100))+'%"></i></div></div>';
     });
-    html+='<p class="cmp" style="margin-top:16px">'+cmp+'</p>';
+    if(cmp) html+='<p class="cmp" style="margin-top:12px">'+cmp+'</p>';
     $("stats").innerHTML=html;
   }
 

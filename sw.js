@@ -1,5 +1,5 @@
 // Offline-Cache: App läuft auch ohne Internet. Bei Änderungen Version hochzählen.
-const CACHE = "geldstand-v3";
+const CACHE = "geldstand-v4";
 const FILES = ["./", "index.html", "manifest.webmanifest",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
