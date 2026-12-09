@@ -222,7 +222,8 @@ function viewCheck(){
         <div class="seg" data-i="${i}">
           <button data-v="geschafft">✅ ja</button><button data-v="teilweise">½ halb</button><button data-v="nicht">❌ nein</button>
         </div></div>`).join("")}</div>` :
-    `<p class="muted small" style="margin-top:16px">Keine Termine übergeben. Schreib unten einfach, was du geschafft hast.</p>`}
+    `<label>Deine Lern-/Facharbeits-Blöcke heute? <span class="muted small">(Claude sieht im Kalender, welche)</span></label>
+    <div class="seg one wrap" id="blk">${["Alle geschafft","Die meisten","Wenige","Keinen","Heute keine"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>`}
 
     <label>Bildschirmzeit heute? <span class="muted small">(Widget links vom Homescreen)</span></label>
     <div class="seg one" id="st">${["unter 2 h","2–4 h","4–6 h","über 6 h"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
@@ -268,7 +269,7 @@ function viewCheck(){
       `Blocker: ${t.blocked}x gesperrt, ${t.pass}x trotzdem` + (Object.keys(t.blocks).length ? ` (${Object.entries(t.blocks).map(([k,v]) => k + ": " + v + "x").join(", ")})` : ""),
       "",
       "Blöcke:",
-      ...(events.length ? events.map(e => `- ${e}: ${st.res[e] || "keine Angabe"}`) : ["- (keine übergeben)"]),
+      ...(events.length ? events.map(e => `- ${e}: ${st.res[e] || "keine Angabe"}`) : [`- Insgesamt: ${v("blk")} (Blöcke siehe Kalender)`]),
       "",
       `Kam dazwischen: ${v("bad")}`,
       `Notiz: ${$("#note").value.trim() || "-"}`
