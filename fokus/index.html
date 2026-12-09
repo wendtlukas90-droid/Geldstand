@@ -233,11 +233,9 @@ function viewCheck(){
     <label>Was kam dazwischen? <span class="muted small">(mehrere gehen)</span></label>
     <div class="seg multi wrap" id="bad">${["Nichts, lief gut","Zu müde","Zu viel Handy","Hausaufgaben länger","Termin dazwischen","Plan zu voll","Kein Bock"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
 
-    <label>Was steht die nächsten Tage an?</label>
-    <div class="seg multi wrap" id="next">${["Nix Besonderes","Test/Klausur","Viele Hausaufgaben","Facharbeit","Termin","Treffen mit Emma"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
 
     <details style="margin-top:14px"><summary class="muted small">Noch was dazu schreiben (optional)</summary>
-      <textarea id="note" placeholder="z. B. Mathe-Test Do 17.12."></textarea></details>
+      <textarea id="note" placeholder="nur falls was Neues ist, das noch nicht im Kalender steht"></textarea></details>
 
     <div class="card small">Blocker heute: <b>${t.blocked}× gesperrt</b>, <b>${t.pass}× trotzdem</b>. Kommt automatisch mit.</div>
     <div class="stack">
@@ -273,7 +271,6 @@ function viewCheck(){
       ...(events.length ? events.map(e => `- ${e}: ${st.res[e] || "keine Angabe"}`) : ["- (keine übergeben)"]),
       "",
       `Kam dazwischen: ${v("bad")}`,
-      `Steht an: ${v("next")}`,
       `Notiz: ${$("#note").value.trim() || "-"}`
     ];
     return lines.join("\n");
