@@ -160,6 +160,8 @@ function fmtMin(min){
 /* Daten kommen aus plan.json (schreibt Claude beim Check). Nur der heutige Tag wird gezeigt. */
 /* Pflege: [Was, Womit/wie viel] */
 const SKIN_M = [
+  ["Licht an", "sofort das große Licht, macht schneller wach"],
+  ["1 Glas Wasser", "steht schon neben dem Bett, unten bei Wasser mit abhaken"],
   ["Gesicht waschen", "nur lauwarmes Wasser"],
   ["Rasieren + Monobraue", "OneBlade mit Wuchsrichtung, Mitte mit dem rosa Rasierer"],
   ["Feuchtigkeitscreme", "Isana Hydro Booster, 1 Erbse, direkt nach dem Rasieren"],
@@ -173,7 +175,8 @@ const SKIN_A = [
   ["Duschen", "Körper: Isana Duschgel · Haare: Bali Shampoo"],
   ["Gesicht waschen", "Isana Waschcreme, 1 Haselnuss, kreisen, lauwarm abspülen"],
   ["Feuchtigkeitscreme", "Isana Hydro Booster, 1 Erbse"],
-  ["Lippen + Pickel", "Vaseline, auf Pickel nur ein kleiner Tupfer"]
+  ["Lippen + Pickel", "Vaseline, auf Pickel nur ein kleiner Tupfer"],
+  ["Sachen für morgen rauslegen", "Klamotten hinlegen, Tasche gepackt an die Tür, Glas Wasser ans Bett"]
 ];
 const GLAS = 0.25;
 const liter = x => x.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " L";
@@ -203,10 +206,10 @@ function tomorrowKey(){ const d = new Date(); d.setDate(d.getDate() + 1); return
 function heuteGroups(tag){
   const termine = (tag.punkte || []).map(([z, t, info], i) => ["p" + i, t, info || "", z || ""]).filter(x => !NICHT_ABHAKEN.test(x[1]));
   return [
-    { key: "m", name: "Pflege morgens", icon: "☀️", cls: "gm", items: SKIN_M.map(([t, i], n) => ["m" + n, t, i, ""]) },
+    { key: "m", name: "Morgens", icon: "☀️", cls: "gm", items: SKIN_M.map(([t, i], n) => ["m" + n, t, i, ""]) },
     { key: "k", name: "Mitnehmen", icon: "🎒", cls: "gk", items: (tag.packen || []).map((t, n) => ["k" + n, t, "", ""]) },
     { key: "p", name: "Heute erledigen", icon: "✅", cls: "gp", items: termine },
-    { key: "a", name: "Pflege abends", icon: "🌙", cls: "ga", items: skinAbend().map(([t, i], n) => ["a" + n, t, i, ""]) }
+    { key: "a", name: "Abends", icon: "🌙", cls: "ga", items: skinAbend().map(([t, i], n) => ["a" + n, t, i, ""]) }
   ].filter(g => g.items.length);
 }
 function heuteSummary(s){
@@ -219,7 +222,7 @@ function heuteSummary(s){
   return [
     `Heute-Liste: ${all.filter(x => h.c[x[0]]).length}/${all.length} abgehakt (Aufgaben ${cnt("p")}, Mitnehmen ${cnt("k")})`,
     `Wasser: ${liter(h.w * GLAS)} von ${liter(ziel)}`,
-    `Pflege: morgens ${cnt("m")}, abends ${cnt("a")}`,
+    `Routine: morgens ${cnt("m")}, abends ${cnt("a")}`,
     `Offen gelassen: ${open.length ? open.join(", ") : "-"}`
   ];
 }
