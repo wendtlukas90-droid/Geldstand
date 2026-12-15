@@ -1,0 +1,61 @@
+{
+ "hinweis": "Claude pflegt diese Datei beim Abend-Check. Ein Stapel ist von 'ab' bis 'bis' (Tag der Prüfung) aktiv. Danach verschwindet er von selbst.",
+ "stapel": {
+  "bio-ap": {
+   "name": "Bio: Aktionspotenzial",
+   "anlass": "Bio-LK Do 17.12. und Bio-KA Do 21.01.",
+   "ab": "2026-12-15",
+   "bis": "2027-01-21",
+   "karten": [
+    ["Wie groß ist das Ruhepotenzial ungefähr?", "ca. −70 mV, innen negativ gegenüber außen"],
+    ["Welche Ionenkanäle sind beim Ruhepotenzial offen?", "vor allem K⁺-Leckkanäle (dazu wenige Na⁺-Leckkanäle)"],
+    ["Wie entsteht das Ruhepotenzial?", "K⁺ strömt durch Leckkanäle nach außen (Konzentrationsgefälle). Große Anionen bleiben innen, also innen negativ. Die Na⁺/K⁺-Pumpe hält die Konzentrationsunterschiede aufrecht."],
+    ["Was macht die Na⁺/K⁺-Pumpe?", "Sie pumpt 3 Na⁺ nach außen und 2 K⁺ nach innen und verbraucht dabei ATP."],
+    ["Was ist der Schwellenwert und was passiert dort?", "ca. −50 mV. Spannungsgesteuerte Na⁺-Kanäle öffnen und das AP startet (Alles-oder-Nichts)."],
+    ["Was passiert bei der Depolarisation?", "Spannungsgesteuerte Na⁺-Kanäle öffnen, Na⁺ strömt ein, das Potenzial steigt bis ca. +30 mV (Overshoot)."],
+    ["Was passiert bei der Repolarisation?", "Na⁺-Kanäle werden inaktiviert, spannungsgesteuerte K⁺-Kanäle öffnen, K⁺ strömt aus, das Potenzial sinkt."],
+    ["Was ist die Hyperpolarisation?", "Die K⁺-Kanäle schließen langsam, darum sinkt das Potenzial kurz unter das Ruhepotenzial (ca. −80 mV)."],
+    ["Phasen der AP-Kurve der Reihe nach?", "Ruhepotenzial → Schwelle → Depolarisation → Overshoot → Repolarisation → Hyperpolarisation → Ruhepotenzial"],
+    ["Was bedeutet Alles-oder-Nichts-Prinzip?", "Ein AP entsteht ganz oder gar nicht und ist immer gleich hoch. Die Reizstärke steckt in der Frequenz der APs."],
+    ["Was ist die Refraktärzeit und wozu dient sie?", "Absolut: Na⁺-Kanäle inaktiviert, kein neues AP möglich. Relativ: nur mit stärkerem Reiz. Darum läuft die Erregung nur in eine Richtung."],
+    ["Kontinuierliche vs. saltatorische Erregungsleitung?", "Marklos: AP an jeder Stelle, langsam. Markhaltig: springt von Schnürring zu Schnürring, schneller und energiesparender."]
+   ]
+  },
+  "mathe-vek": {
+   "name": "Mathe: Vektoren und Geraden",
+   "anlass": "Mathe-KA Mi 06.01. (doppelt gewertet)",
+   "ab": "2026-12-19",
+   "bis": "2027-01-06",
+   "karten": [
+    ["Vektor von A nach B?", "AB = B − A (Koordinaten Ende minus Anfang)"],
+    ["Betrag (Länge) eines Vektors?", "|v| = √(v₁² + v₂² + v₃²)"],
+    ["Mittelpunkt der Strecke AB?", "M = (A + B) / 2, also jede Koordinate halbieren"],
+    ["Aufbau einer Geradengleichung?", "g: x = p + t · u (p = Stützvektor, u = Richtungsvektor, t = Parameter)"],
+    ["Wie machst du eine Punktprobe?", "Punkt für x einsetzen, jede Zeile nach t auflösen. Kommt überall dasselbe t raus, liegt der Punkt auf der Geraden."],
+    ["Wann sind zwei Vektoren kollinear?", "Wenn einer ein Vielfaches des anderen ist: a = k · b"],
+    ["Lage zweier Geraden: welche 4 Fälle?", "identisch, parallel, schneidend, windschief"],
+    ["Wie prüfst du die Lage zweier Geraden?", "1. Richtungsvektoren Vielfache? Ja: Stützpunkt von g auf h? Ja = identisch, nein = parallel. 2. Nein: Gleichsetzen und LGS lösen. Lösbar = Schnittpunkt, nicht lösbar = windschief."],
+    ["Skalarprodukt berechnen?", "a · b = a₁b₁ + a₂b₂ + a₃b₃"],
+    ["Woran erkennst du, dass zwei Vektoren senkrecht sind?", "Das Skalarprodukt ist 0."],
+    ["Winkel zwischen zwei Vektoren?", "cos α = (a · b) / (|a| · |b|)"]
+   ]
+  },
+  "bpol": {
+   "name": "Bundespolizei: Wissen fürs Interview",
+   "anlass": "Assessment-Center Lübeck Do 28.01.",
+   "ab": "2026-12-15",
+   "bis": "2027-01-28",
+   "karten": [
+    ["Zu welchem Ministerium gehört die Bundespolizei?", "Bundesministerium des Innern (BMI)"],
+    ["Hauptaufgaben der Bundespolizei?", "Grenzschutz, Bahnpolizei, Luftsicherheit an Flughäfen, Schutz von Bundesorganen, Aufgaben auf See, Unterstützung der Länder (z. B. Großeinsätze), Auslandseinsätze"],
+    ["Wie hieß die Bundespolizei früher und seit wann heißt sie so?", "Bundesgrenzschutz (gegründet 1951), seit 2005 Bundespolizei"],
+    ["Wo sitzt das Bundespolizeipräsidium?", "In Potsdam"],
+    ["Welches Gesetz regelt die Aufgaben der Bundespolizei?", "Das Bundespolizeigesetz (BPolG)"],
+    ["Was steht in Lübeck?", "Die Bundespolizeiakademie, dort ist auch dein Auswahltag"],
+    ["Wie baust du eine Interview-Antwort mit Beispiel auf?", "STAR: Situation, Aufgabe, was du getan hast (Aktion), Ergebnis. Ein echtes Beispiel aus Fußball, Schule oder Job."],
+    ["Was zählt in der Gruppendiskussion?", "Ausreden lassen, auf andere eingehen („Ich knüpfe an … an“), sachlich bleiben, am Ende zusammenfassen oder einen Kompromiss vorschlagen."],
+    ["Aufbau Kurzvortrag (5 min)?", "Einstieg, 2–3 Punkte mit Beispiel, eigene Meinung, kurzer Schluss. Auf die Karteikarten nur Stichpunkte."]
+   ]
+  }
+ }
+}

@@ -103,6 +103,9 @@ code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padd
 .gw{border-color:rgba(90,200,250,.4)}.gw .gh b{color:#5ac8fa}
 .todo span small{font-weight:400;font-size:13px}.todo span b{font-weight:600}
 .todo.on span b{text-decoration:line-through}.todo.on span{text-decoration:none}
+.gl{border-color:rgba(190,140,255,.45)}.gl .gh b{color:#c39bff}
+.kq{font-size:22px;font-weight:700;line-height:1.3;margin:6px 0 14px}.ka{font-size:18px;line-height:1.45;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:4px}
+.kbar{height:6px;border-radius:9px;background:#2c2c2c;overflow:hidden;margin:6px 0 14px}.kbar i{display:block;height:100%;background:#c39bff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -223,12 +226,13 @@ function heuteSummary(s){
     `Heute-Liste: ${all.filter(x => h.c[x[0]]).length}/${all.length} abgehakt (Aufgaben ${cnt("p")}, Mitnehmen ${cnt("k")})`,
     `Wasser: ${liter(h.w * GLAS)} von ${liter(ziel)}`,
     `Routine: morgens ${cnt("m")}, abends ${cnt("a")}`,
-    `Offen gelassen: ${open.length ? open.join(", ") : "-"}`
+    `Offen gelassen: ${open.length ? open.join(", ") : "-"}`,
+    `Lernkarten: ${kLog(s).n} geübt, ${kLog(s).ok} gewusst, ${KARTEN ? kFaellig(s).length : "?"} noch fällig`
   ];
 }
 async function viewHeute(){
-  await loadPlan();
-  const s = load(), h = heuteState(s); save(s);
+  await loadPlan(); await loadKarten();
+  const s = load(), h = heuteState(s), kf = kFaellig(s), kl = kLog(s); save(s);
   const d = new Date(), tag = PLAN.tage[dayKey()] || {};
   const morgen = PLAN.tage[tomorrowKey()];
   const ziel = tag.sport ? 2.5 : 2, glaeser = Math.round(ziel / GLAS);
@@ -251,6 +255,9 @@ async function viewHeute(){
     <p class="muted small">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p>
     <h1>Heute</h1>
     ${wecker}
+    ${kf.length || kl.n ? `<a class="card grp gl" href="${BASE}?v=karten" style="display:block;color:inherit;text-decoration:none">
+      <div class="gh"><span>🧠</span><b>Lernkarten</b><em>${kf.length ? kf.length + " fällig" : "✓ " + kl.n}</em></div>
+      <p class="muted small" style="margin:0">${kf.length ? `ca. ${Math.max(2, Math.round(kf.length / 3))} min · ${esc([...new Set(kf.map(k => k.st.name))].join(", "))}` : `Heute geschafft, ${kl.ok} von ${kl.n} gewusst.`}</p></a>` : ""}
     <div class="card row" style="align-items:center">
       <div class="ring" style="flex:0 0 96px;width:96px;height:96px;margin:0">
         <svg width="96" height="96" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="10"/>
@@ -275,6 +282,62 @@ async function viewHeute(){
     const s2 = load(), h2 = heuteState(s2), i = +b.dataset.i; h2.w = h2.w === i + 1 ? i : i + 1; save(s2);
     const y = scrollY; viewHeute().then(() => scrollTo(0, y));
   });
+}
+
+/* ===================== LERNKARTEN (Leitner-System) =====================
+   Stapel kommen aus karten.json (pflegt Claude beim Abend-Check, aktiv von "ab" bis "bis").
+   Box 1–5, Abstände 1, 2, 4, 8, 16 Tage. Falsch = zurück in Box 1. Pro Tag höchstens 8 neue Karten. */
+let KARTEN = null;
+const KAB = [1, 2, 4, 8, 16], KNEU = 8, KMAX = 20;
+async function loadKarten(){
+  if (KARTEN) return KARTEN;
+  try { KARTEN = await (await fetch("karten.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch { KARTEN = { stapel: {} }; }
+  return KARTEN;
+}
+function kAktiv(){
+  const t = dayKey(), out = [];
+  for (const [sid, st] of Object.entries((KARTEN && KARTEN.stapel) || {}))
+    if ((!st.ab || st.ab <= t) && (!st.bis || st.bis >= t)) st.karten.forEach((k, i) => out.push({ id: sid + ":" + i, sid, st, q: k[0], a: k[1] }));
+  return out;
+}
+function kLog(s){ s.kLog = s.kLog || {}; const t = dayKey(); s.kLog[t] = s.kLog[t] || { n: 0, ok: 0, neu: 0 }; return s.kLog[t]; }
+function kFaellig(s){
+  s.karten = s.karten || {}; const t = dayKey(), log = kLog(s);
+  const alt = kAktiv().filter(k => s.karten[k.id] && s.karten[k.id].d <= t);
+  const neu = kAktiv().filter(k => !s.karten[k.id]).slice(0, Math.max(0, KNEU - log.neu));
+  return [...alt, ...neu].slice(0, KMAX);
+}
+function kPlus(n){ const d = new Date(); d.setDate(d.getDate() + n); return dayKey(d); }
+async function viewKarten(show = false){
+  await loadKarten();
+  const s = load(), f = kFaellig(s), log = kLog(s); save(s);
+  if (!f.length) {
+    $("#app").innerHTML = `<p class="muted small">Lernkarten</p><h1>${log.n ? "Fertig für heute 💪" : "Heute nichts fällig"}</h1>
+      <div class="card"><p>${log.n ? `${log.n} Karten geübt, ${log.ok} gewusst. Morgen kommen die nächsten.` : "Gerade steht keine Prüfung an, für die du üben musst."}</p></div>
+      <a class="btn" href="${BASE}">Zurück zu Heute</a>`;
+    return;
+  }
+  const k = f[0], gesamt = log.n + f.length;
+  $("#app").innerHTML = `<p class="muted small">${esc(k.st.name)} · ${esc(k.st.anlass || "")}</p>
+    <div class="kbar"><i style="width:${Math.round(100 * log.n / gesamt)}%"></i></div>
+    <div class="card"><p class="muted small" style="margin:0">Karte ${log.n + 1} von ${gesamt}${s.karten[k.id] ? "" : " · neu"}</p>
+      <p class="kq">${esc(k.q)}</p>
+      ${show ? `<p class="ka">${esc(k.a)}</p>` : `<p class="muted small">Erst im Kopf (oder auf Papier) beantworten, dann aufdecken.</p>`}</div>
+    <div class="stack">${show
+      ? `<button id="ok">✓ Gewusst</button><button class="ghost" id="nok">✗ Nicht gewusst</button>`
+      : `<button id="zeig">Antwort zeigen</button>`}
+      <a class="btn ghost" href="${BASE}">Später weitermachen</a></div>`;
+  if (!show) { $("#zeig").onclick = () => viewKarten(true); return; }
+  const rate = gut => {
+    const s2 = load(); s2.karten = s2.karten || {}; const l = kLog(s2), war = s2.karten[k.id];
+    if (!war) l.neu++;
+    const box = gut ? Math.min(5, (war ? war.b : 0) + 1) : 1;
+    s2.karten[k.id] = { b: box, d: kPlus(gut ? KAB[box - 1] : 1) };
+    l.n++; if (gut) l.ok++;
+    const keys = Object.keys(s2.kLog).sort(); while (keys.length > 30) delete s2.kLog[keys.shift()];
+    save(s2); if (navigator.vibrate) navigator.vibrate(10); viewKarten(false);
+  };
+  $("#ok").onclick = () => rate(true); $("#nok").onclick = () => rate(false);
 }
 
 /* ===================== 1) BLOCKER ===================== */
@@ -608,11 +671,12 @@ function viewLayout(){
 /* ---------- Router ---------- */
 if (P.has("block")) viewBlocker();
 else if (P.has("pass")) viewPass();
-else if (P.get("v") === "check") loadPlan().then(viewCheck);
+else if (P.get("v") === "check") loadPlan().then(loadKarten).then(viewCheck);
 else if (P.get("v") === "anleitung") viewGuide();
 else if (P.get("v") === "layout") viewLayout();
 else if (P.get("v") === "uebersicht") loadPlan().then(viewHome);
 else if (P.get("v") === "pflege") viewHeute();
+else if (P.get("v") === "karten") viewKarten();
 else if (P.has("sent")) loadPlan().then(viewHome);
 else viewHeute();
 
