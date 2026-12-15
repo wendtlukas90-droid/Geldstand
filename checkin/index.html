@@ -50,7 +50,8 @@ const h = new URLSearchParams(location.hash.slice(1));
 if (h.get("k")) { localStorage.setItem("ci-key", h.get("k")); history.replaceState(null, "", location.pathname); }
 const KEY = localStorage.getItem("ci-key");
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
-const nowHM = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
+const TEST_T = h.get("t");
+const nowHM = () => TEST_T || new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 const store = () => JSON.parse(localStorage.getItem("ci-a-" + today()) || "{}");
 const save = a => localStorage.setItem("ci-a-" + today(), JSON.stringify(a));
 let data = null, pick = {};
@@ -87,8 +88,8 @@ function render() {
   const due = fr.filter(q => q.zeit <= hm);
   const open = due.filter(q => !(q.id in a)), done = due.filter(q => q.id in a);
   let html = `<p class="when">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</p>
-    <h1>${open.length ? open.length === 1 ? "1 Frage an dich" : open.length + " Fragen an dich" : "Alles beantwortet"}</h1>
-    <p class="muted small">${open.length ? "Kurz antworten, dann passe ich deinen Plan an." : "Danke! Ich melde mich, wenn die nächste Frage dran ist."}</p>`;
+    <h1>${open.length ? open.length === 1 ? "1 Frage an dich" : open.length + " Fragen an dich" : done.length ? "Alles beantwortet" : "Gerade keine Frage"}</h1>
+    <p class="muted small">${open.length ? "Kurz antworten, dann passe ich deinen Plan an." : "Ich melde mich mit einer Benachrichtigung, wenn die nächste Frage dran ist."}</p>`;
   if (!KEY) html += `<div class="card small muted">Öffne die App einmal über eine Benachrichtigung, dann kommen deine Antworten automatisch bei Claude an.</div>`;
   for (const q of open) {
     const ready = q.typ === "text" ? true : pick[q.id] != null;
