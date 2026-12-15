@@ -49,6 +49,14 @@
     ]
    },
    {
+    "id": "16-uebungen",
+    "zeit": "17:50",
+    "thema": "Sport",
+    "typ": "text",
+    "text": "Welche Übungen machst du beim Krafttraining, mit wie vielen Wiederholungen?",
+    "hinweis": "z. B. Liegestütze 3×15, Klimmzüge 3×6"
+   },
+   {
     "id": "16-bio",
     "zeit": "20:00",
     "thema": "Schule",
