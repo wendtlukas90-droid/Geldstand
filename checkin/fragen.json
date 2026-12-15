@@ -2,17 +2,6 @@
  "tage": {
   "2026-12-15": [
    {
-    "id": "15-tag",
-    "zeit": "20:50",
-    "thema": "Abend",
-    "typ": "skala",
-    "text": "Wie war dein Tag insgesamt?",
-    "enden": [
-     "mies",
-     "richtig gut"
-    ]
-   },
-   {
     "id": "15-bio",
     "zeit": "20:50",
     "thema": "Schule",
@@ -23,68 +12,28 @@
      "Halb",
      "Nicht gemacht"
     ]
-   },
-   {
-    "id": "15-nerv",
-    "zeit": "20:50",
-    "thema": "Abend",
-    "typ": "text",
-    "text": "Was hat dich heute am meisten Zeit oder Nerven gekostet?",
-    "hinweis": "Ein Satz reicht"
    }
   ],
   "2026-12-16": [
    {
-    "id": "16-schlaf",
-    "zeit": "07:05",
-    "thema": "Morgen",
-    "typ": "skala",
-    "text": "Wie gut hast du geschlafen?",
-    "enden": [
-     "mies",
-     "top"
-    ]
-   },
-   {
-    "id": "16-kunst",
-    "zeit": "11:12",
+    "id": "16-neu",
+    "zeit": "12:57",
     "thema": "Schule",
-    "typ": "skala",
-    "text": "Wie läuft der Schultag bis jetzt?",
-    "enden": [
-     "zäh",
-     "gut"
-    ]
+    "typ": "text",
+    "text": "Gab es heute was Neues? Hausaufgaben, Termine, Noten?",
+    "hinweis": "z. B. Mathe-HA bis Fr"
    },
    {
     "id": "16-essen",
     "zeit": "12:57",
-    "thema": "Mittag",
+    "thema": "Essen",
     "typ": "auswahl",
-    "text": "Hast du was gegessen?",
+    "text": "Was isst du meistens mittags?",
     "optionen": [
-     "Ja, richtig",
-     "Nur was Kleines",
-     "Noch nicht"
-    ]
-   },
-   {
-    "id": "16-hausaufg",
-    "zeit": "12:57",
-    "thema": "Schule",
-    "typ": "text",
-    "text": "Was gab es bis jetzt Neues? Hausaufgaben, Termine, Noten?",
-    "hinweis": "Nichts reicht auch"
-   },
-   {
-    "id": "16-schule",
-    "zeit": "15:10",
-    "thema": "Schule",
-    "typ": "skala",
-    "text": "Wie lief der Rest der Schule?",
-    "enden": [
-     "schlecht",
-     "super"
+     "Was vom Simmel",
+     "Skyr oder Snack",
+     "Was Warmes in der Schule",
+     "Nichts"
     ]
    },
    {
@@ -101,22 +50,23 @@
    },
    {
     "id": "16-bio",
-    "zeit": "20:30",
+    "zeit": "20:00",
     "thema": "Schule",
-    "typ": "skala",
-    "text": "Wie sicher fühlst du dich für Bio morgen?",
-    "enden": [
-     "gar nicht",
-     "sehr"
+    "typ": "auswahl",
+    "text": "Brauchst du morgen früh noch eine kurze Bio-Wiederholung?",
+    "optionen": [
+     "Nein, sitzt",
+     "Ja, 10 Minuten",
+     "Ja, länger"
     ]
    },
    {
     "id": "16-freunde",
-    "zeit": "20:30",
-    "thema": "Freunde",
+    "zeit": "20:00",
+    "thema": "Termine",
     "typ": "text",
     "text": "Hast du neue Pläne mit Freunden oder Termine, die ich eintragen soll?",
-    "hinweis": "Nein reicht auch"
+    "hinweis": "„Nein“ reicht auch"
    }
   ]
  }

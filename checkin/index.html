@@ -61,7 +61,7 @@ function render(force) {
   shown = q ? q.id : null;
   const dots = due.length > 1 ? `<div class="dots">${due.map(x => `<i class="${x.id in store() ? "on" : ""}"></i>`).join("")}</div>` : `<div class="dots"></div>`;
   if (!q) {
-    app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Ich melde mich.</div>`);
+    app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`);
     return;
   }
   let body;
@@ -73,7 +73,7 @@ function render(force) {
   } else {
     body = `<textarea id="t" placeholder="${esc(q.hinweis || "Kurz reicht")}"></textarea><button class="go" data-t="1">Senden</button>`;
   }
-  app.innerHTML = dots + `<div class="q"><h1>${esc(q.text)}</h1>${body}<button class="skip" data-v="–">Überspringen</button></div>`;
+  app.innerHTML = dots + `<div class="q"><h1>${esc(q.text)}</h1>${body}</div>`;
 }
 
 function answer(v) {
