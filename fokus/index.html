@@ -232,6 +232,9 @@ function heuteSummary(s){
 }
 async function viewHeute(){
   await loadPlan(); await loadKarten();
+  let lsp = [];
+  try { const sp = await (await fetch("../lernen/spiele.json?t=" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("fokus-spiele", JSON.stringify(sp)); } catch {}
+  try { const sp = JSON.parse(localStorage.getItem("fokus-spiele") || "{}"); lsp = Object.values(sp.stapel || {}).filter(d => (!d.ab || d.ab <= dayKey()) && (!d.bis || d.bis >= dayKey())); } catch {}
   const s = load(), h = heuteState(s), kf = kFaellig(s), kl = kLog(s); save(s);
   const d = new Date(), tag = PLAN.tage[dayKey()] || {};
   const morgen = PLAN.tage[tomorrowKey()];
@@ -255,9 +258,10 @@ async function viewHeute(){
     <p class="muted small">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p>
     <h1>Heute</h1>
     ${wecker}
-    ${kf.length || kl.n ? `<a class="card grp gl" href="${BASE}?v=karten" style="display:block;color:inherit;text-decoration:none">
-      <div class="gh"><span>🧠</span><b>Lernkarten</b><em>${kf.length ? kf.length + " fällig" : "✓ " + kl.n}</em></div>
-      <p class="muted small" style="margin:0">${kf.length ? `ca. ${Math.max(2, Math.round(kf.length / 3))} min · ${esc([...new Set(kf.map(k => k.st.name))].join(", "))}` : `Heute geschafft, ${kl.ok} von ${kl.n} gewusst.`}</p></a>` : ""}
+    <a class="card grp gl" href="../lernen/" style="display:block;color:inherit;text-decoration:none">
+      <div class="gh"><span>🎮</span><b>Lernspiele</b><em>Öffnen ›</em></div>
+      ${lsp.length ? lsp.map(d => `<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #2a2a2a"><span style="font-size:20px">${esc(d.icon || "🎯")}</span><span><b>${esc(d.name)}</b><br><small class="muted">${esc(d.anlass || "")}</small></span></div>`).join("")
+        : `<p class="muted small" style="margin:0">Gerade steht nichts an.</p>`}</a>
     <div class="card row" style="align-items:center">
       <div class="ring" style="flex:0 0 96px;width:96px;height:96px;margin:0">
         <svg width="96" height="96" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="10"/>
