@@ -1,9 +1,9 @@
 {
  "tage": {
   "2026-12-15": [
-   {"id": "15-tag", "zeit": "21:00", "thema": "Abend", "typ": "skala", "text": "Wie war dein Tag insgesamt?", "enden": ["mies", "richtig gut"]},
-   {"id": "15-bio", "zeit": "21:00", "thema": "Schule", "typ": "auswahl", "text": "Hat das Bio-Lernen (Aktionspotenzial) geklappt?", "optionen": ["Ja, sitzt", "Halb", "Nicht gemacht"]},
-   {"id": "15-nerv", "zeit": "21:00", "thema": "Abend", "typ": "text", "text": "Was hat dich heute am meisten Zeit oder Nerven gekostet?", "hinweis": "Ein Satz reicht"}
+   {"id": "15-tag", "zeit": "20:50", "thema": "Abend", "typ": "skala", "text": "Wie war dein Tag insgesamt?", "enden": ["mies", "richtig gut"]},
+   {"id": "15-bio", "zeit": "20:50", "thema": "Schule", "typ": "auswahl", "text": "Hat das Bio-Lernen (Aktionspotenzial) geklappt?", "optionen": ["Ja, sitzt", "Halb", "Nicht gemacht"]},
+   {"id": "15-nerv", "zeit": "20:50", "thema": "Abend", "typ": "text", "text": "Was hat dich heute am meisten Zeit oder Nerven gekostet?", "hinweis": "Ein Satz reicht"}
   ],
   "2026-12-16": [
    {"id": "16-schlaf", "zeit": "07:05", "thema": "Morgen", "typ": "skala", "text": "Wie gut hast du geschlafen?", "enden": ["mies", "top"]},
