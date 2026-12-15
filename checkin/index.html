@@ -42,7 +42,7 @@ textarea{width:100%;min-height:110px;font:inherit;color:#fff;background:#111;bor
 // (Schlüssel kommt nur über den Link in der Benachrichtigung, nie aus dem Code).
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const h = new URLSearchParams(location.hash.slice(1));
-if (h.get("k")) { localStorage.setItem("ci-key", h.get("k")); history.replaceState(null, "", location.pathname); }
+if (h.get("k")) localStorage.setItem("ci-key", h.get("k"));   // bleibt im Link, damit das Homescreen-Icon ihn mitnimmt
 const KEY = localStorage.getItem("ci-key"), TEST_T = h.get("t");
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const nowHM = () => TEST_T || new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
@@ -89,7 +89,17 @@ document.addEventListener("click", e => {
   if (b.dataset.t) { const t = document.getElementById("t").value.trim(); if (t) answer(t); return; }
   answer(isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v);
 });
+async function sync() {
+  if (!KEY) return;
+  try {
+    const t = await (await fetch("https://ntfy.sh/" + KEY + "/json?poll=1&since=24h", { cache: "no-store" })).text();
+    const a = store(); let neu = false;
+    for (const line of t.split("\n")) { try { const m = JSON.parse(JSON.parse(line).message); if (m.datum === today() && !(m.id in a)) { a[m.id] = m.antwort; neu = true; } } catch {} }
+    if (neu) { localStorage.setItem("ci-a-" + today(), JSON.stringify(a)); render(true); }
+  } catch {}
+}
 async function load() {
+  sync();
   try { data = await (await fetch("fragen.json?" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("ci-last", JSON.stringify(data)); } catch {}
   render();
 }
