@@ -91,6 +91,13 @@ code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padd
 .hide{display:none!important}
 .todo{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:10px 4px;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);border-radius:0;box-shadow:none;color:var(--text);font:500 16px/1.3 inherit;font-family:inherit;text-align:left;justify-content:flex-start}
 .todo:first-child{border-top:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 10px}.top h1{font-size:28px}
+.pill{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:99px;padding:6px 14px;font-weight:800;font-size:17px}.pill.ok{background:#fff;color:#000}
+.card.c1{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:8px 0}.c1>span:first-child{font-size:20px}
+.tag{background:#1f1f1f;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600}
+.cx{padding:10px 14px;margin:8px 0}.cx .gh{margin-bottom:2px}.cx .todo{min-height:38px;padding:6px 2px;font-size:15px}.cx .todo i{flex-basis:22px;height:22px;font-size:12px}
+details.cx summary{list-style:none;cursor:pointer}details.cx summary::-webkit-details-marker{display:none}details.cx:not([open]) .gh{margin:0}
+
 .todo.step{cursor:default}.todo.step i{border-color:#333;color:#aaa}
 .todo i{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #555;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
 .todo.on i{background:#fff;border-color:#fff;color:#000}
@@ -247,45 +254,37 @@ async function viewHeute(){
   const done = all.filter(x => h.c[x[0]]).length;
   const pct = all.length ? done / all.length : 0;
   const wecker = abends && morgen && morgen.wecker
-    ? `<div class="card wk"><span>⏰</span><div><b>Wecker für morgen: ${esc(morgen.wecker)}</b><br><span class="muted small">Jetzt stellen, dann ist das erledigt.</span></div></div>` : "";
+    ? `<div class="card c1"><span>⏰</span><b style="flex:1">Wecker morgen ${esc(morgen.wecker)}</b><small class="muted">jetzt stellen</small></div>` : "";
+  const hr = d.getHours();
   const groupHtml = g => {
-    if (SCHRITTE(g)) return `<div class="card grp ${g.cls}">
-      <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} Schritte</em></div>
-      ${g.items.map(([id, t, info], i) => `<div class="todo step"><i>${i + 1}</i><span><b>${esc(t)}</b>${info ? `<br><small class="muted">${esc(info)}</small>` : ""}</span></div>`).join("")}
-    </div>`;
+    if (SCHRITTE(g)) {
+      if ((g.key === "m" && hr >= 12) || (g.key === "a" && hr < 16)) return "";
+      return `<details class="card grp ${g.cls} cx"><summary class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} Schritte ›</em></summary>
+      ${g.items.map(([id, t, info], i) => `<div class="todo step"><i>${i + 1}</i><span><b>${esc(t)}</b>${info ? ` <small class="muted">· ${esc(info)}</small>` : ""}</span></div>`).join("")}
+    </details>`;
+    }
     const n = g.items.filter(x => h.c[x[0]]).length;
-    return `<div class="card grp ${g.cls}">
+    return `<div class="card grp ${g.cls} cx">
       <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
-      ${g.items.map(([id, t, info, z], i) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}">
-        <i>${h.c[id] ? "✓" : (g.key === "m" || g.key === "a" ? i + 1 : "")}</i>
-        <span><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? `<br><small class="muted">${esc(info)}</small>` : ""}</span></button>`).join("")}
+      ${g.items.map(([id, t, info, z]) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}">
+        <i>${h.c[id] ? "✓" : ""}</i>
+        <span><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? ` <small class="muted">· ${esc(info)}</small>` : ""}</span></button>`).join("")}
     </div>`;
   };
   $("#app").innerHTML = `
-    <p class="muted small">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p>
-    <h1>Heute</h1>
+    <div class="top"><div><p class="muted small" style="margin:0">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p><h1 style="margin:0">Heute</h1></div>
+      <div class="pill${pct >= 1 ? " ok" : ""}">${pct >= 1 ? "✓ alles" : done + "/" + all.length}</div></div>
     ${wecker}
-    <a class="card grp gl" href="../lernen/" style="display:block;color:inherit;text-decoration:none">
-      <div class="gh"><span>🎮</span><b>Lernspiele</b><em>Öffnen ›</em></div>
-      ${lsp.length ? lsp.map(d => `<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #2a2a2a"><span style="font-size:20px">${esc(d.icon || "🎯")}</span><span><b>${esc(d.name)}</b><br><small class="muted">${esc(d.anlass || "")}</small></span></div>`).join("")
-        : `<p class="muted small" style="margin:0">Gerade steht nichts an.</p>`}</a>
-    <div class="card row" style="align-items:center">
-      <div class="ring" style="flex:0 0 96px;width:96px;height:96px;margin:0">
-        <svg width="96" height="96" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="10"/>
-        <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="${(326.7 * (1 - pct)).toFixed(1)}"/></svg>
-        <span style="font-size:22px">${done}/${all.length}</span></div>
-      <div><b>${pct >= 1 ? "Alles erledigt 💪" : "Dein Tag"}</b><br><span class="muted small">${pct >= 1 ? "Mehr ist heute nicht zu tun." : "Einfach von oben nach unten abarbeiten und abhaken. Mehr musst du nicht wissen."}</span></div>
-    </div>
-    <div class="card grp gw"><div class="gh"><span>💧</span><b>Wasser</b><em>${liter(h.w * GLAS)} / ${liter(ziel)}</em></div>
-      <p class="muted small" style="margin:2px 0 10px">1 Glas = 0,25 L. Tippen, wenn du eins getrunken hast.${tag.sport ? " Sporttag: 0,5 L mehr." : ""}</p>
-      <div class="chips" id="water">${Array.from({ length: glaeser }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" style="font-size:15px;min-width:0;padding:6px 0">${i < h.w ? "💧" : liter((i + 1) * GLAS).replace(" L", "")}</button>`).join("")}</div></div>
+    <a class="card c1" href="../lernen/" style="color:inherit;text-decoration:none"><span>🎮</span>
+      <span style="flex:1;display:flex;flex-wrap:wrap;gap:6px">${lsp.length ? lsp.map(x => `<span class="tag">${esc(x.icon || "🎯")} ${esc(x.name.split(":")[0])}</span>`).join("") : `<small class="muted">Gerade keine Lernspiele</small>`}</span><b>›</b></a>
+    <div class="card c1"><span>💧</span><div class="chips" id="water" style="flex:1;gap:4px">${Array.from({ length: glaeser }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" aria-label="${liter((i + 1) * GLAS)}" style="min-width:0;padding:0;height:30px;font-size:13px">${i < h.w ? "💧" : ""}</button>`).join("")}</div><small class="muted" style="white-space:nowrap">${liter(h.w * GLAS)}</small></div>
     ${gs.map(groupHtml).join("")}
     ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Aufgaben hochgeladen. Schreib am PC „Check“.</p>` : ""}
-    <div class="stack" style="margin-top:18px">
-      ${s.lastCheck === dayKey() ? doneCard() : `<a class="btn" href="${BASE}?v=check">Abend-Check machen</a>`}
-      <a class="btn ghost" href="${BASE}?v=uebersicht">Blocker-Übersicht</a>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      ${s.lastCheck === dayKey() ? `<div style="flex:1">${doneCard()}</div>` : `<a class="btn" style="flex:1;padding:12px" href="${BASE}?v=check">Abend-Check</a>`}
+      <a class="btn ghost" style="flex:1;padding:12px" href="${BASE}?v=uebersicht">Blocker</a>
     </div>`;
-  document.querySelectorAll(".todo").forEach(b => b.onclick = () => {
+  document.querySelectorAll("button.todo").forEach(b => b.onclick = () => {
     const s2 = load(), h2 = heuteState(s2); h2.c[b.dataset.id] = !h2.c[b.dataset.id]; save(s2);
     if (navigator.vibrate) navigator.vibrate(10); const y = scrollY; viewHeute().then(() => scrollTo(0, y));
   });
