@@ -275,7 +275,7 @@ async function viewHeute(){
     <div class="top"><div><p class="muted small" style="margin:0">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p><h1 style="margin:0">Heute</h1></div>
       <div class="pill${pct >= 1 ? " ok" : ""}">${pct >= 1 ? "✓ alles" : done + "/" + all.length}</div></div>
     ${wecker}
-    <a class="card c1" href="../lernen/" style="color:inherit;text-decoration:none"><span>🎮</span>
+    <a class="card c1" href="https://claude.ai/artifact/4EfqQPFw3CjXeXxB7WFBGr" style="color:inherit;text-decoration:none"><span>🎮</span>
       <span style="flex:1;display:flex;flex-wrap:wrap;gap:6px">${lsp.length ? lsp.map(x => `<span class="tag">${esc(x.icon || "🎯")} ${esc(x.name.split(":")[0])}</span>`).join("") : `<small class="muted">Gerade keine Lernspiele</small>`}</span><b>›</b></a>
     <div class="card c1"><span>💧</span><div class="chips" id="water" style="flex:1;gap:4px">${Array.from({ length: glaeser }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" aria-label="${liter((i + 1) * GLAS)}" style="min-width:0;padding:0;height:30px;font-size:13px">${i < h.w ? "💧" : ""}</button>`).join("")}</div><small class="muted" style="white-space:nowrap">${liter(h.w * GLAS)}</small></div>
     ${gs.map(groupHtml).join("")}
