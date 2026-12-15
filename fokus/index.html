@@ -91,6 +91,7 @@ code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padd
 .hide{display:none!important}
 .todo{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:10px 4px;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);border-radius:0;box-shadow:none;color:var(--text);font:500 16px/1.3 inherit;font-family:inherit;text-align:left;justify-content:flex-start}
 .todo:first-child{border-top:0}
+.todo.step{cursor:default}.todo.step i{border-color:#333;color:#aaa}
 .todo i{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #555;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
 .todo.on i{background:#fff;border-color:#fff;color:#000}
 .todo.on span{color:var(--muted);text-decoration:line-through}
@@ -208,6 +209,7 @@ function skinAbend(d = new Date()){
 }
 function tomorrowKey(){ const d = new Date(); d.setDate(d.getDate() + 1); return dayKey(d); }
 /* Gruppen mit Einträgen [id, titel, info, zeit] */
+const SCHRITTE = g => g.key === "m" || g.key === "a";   // Routinen nur als Schritt-für-Schritt-Anleitung, ohne Abhaken
 function heuteGroups(tag){
   const termine = (tag.punkte || []).map(([z, t, info], i) => ["p" + i, t, info || "", z || ""]).filter(x => !NICHT_ABHAKEN.test(x[1]));
   return [
@@ -220,14 +222,13 @@ function heuteGroups(tag){
 function heuteSummary(s){
   const tag = (PLAN && PLAN.tage && PLAN.tage[dayKey()]) || {};
   const h = heuteState(s), gs = heuteGroups(tag);
-  const all = gs.flatMap(g => g.items);
+  const all = gs.filter(g => !SCHRITTE(g)).flatMap(g => g.items);
   const cnt = k => { const g = gs.find(x => x.key === k); return g ? `${g.items.filter(x => h.c[x[0]]).length}/${g.items.length}` : "-"; };
   const open = gs.filter(g => g.key === "p" || g.key === "k").flatMap(g => g.items).filter(x => !h.c[x[0]]).map(x => x[1]);
   const ziel = tag.sport ? 2.5 : 2;
   return [
     `Heute-Liste: ${all.filter(x => h.c[x[0]]).length}/${all.length} abgehakt (Aufgaben ${cnt("p")}, Mitnehmen ${cnt("k")})`,
     `Wasser: ${liter(h.w * GLAS)} von ${liter(ziel)}`,
-    `Routine: morgens ${cnt("m")}, abends ${cnt("a")}`,
     `Offen gelassen: ${open.length ? open.join(", ") : "-"}`,
     `Lernkarten: ${kLog(s).n} geübt, ${kLog(s).ok} gewusst, ${KARTEN ? kFaellig(s).length : "?"} noch fällig`
   ];
@@ -242,12 +243,16 @@ async function viewHeute(){
   const morgen = PLAN.tage[tomorrowKey()];
   const ziel = tag.sport ? 2.5 : 2, glaeser = Math.round(ziel / GLAS);
   const abends = d.getHours() >= 17;
-  const gs = heuteGroups(tag), all = gs.flatMap(g => g.items);
+  const gs = heuteGroups(tag), all = gs.filter(g => !SCHRITTE(g)).flatMap(g => g.items);
   const done = all.filter(x => h.c[x[0]]).length;
   const pct = all.length ? done / all.length : 0;
   const wecker = abends && morgen && morgen.wecker
     ? `<div class="card wk"><span>⏰</span><div><b>Wecker für morgen: ${esc(morgen.wecker)}</b><br><span class="muted small">Jetzt stellen, dann ist das erledigt.</span></div></div>` : "";
   const groupHtml = g => {
+    if (SCHRITTE(g)) return `<div class="card grp ${g.cls}">
+      <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} Schritte</em></div>
+      ${g.items.map(([id, t, info], i) => `<div class="todo step"><i>${i + 1}</i><span><b>${esc(t)}</b>${info ? `<br><small class="muted">${esc(info)}</small>` : ""}</span></div>`).join("")}
+    </div>`;
     const n = g.items.filter(x => h.c[x[0]]).length;
     return `<div class="card grp ${g.cls}">
       <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
