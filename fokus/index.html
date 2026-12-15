@@ -172,7 +172,8 @@ const SKIN_M = [
   ["Sonnencreme", "Sun Ozon LSF 30, 2 Fingerlängen, ganzes Gesicht"],
   ["Lippen", "Vaseline, dünn"],
   ["Haare", "kurz nass machen, Sea Salt Spray einkneten, trocken: etwas Puder"],
-  ["Deo", "Rexona, nach dem Anziehen"]
+  ["Deo", "Rexona, nach dem Anziehen"],
+  ["PC an + „moin“ an Claude", "dann macht Claude alles automatisch: Antworten, Mails, Kalender, Fragen, Lernspiele"]
 ];
 const SKIN_A = [
   ["Duschen", "Körper: Isana Duschgel · Haare: Bali Shampoo"],
@@ -202,6 +203,7 @@ function heuteState(s, k = dayKey()){
 function skinAbend(d = new Date()){
   const a = SKIN_A.slice();
   if (d.getDay() === 3) a.splice(2, 0, ["Liquid Refiner (nur mittwochs)", "auf ein Wattepad, übers Gesicht, nicht abspülen"]);
+  a.push(["Abend-Check mit Claude, dann PC aus", "„Check“ schreiben, danach ist der PC bis morgen aus"]);
   return a;
 }
 function tomorrowKey(){ const d = new Date(); d.setDate(d.getDate() + 1); return dayKey(d); }
