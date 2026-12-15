@@ -30,7 +30,8 @@ button:active{transform:scale(.97);background:#fff;color:#000}
 textarea{width:100%;min-height:110px;font:inherit;color:#fff;background:#111;border:1px solid #2a2a2a;border-radius:18px;padding:14px;resize:none;-webkit-user-select:text;user-select:text}
 .go{background:#fff;color:#000;text-align:center;margin-top:10px}
 .skip{background:none;border:none;color:#777;font-weight:500;text-align:center;min-height:44px;margin-top:6px}
-.end{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#8a8a8a}
+.end{flex:1;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#8a8a8a}
+.note{margin-top:auto;padding-top:14px}.note p{font-size:14px;color:#8a8a8a;margin:0 0 8px}.note textarea{min-height:84px}.sent{font-size:14px;color:#8a8a8a;margin:8px 2px 0}.sent div{padding:6px 0;border-top:1px solid #1c1c1c;color:#bbb}.sent span{color:#666}
 .end b{font-size:56px;color:#fff;font-weight:300;line-height:1;margin-bottom:12px}
 </style>
 </head>
@@ -57,11 +58,16 @@ function current() {
 
 function render(force) {
   const { due, open } = current(), q = open[0], app = document.getElementById("app");
-  if (!force && q && shown === q.id) return;           // gerade getippt wird nichts neu gezeichnet
+  if (!force && q && shown === q.id) return;
+  const nf = document.getElementById("n");
+  if (!force && !q && nf && (nf.value || document.activeElement === nf)) return;   // beim Schreiben nichts neu zeichnen           // gerade getippt wird nichts neu gezeichnet
   shown = q ? q.id : null;
   const dots = due.length > 1 ? `<div class="dots">${due.map(x => `<i class="${x.id in store() ? "on" : ""}"></i>`).join("")}</div>` : `<div class="dots"></div>`;
   if (!q) {
-    app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`);
+    const ns = notes().filter(n => n.datum === today());
+    app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`)
+      + `<div class="note"><p>Noch was für Claude? Neue Hausaufgabe, Termin, Note, Idee …</p><textarea id="n" placeholder="Schreib einfach los"></textarea><button class="go" data-n="1">Senden</button>`
+      + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ✓</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
     return;
   }
   let body;
@@ -76,6 +82,21 @@ function render(force) {
   app.innerHTML = dots + `<div class="q"><h1>${esc(q.text)}</h1>${body}</div>`;
 }
 
+// Freie Notizen: lokal 2 Tage gemerkt und erneut gesendet, falls älter als 6 h (ntfy hält nur 12 h)
+const notes = () => JSON.parse(localStorage.getItem("ci-notes") || "[]");
+const saveNotes = l => localStorage.setItem("ci-notes", JSON.stringify(l));
+const postNote = n => KEY ? fetch("https://ntfy.sh/" + KEY, { method: "POST", body: JSON.stringify(n) }).then(r => { if (r.ok) n.gesendet = Date.now(); }).catch(() => {}) : Promise.resolve();
+async function sendNote(text) {
+  const l = notes(), n = { typ: "notiz", nid: "n-" + Date.now(), datum: today(), zeit: nowHM(), text };
+  l.push(n); saveNotes(l); if (navigator.vibrate) navigator.vibrate(10); render(true);
+  await postNote(n); saveNotes(l);
+}
+async function resendNotes() {
+  const tag = 864e5, l = notes().filter(n => Date.now() - +n.nid.slice(2) < 2 * tag);
+  for (const n of l) if (!n.gesendet || Date.now() - n.gesendet > 6 * 36e5) await postNote(n);
+  saveNotes(l);
+}
+
 function answer(v) {
   const q = current().open[0]; if (!q) return;
   const a = store(); a[q.id] = v; localStorage.setItem("ci-a-" + today(), JSON.stringify(a));
@@ -86,6 +107,7 @@ function answer(v) {
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.n) { const t = document.getElementById("n").value.trim(); if (t) sendNote(t); return; }
   if (b.dataset.t) { const t = document.getElementById("t").value.trim(); if (t) answer(t); return; }
   answer(isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v);
 });
@@ -94,12 +116,12 @@ async function sync() {
   try {
     const t = await (await fetch("https://ntfy.sh/" + KEY + "/json?poll=1&since=24h", { cache: "no-store" })).text();
     const a = store(); let neu = false;
-    for (const line of t.split("\n")) { try { const m = JSON.parse(JSON.parse(line).message); if (m.datum === today() && !(m.id in a)) { a[m.id] = m.antwort; neu = true; } } catch {} }
+    for (const line of t.split("\n")) { try { const m = JSON.parse(JSON.parse(line).message); if (m.typ === "notiz") { const l = notes(); if (!l.some(x => x.nid === m.nid)) { l.push({ ...m, gesendet: Date.now() }); saveNotes(l); neu = true; } continue; } if (m.typ) continue; if (m.datum === today() && !(m.id in a)) { a[m.id] = m.antwort; neu = true; } } catch {} }
     if (neu) { localStorage.setItem("ci-a-" + today(), JSON.stringify(a)); render(true); }
   } catch {}
 }
 async function load() {
-  sync();
+  sync(); resendNotes();
   try { data = await (await fetch("fragen.json?" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("ci-last", JSON.stringify(data)); } catch {}
   render();
 }
