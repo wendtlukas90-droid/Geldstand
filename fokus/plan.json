@@ -1,41 +1,75 @@
 {
-  "stand": "2026-12-15 20:00",
-  "hinweis": "Schreibt Claude bei jedem Check neu. Nur heute wird in der App gezeigt, wecker = Weckzeit an diesem Morgen.",
+  "stand": "2026-12-15 21:00",
+  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
   "tage": {
     "2026-12-15": {
       "wecker": "06:10", "sport": true,
-      "punkte": [["17:20", "Sport: Oberkörper"], ["18:30", "Duschen + Skincare"], ["19:15", "Lernen: Bio-LK"], ["20:00", "Freizeit"], ["21:35", "Abend-Check"], ["21:45", "Handy weg"]],
+      "punkte": [
+        ["19:15", "Lernen: Bio-LK, 30 min", "Aktionspotenzial: Kurve ohne Vorlage zeichnen und beschriften, dazu welche Ionenkanäle offen sind"],
+        ["21:45", "Handy weg", "Wecker auf 06:50 gestellt? Dann Handy weg, 22:00 schlafen"]
+      ],
       "packen": []
     },
     "2026-12-16": {
       "wecker": "06:50", "sport": true,
-      "punkte": [["07:40", "Frühstück"], ["08:10", "Rasieren + Skincare"], ["08:50", "Schule (Kumpel holt)"], ["15:25", "Geschirr- und Wäschedienst"], ["16:25", "Powernap"], ["16:45", "Sport: Joggen"], ["18:00", "Abendessen"], ["18:35", "Duschen + Skincare (heute mit Liquid Refiner)"], ["19:05", "Bett machen + Schulzeug packen"], ["19:25", "Lernen: Bio-LK Generalprobe 25 min"], ["20:15", "YouTube"], ["21:35", "Abend-Check"], ["21:45", "Handy weg"]],
+      "punkte": [
+        ["15:25", "Geschirr- und Wäschedienst", "30 min"],
+        ["16:25", "Powernap", "15 min, Wecker stellen"],
+        ["16:45", "Sport: Joggen", "1 Stunde"],
+        ["19:05", "Bett machen + Schulzeug packen", "Tasche für morgen an die Tür"],
+        ["19:25", "Lernen: Bio-LK Generalprobe, 25 min", "alles ohne Hefter aufschreiben, dann vergleichen und Lücken schließen"],
+        ["21:45", "Handy weg", "Wecker auf 06:00 gestellt? Dann Handy weg, 22:00 schlafen"]
+      ],
       "packen": []
     },
     "2026-12-17": {
       "wecker": "06:00", "sport": true,
-      "punkte": [["07:00", "Schule, Bio-LK 11:20 (Pause davor: Kurve durchgehen)"], ["13:20", "Geschirr- und Wäschedienst"], ["13:55", "Essen"], ["14:35", "Powernap"], ["14:55", "Bett machen + Schulzeug packen"], ["15:20", "Freizeit"], ["17:20", "Sport: Beine"], ["18:00", "Abendessen"], ["18:35", "Duschen + Skincare"], ["19:10", "YouTube"], ["21:35", "Abend-Check"], ["21:45", "Handy weg"]],
-      "packen": ["Essen mitnehmen"]
+      "punkte": [
+        ["11:00", "Bio-LK um 11:20", "in der Pause davor kurz die Kurve durchgehen · Raum 102"],
+        ["13:20", "Geschirr- und Wäschedienst", "30 min"],
+        ["14:35", "Powernap", "15 min, Wecker stellen"],
+        ["14:55", "Bett machen + Schulzeug packen", "Tasche für morgen an die Tür"],
+        ["17:20", "Sport: Beine", "30 min"],
+        ["21:45", "Handy weg", "Wecker auf 06:00 gestellt? Dann Handy weg, 22:00 schlafen"]
+      ],
+      "packen": ["Essen für die Schule"]
     },
     "2026-12-18": {
       "wecker": "06:00", "sport": true,
-      "punkte": [["07:00", "Schule"], ["15:25", "Geschirr- und Wäschedienst"], ["15:55", "Essen"], ["16:25", "Powernap"], ["16:45", "Sport: Joggen"], ["17:55", "Duschen + Skincare"], ["18:30", "Bett machen"], ["19:00", "Emma"], ["21:35", "Abend-Check"]],
-      "packen": ["Essen mitnehmen"]
+      "punkte": [
+        ["15:25", "Geschirr- und Wäschedienst", "30 min"],
+        ["16:25", "Powernap", "15 min, Wecker stellen"],
+        ["16:45", "Sport: Joggen", "1 Stunde, statt Fußball"],
+        ["18:30", "Bett machen", "bevor Emma um 19:00 kommt"]
+      ],
+      "packen": ["Essen für die Schule"]
     },
     "2026-12-19": {
       "wecker": "09:35", "sport": true,
-      "punkte": [["10:00", "Sport: Oberkörper"], ["10:35", "Frühstück"], ["11:30", "Lernen: Webseite Informatik 40 min"], ["16:15", "Duschen + Skincare"], ["17:00", "Familienessen"], ["21:35", "Abend-Check"]],
+      "punkte": [
+        ["10:00", "Sport: Oberkörper", "30 min"],
+        ["11:30", "Lernen: Webseite Informatik, 40 min", "Stand angucken und aufschreiben, was fehlt. Schon fertig? Hochladen. Abgabe Mo 04.01. 18:00 in Lernsax"]
+      ],
       "packen": []
     },
     "2026-12-20": {
       "wecker": "09:35", "sport": true,
-      "punkte": [["", "Zimmer sauber machen"], ["10:00", "Sport: Dehnen"], ["11:05", "Frühstück"], ["11:45", "Plan mit Claude (Neuer Plan)"], ["13:30", "Facharbeit 60 min"], ["14:45", "Lernen: Mathe Vektoren 30 min"], ["15:30", "Aoashi"], ["18:00", "Abendessen"], ["18:30", "Duschen + Skincare"], ["21:35", "Abend-Check"], ["21:45", "Handy weg"]],
+      "punkte": [
+        ["", "Zimmer sauber machen", "irgendwann heute"],
+        ["10:00", "Sport: Dehnen", "1 Stunde"],
+        ["11:45", "Neuer Plan mit Claude", "am PC „Neuer Plan“ schreiben und in Untis einloggen"],
+        ["13:30", "Facharbeit schreiben, 60 min", "Handy in ein anderes Zimmer"],
+        ["14:45", "Lernen: Mathe Vektoren, 30 min", "eine Vektoraufgabe aus der Prüfung 2025 selbst rechnen, ohne KI und ohne Lösung"],
+        ["21:45", "Handy weg", "Wecker auf 06:00 gestellt? Dann Handy weg, 22:00 schlafen"]
+      ],
       "packen": []
     },
     "2026-12-21": {
       "wecker": "06:00", "sport": true,
-      "punkte": [["07:00", "Schule, letzter Tag vor den Ferien"], ["18:00", "Abendessen"], ["19:00", "Sport: Fußball"], ["20:40", "Duschen + Skincare"], ["21:35", "Abend-Check"]],
-      "packen": ["Fußballsachen"]
+      "punkte": [
+        ["19:00", "Sport: Fußball", "18:45 losfahren"]
+      ],
+      "packen": ["Essen für die Schule", "Fußballsachen"]
     }
   }
 }

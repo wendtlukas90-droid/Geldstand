@@ -95,6 +95,14 @@ code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padd
 .todo.on i{background:#fff;border-color:#fff;color:#000}
 .todo.on span{color:var(--muted);text-decoration:line-through}
 .wk{display:flex;gap:12px;align-items:center}.wk>span{font-size:28px}
+.grp{padding:14px 16px}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.gh>span{font-size:22px}.gh b{flex:1;font-size:17px}
+.gh em{font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.1)}
+.gm{border-color:rgba(255,200,70,.45)}.gm .gh b{color:#ffc846}.gm .todo.on i{background:#ffc846;border-color:#ffc846}
+.ga{border-color:rgba(110,160,255,.45)}.ga .gh b{color:#7aa6ff}.ga .todo.on i{background:#7aa6ff;border-color:#7aa6ff}
+.gw{border-color:rgba(90,200,250,.4)}.gw .gh b{color:#5ac8fa}
+.todo span small{font-weight:400;font-size:13px}.todo span b{font-weight:600}
+.todo.on span b{text-decoration:line-through}.todo.on span{text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -150,8 +158,27 @@ function fmtMin(min){
 
 /* ===================== 0) HEUTE ===================== */
 /* Daten kommen aus plan.json (schreibt Claude beim Check). Nur der heutige Tag wird gezeigt. */
-const SKIN_M = ["Gesicht lauwarm waschen","Rasieren + Monobraue","Feuchtigkeitscreme","Gua Sha, 2 min","Sonnencreme LSF 30","Vaseline Lippen","Haare (Spray, Puder)","Deo"];
-const SKIN_A = ["Duschen","Gesicht: Waschcreme","Feuchtigkeitscreme","Vaseline Lippen + Pickel"];
+/* Pflege: [Was, Womit/wie viel] */
+const SKIN_M = [
+  ["Gesicht waschen", "nur lauwarmes Wasser"],
+  ["Rasieren + Monobraue", "OneBlade mit Wuchsrichtung, Mitte mit dem rosa Rasierer"],
+  ["Feuchtigkeitscreme", "Isana Hydro Booster, 1 Erbse, direkt nach dem Rasieren"],
+  ["Gua Sha, 2 Minuten", "grüner Stein, auf der Creme, von innen nach außen"],
+  ["Sonnencreme", "Sun Ozon LSF 30, 2 Fingerlängen, ganzes Gesicht"],
+  ["Lippen", "Vaseline, dünn"],
+  ["Haare", "kurz nass machen, Sea Salt Spray einkneten, trocken: etwas Puder"],
+  ["Deo", "Rexona, nach dem Anziehen"]
+];
+const SKIN_A = [
+  ["Duschen", "Körper: Isana Duschgel · Haare: Bali Shampoo"],
+  ["Gesicht waschen", "Isana Waschcreme, 1 Haselnuss, kreisen, lauwarm abspülen"],
+  ["Feuchtigkeitscreme", "Isana Hydro Booster, 1 Erbse"],
+  ["Lippen + Pickel", "Vaseline, auf Pickel nur ein kleiner Tupfer"]
+];
+const GLAS = 0.25;
+const liter = x => x.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " L";
+/* Was nicht abgehakt werden muss (Sicherheitsnetz, plan.json enthält eigentlich nur Wichtiges) */
+const NICHT_ABHAKEN = /freizeit|youtube|aoashi|emma|familie|essen|frühstück|^schule|abend-check|duschen/i;
 let PLAN = null;
 async function loadPlan(){
   if (PLAN) return PLAN;
@@ -168,30 +195,31 @@ function heuteState(s, k = dayKey()){
 }
 function skinAbend(d = new Date()){
   const a = SKIN_A.slice();
-  if (d.getDay() === 3) a.splice(2, 0, "Liquid Refiner (nur Mittwoch)");
+  if (d.getDay() === 3) a.splice(2, 0, ["Liquid Refiner (nur mittwochs)", "auf ein Wattepad, übers Gesicht, nicht abspülen"]);
   return a;
 }
 function tomorrowKey(){ const d = new Date(); d.setDate(d.getDate() + 1); return dayKey(d); }
-/* Alles, was heute abhakbar ist, als Liste [id, text, gruppe] */
-function heuteItems(tag){
-  const it = [];
-  (tag.punkte || []).forEach(([z, t], i) => it.push(["p" + i, (z ? z + "  " : "") + t, "Termine"]));
-  (tag.packen || []).forEach((t, i) => it.push(["k" + i, t, "Mitnehmen"]));
-  SKIN_M.forEach((t, i) => it.push(["m" + i, t, "Pflege morgens"]));
-  skinAbend().forEach((t, i) => it.push(["a" + i, t, "Pflege abends"]));
-  return it;
+/* Gruppen mit Einträgen [id, titel, info, zeit] */
+function heuteGroups(tag){
+  const termine = (tag.punkte || []).map(([z, t, info], i) => ["p" + i, t, info || "", z || ""]).filter(x => !NICHT_ABHAKEN.test(x[1]));
+  return [
+    { key: "m", name: "Pflege morgens", icon: "☀️", cls: "gm", items: SKIN_M.map(([t, i], n) => ["m" + n, t, i, ""]) },
+    { key: "k", name: "Mitnehmen", icon: "🎒", cls: "gk", items: (tag.packen || []).map((t, n) => ["k" + n, t, "", ""]) },
+    { key: "p", name: "Heute erledigen", icon: "✅", cls: "gp", items: termine },
+    { key: "a", name: "Pflege abends", icon: "🌙", cls: "ga", items: skinAbend().map(([t, i], n) => ["a" + n, t, i, ""]) }
+  ].filter(g => g.items.length);
 }
 function heuteSummary(s){
   const tag = (PLAN && PLAN.tage && PLAN.tage[dayKey()]) || {};
-  const h = heuteState(s), items = heuteItems(tag);
-  const done = items.filter(x => h.c[x[0]]);
-  const open = items.filter(x => !h.c[x[0]] && x[2] !== "Pflege morgens" && x[2] !== "Pflege abends").map(x => x[1].replace(/^\d\d:\d\d\s+/, ""));
-  const cnt = g => `${items.filter(x => x[2] === g && h.c[x[0]]).length}/${items.filter(x => x[2] === g).length}`;
-  const ziel = tag.sport ? 10 : 8;
+  const h = heuteState(s), gs = heuteGroups(tag);
+  const all = gs.flatMap(g => g.items);
+  const cnt = k => { const g = gs.find(x => x.key === k); return g ? `${g.items.filter(x => h.c[x[0]]).length}/${g.items.length}` : "-"; };
+  const open = gs.filter(g => g.key === "p" || g.key === "k").flatMap(g => g.items).filter(x => !h.c[x[0]]).map(x => x[1]);
+  const ziel = tag.sport ? 2.5 : 2;
   return [
-    `Heute-Liste: ${done.length}/${items.length} abgehakt`,
-    `Wasser: ${h.w}/${ziel} Gläser`,
-    `Pflege: morgens ${cnt("Pflege morgens")}, abends ${cnt("Pflege abends")}`,
+    `Heute-Liste: ${all.filter(x => h.c[x[0]]).length}/${all.length} abgehakt (Aufgaben ${cnt("p")}, Mitnehmen ${cnt("k")})`,
+    `Wasser: ${liter(h.w * GLAS)} von ${liter(ziel)}`,
+    `Pflege: morgens ${cnt("m")}, abends ${cnt("a")}`,
     `Offen gelassen: ${open.length ? open.join(", ") : "-"}`
   ];
 }
@@ -200,16 +228,22 @@ async function viewHeute(){
   const s = load(), h = heuteState(s); save(s);
   const d = new Date(), tag = PLAN.tage[dayKey()] || {};
   const morgen = PLAN.tage[tomorrowKey()];
-  const ziel = tag.sport ? 10 : 8;
+  const ziel = tag.sport ? 2.5 : 2, glaeser = Math.round(ziel / GLAS);
   const abends = d.getHours() >= 17;
-  const items = heuteItems(tag);
-  const groups = ["Termine", "Mitnehmen", "Pflege morgens", "Pflege abends"];
-  const sorted = abends ? ["Termine", "Pflege abends", "Mitnehmen", "Pflege morgens"] : groups;
-  const done = items.filter(x => h.c[x[0]]).length;
-  const pct = items.length ? done / items.length : 0;
+  const gs = heuteGroups(tag), all = gs.flatMap(g => g.items);
+  const done = all.filter(x => h.c[x[0]]).length;
+  const pct = all.length ? done / all.length : 0;
   const wecker = abends && morgen && morgen.wecker
-    ? `<div class="card wk"><span>⏰</span><div><b>Wecker für morgen: ${esc(morgen.wecker)}</b><br><span class="muted small">Jetzt stellen, dann musst du nicht mehr dran denken.</span></div></div>`
-    : (tag.wecker ? `<p class="muted small">Heute geweckt: ${esc(tag.wecker)}</p>` : "");
+    ? `<div class="card wk"><span>⏰</span><div><b>Wecker für morgen: ${esc(morgen.wecker)}</b><br><span class="muted small">Jetzt stellen, dann ist das erledigt.</span></div></div>` : "";
+  const groupHtml = g => {
+    const n = g.items.filter(x => h.c[x[0]]).length;
+    return `<div class="card grp ${g.cls}">
+      <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
+      ${g.items.map(([id, t, info, z], i) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}">
+        <i>${h.c[id] ? "✓" : (g.key === "m" || g.key === "a" ? i + 1 : "")}</i>
+        <span><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? `<br><small class="muted">${esc(info)}</small>` : ""}</span></button>`).join("")}
+    </div>`;
+  };
   $("#app").innerHTML = `
     <p class="muted small">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p>
     <h1>Heute</h1>
@@ -218,24 +252,25 @@ async function viewHeute(){
       <div class="ring" style="flex:0 0 96px;width:96px;height:96px;margin:0">
         <svg width="96" height="96" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="10"/>
         <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="${(326.7 * (1 - pct)).toFixed(1)}"/></svg>
-        <span style="font-size:22px">${done}/${items.length}</span></div>
-      <div><b>${pct >= 1 ? "Alles erledigt 💪" : "Erledigt"}</b><br><span class="muted small">${pct >= 1 ? "Den Rest hat Claude im Blick." : "Abhaken, was du geschafft hast. Um alles Weitere kümmert sich Claude."}</span></div>
+        <span style="font-size:22px">${done}/${all.length}</span></div>
+      <div><b>${pct >= 1 ? "Alles erledigt 💪" : "Dein Tag"}</b><br><span class="muted small">${pct >= 1 ? "Mehr ist heute nicht zu tun." : "Einfach von oben nach unten abarbeiten und abhaken. Mehr musst du nicht wissen."}</span></div>
     </div>
-    <div class="card"><div class="row" style="justify-content:space-between"><b>💧 Wasser</b><span class="muted small" style="text-align:right">${h.w}/${ziel} Gläser${tag.sport ? " · Sporttag" : ""}</span></div>
-      <div class="chips" id="water" style="margin-top:10px">${Array.from({ length: ziel }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" style="font-size:16px;min-width:0">${i < h.w ? "●" : "○"}</button>`).join("")}</div></div>
-    ${sorted.map(g => { const gi = items.filter(x => x[2] === g); if (!gi.length) return "";
-      return `<h2>${g}</h2><div class="card">${gi.map(([id, t]) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}"><i>${h.c[id] ? "✓" : ""}</i><span>${esc(t)}</span></button>`).join("")}</div>`; }).join("")}
-    ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Termine hochgeladen. Schreib am PC „Check“.</p>` : ""}
+    <div class="card grp gw"><div class="gh"><span>💧</span><b>Wasser</b><em>${liter(h.w * GLAS)} / ${liter(ziel)}</em></div>
+      <p class="muted small" style="margin:2px 0 10px">1 Glas = 0,25 L. Tippen, wenn du eins getrunken hast.${tag.sport ? " Sporttag: 0,5 L mehr." : ""}</p>
+      <div class="chips" id="water">${Array.from({ length: glaeser }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" style="font-size:15px;min-width:0;padding:6px 0">${i < h.w ? "💧" : liter((i + 1) * GLAS).replace(" L", "")}</button>`).join("")}</div></div>
+    ${gs.map(groupHtml).join("")}
+    ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Aufgaben hochgeladen. Schreib am PC „Check“.</p>` : ""}
     <div class="stack" style="margin-top:18px">
       ${s.lastCheck === dayKey() ? doneCard() : `<a class="btn" href="${BASE}?v=check">Abend-Check machen</a>`}
       <a class="btn ghost" href="${BASE}?v=uebersicht">Blocker-Übersicht</a>
     </div>`;
   document.querySelectorAll(".todo").forEach(b => b.onclick = () => {
     const s2 = load(), h2 = heuteState(s2); h2.c[b.dataset.id] = !h2.c[b.dataset.id]; save(s2);
-    if (navigator.vibrate) navigator.vibrate(10); viewHeute();
+    if (navigator.vibrate) navigator.vibrate(10); const y = scrollY; viewHeute().then(() => scrollTo(0, y));
   });
   document.querySelectorAll("#water .chip").forEach(b => b.onclick = () => {
-    const s2 = load(), h2 = heuteState(s2), i = +b.dataset.i; h2.w = h2.w === i + 1 ? i : i + 1; save(s2); viewHeute();
+    const s2 = load(), h2 = heuteState(s2), i = +b.dataset.i; h2.w = h2.w === i + 1 ? i : i + 1; save(s2);
+    const y = scrollY; viewHeute().then(() => scrollTo(0, y));
   });
 }
 
