@@ -89,6 +89,12 @@ ol li{margin:6px 0}
 code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;word-break:break-all}
 .note{border-left:3px solid #fff;padding-left:12px}
 .hide{display:none!important}
+.todo{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:10px 4px;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);border-radius:0;box-shadow:none;color:var(--text);font:500 16px/1.3 inherit;font-family:inherit;text-align:left;justify-content:flex-start}
+.todo:first-child{border-top:0}
+.todo i{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #555;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.todo.on i{background:#fff;border-color:#fff;color:#000}
+.todo.on span{color:var(--muted);text-decoration:line-through}
+.wk{display:flex;gap:12px;align-items:center}.wk>span{font-size:28px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -140,6 +146,97 @@ function fmtMin(min){
   if (min < 60) return min + " min";
   const h = Math.floor(min/60), r = min % 60;
   return h + " h" + (r ? " " + r + " min" : "");
+}
+
+/* ===================== 0) HEUTE ===================== */
+/* Daten kommen aus plan.json (schreibt Claude beim Check). Nur der heutige Tag wird gezeigt. */
+const SKIN_M = ["Gesicht lauwarm waschen","Rasieren + Monobraue","Feuchtigkeitscreme","Gua Sha, 2 min","Sonnencreme LSF 30","Vaseline Lippen","Haare (Spray, Puder)","Deo"];
+const SKIN_A = ["Duschen","Gesicht: Waschcreme","Feuchtigkeitscreme","Vaseline Lippen + Pickel"];
+let PLAN = null;
+async function loadPlan(){
+  if (PLAN) return PLAN;
+  try { PLAN = await (await fetch("plan.json?t=" + Date.now(), { cache: "no-store" })).json(); }
+  catch { PLAN = { tage: {} }; }
+  return PLAN;
+}
+function heuteState(s, k = dayKey()){
+  s.heute = s.heute || {};
+  s.heute[k] = s.heute[k] || { c: {}, w: 0 };
+  const keys = Object.keys(s.heute).sort();
+  while (keys.length > 30) delete s.heute[keys.shift()];
+  return s.heute[k];
+}
+function skinAbend(d = new Date()){
+  const a = SKIN_A.slice();
+  if (d.getDay() === 3) a.splice(2, 0, "Liquid Refiner (nur Mittwoch)");
+  return a;
+}
+function tomorrowKey(){ const d = new Date(); d.setDate(d.getDate() + 1); return dayKey(d); }
+/* Alles, was heute abhakbar ist, als Liste [id, text, gruppe] */
+function heuteItems(tag){
+  const it = [];
+  (tag.punkte || []).forEach(([z, t], i) => it.push(["p" + i, (z ? z + "  " : "") + t, "Termine"]));
+  (tag.packen || []).forEach((t, i) => it.push(["k" + i, t, "Mitnehmen"]));
+  SKIN_M.forEach((t, i) => it.push(["m" + i, t, "Pflege morgens"]));
+  skinAbend().forEach((t, i) => it.push(["a" + i, t, "Pflege abends"]));
+  return it;
+}
+function heuteSummary(s){
+  const tag = (PLAN && PLAN.tage && PLAN.tage[dayKey()]) || {};
+  const h = heuteState(s), items = heuteItems(tag);
+  const done = items.filter(x => h.c[x[0]]);
+  const open = items.filter(x => !h.c[x[0]] && x[2] !== "Pflege morgens" && x[2] !== "Pflege abends").map(x => x[1].replace(/^\d\d:\d\d\s+/, ""));
+  const cnt = g => `${items.filter(x => x[2] === g && h.c[x[0]]).length}/${items.filter(x => x[2] === g).length}`;
+  const ziel = tag.sport ? 10 : 8;
+  return [
+    `Heute-Liste: ${done.length}/${items.length} abgehakt`,
+    `Wasser: ${h.w}/${ziel} Gläser`,
+    `Pflege: morgens ${cnt("Pflege morgens")}, abends ${cnt("Pflege abends")}`,
+    `Offen gelassen: ${open.length ? open.join(", ") : "-"}`
+  ];
+}
+async function viewHeute(){
+  await loadPlan();
+  const s = load(), h = heuteState(s); save(s);
+  const d = new Date(), tag = PLAN.tage[dayKey()] || {};
+  const morgen = PLAN.tage[tomorrowKey()];
+  const ziel = tag.sport ? 10 : 8;
+  const abends = d.getHours() >= 17;
+  const items = heuteItems(tag);
+  const groups = ["Termine", "Mitnehmen", "Pflege morgens", "Pflege abends"];
+  const sorted = abends ? ["Termine", "Pflege abends", "Mitnehmen", "Pflege morgens"] : groups;
+  const done = items.filter(x => h.c[x[0]]).length;
+  const pct = items.length ? done / items.length : 0;
+  const wecker = abends && morgen && morgen.wecker
+    ? `<div class="card wk"><span>⏰</span><div><b>Wecker für morgen: ${esc(morgen.wecker)}</b><br><span class="muted small">Jetzt stellen, dann musst du nicht mehr dran denken.</span></div></div>`
+    : (tag.wecker ? `<p class="muted small">Heute geweckt: ${esc(tag.wecker)}</p>` : "");
+  $("#app").innerHTML = `
+    <p class="muted small">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p>
+    <h1>Heute</h1>
+    ${wecker}
+    <div class="card row" style="align-items:center">
+      <div class="ring" style="flex:0 0 96px;width:96px;height:96px;margin:0">
+        <svg width="96" height="96" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2c2c2c" stroke-width="10"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="${(326.7 * (1 - pct)).toFixed(1)}"/></svg>
+        <span style="font-size:22px">${done}/${items.length}</span></div>
+      <div><b>${pct >= 1 ? "Alles erledigt 💪" : "Erledigt"}</b><br><span class="muted small">${pct >= 1 ? "Den Rest hat Claude im Blick." : "Abhaken, was du geschafft hast. Um alles Weitere kümmert sich Claude."}</span></div>
+    </div>
+    <div class="card"><div class="row" style="justify-content:space-between"><b>💧 Wasser</b><span class="muted small" style="text-align:right">${h.w}/${ziel} Gläser${tag.sport ? " · Sporttag" : ""}</span></div>
+      <div class="chips" id="water" style="margin-top:10px">${Array.from({ length: ziel }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" style="font-size:16px;min-width:0">${i < h.w ? "●" : "○"}</button>`).join("")}</div></div>
+    ${sorted.map(g => { const gi = items.filter(x => x[2] === g); if (!gi.length) return "";
+      return `<h2>${g}</h2><div class="card">${gi.map(([id, t]) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}"><i>${h.c[id] ? "✓" : ""}</i><span>${esc(t)}</span></button>`).join("")}</div>`; }).join("")}
+    ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Termine hochgeladen. Schreib am PC „Check“.</p>` : ""}
+    <div class="stack" style="margin-top:18px">
+      ${s.lastCheck === dayKey() ? doneCard() : `<a class="btn" href="${BASE}?v=check">Abend-Check machen</a>`}
+      <a class="btn ghost" href="${BASE}?v=uebersicht">Blocker-Übersicht</a>
+    </div>`;
+  document.querySelectorAll(".todo").forEach(b => b.onclick = () => {
+    const s2 = load(), h2 = heuteState(s2); h2.c[b.dataset.id] = !h2.c[b.dataset.id]; save(s2);
+    if (navigator.vibrate) navigator.vibrate(10); viewHeute();
+  });
+  document.querySelectorAll("#water .chip").forEach(b => b.onclick = () => {
+    const s2 = load(), h2 = heuteState(s2), i = +b.dataset.i; h2.w = h2.w === i + 1 ? i : i + 1; save(s2); viewHeute();
+  });
 }
 
 /* ===================== 1) BLOCKER ===================== */
@@ -308,6 +405,8 @@ function viewCheck(){
       "Blöcke:",
       ...(events.length ? events.map(e => `- ${e}: ${st.res[e] || "keine Angabe"}`) : [`- Insgesamt: ${v("blk")} (Blöcke siehe Kalender)`]),
       "",
+      ...heuteSummary(load()),
+      "",
       `Kam dazwischen: ${v("bad")}`,
       `Notiz: ${$("#note").value.trim() || "-"}`
     ];
@@ -325,6 +424,7 @@ function doneCard(){
     <div class="tick">✓</div>
     <p style="margin:0 0 2px;font-weight:700;font-size:18px">Check für heute erledigt</p>
     <p class="muted small" style="margin:0 0 14px">Der nächste geht morgen Abend auf.</p>
+    ${PLAN && PLAN.tage[tomorrowKey()] && PLAN.tage[tomorrowKey()].wecker ? `<div class="pc" style="margin-bottom:10px"><span aria-hidden="true">⏰</span><div><b>Wecker auf ${esc(PLAN.tage[tomorrowKey()].wecker)} stellen</b><br><span class="muted small">Danach Handy weg.</span></div></div>` : ""}
     <div class="pc"><span aria-hidden="true">🖥️</span><div><b>Jetzt an den PC</b><br>
       <span class="muted small">Claude öffnen und „Check“ schreiben, dann plant er mit Untis, Kalender und deinen Regeln.</span></div></div>
   </div>`;
@@ -470,10 +570,13 @@ function viewLayout(){
 /* ---------- Router ---------- */
 if (P.has("block")) viewBlocker();
 else if (P.has("pass")) viewPass();
-else if (P.get("v") === "check") viewCheck();
+else if (P.get("v") === "check") loadPlan().then(viewCheck);
 else if (P.get("v") === "anleitung") viewGuide();
 else if (P.get("v") === "layout") viewLayout();
-else viewHome();
+else if (P.get("v") === "uebersicht") loadPlan().then(viewHome);
+else if (P.get("v") === "pflege") viewHeute();
+else if (P.has("sent")) loadPlan().then(viewHome);
+else viewHeute();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
