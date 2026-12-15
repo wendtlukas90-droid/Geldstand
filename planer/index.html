@@ -760,6 +760,16 @@ button{-webkit-tap-highlight-color:transparent}
 .setfoot{margin-top:14px;text-align:center}
 .linkbtn{display:block;margin:0 auto;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mute);padding:8px}
 .linkbtn:not(.ver){color:#c0475e}.linkbtn.ver{font-size:12px;padding:4px 8px}
+/* v29: Story-Bilder */
+.hshare{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.stsc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.stsc::-webkit-scrollbar{display:none}
+.stv{flex:none;width:44%;max-width:200px;padding:0;border:0;background:none;scroll-snap-align:center;text-align:center;font:inherit;color:var(--mute)}
+.stv img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:3px solid transparent;box-shadow:0 4px 14px rgba(40,20,50,.12);transition:border-color .15s,transform .15s}
+.stv span{display:block;font-size:13px;font-weight:600;margin-top:6px}
+.stv.on img{border-color:var(--meet);transform:scale(1.02)}.stv.on span{color:var(--ink)}
+.stload{width:100%;aspect-ratio:9/8;display:grid;place-items:center;color:var(--mute);border-radius:16px;background:linear-gradient(90deg,#f3eef5 25%,#faf7fb 50%,#f3eef5 75%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+.btn[disabled]{opacity:.5}
 </style>
 </head>
 <body>
@@ -776,8 +786,8 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="intro" id="intro"></div>
 <div class="party" id="party"></div>
 <div id="toast"></div>
-<script src="config.js?v=28"></script>
-<script src="vendor.js?v=28"></script>
-<script src="app.js?v=28"></script>
+<script src="config.js?v=29"></script>
+<script src="vendor.js?v=29"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>
