@@ -106,6 +106,20 @@
     "typ": "text",
     "text": "Hast du neue Pläne mit Freunden oder Termine, die ich eintragen soll?",
     "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "16-mathe",
+    "zeit": "20:00",
+    "thema": "Mathe-KA Mi 06.01.",
+    "typ": "auswahl",
+    "text": "Was fällt dir in Mathe am schwersten?",
+    "optionen": [
+     "Vektoren rechnen",
+     "Aufgaben verstehen (was ist gefragt?)",
+     "Formeln merken",
+     "Mir fehlen Grundlagen von früher",
+     "Alles ein bisschen"
+    ]
    }
   ]
  }

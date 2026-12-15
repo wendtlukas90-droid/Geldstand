@@ -8,40 +8,342 @@
    "ab": "2026-12-15",
    "bis": "2027-01-21",
    "fragen": [
-    {"t": "mc", "q": "Welche Phase ist gelb markiert?", "bild": {"typ": "ap", "mark": "depol"}, "o": ["Depolarisation", "Repolarisation", "Hyperpolarisation", "Ruhepotenzial"], "a": 0, "e": "Es geht steil nach oben: Na⁺-Kanäle offen, Na⁺ strömt ein."},
-    {"t": "mc", "q": "Welche Phase ist gelb markiert?", "bild": {"typ": "ap", "mark": "repol"}, "o": ["Depolarisation", "Repolarisation", "Overshoot", "Schwelle"], "a": 1, "e": "Es geht wieder runter: Na⁺-Kanäle inaktiviert, K⁺ strömt aus."},
-    {"t": "mc", "q": "Wie heißt die markierte Phase?", "bild": {"typ": "ap", "mark": "hyper"}, "o": ["Ruhepotenzial", "Refraktärzeit", "Hyperpolarisation", "Depolarisation"], "a": 2, "e": "Kurz unter −70 mV, weil die K⁺-Kanäle langsam schließen."},
-    {"t": "mc", "q": "Was passiert am gelben Punkt?", "bild": {"typ": "ap", "mark": "schwelle"}, "o": ["Spannungsgesteuerte Na⁺-Kanäle öffnen", "K⁺-Kanäle schließen", "Die Pumpe startet", "Nichts Besonderes"], "a": 0, "e": "Der Schwellenwert (ca. −50 mV): Ab hier läuft das AP nach dem Alles-oder-Nichts-Prinzip ab."},
-    {"t": "mc", "q": "Wie groß ist das Ruhepotenzial ungefähr?", "o": ["ca. −70 mV", "ca. +30 mV", "ca. −50 mV", "0 mV"], "a": 0, "e": "Innen ist es negativ gegenüber außen. −50 mV ist die Schwelle, +30 mV der Overshoot."},
-    {"t": "mc", "q": "Welche Kanäle sind beim Ruhepotenzial vor allem offen?", "o": ["K⁺-Leckkanäle", "Spannungsgesteuerte Na⁺-Kanäle", "Ca²⁺-Kanäle", "Gar keine"], "a": 0, "e": "K⁺ strömt raus, die großen Anionen bleiben drin. Darum ist es innen negativ."},
-    {"t": "tf", "q": "Die Na⁺/K⁺-Pumpe pumpt 3 K⁺ rein und 2 Na⁺ raus.", "a": false, "e": "Andersrum: 3 Na⁺ raus und 2 K⁺ rein, mit ATP."},
-    {"t": "tf", "q": "Ein stärkerer Reiz macht das Aktionspotenzial höher.", "a": false, "e": "Alles-oder-Nichts: Jedes AP ist gleich hoch. Ein stärkerer Reiz bedeutet mehr APs pro Sekunde (Frequenz)."},
-    {"t": "mc", "q": "Was strömt bei der Depolarisation?", "o": ["Na⁺ nach innen", "K⁺ nach außen", "Cl⁻ nach innen", "Na⁺ nach außen"], "a": 0, "e": "Na⁺ strömt ein, das Potenzial steigt bis ca. +30 mV."},
-    {"t": "order", "q": "Bring die Phasen in die richtige Reihenfolge.", "o": ["Ruhepotenzial", "Schwelle erreicht", "Depolarisation", "Repolarisation", "Hyperpolarisation"], "e": "Danach geht es zurück zum Ruhepotenzial."},
-    {"t": "mc", "q": "Wozu dient die Refraktärzeit?", "o": ["Erregung läuft nur in eine Richtung", "Das AP wird größer", "Mehr Na⁺ strömt ein", "Das Ruhepotenzial steigt"], "a": 0, "e": "Die Na⁺-Kanäle sind kurz inaktiviert, darum kann die Erregung nicht zurücklaufen."},
-    {"t": "tf", "q": "In der absoluten Refraktärzeit kann auch ein sehr starker Reiz kein neues AP auslösen.", "a": true, "e": "Richtig. Erst in der relativen Refraktärzeit geht es wieder, mit stärkerem Reiz."},
-    {"t": "mc", "q": "Was macht die Na⁺/K⁺-Pumpe langfristig?", "o": ["Hält die Konzentrationsunterschiede aufrecht", "Löst das AP aus", "Leitet das AP weiter", "Öffnet die Na⁺-Kanäle"], "a": 0, "e": "Ohne Pumpe würden sich die Ionen mit der Zeit ausgleichen und das Ruhepotenzial verschwinden."},
-    {"t": "mc", "q": "Warum ist die saltatorische Erregungsleitung schneller?", "o": ["Das AP springt von Schnürring zu Schnürring", "Das Axon ist dünner", "Es gibt mehr Pumpen", "Die Myelinscheide leitet Na⁺"], "a": 0, "e": "Die Myelinscheide isoliert. APs entstehen nur an den Ranvier-Schnürringen, das ist schneller und spart Energie.", "boss": true}
+    {
+     "t": "mc",
+     "q": "Welche Phase ist gelb markiert?",
+     "bild": {
+      "typ": "ap",
+      "mark": "depol"
+     },
+     "o": [
+      "Depolarisation",
+      "Repolarisation",
+      "Hyperpolarisation",
+      "Ruhepotenzial"
+     ],
+     "a": 0,
+     "e": "Es geht steil nach oben: Na⁺-Kanäle offen, Na⁺ strömt ein."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Phase ist gelb markiert?",
+     "bild": {
+      "typ": "ap",
+      "mark": "repol"
+     },
+     "o": [
+      "Depolarisation",
+      "Repolarisation",
+      "Overshoot",
+      "Schwelle"
+     ],
+     "a": 1,
+     "e": "Es geht wieder runter: Na⁺-Kanäle inaktiviert, K⁺ strömt aus."
+    },
+    {
+     "t": "mc",
+     "q": "Wie heißt die markierte Phase?",
+     "bild": {
+      "typ": "ap",
+      "mark": "hyper"
+     },
+     "o": [
+      "Ruhepotenzial",
+      "Refraktärzeit",
+      "Hyperpolarisation",
+      "Depolarisation"
+     ],
+     "a": 2,
+     "e": "Kurz unter −70 mV, weil die K⁺-Kanäle langsam schließen."
+    },
+    {
+     "t": "mc",
+     "q": "Was passiert am gelben Punkt?",
+     "bild": {
+      "typ": "ap",
+      "mark": "schwelle"
+     },
+     "o": [
+      "Spannungsgesteuerte Na⁺-Kanäle öffnen",
+      "K⁺-Kanäle schließen",
+      "Die Pumpe startet",
+      "Nichts Besonderes"
+     ],
+     "a": 0,
+     "e": "Der Schwellenwert (ca. −50 mV): Ab hier läuft das AP nach dem Alles-oder-Nichts-Prinzip ab."
+    },
+    {
+     "t": "mc",
+     "q": "Wie groß ist das Ruhepotenzial ungefähr?",
+     "o": [
+      "ca. −70 mV",
+      "ca. +30 mV",
+      "ca. −50 mV",
+      "0 mV"
+     ],
+     "a": 0,
+     "e": "Innen ist es negativ gegenüber außen. −50 mV ist die Schwelle, +30 mV der Overshoot."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Kanäle sind beim Ruhepotenzial vor allem offen?",
+     "o": [
+      "K⁺-Leckkanäle",
+      "Spannungsgesteuerte Na⁺-Kanäle",
+      "Ca²⁺-Kanäle",
+      "Gar keine"
+     ],
+     "a": 0,
+     "e": "K⁺ strömt raus, die großen Anionen bleiben drin. Darum ist es innen negativ."
+    },
+    {
+     "t": "tf",
+     "q": "Die Na⁺/K⁺-Pumpe pumpt 3 K⁺ rein und 2 Na⁺ raus.",
+     "a": false,
+     "e": "Andersrum: 3 Na⁺ raus und 2 K⁺ rein, mit ATP."
+    },
+    {
+     "t": "tf",
+     "q": "Ein stärkerer Reiz macht das Aktionspotenzial höher.",
+     "a": false,
+     "e": "Alles-oder-Nichts: Jedes AP ist gleich hoch. Ein stärkerer Reiz bedeutet mehr APs pro Sekunde (Frequenz)."
+    },
+    {
+     "t": "mc",
+     "q": "Was strömt bei der Depolarisation?",
+     "o": [
+      "Na⁺ nach innen",
+      "K⁺ nach außen",
+      "Cl⁻ nach innen",
+      "Na⁺ nach außen"
+     ],
+     "a": 0,
+     "e": "Na⁺ strömt ein, das Potenzial steigt bis ca. +30 mV."
+    },
+    {
+     "t": "order",
+     "q": "Bring die Phasen in die richtige Reihenfolge.",
+     "o": [
+      "Ruhepotenzial",
+      "Schwelle erreicht",
+      "Depolarisation",
+      "Repolarisation",
+      "Hyperpolarisation"
+     ],
+     "e": "Danach geht es zurück zum Ruhepotenzial."
+    },
+    {
+     "t": "mc",
+     "q": "Wozu dient die Refraktärzeit?",
+     "o": [
+      "Erregung läuft nur in eine Richtung",
+      "Das AP wird größer",
+      "Mehr Na⁺ strömt ein",
+      "Das Ruhepotenzial steigt"
+     ],
+     "a": 0,
+     "e": "Die Na⁺-Kanäle sind kurz inaktiviert, darum kann die Erregung nicht zurücklaufen."
+    },
+    {
+     "t": "tf",
+     "q": "In der absoluten Refraktärzeit kann auch ein sehr starker Reiz kein neues AP auslösen.",
+     "a": true,
+     "e": "Richtig. Erst in der relativen Refraktärzeit geht es wieder, mit stärkerem Reiz."
+    },
+    {
+     "t": "mc",
+     "q": "Was macht die Na⁺/K⁺-Pumpe langfristig?",
+     "o": [
+      "Hält die Konzentrationsunterschiede aufrecht",
+      "Löst das AP aus",
+      "Leitet das AP weiter",
+      "Öffnet die Na⁺-Kanäle"
+     ],
+     "a": 0,
+     "e": "Ohne Pumpe würden sich die Ionen mit der Zeit ausgleichen und das Ruhepotenzial verschwinden."
+    },
+    {
+     "t": "mc",
+     "q": "Warum ist die saltatorische Erregungsleitung schneller?",
+     "o": [
+      "Das AP springt von Schnürring zu Schnürring",
+      "Das Axon ist dünner",
+      "Es gibt mehr Pumpen",
+      "Die Myelinscheide leitet Na⁺"
+     ],
+     "a": 0,
+     "e": "Die Myelinscheide isoliert. APs entstehen nur an den Ranvier-Schnürringen, das ist schneller und spart Energie.",
+     "boss": true
+    }
    ]
   },
   "mathe-vek": {
    "name": "Mathe: Vektoren und Geraden",
    "icon": "📐",
    "anlass": "Mathe-KA Mi 06.01. (doppelt gewertet)",
-   "ab": "2026-12-19",
+   "ab": "2026-12-16",
    "bis": "2027-01-06",
    "fragen": [
-    {"t": "mc", "q": "Welcher Vektor ist AB?", "bild": {"typ": "vek", "A": [1, 1], "B": [4, 3]}, "o": ["(3 | 2)", "(5 | 4)", "(−3 | −2)", "(4 | 3)"], "a": 0, "e": "AB = B − A = (4−1 | 3−1) = (3 | 2). Ende minus Anfang."},
-    {"t": "mc", "q": "Wie lang ist der Pfeil von A nach B?", "bild": {"typ": "vek", "A": [1, 1], "B": [4, 3]}, "o": ["√13 ≈ 3,61", "5", "√5 ≈ 2,24", "13"], "a": 0, "e": "|AB| = √(3² + 2²) = √13."},
-    {"t": "mc", "q": "Wo liegt der Mittelpunkt von A und B?", "bild": {"typ": "vek", "A": [1, 1], "B": [5, 3], "pfeil": false}, "o": ["M(3 | 2)", "M(2 | 1)", "M(4 | 2)", "M(6 | 4)"], "a": 0, "e": "M = (A + B) / 2 = ((1+5)/2 | (1+3)/2) = (3 | 2)."},
-    {"t": "mc", "q": "Wie sieht eine Geradengleichung aus?", "o": ["x = p + t · u", "y = m · x + b mit Vektoren", "x = p · t · u", "x = u − p"], "a": 0, "e": "p ist der Stützvektor (ein Punkt), u der Richtungsvektor, t der Parameter."},
-    {"t": "tf", "q": "Zwei Vektoren sind senkrecht zueinander, wenn ihr Skalarprodukt 0 ist.", "a": true, "e": "Genau. a · b = 0 bedeutet orthogonal."},
-    {"t": "mc", "q": "Skalarprodukt von (1 | 2 | 3) und (4 | 0 | −1)?", "o": ["1", "4", "7", "−3"], "a": 0, "e": "1·4 + 2·0 + 3·(−1) = 4 + 0 − 3 = 1."},
-    {"t": "mc", "q": "Die Richtungsvektoren sind Vielfache, aber der Punkt von g liegt nicht auf h. Lage?", "o": ["parallel", "identisch", "schneidend", "windschief"], "a": 0, "e": "Vielfache bedeutet parallel oder identisch. Punkt nicht drauf, also parallel."},
-    {"t": "mc", "q": "Richtungsvektoren keine Vielfachen, das Gleichungssystem hat keine Lösung. Lage?", "o": ["windschief", "schneidend", "parallel", "identisch"], "a": 0, "e": "Nicht parallel und kein Schnittpunkt, das gibt es nur im Raum: windschief."},
-    {"t": "order", "q": "Reihenfolge beim Prüfen der Lage zweier Geraden:", "o": ["Richtungsvektoren auf Vielfache prüfen", "Gleichungen gleichsetzen", "LGS nach t und s lösen", "Lösung einsetzen und Schnittpunkt angeben"], "e": "Erst parallel ja oder nein, dann gleichsetzen und rechnen."},
-    {"t": "mc", "q": "Wie machst du eine Punktprobe?", "o": ["Punkt einsetzen und prüfen, ob überall dasselbe t rauskommt", "Den Betrag ausrechnen", "Das Skalarprodukt bilden", "Die Vektoren addieren"], "a": 0, "e": "Dasselbe t in jeder Zeile bedeutet, dass der Punkt auf der Geraden liegt."},
-    {"t": "mc", "q": "Mit welcher Formel berechnest du den Winkel zwischen zwei Vektoren?", "o": ["cos α = (a · b) / (|a| · |b|)", "sin α = a · b", "tan α = |a| / |b|", "α = a · b · 90°"], "a": 0, "e": "Skalarprodukt geteilt durch das Produkt der Längen, dann cos⁻¹.", "boss": true}
+    {
+     "t": "mc",
+     "q": "Welcher Vektor ist AB?",
+     "bild": {
+      "typ": "vek",
+      "A": [
+       1,
+       1
+      ],
+      "B": [
+       4,
+       3
+      ]
+     },
+     "o": [
+      "(3 | 2)",
+      "(5 | 4)",
+      "(−3 | −2)",
+      "(4 | 3)"
+     ],
+     "a": 0,
+     "e": "AB = B − A = (4−1 | 3−1) = (3 | 2). Ende minus Anfang."
+    },
+    {
+     "t": "mc",
+     "q": "Wie lang ist der Pfeil von A nach B?",
+     "bild": {
+      "typ": "vek",
+      "A": [
+       1,
+       1
+      ],
+      "B": [
+       4,
+       3
+      ]
+     },
+     "o": [
+      "√13 ≈ 3,61",
+      "5",
+      "√5 ≈ 2,24",
+      "13"
+     ],
+     "a": 0,
+     "e": "|AB| = √(3² + 2²) = √13."
+    },
+    {
+     "t": "mc",
+     "q": "Wo liegt der Mittelpunkt von A und B?",
+     "bild": {
+      "typ": "vek",
+      "A": [
+       1,
+       1
+      ],
+      "B": [
+       5,
+       3
+      ],
+      "pfeil": false
+     },
+     "o": [
+      "M(3 | 2)",
+      "M(2 | 1)",
+      "M(4 | 2)",
+      "M(6 | 4)"
+     ],
+     "a": 0,
+     "e": "M = (A + B) / 2 = ((1+5)/2 | (1+3)/2) = (3 | 2)."
+    },
+    {
+     "t": "mc",
+     "q": "Wie sieht eine Geradengleichung aus?",
+     "o": [
+      "x = p + t · u",
+      "y = m · x + b mit Vektoren",
+      "x = p · t · u",
+      "x = u − p"
+     ],
+     "a": 0,
+     "e": "p ist der Stützvektor (ein Punkt), u der Richtungsvektor, t der Parameter."
+    },
+    {
+     "t": "tf",
+     "q": "Zwei Vektoren sind senkrecht zueinander, wenn ihr Skalarprodukt 0 ist.",
+     "a": true,
+     "e": "Genau. a · b = 0 bedeutet orthogonal."
+    },
+    {
+     "t": "mc",
+     "q": "Skalarprodukt von (1 | 2 | 3) und (4 | 0 | −1)?",
+     "o": [
+      "1",
+      "4",
+      "7",
+      "−3"
+     ],
+     "a": 0,
+     "e": "1·4 + 2·0 + 3·(−1) = 4 + 0 − 3 = 1."
+    },
+    {
+     "t": "mc",
+     "q": "Die Richtungsvektoren sind Vielfache, aber der Punkt von g liegt nicht auf h. Lage?",
+     "o": [
+      "parallel",
+      "identisch",
+      "schneidend",
+      "windschief"
+     ],
+     "a": 0,
+     "e": "Vielfache bedeutet parallel oder identisch. Punkt nicht drauf, also parallel."
+    },
+    {
+     "t": "mc",
+     "q": "Richtungsvektoren keine Vielfachen, das Gleichungssystem hat keine Lösung. Lage?",
+     "o": [
+      "windschief",
+      "schneidend",
+      "parallel",
+      "identisch"
+     ],
+     "a": 0,
+     "e": "Nicht parallel und kein Schnittpunkt, das gibt es nur im Raum: windschief."
+    },
+    {
+     "t": "order",
+     "q": "Reihenfolge beim Prüfen der Lage zweier Geraden:",
+     "o": [
+      "Richtungsvektoren auf Vielfache prüfen",
+      "Gleichungen gleichsetzen",
+      "LGS nach t und s lösen",
+      "Lösung einsetzen und Schnittpunkt angeben"
+     ],
+     "e": "Erst parallel ja oder nein, dann gleichsetzen und rechnen."
+    },
+    {
+     "t": "mc",
+     "q": "Wie machst du eine Punktprobe?",
+     "o": [
+      "Punkt einsetzen und prüfen, ob überall dasselbe t rauskommt",
+      "Den Betrag ausrechnen",
+      "Das Skalarprodukt bilden",
+      "Die Vektoren addieren"
+     ],
+     "a": 0,
+     "e": "Dasselbe t in jeder Zeile bedeutet, dass der Punkt auf der Geraden liegt."
+    },
+    {
+     "t": "mc",
+     "q": "Mit welcher Formel berechnest du den Winkel zwischen zwei Vektoren?",
+     "o": [
+      "cos α = (a · b) / (|a| · |b|)",
+      "sin α = a · b",
+      "tan α = |a| / |b|",
+      "α = a · b · 90°"
+     ],
+     "a": 0,
+     "e": "Skalarprodukt geteilt durch das Produkt der Längen, dann cos⁻¹.",
+     "boss": true
+    }
    ]
   },
   "bpol": {
@@ -51,15 +353,107 @@
    "ab": "2026-12-15",
    "bis": "2027-01-28",
    "fragen": [
-    {"t": "mc", "q": "Zu welchem Ministerium gehört die Bundespolizei?", "o": ["Bundesministerium des Innern", "Verteidigungsministerium", "Justizministerium", "Verkehrsministerium"], "a": 0, "e": "Die Bundespolizei gehört zum BMI."},
-    {"t": "mc", "q": "Wie hieß die Bundespolizei bis 2005?", "o": ["Bundesgrenzschutz", "Bundeskriminalamt", "Grenzpolizei", "Bundeswacht"], "a": 0, "e": "Gegründet 1951 als Bundesgrenzschutz, seit 2005 Bundespolizei."},
-    {"t": "mc", "q": "Was gehört NICHT zu den Aufgaben der Bundespolizei?", "o": ["Verkehrskontrollen in der Stadt", "Grenzschutz", "Bahnpolizei", "Luftsicherheit an Flughäfen"], "a": 0, "e": "Normale Streife und Verkehr in der Stadt macht die Landespolizei."},
-    {"t": "mc", "q": "Wo sitzt das Bundespolizeipräsidium?", "o": ["Potsdam", "Berlin", "Lübeck", "Bonn"], "a": 0, "e": "In Potsdam. In Lübeck ist die Bundespolizeiakademie."},
-    {"t": "tf", "q": "Die Aufgaben der Bundespolizei stehen im Bundespolizeigesetz (BPolG).", "a": true, "e": "Genau, das BPolG regelt Aufgaben und Befugnisse."},
-    {"t": "order", "q": "Aufbau einer starken Interview-Antwort (STAR):", "o": ["Situation", "Aufgabe", "Was du getan hast", "Ergebnis"], "e": "Immer mit einem echten Beispiel, aus Fußball, Schule oder Job."},
-    {"t": "mc", "q": "Was zählt in der Gruppendiskussion am meisten?", "o": ["Auf andere eingehen und zusammenfassen", "Am meisten reden", "Recht behalten", "Möglichst wenig sagen"], "a": 0, "e": "Bewertet wird dein Verhalten in der Gruppe, nicht wer gewinnt."},
-    {"t": "order", "q": "Aufbau deines 5-Minuten-Kurzvortrags:", "o": ["Einstieg", "2–3 Punkte mit Beispiel", "Eigene Meinung", "Kurzer Schluss"], "e": "Auf die Karteikarten nur Stichpunkte, frei sprechen."},
-    {"t": "mc", "q": "Wie viel Vorbereitung hast du für den Kurzvortrag?", "o": ["20 Minuten", "5 Minuten", "1 Stunde", "Keine"], "a": 0, "e": "20 Minuten Vorbereitung, dann 5 Minuten Vortrag.", "boss": true}
+    {
+     "t": "mc",
+     "q": "Zu welchem Ministerium gehört die Bundespolizei?",
+     "o": [
+      "Bundesministerium des Innern",
+      "Verteidigungsministerium",
+      "Justizministerium",
+      "Verkehrsministerium"
+     ],
+     "a": 0,
+     "e": "Die Bundespolizei gehört zum BMI."
+    },
+    {
+     "t": "mc",
+     "q": "Wie hieß die Bundespolizei bis 2005?",
+     "o": [
+      "Bundesgrenzschutz",
+      "Bundeskriminalamt",
+      "Grenzpolizei",
+      "Bundeswacht"
+     ],
+     "a": 0,
+     "e": "Gegründet 1951 als Bundesgrenzschutz, seit 2005 Bundespolizei."
+    },
+    {
+     "t": "mc",
+     "q": "Was gehört NICHT zu den Aufgaben der Bundespolizei?",
+     "o": [
+      "Verkehrskontrollen in der Stadt",
+      "Grenzschutz",
+      "Bahnpolizei",
+      "Luftsicherheit an Flughäfen"
+     ],
+     "a": 0,
+     "e": "Normale Streife und Verkehr in der Stadt macht die Landespolizei."
+    },
+    {
+     "t": "mc",
+     "q": "Wo sitzt das Bundespolizeipräsidium?",
+     "o": [
+      "Potsdam",
+      "Berlin",
+      "Lübeck",
+      "Bonn"
+     ],
+     "a": 0,
+     "e": "In Potsdam. In Lübeck ist die Bundespolizeiakademie."
+    },
+    {
+     "t": "tf",
+     "q": "Die Aufgaben der Bundespolizei stehen im Bundespolizeigesetz (BPolG).",
+     "a": true,
+     "e": "Genau, das BPolG regelt Aufgaben und Befugnisse."
+    },
+    {
+     "t": "order",
+     "q": "Aufbau einer starken Interview-Antwort (STAR):",
+     "o": [
+      "Situation",
+      "Aufgabe",
+      "Was du getan hast",
+      "Ergebnis"
+     ],
+     "e": "Immer mit einem echten Beispiel, aus Fußball, Schule oder Job."
+    },
+    {
+     "t": "mc",
+     "q": "Was zählt in der Gruppendiskussion am meisten?",
+     "o": [
+      "Auf andere eingehen und zusammenfassen",
+      "Am meisten reden",
+      "Recht behalten",
+      "Möglichst wenig sagen"
+     ],
+     "a": 0,
+     "e": "Bewertet wird dein Verhalten in der Gruppe, nicht wer gewinnt."
+    },
+    {
+     "t": "order",
+     "q": "Aufbau deines 5-Minuten-Kurzvortrags:",
+     "o": [
+      "Einstieg",
+      "2–3 Punkte mit Beispiel",
+      "Eigene Meinung",
+      "Kurzer Schluss"
+     ],
+     "e": "Auf die Karteikarten nur Stichpunkte, frei sprechen."
+    },
+    {
+     "t": "mc",
+     "q": "Wie viel Vorbereitung hast du für den Kurzvortrag?",
+     "o": [
+      "20 Minuten",
+      "5 Minuten",
+      "1 Stunde",
+      "Keine"
+     ],
+     "a": 0,
+     "e": "20 Minuten Vorbereitung, dann 5 Minuten Vortrag.",
+     "boss": true
+    }
    ]
   }
  }
