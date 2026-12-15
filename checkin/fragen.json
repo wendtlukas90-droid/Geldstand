@@ -12,6 +12,37 @@
      "Halb",
      "Nicht gemacht"
     ]
+   },
+   {
+    "id": "15-bio-b",
+    "zeit": "21:50",
+    "thema": "Bio-LK Do 17.12.",
+    "typ": "auswahl",
+    "text": "Hast du heute Bio (Aktionspotenzial) gelernt?",
+    "optionen": [
+     "Ja, mit der Lern-App",
+     "Ja, anders",
+     "Nein"
+    ]
+   },
+   {
+    "id": "15-bio-sicher",
+    "zeit": "21:50",
+    "thema": "Bio-LK Do 17.12.",
+    "typ": "skala",
+    "text": "Wie sicher fühlst du dich für den Bio-LK am Donnerstag?",
+    "enden": [
+     "gar nicht",
+     "sehr sicher"
+    ]
+   },
+   {
+    "id": "15-morgen",
+    "zeit": "21:50",
+    "thema": "Planung",
+    "typ": "text",
+    "text": "Gibt es für morgen noch Hausaufgaben oder was Neues, das ich wissen sollte?",
+    "hinweis": "Oder einfach „nichts“"
    }
   ],
   "2026-12-16": [
