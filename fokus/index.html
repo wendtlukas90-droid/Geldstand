@@ -632,6 +632,7 @@ function viewHome(){
     </div>
     <div class="stack">
       ${s.lastCheck === dayKey() ? doneCard() : `<a class="btn" href="${BASE}?v=check">Abend-Check jetzt machen</a>`}
+      <a class="btn ghost" href="${BASE}?v=raus">Auch rauswerfen, wenn ich schon drin bin ›</a>
     </div>
     <p class="muted small" style="margin-top:16px">Letzter Check: ${s.lastCheck ? esc(s.lastCheck) : "noch keiner"}</p>`;
 }
@@ -649,6 +650,21 @@ function viewWecker(){
     ${S("5 Minuten später", `<ol><li>Suchen: <b>Datum anpassen</b></li><li><b>5 Minuten</b> zu <b>Kurzbefehleingabe</b> addieren</li></ol>`)}
     ${S("Zweiter Wecker", `<ol><li>Nochmal <b>Wecker erstellen</b></li><li>Uhrzeit → <b>Angepasstes Datum</b></li><li>Beschriftung: <code>Aufstehen, jetzt wirklich</code></li><li>Oben <b>Fertig</b></li></ol>`)}
     ${S("Testen", `<p>In „Heute“ abends auf <b>⏰ Wecker morgen</b> tippen. Beim ersten Mal fragt das iPhone, ob der Kurzbefehl die Uhr ändern darf → <b>Erlauben</b>. Dann in der Uhr-App nachschauen: zwei Wecker.</p>`)}`;
+}
+function viewRaus(){
+  let n = 0; const S = (t, b) => step(++n, t, b);
+  $("#app").innerHTML = `<a href="${BASE}?v=uebersicht" class="muted small">← Blocker</a>
+    <h1>Rauswerfen, auch wenn du schon drin bist</h1>
+    <p class="muted">Der Blocker greift nur beim <b>Öffnen</b> von TikTok oder Insta. Das iPhone lässt Kurzbefehle nicht starten, während du schon in einer App bist. Diese 2 Sachen machen das zu, zusammen 5 Minuten.</p>
+    <h2>Teil A · Tageslimit (wirft dich mitten im Scrollen raus)</h2>
+    ${S("Bildschirmzeit öffnen", `<ol><li><b>Einstellungen</b> → <b>Bildschirmzeit</b></li><li><b>App-Limits</b> (heißt manchmal <b>Nutzungszeiten</b>) → <b>Limit hinzufügen</b></li></ol>`)}
+    ${S("TikTok + Instagram wählen", `<ol><li>Kategorie <b>Soziale Netzwerke</b> aufklappen</li><li><b>TikTok</b> und <b>Instagram</b> anhaken → <b>Weiter</b></li></ol>`)}
+    ${S("Zeit einstellen", `<ol><li><code>45 Min</code> (zusammen pro Tag). Du liegst gerade bei über 1 h, das ist also schon eine echte Grenze.</li><li><b>Am Ende des Limits blockieren</b> <b>an</b> (wichtig, sonst kannst du einfach weiter)</li><li>Oben rechts <b>Hinzufügen</b></li></ol>`)}
+    ${S("Was passiert", `<p>5 Minuten vorher kommt eine Warnung. Dann wird die App grau und schließt sich, auch wenn du gerade drin bist.</p>`)}
+    <h2>Teil B · Handy weg um 21:45 (wirft dich aus allem raus)</h2>
+    ${S("Automation anlegen", `<ol><li>App <b>Kurzbefehle</b> → unten <b>Automation</b> → <b>+</b> (oder „Neue Automation“)</li><li><b>Tageszeit</b> → <code>21:45</code> → <b>Täglich</b></li><li>Ganz unten: <b>Sofort ausführen</b> wählen, „Bei Ausführung mitteilen“ <b>aus</b> → <b>Weiter</b></li></ol>`)}
+    ${S("Was sie macht", `<ol><li><b>Neuer leerer Kurzbefehl</b></li><li>Suchen: <b>URL öffnen</b></li><li>URL: <code>${BASE}?block=Handy%20weg</code></li><li>Oben <b>Fertig</b></li></ol>`)}
+    ${S("Was passiert", `<p>Um 21:45 springt das iPhone aus jeder App in die Sperre „Handy weg“. Wecker stellen, Handy weg, schlafen.</p>`)}`;
 }
 function viewGuide(){
   const U = BASE;
@@ -757,6 +773,7 @@ else if (P.has("pass")) viewPass();
 else if (P.get("v") === "check") loadPlan().then(loadKarten).then(viewCheck);
 else if (P.get("v") === "anleitung") viewGuide();
 else if (P.get("v") === "wecker") viewWecker();
+else if (P.get("v") === "raus") viewRaus();
 else if (P.get("v") === "layout") viewLayout();
 else if (P.get("v") === "uebersicht") loadPlan().then(viewHome);
 else if (P.get("v") === "pflege") viewHeute();
