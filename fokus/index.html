@@ -298,7 +298,7 @@ async function viewHeute(){
   const wecker = hr >= 17 && morgen && morgen.wecker
     ? (h.wk === tomorrowKey() + " " + morgen.wecker
       ? `<div class="card c1 wkbtn wkdone"><span>✅</span><b style="flex:1;text-align:left;white-space:nowrap">Wecker ${esc(morgen.wecker)}</b><small>erledigt</small></div>`
-      : `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left;white-space:nowrap">Wecker ${esc(morgen.wecker)}</b><small>stellen ›</small></button>`)${!s.wkOk ? `<a class="muted small" style="display:block;margin:-4px 0 6px 14px" href="${BASE}?v=wecker">Kurzbefehl dafür bauen ›</a>` : ""}` : "";
+      : `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left;white-space:nowrap">Wecker ${esc(morgen.wecker)}</b><small>stellen ›</small></button>`) + (!s.wkOk ? `<a class="muted small" style="display:block;margin:-4px 0 6px 14px" href="${BASE}?v=wecker">Kurzbefehl dafür bauen ›</a>` : "") : "";
   // Was steht an
   const pr = (PLAN.pruefungen || []).map(x => ({ ...x, n: tageBis(x.datum) })).filter(x => x.n >= 0 && x.n <= 42).sort((x, y) => x.n - y.n);
   const lern = (tag.punkte || []).filter(x => /lernen|wiederhol|üben/i.test(x[1])).map(x => x[1].replace(/^Lernen:\s*/i, ""));
