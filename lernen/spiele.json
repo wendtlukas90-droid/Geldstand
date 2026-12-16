@@ -630,6 +630,305 @@
      "A = π · r²"
     ]
    ]
+  },
+  "bio-mikro-hirn": {
+   "name": "Bio: Mikroskop & Gehirn",
+   "icon": "🔬",
+   "fach": "bio",
+   "anlass": "Bio-LK · Mikroskop und Gehirn",
+   "ab": "2026-12-16",
+   "bis": "2027-01-21",
+   "formeltitel": "Merken",
+   "formeln": [
+    [
+     "Lichtweg",
+     "Lampe → Blende → Kondensor → Objekt → Objektiv → Okular"
+    ],
+    [
+     "Vergrößerung",
+     "Okular × Objektiv"
+    ],
+    [
+     "Ablauf",
+     "klein → grob → fein → hochschalten"
+    ],
+    [
+     "Methylenblau",
+     "färbt Zellkerne blau"
+    ],
+    [
+     "Gehirn",
+     "vorne denken, oben fühlen, seitlich hören, hinten sehen, unten balancieren"
+    ],
+    [
+     "Zentralfurche",
+     "davor motorisch, dahinter sensorisch"
+    ],
+    [
+     "Hirnstamm",
+     "Mittelhirn → Brücke → Verl. Mark"
+    ],
+    [
+     "Rückenmark",
+     "Signale + Reflexe"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Durch diese Linse schaust du ins Mikroskop. Auf der Fassung steht oft 10x.",
+     "o": [
+      "Okular",
+      "Objektiv",
+      "Kondensor",
+      "Tubus"
+     ],
+     "a": 0,
+     "e": "Okular = Auge. Da schaust du rein."
+    },
+    {
+     "t": "mc",
+     "q": "Diese Linse sitzt direkt über dem Objekt und erzeugt das vergrößerte Bild.",
+     "o": [
+      "Okular",
+      "Objektiv",
+      "Blende",
+      "Objektivrevolver"
+     ],
+     "a": 1,
+     "e": "Objektiv = nah am Objekt. Okular = nah am Auge."
+    },
+    {
+     "t": "mc",
+     "q": "Hier sitzen die Objektive. Durch Drehen wechselst du die Vergrößerung.",
+     "o": [
+      "Objektführer",
+      "Feintrieb",
+      "Objektivrevolver",
+      "Tubus"
+     ],
+     "a": 2,
+     "e": "Wie die Trommel beim Revolver: drehen, klick, das nächste ist dran."
+    },
+    {
+     "t": "mc",
+     "q": "Damit wird das Licht in das Objektiv gelenkt.",
+     "o": [
+      "Blende",
+      "Kondensor",
+      "Lampe",
+      "Okular"
+     ],
+     "a": 1,
+     "e": "Kondensor kondensiert das Licht auf einen Punkt."
+    },
+    {
+     "t": "mc",
+     "q": "Damit regulierst du die Helligkeit des Bildes.",
+     "o": [
+      "Kondensor",
+      "Lampe",
+      "Blende",
+      "Grobtrieb"
+     ],
+     "a": 2,
+     "e": "Blende wie bei der Kamera: auf = hell, zu = dunkel."
+    },
+    {
+     "t": "mc",
+     "q": "Mit diesem Zubehör bewegst du den Objektträger exakt hin und her.",
+     "o": [
+      "Objektklammer",
+      "Objektführer",
+      "Objekttisch",
+      "Stativsäule"
+     ],
+     "a": 1,
+     "e": "Führer führt das Präparat. Tisch mit Objektführer = Kreuztisch."
+    },
+    {
+     "t": "mc",
+     "q": "Hier fasst du das Mikroskop zum Tragen an.",
+     "o": [
+      "Stativfuß",
+      "Tubus",
+      "Stativsäule",
+      "Objekttisch"
+     ],
+     "a": 2,
+     "e": "Am Arm (Säule) tragen, am Fuß stützen."
+    },
+    {
+     "t": "tf",
+     "q": "Den Grobtrieb benutzt du nur bei der kleinsten Vergrößerung.",
+     "a": true,
+     "e": "Bei großer Vergrößerung kann das Objektiv sonst das Präparat berühren. Danach nur noch Feintrieb."
+    },
+    {
+     "t": "order",
+     "q": "Bring den Lichtweg in die richtige Reihenfolge (von unten nach oben).",
+     "o": [
+      "Lampe",
+      "Blende",
+      "Kondensor",
+      "Objekt",
+      "Objektiv",
+      "Okular"
+     ],
+     "e": "Das Licht geht von unten nach oben bis ins Auge."
+    },
+    {
+     "t": "order",
+     "q": "Bring die Schritte beim Mikroskopieren in die richtige Reihenfolge.",
+     "o": [
+      "Kleinste Vergrößerung einstellen",
+      "Präparat auflegen",
+      "Grobtrieb",
+      "Feintrieb",
+      "Vergrößerung erhöhen",
+      "Licht mit der Blende anpassen"
+     ],
+     "e": "Klein anfangen, erst grob, dann fein, dann hochschalten."
+    },
+    {
+     "t": "mc",
+     "q": "Okular 10x, Objektiv 40x. Wie groß ist die Gesamtvergrößerung?",
+     "o": [
+      "50-fach",
+      "400-fach",
+      "4000-fach",
+      "40-fach"
+     ],
+     "a": 1,
+     "e": "Okular × Objektiv = 10 × 40 = 400."
+    },
+    {
+     "t": "mc",
+     "q": "Was färbt Methylenblau im Präparat deutlich blau?",
+     "o": [
+      "Zellwand",
+      "Zellkerne",
+      "Zellplasma",
+      "Chloroplasten"
+     ],
+     "a": 1,
+     "e": "Methylenblau färbt Zellkerne (saure Bereiche) blau."
+    },
+    {
+     "t": "mc",
+     "q": "Planen, Entscheiden, Persönlichkeit und willkürliche Bewegungen: welcher Lappen?",
+     "o": [
+      "Frontallappen",
+      "Parietallappen",
+      "Temporallappen",
+      "Okzipitallappen"
+     ],
+     "a": 0,
+     "e": "Front = vorne = Chef-Etage."
+    },
+    {
+     "t": "mc",
+     "q": "Hier landen Berührung, Schmerz und Temperatur.",
+     "o": [
+      "Okzipitallappen",
+      "Parietallappen",
+      "Frontallappen",
+      "Kleinhirn"
+     ],
+     "a": 1,
+     "e": "Parietal = Scheitel, oben: Fühlen."
+    },
+    {
+     "t": "mc",
+     "q": "Hier wird gesehen: Verarbeitung der Bilder aus den Augen.",
+     "o": [
+      "Temporallappen",
+      "Frontallappen",
+      "Okzipitallappen",
+      "Mittelhirn"
+     ],
+     "a": 2,
+     "e": "Hinten sitzt das Sehen, obwohl die Augen vorne sind."
+    },
+    {
+     "t": "mc",
+     "q": "Hören, Sprache verstehen und Gedächtnis.",
+     "o": [
+      "Temporallappen",
+      "Parietallappen",
+      "Brücke",
+      "Kleinhirn"
+     ],
+     "a": 0,
+     "e": "Temporal = Schläfen, direkt über den Ohren."
+    },
+    {
+     "t": "mc",
+     "q": "Gleichgewicht und feine Koordination, z. B. beim Radfahren.",
+     "o": [
+      "Großhirn",
+      "Kleinhirn",
+      "Rückenmark",
+      "Verlängertes Mark"
+     ],
+     "a": 1,
+     "e": "Klein, aber fein: Balance und Koordination."
+    },
+    {
+     "t": "tf",
+     "q": "Vor der Zentralfurche liegt der sensorische Cortex.",
+     "a": false,
+     "e": "Davor motorisch (Bewegung), dahinter sensorisch (Fühlen). M kommt vor S."
+    },
+    {
+     "t": "order",
+     "q": "Hirnstamm von oben nach unten.",
+     "o": [
+      "Mittelhirn",
+      "Brücke",
+      "Verlängertes Mark",
+      "Rückenmark"
+     ],
+     "e": "Mittelhirn, Brücke, Verlängertes Mark, dann geht's ins Rückenmark."
+    },
+    {
+     "t": "mc",
+     "q": "Verbindet Großhirn und Kleinhirn und hilft beim Atemrhythmus.",
+     "o": [
+      "Mittelhirn",
+      "Brücke",
+      "Zentralfurche",
+      "Rückenmark"
+     ],
+     "a": 1,
+     "e": "Brücke = Verbindung."
+    },
+    {
+     "t": "mc",
+     "q": "Steuert Atmung, Herzschlag und Kreislauf. Lebenswichtig.",
+     "o": [
+      "Kleinhirn",
+      "Mittelhirn",
+      "Verlängertes Mark",
+      "Frontallappen"
+     ],
+     "a": 2,
+     "e": "Ohne Verlängertes Mark kein Atmen, kein Herzschlag."
+    },
+    {
+     "t": "mc",
+     "q": "Du ziehst die Hand von der heißen Herdplatte weg, bevor du nachdenkst. Wer steuert das?",
+     "o": [
+      "Frontallappen",
+      "Rückenmark",
+      "Okzipitallappen",
+      "Kleinhirn"
+     ],
+     "a": 1,
+     "e": "Reflex über das Rückenmark: das Signal muss nicht erst ins Gehirn.",
+     "boss": true
+    }
+   ]
   }
  }
 }

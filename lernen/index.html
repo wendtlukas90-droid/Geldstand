@@ -139,8 +139,8 @@ function frage() {
     if (G.lock || b.disabled) return; G.sel.push(+b.dataset.o); b.disabled = true; b.classList.add("dim"); b.textContent = G.sel.length + ". " + b.textContent;
     if (G.sel.length === q.o.length) antwort(G.sel.every((v, i) => v === i), null);
   });
-  const auf = () => { const o = localStorage.getItem("blatt-" + (G.d.fach || "")); return o === null ? G.d.fach === "mathe" : o === "1"; };
-  const zeig = an => { $("#bl").classList.toggle("on", an); $("#blatt").innerHTML = an ? `<div class="blatt"><div class="tools"><button id="b-stift" class="on">🖊️ Stift</button><button id="b-rad">🧽 Radierer</button><button id="b-undo">↩︎ Zurück</button><button id="b-weg">🗑️ Leeren</button></div><div class="bw${G.d.formeln ? " mitf" : ""}"><canvas id="cv"></canvas>${G.d.formeln ? `<aside class="formeln"><b>Formeln</b>${G.d.formeln.map(([n, f]) => `<div><span>${esc(n)}</span><i>${esc(f)}</i></div>`).join("")}</aside>` : ""}</div></div>` : ""; if (an) blatt(); };
+  const auf = () => { const o = localStorage.getItem("blatt-" + (G.d.fach || "")); return o === null ? (G.d.fach === "mathe" || !!G.d.formeln) : o === "1"; };
+  const zeig = an => { $("#bl").classList.toggle("on", an); $("#blatt").innerHTML = an ? `<div class="blatt"><div class="tools"><button id="b-stift" class="on">🖊️ Stift</button><button id="b-rad">🧽 Radierer</button><button id="b-undo">↩︎ Zurück</button><button id="b-weg">🗑️ Leeren</button></div><div class="bw${G.d.formeln ? " mitf" : ""}"><canvas id="cv"></canvas>${G.d.formeln ? `<aside class="formeln"><b>${esc(G.d.formeltitel || "Formeln")}</b>${G.d.formeln.map(([n, f]) => `<div><span>${esc(n)}</span><i>${esc(f)}</i></div>`).join("")}</aside>` : ""}</div></div>` : ""; if (an) blatt(); };
   $("#bl").onclick = () => { const an = !$("#cv"); localStorage.setItem("blatt-" + (G.d.fach || ""), an ? "1" : "0"); zeig(an); };
   zeig(auf());
 }
