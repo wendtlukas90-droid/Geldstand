@@ -1,5 +1,5 @@
 // Offline-Cache für die Fokus-Seite. Bei Änderungen die Version hochzählen.
-const CACHE = "fokus-v27";
+const CACHE = "fokus-v28";
 const FILES = ["./", "index.html", "apple-touch-icon.png", "icon-192.png", "karten.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
