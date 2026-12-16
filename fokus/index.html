@@ -132,6 +132,11 @@ details[open]>.todo{animation:rise .3s both}
 .konf{position:fixed;inset:0;pointer-events:none;z-index:9}.konf i{position:absolute;top:30%;width:8px;height:12px;border-radius:2px;animation:konf 1.4s cubic-bezier(.2,.7,.3,1) var(--d) both}
 @keyframes konf{0%{transform:translate(-50%,0) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(var(--y) * -1.6)) rotate(var(--r));opacity:0}}
 .cx{margin:7px 0}
+.tx{display:flex;flex-direction:column;min-width:0;flex:1}.tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:18px;transition:max-height .3s,opacity .3s}
+.cx .todo{min-height:40px;padding:5px 2px}.cx .todo.on{min-height:30px;padding:2px 2px}.cx .todo.on .inf{max-height:0;opacity:0}
+.tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tags::-webkit-scrollbar{display:none}.tag{white-space:nowrap}
+.an{padding:8px 12px}.top{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -279,9 +284,9 @@ async function viewHeute(){
   // Was steht an
   const pr = (PLAN.pruefungen || []).map(x => ({ ...x, n: tageBis(x.datum) })).filter(x => x.n >= 0 && x.n <= 42).sort((x, y) => x.n - y.n);
   const lern = (tag.punkte || []).filter(x => /lernen|wiederhol|üben/i.test(x[1])).map(x => x[1].replace(/^Lernen:\s*/i, ""));
-  const an = pr.length || lern.length ? `<div class="card c1 an"><span>🎯</span><div style="flex:1;min-width:0">
-      ${pr.length ? `<div class="tags">${pr.slice(0, 4).map(x => `<span class="tag${x.n <= 2 ? " hot" : ""}">${esc(x.fach)} <small>${wannText(x.n)}</small></span>`).join("")}</div>` : ""}
-      ${lern.length ? `<small class="muted">Heute lernen: ${esc(lern.join(" · "))}</small>` : ""}</div></div>` : "";
+  const an = pr.length ? `<div class="card c1 an"><span>🎯</span><div style="flex:1;min-width:0">
+      ${pr.length ? `<div class="tags">${pr.slice(0, 5).map(x => `<span class="tag${x.n <= 2 ? " hot" : ""}">${esc(x.fach)} <small>${wannText(x.n)}</small></span>`).join("")}</div>` : ""}
+</div></div>` : "";
   const groupHtml = (g, gi) => {
     if (SCHRITTE(g)) {
       if ((g.key === "m" && hr >= 12) || (g.key === "a" && hr < 16)) return "";
@@ -294,7 +299,7 @@ async function viewHeute(){
       <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
       ${g.items.map(([id, t, info, z]) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}">
         <i>${h.c[id] ? "✓" : ""}</i>
-        <span><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? ` <small class="muted">· ${esc(info)}</small>` : ""}</span></button>`).join("")}
+        <span class="tx"><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? `<small class="inf">${esc(info)}</small>` : ""}</span></button>`).join("")}
     </div>`;
   };
   // Morgen (eingeklappt)
