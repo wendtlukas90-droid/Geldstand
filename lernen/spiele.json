@@ -1,5 +1,5 @@
 {
- "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv. fach = id aus 'faecher' (gruppiert die Startseite). Material liegt im privaten Repo schule unter <Fach>/Uploads.",
+ "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv. fach = id aus 'faecher' (gruppiert die Startseite). Material liegt im privaten Repo schule unter <Fach>/Uploads. formeln = [[Name, Formel], ...] erscheinen neben dem Rechenblatt.",
  "faecher": [
   {
    "id": "vbr",
@@ -231,7 +231,37 @@
      "boss": true
     }
    ],
-   "fach": "mathe"
+   "fach": "mathe",
+   "formeln": [
+    [
+     "Vektor AB",
+     "AB = B − A"
+    ],
+    [
+     "Länge",
+     "|v| = √(v₁² + v₂² + v₃²)"
+    ],
+    [
+     "Mittelpunkt",
+     "M = (A + B) : 2"
+    ],
+    [
+     "Gerade",
+     "x = p + t · u"
+    ],
+    [
+     "Skalarprodukt",
+     "a∘b = a₁b₁ + a₂b₂ + a₃b₃"
+    ],
+    [
+     "senkrecht",
+     "a∘b = 0"
+    ],
+    [
+     "parallel",
+     "a = k · b"
+    ]
+   ]
   },
   "bpol": {
    "name": "Bundespolizei: Wissen",
@@ -569,6 +599,36 @@
      "boss": true,
      "zeit": 30
     }
+   ],
+   "formeln": [
+    [
+     "Abstand zweier Punkte",
+     "d = √((x₂−x₁)² + (y₂−y₁)²)"
+    ],
+    [
+     "Rechteck",
+     "A = a · b"
+    ],
+    [
+     "Quadrat",
+     "A = a²"
+    ],
+    [
+     "Dreieck",
+     "A = ½ · g · h"
+    ],
+    [
+     "Parallelogramm",
+     "A = g · h"
+    ],
+    [
+     "Trapez",
+     "A = ½ · (a + c) · h"
+    ],
+    [
+     "Kreis",
+     "A = π · r²"
+    ]
    ]
   }
  }
