@@ -1,158 +1,217 @@
 {
-  "tage": {
-    "2026-12-15": [
-      {
-        "id": "15-bio",
-        "zeit": "20:50",
-        "thema": "Schule",
-        "typ": "auswahl",
-        "text": "Hat das Bio-Lernen (Aktionspotenzial) geklappt?",
-        "optionen": [
-          "Ja, sitzt",
-          "Halb",
-          "Nicht gemacht"
-        ]
-      },
-      {
-        "id": "15-bio-b",
-        "zeit": "21:50",
-        "thema": "Bio-LK Do 17.12.",
-        "typ": "auswahl",
-        "text": "Hast du heute Bio (Aktionspotenzial) gelernt?",
-        "optionen": [
-          "Ja, mit der Lern-App",
-          "Ja, anders",
-          "Nein"
-        ]
-      },
-      {
-        "id": "15-bio-sicher",
-        "zeit": "21:50",
-        "thema": "Bio-LK Do 17.12.",
-        "typ": "skala",
-        "text": "Wie sicher fühlst du dich für den Bio-LK am Donnerstag?",
-        "enden": [
-          "gar nicht",
-          "sehr sicher"
-        ]
-      },
-      {
-        "id": "15-morgen",
-        "zeit": "21:50",
-        "thema": "Planung",
-        "typ": "text",
-        "text": "Gibt es für morgen noch Hausaufgaben oder was Neues, das ich wissen sollte?",
-        "hinweis": "Oder einfach „nichts“"
-      }
-    ],
-    "2026-12-16": [
-      {
-        "id": "16-neu",
-        "zeit": "12:57",
-        "thema": "Schule",
-        "typ": "text",
-        "text": "Gab es heute was Neues? Hausaufgaben, Termine, Noten?",
-        "hinweis": "z. B. Mathe-HA bis Fr"
-      },
-      {
-        "id": "16-essen",
-        "zeit": "12:57",
-        "thema": "Essen",
-        "typ": "auswahl",
-        "text": "Was isst du meistens mittags?",
-        "optionen": [
-          "Was vom Simmel",
-          "Skyr oder Snack",
-          "Was Warmes in der Schule",
-          "Nichts"
-        ]
-      },
-      {
-        "id": "16-kino",
-        "zeit": "14:11",
-        "thema": "Termine",
-        "typ": "text",
-        "text": "Sonntag Kino mit der Familie statt mit Emma: Weißt du schon die Uhrzeit? Und siehst du Emma am Wochenende trotzdem noch?",
-        "hinweis": "z. B. „15:30, Emma nur Fr“"
-      },
-      {
-        "id": "16-joggen",
-        "zeit": "17:50",
-        "thema": "Sport",
-        "typ": "auswahl",
-        "text": "Joggen geschafft?",
-        "optionen": [
-          "Ja, ganz",
-          "Teilweise",
-          "Nein"
-        ]
-      },
-      {
-        "id": "16-uebungen",
-        "zeit": "17:50",
-        "thema": "Sport",
-        "typ": "text",
-        "text": "Welche Übungen machst du beim Krafttraining, mit wie vielen Wiederholungen?",
-        "hinweis": "z. B. Liegestütze 3×15, Klimmzüge 3×6"
-      },
-      {
-        "id": "16-bio-block",
-        "zeit": "20:10",
-        "thema": "Bio-LK Do 17.12.",
-        "typ": "auswahl",
-        "text": "Bio-Lernblock geschafft (Kurve ohne Hefter gezeichnet)?",
-        "optionen": [
-          "Ja, ganz",
-          "Teilweise",
-          "Nein"
-        ]
-      },
-      {
-        "id": "16-bio",
-        "zeit": "20:10",
-        "thema": "Schule",
-        "typ": "auswahl",
-        "text": "Brauchst du morgen früh noch eine kurze Bio-Wiederholung?",
-        "optionen": [
-          "Nein, sitzt",
-          "Ja, 10 Minuten",
-          "Ja, länger"
-        ]
-      },
-      {
-        "id": "16-freunde",
-        "zeit": "20:00",
-        "thema": "Termine",
-        "typ": "text",
-        "text": "Hast du neue Pläne mit Freunden oder Termine, die ich eintragen soll?",
-        "hinweis": "„Nein“ reicht auch"
-      },
-      {
-        "id": "16-mathe",
-        "zeit": "20:00",
-        "thema": "Mathe-KA Mi 06.01.",
-        "typ": "auswahl",
-        "text": "Was fällt dir in Mathe am schwersten?",
-        "optionen": [
-          "Vektoren rechnen",
-          "Aufgaben verstehen (was ist gefragt?)",
-          "Formeln merken",
-          "Mir fehlen Grundlagen von früher",
-          "Alles ein bisschen"
-        ]
-      },
-      {
-        "id": "16-mathe-block",
-        "zeit": "20:35",
-        "thema": "Mathe Do 17.12.",
-        "typ": "auswahl",
-        "text": "Mathe kurz (Extremwerte: GTR Min/Max, Abstand, Flächen) geschafft?",
-        "optionen": [
-          "Ja, ganz",
-          "Teilweise",
-          "Nein"
-        ]
-      }
+ "tage": {
+  "2026-12-15": [
+   {
+    "id": "15-bio",
+    "zeit": "20:50",
+    "thema": "Schule",
+    "typ": "auswahl",
+    "text": "Hat das Bio-Lernen (Aktionspotenzial) geklappt?",
+    "optionen": [
+     "Ja, sitzt",
+     "Halb",
+     "Nicht gemacht"
     ]
-  }
+   },
+   {
+    "id": "15-bio-b",
+    "zeit": "21:50",
+    "thema": "Bio-LK Do 17.12.",
+    "typ": "auswahl",
+    "text": "Hast du heute Bio (Aktionspotenzial) gelernt?",
+    "optionen": [
+     "Ja, mit der Lern-App",
+     "Ja, anders",
+     "Nein"
+    ]
+   },
+   {
+    "id": "15-bio-sicher",
+    "zeit": "21:50",
+    "thema": "Bio-LK Do 17.12.",
+    "typ": "skala",
+    "text": "Wie sicher fühlst du dich für den Bio-LK am Donnerstag?",
+    "enden": [
+     "gar nicht",
+     "sehr sicher"
+    ]
+   },
+   {
+    "id": "15-morgen",
+    "zeit": "21:50",
+    "thema": "Planung",
+    "typ": "text",
+    "text": "Gibt es für morgen noch Hausaufgaben oder was Neues, das ich wissen sollte?",
+    "hinweis": "Oder einfach „nichts“"
+   }
+  ],
+  "2026-12-16": [
+   {
+    "id": "16-neu",
+    "zeit": "12:57",
+    "thema": "Schule",
+    "typ": "text",
+    "text": "Gab es heute was Neues? Hausaufgaben, Termine, Noten?",
+    "hinweis": "z. B. Mathe-HA bis Fr"
+   },
+   {
+    "id": "16-essen",
+    "zeit": "12:57",
+    "thema": "Essen",
+    "typ": "auswahl",
+    "text": "Was isst du meistens mittags?",
+    "optionen": [
+     "Was vom Simmel",
+     "Skyr oder Snack",
+     "Was Warmes in der Schule",
+     "Nichts"
+    ]
+   },
+   {
+    "id": "16-kino",
+    "zeit": "14:11",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Sonntag Kino mit der Familie statt mit Emma: Weißt du schon die Uhrzeit? Und siehst du Emma am Wochenende trotzdem noch?",
+    "hinweis": "z. B. „15:30, Emma nur Fr“"
+   },
+   {
+    "id": "16-joggen",
+    "zeit": "17:50",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Joggen geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "16-uebungen",
+    "zeit": "17:50",
+    "thema": "Sport",
+    "typ": "text",
+    "text": "Welche Übungen machst du beim Krafttraining, mit wie vielen Wiederholungen?",
+    "hinweis": "z. B. Liegestütze 3×15, Klimmzüge 3×6"
+   },
+   {
+    "id": "16-bio-block",
+    "zeit": "20:10",
+    "thema": "Bio-LK Do 17.12.",
+    "typ": "auswahl",
+    "text": "Bio-Lernblock geschafft (Kurve ohne Hefter gezeichnet)?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "16-bio",
+    "zeit": "20:10",
+    "thema": "Schule",
+    "typ": "auswahl",
+    "text": "Brauchst du morgen früh noch eine kurze Bio-Wiederholung?",
+    "optionen": [
+     "Nein, sitzt",
+     "Ja, 10 Minuten",
+     "Ja, länger"
+    ]
+   },
+   {
+    "id": "16-freunde",
+    "zeit": "20:00",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Hast du neue Pläne mit Freunden oder Termine, die ich eintragen soll?",
+    "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "16-mathe",
+    "zeit": "20:00",
+    "thema": "Mathe-KA Mi 06.01.",
+    "typ": "auswahl",
+    "text": "Was fällt dir in Mathe am schwersten?",
+    "optionen": [
+     "Vektoren rechnen",
+     "Aufgaben verstehen (was ist gefragt?)",
+     "Formeln merken",
+     "Mir fehlen Grundlagen von früher",
+     "Alles ein bisschen"
+    ]
+   },
+   {
+    "id": "16-mathe-block",
+    "zeit": "20:35",
+    "thema": "Mathe Do 17.12.",
+    "typ": "auswahl",
+    "text": "Mathe kurz (Extremwerte: GTR Min/Max, Abstand, Flächen) geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   }
+  ],
+  "2026-12-17": [
+   {
+    "id": "17-bio-lk",
+    "zeit": "12:57",
+    "thema": "Bio-LK",
+    "typ": "skala",
+    "text": "Wie lief der Bio-LK?",
+    "enden": [
+     "schlecht",
+     "richtig gut"
+    ]
+   },
+   {
+    "id": "17-mathe8",
+    "zeit": "12:57",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Thema 8 (min/max Abstände, Flächen): wie lief's?",
+    "optionen": [
+     "Verstanden",
+     "Halb",
+     "Gar nicht",
+     "Kam nicht dran"
+    ]
+   },
+   {
+    "id": "17-wasser",
+    "zeit": "14:11",
+    "thema": "Wasser",
+    "typ": "auswahl",
+    "text": "Wie viel hast du bis jetzt getrunken?",
+    "optionen": [
+     "Fast nichts",
+     "0,5 L",
+     "1 L",
+     "Mehr als 1 L"
+    ]
+   },
+   {
+    "id": "17-handy",
+    "zeit": "21:00",
+    "thema": "Handy",
+    "typ": "text",
+    "text": "Gestern war es „zu viel Handy“. Wann passiert das meistens, und was würde helfen?",
+    "hinweis": "z. B. „nach dem Powernap, im Bett“"
+   },
+   {
+    "id": "17-deutsch",
+    "zeit": "21:00",
+    "thema": "Schule",
+    "typ": "auswahl",
+    "text": "Ist die Deutsch-Hausaufgabe (Erörterung Teil 1) fertig?",
+    "optionen": [
+     "Ja",
+     "Halb",
+     "Nein"
+    ]
+   }
+  ]
+ }
 }

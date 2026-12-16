@@ -76,6 +76,21 @@
    "sport": true,
    "punkte": [
     [
+     "06:45",
+     "Wasserflasche füllen + Essen einpacken",
+     "gestern 0 L getrunken, heute 2,5 L, erste Flasche bis zur Bio-LK leer"
+    ],
+    [
+     "07:00",
+     "Im Auto: Abstand-Formel + Bio-Kurve im Kopf",
+     "d = √((x2−x1)² + (y2−y1)²), dann AP-Phasen der Reihe nach aufsagen"
+    ],
+    [
+     "07:45",
+     "Mathe: Thema 8 mitmachen",
+     "min/max Abstände + Flächen, GTR dabei"
+    ],
+    [
      "11:00",
      "Bio-LK um 11:20",
      "in der Pause davor kurz die Kurve durchgehen · Raum 102"
@@ -96,6 +111,11 @@
      "Tasche für morgen an die Tür"
     ],
     [
+     "15:20",
+     "Deutsch-HA: Erörterung Teil 1",
+     "30 min, Abgabe Fr. Argumentationsstruktur: wie geht der Autor vor, welche Quellen"
+    ],
+    [
      "17:20",
      "Sport: Beine",
      "30 min"
@@ -107,7 +127,9 @@
     ]
    ],
    "packen": [
-    "Essen für die Schule"
+    "Essen für die Schule",
+    "Wasserflasche",
+    "GTR"
    ]
   },
   "2026-12-18": {
