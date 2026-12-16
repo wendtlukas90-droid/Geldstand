@@ -2,6 +2,12 @@
  "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv. fach = id aus 'faecher' (gruppiert die Startseite). Material liegt im privaten Repo schule unter <Fach>/Uploads.",
  "faecher": [
   {
+   "id": "vbr",
+   "name": "Wirtschaft (VBR) · Hauptfach",
+   "icon": "💼",
+   "ordner": "VBR"
+  },
+  {
    "id": "bio",
    "name": "Bio",
    "icon": "🧬",
@@ -18,12 +24,6 @@
    "name": "Deutsch",
    "icon": "📖",
    "ordner": "Deutsch"
-  },
-  {
-   "id": "vbr",
-   "name": "VBR",
-   "icon": "💼",
-   "ordner": "VBR"
   },
   {
    "id": "englisch",
@@ -48,12 +48,6 @@
    "name": "Informatik",
    "icon": "💻",
    "ordner": "Informatik"
-  },
-  {
-   "id": "kunst",
-   "name": "Kunst",
-   "icon": "🎨",
-   "ordner": "Kunst"
   },
   {
    "id": "ethik",
