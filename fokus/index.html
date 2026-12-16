@@ -654,12 +654,13 @@ function viewWecker(){
   let n = 0; const S = (t, b) => step(++n, t, b);
   $("#app").innerHTML = `<a href="${BASE}" class="muted small">← Heute</a>
     <h1>Kurzbefehl „Wecker stellen“</h1>
-    <p class="muted">Einmal bauen, 2 Minuten. Danach stellt ein Tipp auf ⏰ in „Heute“ zwei Wecker: zur Uhrzeit und 5 Minuten später.</p>
+    <p class="muted">Einmal bauen, 2 Minuten. Danach löscht ein Tipp auf ⏰ in „Heute“ die alten Aufstehen-Wecker und stellt zwei neue: zur Uhrzeit und 5 Minuten später.</p>
     ${S("Anlegen", `<ol><li>App <b>Kurzbefehle</b> öffnen → unten <b>Kurzbefehle</b> → oben rechts <b>+</b></li><li>Oben auf den Namen → <b>Umbenennen</b> → <code>Wecker stellen</code></li></ol>`)}
-    ${S("Erster Wecker", `<ol><li>Unten suchen: <b>Wecker erstellen</b> → antippen</li><li>Auf die Uhrzeit tippen → <b>Kurzbefehleingabe</b> wählen</li><li>Beschriftung: <code>Aufstehen</code></li></ol>`)}
-    ${S("5 Minuten später", `<ol><li>Suchen: <b>Datum anpassen</b></li><li><b>5 Minuten</b> zu <b>Kurzbefehleingabe</b> addieren</li></ol>`)}
-    ${S("Zweiter Wecker", `<ol><li>Nochmal <b>Wecker erstellen</b></li><li>Uhrzeit → <b>Angepasstes Datum</b></li><li>Beschriftung: <code>Aufstehen, jetzt wirklich</code></li><li>Oben <b>Fertig</b></li></ol>`)}
-    ${S("Testen", `<p>In „Heute“ abends auf <b>⏰ Wecker morgen</b> tippen. Beim ersten Mal fragt das iPhone, ob der Kurzbefehl die Uhr ändern darf → <b>Erlauben</b>. Dann in der Uhr-App nachschauen: zwei Wecker.</p>`)}`;
+    ${S("Alte Wecker suchen", `<ol><li>Suchen: <b>Suche Wecker</b> → antippen</li><li><b>Filter hinzufügen</b> → <b>Beschreibung</b> · <b>enthält</b> · <code>Aufstehen</code></li></ol>`)}
+    ${S("Einzeln löschen", `<ol><li>Suchen: <b>Wiederholen mit jedem</b> → „Mit jedem Objekt aus <b>Wecker</b> wiederholen“</li><li>Suchen: <b>Wecker löschen</b>, Block zwischen „wiederholen“ und „Wiederholung beenden“ ziehen</li><li>Im Block auf Wecker → <b>Objekt wiederholen</b> wählen</li></ol>`)}
+    ${S("Erster Wecker", `<ol><li>Ganz unten: <b>Neuer Wecker</b> (Wecker erstellen)</li><li>Name: <code>Aufstehen 1</code> (mit Zahl, sonst findet das Suchen ihn nicht)</li><li>Uhrzeit → <b>Kurzbefehleingabe</b></li></ol>`)}
+    ${S("Zweiter Wecker", `<ol><li><b>Datum anpassen</b>: <b>5 Minuten</b> hinzufügen auf <b>Kurzbefehleingabe</b></li><li>Nochmal <b>Neuer Wecker</b>: Name <code>Aufstehen 2</code>, Uhrzeit → <b>Angepasstes Datum</b></li></ol>`)}
+    ${S("Testen", `<p>In „Heute“ abends auf <b>⏰ Wecker morgen</b> tippen. Das iPhone fragt beim Löschen jedes Mal nach → <b>Löschen</b> tippen (lässt sich nicht abschalten). Dann in der Uhr-App nachschauen: zwei Wecker.</p>`)}`;
 }
 function viewRaus(){
   let n = 0; const S = (t, b) => step(++n, t, b);
