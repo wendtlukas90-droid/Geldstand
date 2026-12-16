@@ -81,6 +81,11 @@
      "gestern 0 L getrunken, heute 2,5 L, erste Flasche bis zur Bio-LK leer"
     ],
     [
+     "06:50",
+     "Bio kurz, 10 min",
+     "Kurve einmal aus dem Kopf zeichnen + Kanäle dazu (wolltest du so)"
+    ],
+    [
      "07:00",
      "Im Auto: Abstand-Formel + Bio-Kurve im Kopf",
      "d = √((x2−x1)² + (y2−y1)²), dann AP-Phasen der Reihe nach aufsagen"
@@ -127,15 +132,22 @@
     ]
    ],
    "packen": [
-    "Essen für die Schule",
-    "Wasserflasche",
-    "GTR"
+    "Mathe (GTR)",
+    "Englisch",
+    "Bio",
+    "Essen",
+    "Wasserflasche"
    ]
   },
   "2026-12-18": {
    "wecker": "06:00",
    "sport": true,
    "punkte": [
+    [
+     "09:22",
+     "Schülerausweis erneuern",
+     "im Sekretariat, brauchst du Sonntag fürs Kino"
+    ],
     [
      "15:25",
      "Geschirr- und Wäschedienst",
