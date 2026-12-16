@@ -319,7 +319,7 @@ async function viewHeute(){
     return `<div class="card grp ${g.cls} cx" style="--i:${gi}" data-g="${g.key}">
       <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
       ${n ? `<details class="donebox"><summary>✓ ${n} erledigt <span class="muted">· anzeigen</span></summary>${g.items.filter(x => h.c[x[0]]).map(item).join("")}</details>` : ""}
-      ${(() => { const offen = g.items.filter(x => !h.c[x[0]]), MAX = 5;
+      ${(() => { const offen = g.items.filter(x => !h.c[x[0]]), MAX = 4;
         return offen.slice(0, MAX).map(item).join("") + (offen.length > MAX ? `<details class="donebox later"><summary>+ ${offen.length - MAX} später <span class="muted">· anzeigen</span></summary>${offen.slice(MAX).map(item).join("")}</details>` : ""); })()}
     </div>`;
   };
