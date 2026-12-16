@@ -288,7 +288,7 @@ async function viewHeute(){
   const done = zaehl.filter(x => h.c[x[0]]).length;
   // Wecker (abends)
   const wecker = hr >= 17 && morgen && morgen.wecker
-    ? `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left">Wecker morgen ${esc(morgen.wecker)}</b><small>${h.wk === tomorrowKey() ? "✓ gestellt" : "stellen ›"}</small></button>` : "";
+    ? `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left">Wecker morgen ${esc(morgen.wecker)}</b><small>${h.wk === tomorrowKey() ? "✓ gestellt" : "stellen ›"}</small></button>${!s.wkOk ? `<a class="muted small" style="display:block;margin:-4px 0 6px 14px" href="${BASE}?v=wecker">Erst einmal den Kurzbefehl bauen (2 min) ›</a>` : ""}` : "";
   // Was steht an
   const pr = (PLAN.pruefungen || []).map(x => ({ ...x, n: tageBis(x.datum) })).filter(x => x.n >= 0 && x.n <= 42).sort((x, y) => x.n - y.n);
   const lern = (tag.punkte || []).filter(x => /lernen|wiederhol|üben/i.test(x[1])).map(x => x[1].replace(/^Lernen:\s*/i, ""));
@@ -313,7 +313,7 @@ async function viewHeute(){
     </div>`;
   };
   // Morgen (eingeklappt)
-  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? "⏰" + esc(morgen.wecker) : (morgen.punkte || []).length} ›</em></summary>
+  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? esc(morgen.wecker) : (morgen.punkte || []).length} ›</em></summary>
       ${(morgen.punkte || []).map(([z, t]) => `<div class="todo step"><i style="border:0;color:#888;font-size:12px;flex-basis:38px">${esc(z)}</i><span>${esc(t)}</span></div>`).join("")}
       ${(morgen.packen || []).length ? `<div class="todo step"><i style="border:0;flex-basis:38px">🎒</i><span class="muted">${esc(morgen.packen.join(", "))}</span></div>` : ""}
     </details>` : "";
@@ -347,7 +347,7 @@ async function viewHeute(){
     if (dn === all.length && all.length > 0 && h2.c[id]) konfetti();
   });
   const wk = $("#wk"); if (wk) wk.onclick = () => {
-    const s2 = load(); heuteState(s2).wk = tomorrowKey(); save(s2);
+    const s2 = load(); heuteState(s2).wk = tomorrowKey(); s2.wkOk = 1; save(s2);
     runShortcut("Wecker stellen", morgen.wecker, BASE);
   };
 }
@@ -639,6 +639,17 @@ function viewHome(){
 /* ===================== 4) TUTORIALS ===================== */
 /* Tutorial-Bausteine */
 function step(n, title, body){ return `<div class="card"><p class="muted small" style="margin:0 0 4px">Schritt ${n}</p><h2 style="margin:0 0 8px">${title}</h2>${body}</div>`; }
+function viewWecker(){
+  let n = 0; const S = (t, b) => step(++n, t, b);
+  $("#app").innerHTML = `<a href="${BASE}" class="muted small">← Heute</a>
+    <h1>Kurzbefehl „Wecker stellen“</h1>
+    <p class="muted">Einmal bauen, 2 Minuten. Danach stellt ein Tipp auf ⏰ in „Heute“ zwei Wecker: zur Uhrzeit und 5 Minuten später.</p>
+    ${S("Anlegen", `<ol><li>App <b>Kurzbefehle</b> öffnen → unten <b>Kurzbefehle</b> → oben rechts <b>+</b></li><li>Oben auf den Namen → <b>Umbenennen</b> → <code>Wecker stellen</code></li></ol>`)}
+    ${S("Erster Wecker", `<ol><li>Unten suchen: <b>Wecker erstellen</b> → antippen</li><li>Auf die Uhrzeit tippen → <b>Kurzbefehleingabe</b> wählen</li><li>Beschriftung: <code>Aufstehen</code></li></ol>`)}
+    ${S("5 Minuten später", `<ol><li>Suchen: <b>Datum anpassen</b></li><li><b>5 Minuten</b> zu <b>Kurzbefehleingabe</b> addieren</li></ol>`)}
+    ${S("Zweiter Wecker", `<ol><li>Nochmal <b>Wecker erstellen</b></li><li>Uhrzeit → <b>Angepasstes Datum</b></li><li>Beschriftung: <code>Aufstehen, jetzt wirklich</code></li><li>Oben <b>Fertig</b></li></ol>`)}
+    ${S("Testen", `<p>In „Heute“ abends auf <b>⏰ Wecker morgen</b> tippen. Beim ersten Mal fragt das iPhone, ob der Kurzbefehl die Uhr ändern darf → <b>Erlauben</b>. Dann in der Uhr-App nachschauen: zwei Wecker.</p>`)}`;
+}
 function viewGuide(){
   const U = BASE;
   let n = 0; const S = (t, b) => step(++n, t, b);
@@ -745,6 +756,7 @@ if (P.has("block")) viewBlocker();
 else if (P.has("pass")) viewPass();
 else if (P.get("v") === "check") loadPlan().then(loadKarten).then(viewCheck);
 else if (P.get("v") === "anleitung") viewGuide();
+else if (P.get("v") === "wecker") viewWecker();
 else if (P.get("v") === "layout") viewLayout();
 else if (P.get("v") === "uebersicht") loadPlan().then(viewHome);
 else if (P.get("v") === "pflege") viewHeute();
