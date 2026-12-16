@@ -39,7 +39,7 @@ textarea{width:100%;min-height:110px;font:inherit;color:#fff;background:#111;bor
 <main id="app"></main>
 <script>
 // Check-in: nur die Fragen, eine nach der anderen. Ein Tipp = Antwort.
-// Claude schreibt fragen.json passend zum Kalender, ntfy erinnert, Antworten gehen an ein privates ntfy-Thema
+// Claude schreibt fragen.json passend zum Kalender. Antworten und Notizen gehen per Kurzbefehl-Mail an Lukas' Gmail (seit v11, ntfy war blockiert).
 // (Schlüssel kommt nur über den Link in der Benachrichtigung, nie aus dem Code).
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const h = new URLSearchParams(location.hash.slice(1));
@@ -67,7 +67,7 @@ function render(force) {
     const ns = notes().filter(n => n.datum === today());
     app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`)
       + `<div class="note"><p>Noch was für Claude? Neue Hausaufgabe, Termin, Note, Idee …</p><textarea id="n" placeholder="Schreib einfach los"></textarea><button class="go" data-n="1">Senden</button>`
-      + (outbox().length || ns.some(n => !n.gesendet) ? `<p class="warn">⏳ Noch nicht bei Claude angekommen, wird automatisch nochmal gesendet. Internet an?<br><small>Grund: ${esc(localStorage.getItem("ci-err") || (KEY ? "noch kein Versuch" : "kein Schlüssel"))}</small><button class="go" data-mail="1" style="margin-top:8px">Stattdessen per Mail an Claude</button></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
+      + (pending() ? `<p class="warn">⏳ ${pending()} noch nicht bei Claude<button class="go" data-mail="1" style="margin-top:8px">An Claude senden</button></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
     return;
   }
   let body;
@@ -82,68 +82,47 @@ function render(force) {
   app.innerHTML = dots + `<div class="q"><h1>${esc(q.text)}</h1>${body}</div>`;
 }
 
-// Freie Notizen + Antworten: alles kommt erst in eine lokale Warteschlange und bleibt dort, bis ntfy „ok“ sagt.
-// ✓ nur, wenn wirklich angekommen. Sonst ⏳ und neuer Versuch alle 20 s und bei jedem Öffnen. keepalive: Senden läuft weiter, wenn die App zugeht.
+// Notizen + Antworten gehen nur noch per Mail (Kurzbefehl „Fokus Check senden“ → Lukas' Gmail, Betreff Fokus-Check, Text beginnt mit „CHECK-IN“).
+// ntfy ist auf dem Handy blockiert (16.12.2026). Alles wartet lokal, bis der Kurzbefehl „fertig“ meldet, dann ✓.
 const notes = () => JSON.parse(localStorage.getItem("ci-notes") || "[]");
 const saveNotes = l => localStorage.setItem("ci-notes", JSON.stringify(l));
 const outbox = () => JSON.parse(localStorage.getItem("ci-out") || "[]");
 const saveOut = l => localStorage.setItem("ci-out", JSON.stringify(l));
-const setErr = e => localStorage.setItem("ci-err", e ? nowHM() + " " + e : "");
-const ntfyPost = body => fetch("https://ntfy.sh/" + KEY, { method: "POST", body })
-  .then(r => { setErr(r.ok ? "" : "Server " + r.status); return r.ok; })
-  .catch(e => { setErr("Netz: " + (e && e.message || e)); return false; });
-function markNote(nid, patch) { const l = notes(), n = l.find(x => x.nid === nid); if (n) { Object.assign(n, patch); saveNotes(l); } }
-async function postNote(n) {
-  if (!KEY) { setErr("kein Schlüssel (App über den Link aus der Erinnerung öffnen)"); return false; }
-  // ntfy macht aus Nachrichten über 4 KB einen Anhang, den Claude nicht liest: lange Notizen in Teile schneiden
-  const parts = []; let t = n.text; while (t.length > 1200) { parts.push(t.slice(0, 1200)); t = t.slice(1200); } parts.push(t);
-  let ok = true;
-  for (let i = 0; i < parts.length; i++) ok = (await ntfyPost(JSON.stringify(parts.length > 1 ? { ...n, nid: n.nid + "-" + (i + 1), text: `(Teil ${i + 1}/${parts.length}) ` + parts[i] } : { typ: n.typ, nid: n.nid, datum: n.datum, zeit: n.zeit, text: n.text }))) && ok;
-  if (ok) markNote(n.nid, { gesendet: Date.now() });
-  return ok;
+const pending = () => notes().filter(n => !n.gesendet).length + outbox().length;
+// einmalig: heutige Antworten, die evtl. nie angekommen sind, mitschicken
+if (!localStorage.getItem("ci-mailmig")) {
+  const a = store(), fr = (data && data.tage && data.tage[today()]) || [], ob = outbox();
+  for (const id in a) if (!ob.some(x => x.id === id)) { const q = fr.find(x => x.id === id); ob.push({ datum: today(), zeit: "?", id, frage: q ? q.text : id, antwort: a[id], aid: "a-m-" + id }); }
+  saveOut(ob); localStorage.setItem("ci-mailmig", "1");
 }
-async function sendNote(text) {
-  const l = notes(), n = { typ: "notiz", nid: "n-" + Date.now(), datum: today(), zeit: nowHM(), text };
-  l.push(n); saveNotes(l); if (navigator.vibrate) navigator.vibrate(10); render(true);
-  await postNote(n); render(true);
-}
-let busy = false;
-async function resendAll() {
-  if (busy || !KEY) return; busy = true;
-  try {
-    const tag = 864e5;
-    saveNotes(notes().filter(n => Date.now() - +n.nid.slice(2) < 2 * tag));
-    for (const n of notes()) if (!n.gesendet || Date.now() - n.gesendet > 6 * 36e5) await postNote(n);
-    for (const m of outbox()) if (await ntfyPost(JSON.stringify(m))) saveOut(outbox().filter(x => x.aid !== m.aid));
-  } finally { busy = false; }
-  const nf = document.getElementById("n"); if (!(nf && (nf.value || document.activeElement === nf))) render(true);
-}
-setInterval(() => { if (notes().some(n => !n.gesendet) || outbox().length) resendAll(); }, 20000);
-
-// Ersatzweg, wenn ntfy blockiert ist: alles Offene über den Kurzbefehl „Fokus Check senden“ (Mail an Lukas' Gmail)
 function pendingText() {
   const ns = notes().filter(n => !n.gesendet), ob = outbox();
-  return ["CHECK-IN NACHTRAG " + today() + " " + nowHM(), ...ns.map(n => `NOTIZ ${n.datum} ${n.zeit}: ${n.text}`), ...ob.map(m => `ANTWORT ${m.datum} ${m.zeit} | ${m.frage} -> ${m.antwort}`)].join("\n");
+  return ["CHECK-IN " + today() + " " + nowHM(), ...ns.map(n => `NOTIZ ${n.datum} ${n.zeit}: ${n.text}`), ...ob.map(m => `ANTWORT ${m.datum} ${m.zeit} | ${m.frage} -> ${m.antwort}`)].join("\n");
 }
 function sendByMail() {
+  if (!pending()) return;
   localStorage.setItem("ci-mailwait", JSON.stringify({ n: notes().filter(n => !n.gesendet).map(n => n.nid), a: outbox().map(m => m.aid) }));
-  const back = location.origin + location.pathname + "#mailok=1";
-  location.href = "shortcuts://x-callback-url/run-shortcut?name=" + encodeURIComponent("Fokus Check senden") + "&input=text&text=" + encodeURIComponent(pendingText()) + "&x-success=" + encodeURIComponent(back) + "&x-cancel=" + encodeURIComponent(location.origin + location.pathname);
+  const back = location.origin + location.pathname;
+  location.href = "shortcuts://x-callback-url/run-shortcut?name=" + encodeURIComponent("Fokus Check senden") + "&input=text&text=" + encodeURIComponent(pendingText()) + "&x-success=" + encodeURIComponent(back + "#mailok=1") + "&x-cancel=" + encodeURIComponent(back);
 }
 if (h.get("mailok")) {
   const w = JSON.parse(localStorage.getItem("ci-mailwait") || '{"n":[],"a":[]}');
-  const l = notes(); for (const n of l) if (w.n.includes(n.nid)) { n.gesendet = Date.now(); n.perMail = true; } saveNotes(l);
+  const l = notes(); for (const n of l) if (w.n.includes(n.nid)) n.gesendet = Date.now(); saveNotes(l.filter(n => !n.gesendet || Date.now() - n.gesendet < 2 * 864e5));
   saveOut(outbox().filter(m => !w.a.includes(m.aid))); localStorage.removeItem("ci-mailwait");
   history.replaceState(null, "", location.pathname);
 }
-
+function sendNote(text) {
+  const l = notes(); l.push({ typ: "notiz", nid: "n-" + Date.now(), datum: today(), zeit: nowHM(), text }); saveNotes(l);
+  if (navigator.vibrate) navigator.vibrate(10);
+  sendByMail();
+}
 function answer(v) {
   const q = current().open[0]; if (!q) return;
   const a = store(); a[q.id] = v; localStorage.setItem("ci-a-" + today(), JSON.stringify(a));
   if (navigator.vibrate) navigator.vibrate(10);
-  const m = { datum: today(), zeit: nowHM(), id: q.id, frage: q.text, antwort: v, aid: "a-" + Date.now() };
-  saveOut([...outbox(), m]); resendAll();
+  saveOut([...outbox(), { datum: today(), zeit: nowHM(), id: q.id, frage: q.text, antwort: v, aid: "a-" + Date.now() }]);
   render(true);
+  if (!current().open.length) sendByMail();   // nach der letzten offenen Frage alles zusammen in einer Mail
 }
 
 document.addEventListener("click", e => {
@@ -153,22 +132,7 @@ document.addEventListener("click", e => {
   if (b.dataset.t) { const t = document.getElementById("t").value.trim(); if (t) answer(t); return; }
   answer(isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v);
 });
-async function sync() {
-  if (!KEY) return;
-  try {
-    const t = await (await fetch("https://ntfy.sh/" + KEY + "/json?poll=1&since=24h", { cache: "no-store" })).text();
-    const a = store(); let neu = false;
-    for (const line of t.split("\n")) { try { const m = JSON.parse(JSON.parse(line).message); if (m.typ === "notiz") { const l = notes(); if (!l.some(x => x.nid === m.nid)) { l.push({ ...m, gesendet: Date.now() }); saveNotes(l); neu = true; } continue; } if (m.typ) continue; if (m.datum === today() && !(m.id in a)) { a[m.id] = m.antwort; neu = true; } } catch {} }
-    // Antworten von heute, die nie beim Server angekommen sind, nochmal in die Warteschlange
-    const da = new Set(); for (const line of t.split("\n")) { try { const m = JSON.parse(JSON.parse(line).message); if (!m.typ && m.datum === today()) da.add(m.id); } catch {} }
-    const fr = (data && data.tage && data.tage[today()]) || [], ob = outbox();
-    for (const id in a) if (!da.has(id) && !ob.some(x => x.id === id && x.datum === today())) { const q = fr.find(x => x.id === id); ob.push({ datum: today(), zeit: nowHM(), id, frage: q ? q.text : id, antwort: a[id], aid: "a-" + Date.now() + id, nachgereicht: true }); }
-    saveOut(ob);
-    if (neu) { localStorage.setItem("ci-a-" + today(), JSON.stringify(a)); render(true); }
-  } catch {}
-}
 async function load() {
-  sync(); resendAll();
   try { data = await (await fetch("fragen.json?" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("ci-last", JSON.stringify(data)); } catch {}
   render();
 }
