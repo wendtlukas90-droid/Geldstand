@@ -343,6 +343,233 @@
     }
    ],
    "fach": "extra"
+  },
+  "mathe-t8": {
+   "name": "Mathe: Abstand & Flächen",
+   "icon": "📏",
+   "fach": "mathe",
+   "anlass": "Thema 8, Do 17.12. · Wiederholung",
+   "ab": "2026-12-16",
+   "bis": "2027-01-27",
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wie lang ist die Strecke AB?",
+     "o": [
+      "5",
+      "7",
+      "√7 ≈ 2,65",
+      "25"
+     ],
+     "a": 0,
+     "e": "Δx = 5 − 1 = 4, Δy = 4 − 1 = 3. d = √(4² + 3²) = √25 = 5.",
+     "bild": {
+      "typ": "vek",
+      "A": [
+       1,
+       1
+      ],
+      "B": [
+       5,
+       4
+      ],
+      "pfeil": false
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Welche Formel gilt für den Abstand zweier Punkte?",
+     "o": [
+      "d = √((x₂−x₁)² + (y₂−y₁)²)",
+      "d = (x₂−x₁) + (y₂−y₁)",
+      "d = √(x₂−x₁) + √(y₂−y₁)",
+      "d = (x₂−x₁)² + (y₂−y₁)²"
+     ],
+     "a": 0,
+     "e": "Differenz hoch 2, addieren, Wurzel. Das ist Pythagoras."
+    },
+    {
+     "t": "order",
+     "q": "Bring die Schritte für den Abstand in die richtige Reihenfolge.",
+     "o": [
+      "Δx und Δy ausrechnen",
+      "beide quadrieren",
+      "addieren",
+      "Wurzel ziehen"
+     ],
+     "e": "Differenz, hoch 2, addieren, Wurzel."
+    },
+    {
+     "t": "mc",
+     "q": "Abstand von A und B?",
+     "o": [
+      "3",
+      "4",
+      "9",
+      "√3"
+     ],
+     "a": 0,
+     "e": "Beide haben y = 1, also Δy = 0. d = √(3²) = 3. Liegen sie auf einer Linie, reicht die Differenz.",
+     "bild": {
+      "typ": "vek",
+      "A": [
+       2,
+       1
+      ],
+      "B": [
+       5,
+       1
+      ],
+      "pfeil": false
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Abstand von A(−1|2) und B(2|−2)?",
+     "o": [
+      "5",
+      "1",
+      "7",
+      "√7"
+     ],
+     "a": 0,
+     "e": "Δx = 2 − (−1) = 3, Δy = −2 − 2 = −4. d = √(9 + 16) = 5. Minus mal minus wird beim Quadrieren plus!"
+    },
+    {
+     "t": "mc",
+     "q": "Wie lang ist AB?",
+     "o": [
+      "√13 ≈ 3,61",
+      "5",
+      "13",
+      "√5 ≈ 2,24"
+     ],
+     "a": 0,
+     "e": "Δx = 2, Δy = 3. d = √(4 + 9) = √13.",
+     "bild": {
+      "typ": "vek",
+      "A": [
+       1,
+       1
+      ],
+      "B": [
+       3,
+       4
+      ],
+      "pfeil": false
+     }
+    },
+    {
+     "t": "tf",
+     "q": "Beim Abstand ist es egal, ob du x₂ − x₁ oder x₁ − x₂ rechnest.",
+     "a": true,
+     "e": "Stimmt, weil quadriert wird: 3² = (−3)² = 9."
+    },
+    {
+     "t": "mc",
+     "q": "Fläche eines Trapez mit a = 6, c = 4, h = 3?",
+     "o": [
+      "15",
+      "30",
+      "72",
+      "13"
+     ],
+     "a": 0,
+     "e": "A = ½ · (a + c) · h = ½ · 10 · 3 = 15."
+    },
+    {
+     "t": "mc",
+     "q": "Formel für die Fläche eines Dreiecks?",
+     "o": [
+      "A = ½ · g · h",
+      "A = g · h",
+      "A = ½ · (a + c) · h",
+      "A = a²"
+     ],
+     "a": 0,
+     "e": "Ein Dreieck ist ein halbes Rechteck, darum ½."
+    },
+    {
+     "t": "mc",
+     "q": "Fläche eines Kreises mit r = 3?",
+     "o": [
+      "9π ≈ 28,27",
+      "6π ≈ 18,85",
+      "3π ≈ 9,42",
+      "9"
+     ],
+     "a": 0,
+     "e": "A = π · r² = π · 9 ≈ 28,27. Achtung: 2πr ist der Umfang!"
+    },
+    {
+     "t": "mc",
+     "q": "Zu welcher Figur gehört A = ½ · (a + c) · h?",
+     "o": [
+      "Trapez",
+      "Dreieck",
+      "Parallelogramm",
+      "Kreis"
+     ],
+     "a": 0,
+     "e": "a und c sind die zwei parallelen Seiten des Trapez."
+    },
+    {
+     "t": "tf",
+     "q": "Die Fläche eines Parallelogramms ist a · b (die beiden Seiten mal).",
+     "a": false,
+     "e": "Falsch! Grundseite mal HÖHE: A = g · h. Die schräge Seite zählt nicht."
+    },
+    {
+     "t": "mc",
+     "q": "Fläche eines Dreiecks mit g = 8 und h = 5?",
+     "o": [
+      "20",
+      "40",
+      "13",
+      "80"
+     ],
+     "a": 0,
+     "e": "½ · 8 · 5 = 20."
+    },
+    {
+     "t": "mc",
+     "q": "Rechteck 4 cm × 7 cm: Fläche?",
+     "o": [
+      "28 cm²",
+      "22 cm²",
+      "11 cm²",
+      "56 cm²"
+     ],
+     "a": 0,
+     "e": "A = a · b = 4 · 7 = 28. (22 wäre der Umfang.)"
+    },
+    {
+     "t": "mc",
+     "q": "Quadrat mit a = 5: Fläche?",
+     "o": [
+      "25",
+      "20",
+      "10",
+      "5"
+     ],
+     "a": 0,
+     "e": "A = a² = 25."
+    },
+    {
+     "t": "mc",
+     "q": "Abstand von A(1|2) und B(7|10)?",
+     "o": [
+      "10",
+      "14",
+      "100",
+      "√14"
+     ],
+     "a": 0,
+     "e": "Δx = 6, Δy = 8. d = √(36 + 64) = √100 = 10.",
+     "boss": true,
+     "zeit": 30
+    }
+   ]
   }
  }
 }
