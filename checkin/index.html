@@ -64,10 +64,10 @@ function render(force) {
   shown = q ? q.id : null;
   const dots = due.length > 1 ? `<div class="dots">${due.map(x => `<i class="${x.id in store() ? "on" : ""}"></i>`).join("")}</div>` : `<div class="dots"></div>`;
   if (!q) {
-    const ns = notes().filter(n => n.datum === today());
+    const ns = notes();
     app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`)
       + `<div class="note"><p>Noch was für Claude? Neue Hausaufgabe, Termin, Note, Idee …</p><textarea id="n" placeholder="Schreib einfach los"></textarea><button class="go" data-n="1">Senden</button>`
-      + (pending() ? `<p class="warn">⏳ ${pending()} noch nicht bei Claude<button class="go" data-mail="1" style="margin-top:8px">An Claude senden</button></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
+      + (pending() ? `<p class="warn">⏳ ${pending()} noch nicht bei Claude<button class="go" data-mail="1" style="margin-top:8px">An Claude senden</button></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ⏳</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
     return;
   }
   let body;
@@ -90,6 +90,7 @@ const outbox = () => JSON.parse(localStorage.getItem("ci-out") || "[]");
 const saveOut = l => localStorage.setItem("ci-out", JSON.stringify(l));
 const pending = () => notes().filter(n => !n.gesendet).length + outbox().length;
 // einmalig: heutige Antworten, die evtl. nie angekommen sind, mitschicken
+saveNotes(notes().filter(n => !n.gesendet));
 if (!localStorage.getItem("ci-mailmig")) {
   const a = store(), fr = (data && data.tage && data.tage[today()]) || [], ob = outbox();
   for (const id in a) if (!ob.some(x => x.id === id)) { const q = fr.find(x => x.id === id); ob.push({ datum: today(), zeit: "?", id, frage: q ? q.text : id, antwort: a[id], aid: "a-m-" + id }); }
@@ -105,9 +106,10 @@ function sendByMail() {
   const back = location.origin + location.pathname;
   location.href = "shortcuts://x-callback-url/run-shortcut?name=" + encodeURIComponent("Fokus Check senden") + "&input=text&text=" + encodeURIComponent(pendingText()) + "&x-success=" + encodeURIComponent(back + "#mailok=1") + "&x-cancel=" + encodeURIComponent(back);
 }
+if (!h.get("mailok")) localStorage.removeItem("ci-mailwait");
 if (h.get("mailok")) {
   const w = JSON.parse(localStorage.getItem("ci-mailwait") || '{"n":[],"a":[]}');
-  const l = notes(); for (const n of l) if (w.n.includes(n.nid)) n.gesendet = Date.now(); saveNotes(l.filter(n => !n.gesendet || Date.now() - n.gesendet < 2 * 864e5));
+  saveNotes(notes().filter(n => !w.n.includes(n.nid)));   // verschickt = weg, wird nie zweimal gesendet
   saveOut(outbox().filter(m => !w.a.includes(m.aid))); localStorage.removeItem("ci-mailwait");
   history.replaceState(null, "", location.pathname);
 }
