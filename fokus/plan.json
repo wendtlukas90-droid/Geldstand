@@ -242,5 +242,37 @@
     "Fußballsachen"
    ]
   }
- }
+ },
+ "pruefungen": [
+  {
+   "datum": "2026-12-17",
+   "fach": "Bio-LK",
+   "thema": "Aktionspotenzial"
+  },
+  {
+   "datum": "2027-01-06",
+   "fach": "Mathe-KA",
+   "thema": "Vektoren"
+  },
+  {
+   "datum": "2027-01-19",
+   "fach": "VBR-KA",
+   "thema": "Material, Marketing, Finanzierung, Personal, KLR"
+  },
+  {
+   "datum": "2027-01-21",
+   "fach": "Bio-KA",
+   "thema": "Neurologie"
+  },
+  {
+   "datum": "2027-01-27",
+   "fach": "Mathe-KA",
+   "thema": "Analysis (nachschreiben)"
+  },
+  {
+   "datum": "2027-01-28",
+   "fach": "Bundespolizei",
+   "thema": "Auswahltag Lübeck"
+  }
+ ]
 }

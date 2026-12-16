@@ -114,6 +114,24 @@ details.cx summary{list-style:none;cursor:pointer}details.cx summary::-webkit-de
 .gl{border-color:rgba(190,140,255,.45)}.gl .gh b{color:#c39bff}
 .kq{font-size:22px;font-weight:700;line-height:1.3;margin:6px 0 14px}.ka{font-size:18px;line-height:1.45;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:4px}
 .kbar{height:6px;border-radius:9px;background:#2c2c2c;overflow:hidden;margin:6px 0 14px}.kbar i{display:block;height:100%;background:#c39bff}
+.stag>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.stag>*:nth-child(1){--i:0}.stag>*:nth-child(2){--i:1}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.todo i{transition:background .25s,border-color .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.todo span b{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .3s ease,color .3s}
+.todo.on span b{text-decoration:none!important;background-size:100% 1.5px;color:var(--muted)}
+.todo.pop i{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.todo:active{background:rgba(255,255,255,.04)}
+.ringb{position:relative;width:44px;height:44px}.ringb b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.ringb circle#arc2{transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .3s}.ringb.full circle#arc2{stroke:#7dffa0}.ringb.full{animation:pop .5s}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:2px}.tag small{color:#999;font-weight:500}.tag.hot{background:#fff;color:#000}.tag.hot small{color:#444}
+.wkbtn{width:100%;min-height:0;font:inherit;color:inherit;box-shadow:none}.wkbtn small{color:var(--muted)}
+details[open]>.todo{animation:rise .3s both}
+.mo .todo{min-height:30px;padding:3px 2px;font-size:14px}
+.konf{position:fixed;inset:0;pointer-events:none;z-index:9}.konf i{position:absolute;top:30%;width:8px;height:12px;border-radius:2px;animation:konf 1.4s cubic-bezier(.2,.7,.3,1) var(--d) both}
+@keyframes konf{0%{transform:translate(-50%,0) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(var(--y) * -1.6)) rotate(var(--r));opacity:0}}
+.cx{margin:7px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -172,7 +190,7 @@ function fmtMin(min){
 /* Pflege: [Was, Womit/wie viel] */
 const SKIN_M = [
   ["Licht an", "sofort das große Licht, macht schneller wach"],
-  ["1 Glas Wasser", "steht schon neben dem Bett, unten bei Wasser mit abhaken"],
+  ["1 Glas Wasser", "steht schon neben dem Bett"],
   ["Gesicht waschen", "nur lauwarmes Wasser"],
   ["Rasieren + Monobraue", "OneBlade mit Wuchsrichtung, Mitte mit dem rosa Rasierer"],
   ["Feuchtigkeitscreme", "Isana Hydro Booster, 1 Erbse, direkt nach dem Rasieren"],
@@ -219,6 +237,7 @@ function tomorrowKey(){ const d = new Date(); d.setDate(d.getDate() + 1); return
 const SCHRITTE = g => g.key === "m" || g.key === "a";   // Routinen nur als Schritt-für-Schritt-Anleitung, ohne Abhaken
 function heuteGroups(tag){
   const termine = (tag.punkte || []).map(([z, t, info], i) => ["p" + i, t, info || "", z || ""]).filter(x => !NICHT_ABHAKEN.test(x[1]));
+  termine.push(["w", (tag.sport ? "2,5" : "2") + " L Wasser getrunken", "übern Tag verteilt", ""]);
   return [
     { key: "m", name: "Morgens", icon: "☀️", cls: "gm", items: SKIN_M.map(([t, i], n) => ["m" + n, t, i, ""]) },
     { key: "k", name: "Mitnehmen", icon: "🎒", cls: "gk", items: (tag.packen || []).map((t, n) => ["k" + n, t, "", ""]) },
@@ -235,65 +254,93 @@ function heuteSummary(s){
   const ziel = tag.sport ? 2.5 : 2;
   return [
     `Heute-Liste: ${all.filter(x => h.c[x[0]]).length}/${all.length} abgehakt (Aufgaben ${cnt("p")}, Mitnehmen ${cnt("k")})`,
-    `Wasser: ${liter(h.w * GLAS)} von ${liter(ziel)}`,
+    `Wasser (${liter(ziel)}): ${h.c.w ? "geschafft" : "nicht abgehakt"}`,
     `Offen gelassen: ${open.length ? open.join(", ") : "-"}`,
     `Lernkarten: ${kLog(s).n} geübt, ${kLog(s).ok} gewusst, ${KARTEN ? kFaellig(s).length : "?"} noch fällig`
   ];
 }
+/* „Was steht an“: Prüfungen aus plan.json (pruefungen: [{datum:"YYYY-MM-DD", fach, thema}]) */
+function tageBis(iso){ const a = new Date(dayKey() + "T00:00"), b = new Date(iso + "T00:00"); return Math.round((b - a) / 864e5); }
+function wannText(n){ return n === 0 ? "heute" : n === 1 ? "morgen" : n < 7 ? "in " + n + " T" : new Date(dayKeyPlus(n) + "T00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }); }
+function dayKeyPlus(n){ const d = new Date(); d.setDate(d.getDate() + n); return dayKey(d); }
+let FIRST = true;
 async function viewHeute(){
   await loadPlan(); await loadKarten();
-  let lsp = [];
-  try { const sp = await (await fetch("../lernen/spiele.json?t=" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("fokus-spiele", JSON.stringify(sp)); } catch {}
-  try { const sp = JSON.parse(localStorage.getItem("fokus-spiele") || "{}"); lsp = Object.values(sp.stapel || {}).filter(d => (!d.ab || d.ab <= dayKey()) && (!d.bis || d.bis >= dayKey())); } catch {}
-  const s = load(), h = heuteState(s), kf = kFaellig(s), kl = kLog(s); save(s);
-  const d = new Date(), tag = PLAN.tage[dayKey()] || {};
+  const s = load(), h = heuteState(s); save(s);
+  const d = new Date(), hr = d.getHours(), tag = PLAN.tage[dayKey()] || {};
   const morgen = PLAN.tage[tomorrowKey()];
-  const ziel = tag.sport ? 2.5 : 2, glaeser = Math.round(ziel / GLAS);
-  const abends = d.getHours() >= 17;
-  const gs = heuteGroups(tag), all = gs.filter(g => !SCHRITTE(g)).flatMap(g => g.items);
-  const done = all.filter(x => h.c[x[0]]).length;
-  const pct = all.length ? done / all.length : 0;
-  const wecker = abends && morgen && morgen.wecker
-    ? `<div class="card c1"><span>⏰</span><b style="flex:1">Wecker morgen ${esc(morgen.wecker)}</b><small class="muted">jetzt stellen</small></div>` : "";
-  const hr = d.getHours();
-  const groupHtml = g => {
+  const ziel = tag.sport ? 2.5 : 2;
+  const gs = heuteGroups(tag);
+  const zaehl = gs.filter(g => !SCHRITTE(g)).flatMap(g => g.items);
+  const done = zaehl.filter(x => h.c[x[0]]).length;
+  // Wecker (abends)
+  const wecker = hr >= 17 && morgen && morgen.wecker
+    ? `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left">Wecker morgen ${esc(morgen.wecker)}</b><small>${h.wk === tomorrowKey() ? "✓ gestellt" : "stellen ›"}</small></button>` : "";
+  // Was steht an
+  const pr = (PLAN.pruefungen || []).map(x => ({ ...x, n: tageBis(x.datum) })).filter(x => x.n >= 0 && x.n <= 42).sort((x, y) => x.n - y.n);
+  const lern = (tag.punkte || []).filter(x => /lernen|wiederhol|üben/i.test(x[1])).map(x => x[1].replace(/^Lernen:\s*/i, ""));
+  const an = pr.length || lern.length ? `<div class="card c1 an"><span>🎯</span><div style="flex:1;min-width:0">
+      ${pr.length ? `<div class="tags">${pr.slice(0, 4).map(x => `<span class="tag${x.n <= 2 ? " hot" : ""}">${esc(x.fach)} <small>${wannText(x.n)}</small></span>`).join("")}</div>` : ""}
+      ${lern.length ? `<small class="muted">Heute lernen: ${esc(lern.join(" · "))}</small>` : ""}</div></div>` : "";
+  const groupHtml = (g, gi) => {
     if (SCHRITTE(g)) {
       if ((g.key === "m" && hr >= 12) || (g.key === "a" && hr < 16)) return "";
-      return `<details class="card grp ${g.cls} cx"><summary class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} Schritte ›</em></summary>
+      return `<details class="card grp ${g.cls} cx" style="--i:${gi}"><summary class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} Schritte ›</em></summary>
       ${g.items.map(([id, t, info], i) => `<div class="todo step"><i>${i + 1}</i><span><b>${esc(t)}</b>${info ? ` <small class="muted">· ${esc(info)}</small>` : ""}</span></div>`).join("")}
     </details>`;
     }
     const n = g.items.filter(x => h.c[x[0]]).length;
-    return `<div class="card grp ${g.cls} cx">
+    return `<div class="card grp ${g.cls} cx" style="--i:${gi}" data-g="${g.key}">
       <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
       ${g.items.map(([id, t, info, z]) => `<button class="todo${h.c[id] ? " on" : ""}" data-id="${id}">
         <i>${h.c[id] ? "✓" : ""}</i>
         <span><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? ` <small class="muted">· ${esc(info)}</small>` : ""}</span></button>`).join("")}
     </div>`;
   };
+  // Morgen (eingeklappt)
+  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? "⏰ " + esc(morgen.wecker) + " · " : ""}${(morgen.punkte || []).length} Punkte ›</em></summary>
+      ${(morgen.punkte || []).map(([z, t]) => `<div class="todo step"><i style="border:0;color:#888;font-size:12px;flex-basis:38px">${esc(z)}</i><span>${esc(t)}</span></div>`).join("")}
+      ${(morgen.packen || []).length ? `<div class="todo step"><i style="border:0;flex-basis:38px">🎒</i><span class="muted">${esc(morgen.packen.join(", "))}</span></div>` : ""}
+    </details>` : "";
+  const R = 15, U = 2 * Math.PI * R, pct = zaehl.length ? done / zaehl.length : 0;
   $("#app").innerHTML = `
     <div class="top"><div><p class="muted small" style="margin:0">${WD[d.getDay()]}, ${d.toLocaleDateString("de-DE")}</p><h1 style="margin:0">Heute</h1></div>
-      <div class="pill${pct >= 1 ? " ok" : ""}">${pct >= 1 ? "✓ alles" : done + "/" + all.length}</div></div>
-    ${wecker}
-    <a class="card c1" href="https://claude.ai/artifact/4EfqQPFw3CjXeXxB7WFBGr" style="color:inherit;text-decoration:none"><span>🎮</span>
-      <span style="flex:1;display:flex;flex-wrap:wrap;gap:6px">${lsp.length ? lsp.map(x => `<span class="tag">${esc(x.icon || "🎯")} ${esc(x.name.split(":")[0])}</span>`).join("") : `<small class="muted">Gerade keine Lernspiele</small>`}</span><b>›</b></a>
-    <div class="card c1"><span>💧</span><div class="chips" id="water" style="flex:1;gap:4px">${Array.from({ length: glaeser }, (_, i) => `<button class="chip${i < h.w ? " on" : ""}" data-i="${i}" aria-label="${liter((i + 1) * GLAS)}" style="min-width:0;padding:0;height:30px;font-size:13px">${i < h.w ? "💧" : ""}</button>`).join("")}</div><small class="muted" style="white-space:nowrap">${liter(h.w * GLAS)}</small></div>
+      <div class="ringb${pct >= 1 ? " full" : ""}" id="ring"><svg width="44" height="44" viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="#2a2a2a" stroke-width="3.5"/>
+      <circle id="arc2" cx="18" cy="18" r="${R}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${U}" stroke-dashoffset="${FIRST ? U : U * (1 - pct)}" transform="rotate(-90 18 18)"/></svg>
+      <b id="cnt">${done}/${zaehl.length}</b></div></div>
+    <div class="${FIRST ? "stag" : ""}">
+    ${wecker}${an}
     ${gs.map(groupHtml).join("")}
+    ${mo}
     ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Aufgaben hochgeladen. Schreib am PC „Check“.</p>` : ""}
     <div style="display:flex;gap:8px;margin-top:10px">
-      ${s.lastCheck === dayKey() ? `<div style="flex:1">${doneCard()}</div>` : `<a class="btn" style="flex:1;padding:12px" href="${BASE}?v=check">Abend-Check</a>`}
+      ${s.lastCheck === dayKey() ? `<div class="pill ok" style="flex:1;text-align:center;padding:12px">✓ Check erledigt</div>` : `<a class="btn" style="flex:1;padding:12px" href="${BASE}?v=check">Abend-Check</a>`}
       <a class="btn ghost" style="flex:1;padding:12px" href="${BASE}?v=uebersicht">Blocker</a>
-    </div>`;
+    </div></div>`;
+  if (FIRST) requestAnimationFrame(() => requestAnimationFrame(() => { const a = $("#arc2"); if (a) a.style.strokeDashoffset = U * (1 - pct); }));
+  FIRST = false;
+  // Abhaken ohne Neuzeichnen: nur Klassen tauschen, Zähler und Ring nachziehen
   document.querySelectorAll("button.todo").forEach(b => b.onclick = () => {
-    const s2 = load(), h2 = heuteState(s2); h2.c[b.dataset.id] = !h2.c[b.dataset.id]; save(s2);
-    if (navigator.vibrate) navigator.vibrate(10); const y = scrollY; viewHeute().then(() => scrollTo(0, y));
+    const s2 = load(), h2 = heuteState(s2), id = b.dataset.id; h2.c[id] = !h2.c[id]; save(s2);
+    if (navigator.vibrate) navigator.vibrate(h2.c[id] ? [8, 30, 8] : 6);
+    b.classList.toggle("on", !!h2.c[id]); b.querySelector("i").textContent = h2.c[id] ? "✓" : "";
+    if (h2.c[id]) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+    const card = b.closest("[data-g]"); if (card) { const bs = card.querySelectorAll("button.todo"); card.querySelector(".gh em").textContent = [...bs].filter(x => x.classList.contains("on")).length + "/" + bs.length; }
+    const all = document.querySelectorAll("[data-g] button.todo"), dn = [...all].filter(x => x.classList.contains("on")).length;
+    $("#cnt").textContent = dn + "/" + all.length; $("#arc2").style.strokeDashoffset = U * (1 - (all.length ? dn / all.length : 0));
+    $("#ring").classList.toggle("full", dn === all.length && all.length > 0);
+    if (dn === all.length && all.length > 0 && h2.c[id]) konfetti();
   });
-  document.querySelectorAll("#water .chip").forEach(b => b.onclick = () => {
-    const s2 = load(), h2 = heuteState(s2), i = +b.dataset.i; h2.w = h2.w === i + 1 ? i : i + 1; save(s2);
-    const y = scrollY; viewHeute().then(() => scrollTo(0, y));
-  });
+  const wk = $("#wk"); if (wk) wk.onclick = () => {
+    const s2 = load(); heuteState(s2).wk = tomorrowKey(); save(s2);
+    runShortcut("Wecker stellen", morgen.wecker, BASE);
+  };
 }
-
+function konfetti(){
+  const c = document.createElement("div"); c.className = "konf";
+  c.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="--x:${(Math.random() * 2 - 1) * 160}px;--y:${-120 - Math.random() * 220}px;--r:${Math.random() * 720}deg;--d:${i * 12}ms;left:50%;background:${["#fff", "#ffc846", "#7aa6ff", "#5ac8fa", "#c39bff"][i % 5]}"></i>`).join("");
+  document.body.appendChild(c); setTimeout(() => c.remove(), 1600);
+}
 /* ===================== LERNKARTEN (Leitner-System) =====================
    Stapel kommen aus karten.json (pflegt Claude beim Abend-Check, aktiv von "ab" bis "bis").
    Box 1–5, Abstände 1, 2, 4, 8, 16 Tage. Falsch = zurück in Box 1. Pro Tag höchstens 8 neue Karten. */
