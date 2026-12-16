@@ -102,16 +102,13 @@ function pendingText() {
 }
 function sendByMail() {
   if (!pending()) return;
-  localStorage.setItem("ci-mailwait", JSON.stringify({ n: notes().filter(n => !n.gesendet).map(n => n.nid), a: outbox().map(m => m.aid) }));
-  const back = location.origin + location.pathname;
-  location.href = "shortcuts://x-callback-url/run-shortcut?name=" + encodeURIComponent("Fokus Check senden") + "&input=text&text=" + encodeURIComponent(pendingText()) + "&x-success=" + encodeURIComponent(back + "#mailok=1") + "&x-cancel=" + encodeURIComponent(back);
-}
-if (!h.get("mailok")) localStorage.removeItem("ci-mailwait");
-if (h.get("mailok")) {
-  const w = JSON.parse(localStorage.getItem("ci-mailwait") || '{"n":[],"a":[]}');
-  saveNotes(notes().filter(n => !w.n.includes(n.nid)));   // verschickt = weg, wird nie zweimal gesendet
-  saveOut(outbox().filter(m => !w.a.includes(m.aid))); localStorage.removeItem("ci-mailwait");
-  history.replaceState(null, "", location.pathname);
+  const text = pendingText();
+  // Sofort aus der Liste nehmen: Die Rückmeldung vom Kurzbefehl landet in Safari, nicht in dieser App (getrennter Speicher).
+  // Kopie 2 Tage als Sicherung, falls der Kurzbefehl doch nicht lief.
+  const bak = JSON.parse(localStorage.getItem("ci-bak") || "[]").filter(x => Date.now() - x.t < 2 * 864e5);
+  bak.push({ t: Date.now(), text }); localStorage.setItem("ci-bak", JSON.stringify(bak));
+  saveNotes([]); saveOut([]); render(true);
+  location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent("Fokus Check senden") + "&input=text&text=" + encodeURIComponent(text);
 }
 function sendNote(text) {
   const l = notes(); l.push({ typ: "notiz", nid: "n-" + Date.now(), datum: today(), zeit: nowHM(), text }); saveNotes(l);
