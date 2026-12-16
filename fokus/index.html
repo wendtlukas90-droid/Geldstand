@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fokus</title>
 <!-- Absichtlich KEIN apple-mobile-web-app-capable: die Seite soll in Safari laufen,
      damit Blocker (von Kurzbefehlen geöffnet) und Check denselben Speicher nutzen. -->
@@ -11,6 +11,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+
 :root{
   --bg:#000; --card:#141414; --card2:#1f1f1f; --line:#2c2c2c;
   --text:#f2f2f2; --muted:#9a9a9a; --accent:#ffffff; --good:#d8d8d8; --warn:#bdbdbd;
@@ -145,6 +147,10 @@ details[open]>.todo{animation:rise .3s both}
 .todo span b{background:none!important}.todo.on span.tx b{text-decoration:line-through!important;text-decoration-color:rgba(255,255,255,.5)!important}
 .todo.on.late i{border-color:#fff}.todo.on b small{color:inherit!important}
 .duo .gh{gap:6px}.duo .gh>span{font-size:18px}.duo em{white-space:nowrap}.duo .cx{padding:8px 12px}
+.donebox{margin:2px 0 4px}.donebox>summary{list-style:none;font-size:13px;font-weight:700;padding:6px 4px;color:#cfcfcf;cursor:pointer}.donebox>summary::-webkit-details-marker{display:none}
+.donebox[open]>summary .muted{display:none}.donebox .todo{min-height:28px}
+.duo>details{overflow:hidden}.duo .gh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.duo .gh>span{font-size:16px}.duo .gh em{flex-shrink:0}
+.okbar{flex:1;text-align:center;padding:12px;border-radius:14px;background:#1c1c1c;border:1px solid #2c2c2c;font-weight:700;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -295,6 +301,7 @@ async function viewHeute(){
   const an = pr.length ? `<div class="card c1 an"><span>🎯</span><div style="flex:1;min-width:0">
       ${pr.length ? `<div class="tags">${pr.slice(0, 5).map(x => `<span class="tag${x.n <= 2 ? " hot" : ""}">${esc(x.fach)} <small>${wannText(x.n)}</small></span>`).join("")}</div>` : ""}
 </div></div>` : "";
+  let NX, JETZT;
   const groupHtml = (g, gi) => {
     if (SCHRITTE(g)) {
       if ((g.key === "m" && hr >= 12) || (g.key === "a" && hr < 16)) return "";
@@ -304,14 +311,16 @@ async function viewHeute(){
     }
     const n = g.items.filter(x => h.c[x[0]]).length;
     const jetzt = String(hr).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-    const nx = (g.items.find(x => !h.c[x[0]] && x[3] && x[3] >= jetzt) || g.items.find(x => !h.c[x[0]]) || [])[0];
+    const nx = (g.items.find(x => !h.c[x[0]] && x[3] && x[3] >= jetzt) || g.items.find(x => !h.c[x[0]]) || [])[0]; NX = nx; JETZT = jetzt;
     return `<div class="card grp ${g.cls} cx" style="--i:${gi}" data-g="${g.key}">
       <div class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${n}/${g.items.length}</em></div>
-      ${g.items.map(([id, t, info, z]) => `<button class="todo${h.c[id] ? " on" : ""}${id === nx ? " nx" : ""}${!h.c[id] && z && z < jetzt && id !== nx ? " late" : ""}" data-id="${id}">
-        <i>${h.c[id] ? "✓" : ""}</i>
-        <span class="tx"><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? `<small class="inf">${esc(info)}</small>` : ""}</span></button>`).join("")}
+      ${n ? `<details class="donebox"><summary>✓ ${n} erledigt <span class="muted">· anzeigen</span></summary>${g.items.filter(x => h.c[x[0]]).map(item).join("")}</details>` : ""}
+      ${g.items.filter(x => !h.c[x[0]]).map(item).join("")}
     </div>`;
   };
+  const item = ([id, t, info, z]) => `<button class="todo${h.c[id] ? " on" : ""}${id === NX ? " nx" : ""}${!h.c[id] && z && z < JETZT && id !== NX ? " late" : ""}" data-id="${id}">
+        <i>${h.c[id] ? "✓" : ""}</i>
+        <span class="tx"><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? `<small class="inf">${esc(info)}</small>` : ""}</span></button>`;
   // Morgen (eingeklappt)
   const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? esc(morgen.wecker) : (morgen.punkte || []).length} ›</em></summary>
       ${(morgen.punkte || []).map(([z, t]) => `<div class="todo step"><i style="border:0;color:#888;font-size:12px;flex-basis:38px">${esc(z)}</i><span>${esc(t)}</span></div>`).join("")}
@@ -329,7 +338,7 @@ async function viewHeute(){
     <div class="duo">${gs.filter(g => SCHRITTE(g)).map(groupHtml).join("")}${mo}</div>
     ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Aufgaben hochgeladen. Schreib am PC „Check“.</p>` : ""}
     <div style="display:flex;gap:8px;margin-top:10px">
-      ${s.lastCheck === dayKey() ? `<div class="pill ok" style="flex:1;text-align:center;padding:12px">✓ Check erledigt</div>` : `<a class="btn" style="flex:1;padding:12px" href="${BASE}?v=check">Abend-Check</a>`}
+      ${s.lastCheck === dayKey() ? `<div class="okbar">✓ Check erledigt</div>` : `<a class="btn" style="flex:1;padding:12px" href="${BASE}?v=check">Abend-Check</a>`}
       <a class="btn ghost" style="flex:1;padding:12px" href="${BASE}?v=uebersicht">Blocker</a>
     </div></div>`;
   if (FIRST) requestAnimationFrame(() => requestAnimationFrame(() => { const a = $("#arc2"); if (a) a.style.strokeDashoffset = U * (1 - pct); }));
