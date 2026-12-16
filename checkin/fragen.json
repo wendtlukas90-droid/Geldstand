@@ -96,8 +96,20 @@
         "hinweis": "z. B. Liegestütze 3×15, Klimmzüge 3×6"
       },
       {
+        "id": "16-bio-block",
+        "zeit": "20:10",
+        "thema": "Bio-LK Do 17.12.",
+        "typ": "auswahl",
+        "text": "Bio-Lernblock geschafft (Kurve ohne Hefter gezeichnet)?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
+      },
+      {
         "id": "16-bio",
-        "zeit": "20:00",
+        "zeit": "20:10",
         "thema": "Schule",
         "typ": "auswahl",
         "text": "Brauchst du morgen früh noch eine kurze Bio-Wiederholung?",
