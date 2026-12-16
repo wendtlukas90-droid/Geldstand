@@ -41,7 +41,7 @@ h1{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.muted{color:var(--mute
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 .big{font-size:64px;text-align:center;margin:8px 0 0;animation:pop .4s}.center{text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:var(--card2);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--muted)}.stats b{display:block;font-size:22px;color:var(--text)}
-.blatt{margin:4px 0 12px}.blatt canvas{display:block;width:100%;height:380px;border-radius:16px;touch-action:pan-y;background-color:#fdfdfb;background-image:linear-gradient(#dfe6f5 1px,transparent 1px),linear-gradient(90deg,#dfe6f5 1px,transparent 1px);background-size:22px 22px}
+.blatt{margin:4px 0 12px}.blatt canvas{display:block;width:100%;height:380px;border-radius:16px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;background-color:#fdfdfb;background-image:linear-gradient(#dfe6f5 1px,transparent 1px),linear-gradient(90deg,#dfe6f5 1px,transparent 1px);background-size:22px 22px}
 .tools{display:flex;gap:8px;margin:0 0 6px}.tools button{flex:1;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.tools button.on{background:var(--acc)}
 .conf{position:fixed;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 </style>
@@ -155,32 +155,35 @@ function antwort(v, btn) {
 }
 /* ---------- Rechenblatt (nur Apple Pencil/Maus, Druckstärke; Finger scrollt nur) ---------- */
 function blatt() {
-  const c = $("#cv"), dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
-  c.width = r.width * dpr; c.height = r.height * dpr;
-  const x = c.getContext("2d"); x.scale(dpr, dpr); x.lineCap = x.lineJoin = "round";
-  let st = [], cur = null, rad = false;
-  const male = () => {
-    x.clearRect(0, 0, r.width, r.height);
-    for (const z of st) {
-      x.globalCompositeOperation = z.rad ? "destination-out" : "source-over"; x.strokeStyle = x.fillStyle = "#3750aa";
-      if (z.p.length === 1) { x.beginPath(); x.arc(z.p[0][0], z.p[0][1], z.rad ? 11 : 2, 0, 7); x.fill(); continue; }
-      for (let i = 1; i < z.p.length; i++) { const a = z.p[i - 1], b = z.p[i]; x.lineWidth = z.rad ? 22 : 1.2 + b[2] * 3; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
-    }
-    x.globalCompositeOperation = "source-over";
+  const c = $("#cv"), x = c.getContext("2d");
+  let st = [], cur = null, rad = false, r, dpr;
+  const groesse = () => { r = c.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.lineCap = x.lineJoin = "round"; alles(); };
+  const strich = (z, a, b) => {
+    x.globalCompositeOperation = z.rad ? "destination-out" : "source-over"; x.strokeStyle = x.fillStyle = "#3750aa";
+    if (!a) { x.beginPath(); x.arc(b[0], b[1], z.rad ? 11 : 1.6, 0, 7); x.fill(); return; }
+    x.lineWidth = z.rad ? 22 : 1.3 + b[2] * 2.6; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
   };
-  const pt = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, e.pointerType === "pen" ? e.pressure : .5]; };
-  c.onpointerdown = e => {
+  const alles = () => { x.clearRect(0, 0, c.width, c.height); for (const z of st) z.p.forEach((q, i) => strich(z, z.p[i - 1], q)); x.globalCompositeOperation = "source-over"; };
+  const pt = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, e.pointerType === "pen" && e.pressure > 0 ? e.pressure : .5]; };
+  c.addEventListener("pointerdown", e => {
     if (e.pointerType === "touch") return; // nur Stift (und Maus am PC), Finger malt nie
-    try { c.setPointerCapture(e.pointerId); } catch {} cur = { rad, p: [pt(e)] }; st.push(cur); male();
-  };
-  c.onpointermove = e => { if (!cur) return; const vs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; for (const v of (vs.length ? vs : [e])) cur.p.push(pt(v)); male(); };
-  c.onpointerup = c.onpointercancel = () => { cur = null; };
-  // iPad: Finger darf über dem Blatt scrollen, der Stift aber nicht
-  const stift = e => { if ([...e.touches].some(t => t.touchType === "stylus")) e.preventDefault(); };
-  c.addEventListener("touchstart", stift, { passive: false }); c.addEventListener("touchmove", stift, { passive: false });
+    e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {}
+    cur = { rad, id: e.pointerId, p: [pt(e)] }; st.push(cur); strich(cur, null, cur.p[0]);
+  });
+  c.addEventListener("pointermove", e => {
+    if (!cur || e.pointerId !== cur.id) return;
+    const vs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    for (const v of (vs.length ? vs : [e])) { const q = pt(v); strich(cur, cur.p[cur.p.length - 1], q); cur.p.push(q); } // nur das neue Stück malen, nicht alles neu
+  });
+  const ende = e => { if (cur && e.pointerId === cur.id) cur = null; };
+  c.addEventListener("pointerup", ende); c.addEventListener("pointercancel", ende); c.addEventListener("lostpointercapture", ende);
+  // iPad: Stift darf nie scrollen, zoomen oder Text markieren
+  const halt = e => { if ([...e.changedTouches].some(t => t.touchType === "stylus")) e.preventDefault(); };
+  c.addEventListener("touchstart", halt, { passive: false }); c.addEventListener("touchmove", halt, { passive: false });
   const modus = r2 => { rad = r2; $("#b-rad").classList.toggle("on", rad); $("#b-stift").classList.toggle("on", !rad); };
   $("#b-stift").onclick = () => modus(false); $("#b-rad").onclick = () => modus(true);
-  $("#b-undo").onclick = () => { st.pop(); male(); }; $("#b-weg").onclick = () => { st = []; male(); };
+  $("#b-undo").onclick = () => { st.pop(); alles(); }; $("#b-weg").onclick = () => { st = []; alles(); };
+  groesse(); new ResizeObserver(() => { if (c.isConnected && Math.abs(c.getBoundingClientRect().width - r.width) > 1) groesse(); }).observe(c);
 }
 function konfetti() { const c = ["#8b5cf6", "#fde047", "#34d399", "#fb7185", "#c4b5fd"]; for (let i = 0; i < 60; i++) { const e = document.createElement("i"); e.className = "conf"; e.style.left = Math.random() * 100 + "vw"; e.style.background = c[i % 5]; e.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(e); setTimeout(() => e.remove(), 2400); } }
 function ende() {
