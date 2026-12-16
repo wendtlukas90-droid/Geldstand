@@ -152,6 +152,7 @@ details[open]>.todo{animation:rise .3s both}
 .duo>details{overflow:hidden}.duo .gh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.duo .gh>span{display:none}.duo .gh em{flex-shrink:0}
 .okbar{flex:1;text-align:center;padding:12px;border-radius:14px;background:#1c1c1c;border:1px solid #2c2c2c;font-weight:700;font-size:15px}
 .tags{flex-wrap:wrap!important;overflow:visible!important;gap:4px}.tag{font-size:13px;padding:3px 9px}.an>span{display:none}.an{padding:8px 10px}
+.wkdone{opacity:.6}.wkdone small{color:#7dffa0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -295,7 +296,9 @@ async function viewHeute(){
   const done = zaehl.filter(x => h.c[x[0]]).length;
   // Wecker (abends)
   const wecker = hr >= 17 && morgen && morgen.wecker
-    ? `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left;white-space:nowrap">Wecker ${esc(morgen.wecker)}</b><small>${h.wk === tomorrowKey() ? "✓ gestellt" : "stellen ›"}</small></button>${!s.wkOk ? `<a class="muted small" style="display:block;margin:-4px 0 6px 14px" href="${BASE}?v=wecker">Kurzbefehl dafür bauen ›</a>` : ""}` : "";
+    ? (h.wk === tomorrowKey() + " " + morgen.wecker
+      ? `<div class="card c1 wkbtn wkdone"><span>✅</span><b style="flex:1;text-align:left;white-space:nowrap">Wecker ${esc(morgen.wecker)}</b><small>erledigt</small></div>`
+      : `<button class="card c1 wkbtn" id="wk"><span>⏰</span><b style="flex:1;text-align:left;white-space:nowrap">Wecker ${esc(morgen.wecker)}</b><small>stellen ›</small></button>`)${!s.wkOk ? `<a class="muted small" style="display:block;margin:-4px 0 6px 14px" href="${BASE}?v=wecker">Kurzbefehl dafür bauen ›</a>` : ""}` : "";
   // Was steht an
   const pr = (PLAN.pruefungen || []).map(x => ({ ...x, n: tageBis(x.datum) })).filter(x => x.n >= 0 && x.n <= 42).sort((x, y) => x.n - y.n);
   const lern = (tag.punkte || []).filter(x => /lernen|wiederhol|üben/i.test(x[1])).map(x => x[1].replace(/^Lernen:\s*/i, ""));
@@ -357,7 +360,7 @@ async function viewHeute(){
     if (dn === all.length && all.length > 0 && h2.c[id]) konfetti();
   });
   const wk = $("#wk"); if (wk) wk.onclick = () => {
-    const s2 = load(); heuteState(s2).wk = tomorrowKey(); s2.wkOk = 1; save(s2);
+    const s2 = load(); heuteState(s2).wk = tomorrowKey() + " " + morgen.wecker; s2.wkOk = 1; save(s2);
     runShortcut("Wecker stellen", morgen.wecker, BASE);
   };
 }
