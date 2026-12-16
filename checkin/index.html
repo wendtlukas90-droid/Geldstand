@@ -67,7 +67,7 @@ function render(force) {
     const ns = notes().filter(n => n.datum === today());
     app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`)
       + `<div class="note"><p>Noch was für Claude? Neue Hausaufgabe, Termin, Note, Idee …</p><textarea id="n" placeholder="Schreib einfach los"></textarea><button class="go" data-n="1">Senden</button>`
-      + (outbox().length || ns.some(n => !n.gesendet) ? `<p class="warn">⏳ Noch nicht bei Claude angekommen, wird automatisch nochmal gesendet. Internet an?</p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
+      + (outbox().length || ns.some(n => !n.gesendet) ? `<p class="warn">⏳ Noch nicht bei Claude angekommen, wird automatisch nochmal gesendet. Internet an?<br><small>Grund: ${esc(localStorage.getItem("ci-err") || (KEY ? "noch kein Versuch" : "kein Schlüssel"))}</small></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
     return;
   }
   let body;
@@ -88,10 +88,13 @@ const notes = () => JSON.parse(localStorage.getItem("ci-notes") || "[]");
 const saveNotes = l => localStorage.setItem("ci-notes", JSON.stringify(l));
 const outbox = () => JSON.parse(localStorage.getItem("ci-out") || "[]");
 const saveOut = l => localStorage.setItem("ci-out", JSON.stringify(l));
-const ntfyPost = body => fetch("https://ntfy.sh/" + KEY, { method: "POST", body, keepalive: body.length < 60000 }).then(r => r.ok).catch(() => false);
+const setErr = e => localStorage.setItem("ci-err", e ? nowHM() + " " + e : "");
+const ntfyPost = body => fetch("https://ntfy.sh/" + KEY, { method: "POST", body, keepalive: body.length < 60000 })
+  .then(r => { setErr(r.ok ? "" : "Server " + r.status); return r.ok; })
+  .catch(e => { setErr("Netz: " + (e && e.message || e)); return false; });
 function markNote(nid, patch) { const l = notes(), n = l.find(x => x.nid === nid); if (n) { Object.assign(n, patch); saveNotes(l); } }
 async function postNote(n) {
-  if (!KEY) return false;
+  if (!KEY) { setErr("kein Schlüssel (App über den Link aus der Erinnerung öffnen)"); return false; }
   // ntfy macht aus Nachrichten über 4 KB einen Anhang, den Claude nicht liest: lange Notizen in Teile schneiden
   const parts = []; let t = n.text; while (t.length > 1200) { parts.push(t.slice(0, 1200)); t = t.slice(1200); } parts.push(t);
   let ok = true;
