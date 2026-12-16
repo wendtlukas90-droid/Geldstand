@@ -1,5 +1,73 @@
 {
- "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv.",
+ "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv. fach = id aus 'faecher' (gruppiert die Startseite). Material liegt im privaten Repo schule unter <Fach>/Uploads.",
+ "faecher": [
+  {
+   "id": "bio",
+   "name": "Bio",
+   "icon": "🧬",
+   "ordner": "Bio"
+  },
+  {
+   "id": "mathe",
+   "name": "Mathe",
+   "icon": "📐",
+   "ordner": "Mathe"
+  },
+  {
+   "id": "deutsch",
+   "name": "Deutsch",
+   "icon": "📖",
+   "ordner": "Deutsch"
+  },
+  {
+   "id": "vbr",
+   "name": "VBR",
+   "icon": "💼",
+   "ordner": "VBR"
+  },
+  {
+   "id": "englisch",
+   "name": "Englisch",
+   "icon": "🇬🇧",
+   "ordner": "Englisch"
+  },
+  {
+   "id": "recht",
+   "name": "Rechtskunde",
+   "icon": "⚖️",
+   "ordner": "Rechtskunde"
+  },
+  {
+   "id": "geschichte",
+   "name": "Geschichte/GK",
+   "icon": "🏛️",
+   "ordner": "Geschichte"
+  },
+  {
+   "id": "informatik",
+   "name": "Informatik",
+   "icon": "💻",
+   "ordner": "Informatik"
+  },
+  {
+   "id": "kunst",
+   "name": "Kunst",
+   "icon": "🎨",
+   "ordner": "Kunst"
+  },
+  {
+   "id": "ethik",
+   "name": "Ethik",
+   "icon": "🤔",
+   "ordner": "Ethik"
+  },
+  {
+   "id": "extra",
+   "name": "Außerhalb der Schule",
+   "icon": "⭐",
+   "ordner": ""
+  }
+ ],
  "stapel": {
   "mathe-vek": {
    "name": "Mathe: Vektoren und Geraden",
@@ -168,7 +236,8 @@
      "e": "Skalarprodukt geteilt durch das Produkt der Längen, dann cos⁻¹.",
      "boss": true
     }
-   ]
+   ],
+   "fach": "mathe"
   },
   "bpol": {
    "name": "Bundespolizei: Wissen",
@@ -278,7 +347,8 @@
      "e": "20 Minuten Vorbereitung, dann 5 Minuten Vortrag.",
      "boss": true
     }
-   ]
+   ],
+   "fach": "extra"
   }
  }
 }

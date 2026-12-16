@@ -23,6 +23,7 @@ h1{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.muted{color:var(--mute
 .lvl{display:flex;align-items:center;gap:14px}.lvl b{font-size:34px;line-height:1;color:var(--gold)}
 .bar{height:10px;border-radius:9px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
 .deck{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:10px 0;color:var(--text);font:inherit;cursor:pointer;transition:transform .1s}
+.fach{margin:22px 0 2px;font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--muted)}.leer{margin:6px 4px 0}
 .deck:active{transform:scale(.97)}.deck .ic{flex:0 0 52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--card2)}
 .deck .meta{flex:1}.deck .meta b{display:block;font-size:18px}.deck .pct{font-weight:800;color:var(--acc2)}
 .hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
@@ -89,14 +90,20 @@ async function load() {
 }
 const aktiv = () => Object.entries((DATA && DATA.stapel) || {}).filter(([, d]) => (!d.ab || d.ab <= dk()) && (!d.bis || d.bis >= dk()));
 function meister(id, d, s) { const n = d.fragen.length; let m = 0; d.fragen.forEach((q, i) => { const w = s.w[id + ":" + i]; if (w && w.r >= 2 && w.f === 0) m++; }); return Math.round(100 * m / n); }
+function faecher(list) {
+  const fs = (DATA && DATA.faecher) || [], out = fs.map(f => [f, list.filter(([, d]) => d.fach === f.id)]);
+  const rest = list.filter(([, d]) => !fs.some(f => f.id === d.fach));
+  if (rest.length) out.push([{ name: "Sonstiges", icon: "🎯", ordner: "" }, rest]);
+  return out.filter(([f, ds]) => ds.length || f.ordner);
+}
 function home() {
   G = null; const s = S(), lv = LV(s.xp), list = aktiv();
   $("#app").innerHTML = `<p class="muted small">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</p>
     <h1>Lernen</h1>
     <div class="card"><div class="lvl"><b>${lv.l}</b><div style="flex:1"><div class="small muted">Level ${lv.l} · ${s.streak ? "🔥 " + s.streak + " Tage am Stück" : "Starte deine Serie"}</div>
       <div class="bar" style="margin-top:6px"><i style="width:${Math.round(100 * lv.x / lv.need)}%"></i></div><div class="small muted" style="margin-top:4px">${lv.x} / ${lv.need} XP</div></div></div></div>
-    ${list.length ? list.map(([id, d]) => `<button class="deck" data-id="${id}"><span class="ic">${esc(d.icon || "🎯")}</span><span class="meta"><b>${esc(d.name)}</b><span class="small muted">${esc(d.anlass || "")}${s.best[id] ? " · Rekord " + s.best[id] : ""}</span></span><span class="pct">${meister(id, d, s)}%</span></button>`).join("")
-      : `<div class="card center"><p class="big">🎉</p><p>Gerade steht nichts an. Claude legt neue Spiele an, sobald eine Prüfung näher kommt.</p></div>`}
+    ${faecher(list).map(([f, ds]) => `<div class="fach"><span>${esc(f.icon || "📚")}</span> ${esc(f.name)}</div>` + (ds.length ? ds.map(([id, d]) => `<button class="deck" data-id="${id}"><span class="ic">${esc(d.icon || f.icon || "🎯")}</span><span class="meta"><b>${esc(d.name)}</b><span class="small muted">${esc(d.anlass || "")}${s.best[id] ? " · Rekord " + s.best[id] : ""}</span></span><span class="pct">${meister(id, d, s)}%</span></button>`).join("")
+      : `<p class="small muted leer">Gerade kein Spiel. Lad dein Material im Repo <b>schule</b> unter <b>${esc(f.ordner || f.name)}/Uploads</b> hoch, dann baut Claude eins.</p>`)).join("")}
     <p class="small muted center">% = Fragen, die sitzen. Fragen, die du falsch hattest, kommen öfter dran.</p>`;
   document.querySelectorAll(".deck").forEach(b => b.onclick = () => start(b.dataset.id));
 }
