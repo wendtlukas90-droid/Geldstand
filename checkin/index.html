@@ -89,7 +89,7 @@ const saveNotes = l => localStorage.setItem("ci-notes", JSON.stringify(l));
 const outbox = () => JSON.parse(localStorage.getItem("ci-out") || "[]");
 const saveOut = l => localStorage.setItem("ci-out", JSON.stringify(l));
 const setErr = e => localStorage.setItem("ci-err", e ? nowHM() + " " + e : "");
-const ntfyPost = body => fetch("https://ntfy.sh/" + KEY, { method: "POST", body, keepalive: body.length < 60000 })
+const ntfyPost = body => fetch("https://ntfy.sh/" + KEY, { method: "POST", body })
   .then(r => { setErr(r.ok ? "" : "Server " + r.status); return r.ok; })
   .catch(e => { setErr("Netz: " + (e && e.message || e)); return false; });
 function markNote(nid, patch) { const l = notes(), n = l.find(x => x.nid === nid); if (n) { Object.assign(n, patch); saveNotes(l); } }
