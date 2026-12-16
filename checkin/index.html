@@ -67,7 +67,7 @@ function render(force) {
     const ns = notes().filter(n => n.datum === today());
     app.innerHTML = dots + (due.length ? `<div class="end"><b>✓</b>Fertig. Danke!</div>` : `<div class="end">Gerade keine Frage.<br>Schau später nochmal rein.</div>`)
       + `<div class="note"><p>Noch was für Claude? Neue Hausaufgabe, Termin, Note, Idee …</p><textarea id="n" placeholder="Schreib einfach los"></textarea><button class="go" data-n="1">Senden</button>`
-      + (outbox().length || ns.some(n => !n.gesendet) ? `<p class="warn">⏳ Noch nicht bei Claude angekommen, wird automatisch nochmal gesendet. Internet an?<br><small>Grund: ${esc(localStorage.getItem("ci-err") || (KEY ? "noch kein Versuch" : "kein Schlüssel"))}</small></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
+      + (outbox().length || ns.some(n => !n.gesendet) ? `<p class="warn">⏳ Noch nicht bei Claude angekommen, wird automatisch nochmal gesendet. Internet an?<br><small>Grund: ${esc(localStorage.getItem("ci-err") || (KEY ? "noch kein Versuch" : "kein Schlüssel"))}</small><button class="go" data-mail="1" style="margin-top:8px">Stattdessen per Mail an Claude</button></p>` : "") + (ns.length ? `<div class="sent">${ns.map(n => `<div><span>${esc(n.zeit)} ${n.gesendet ? "✓" : "⏳"}</span> ${esc(n.text)}</div>`).join("")}</div>` : "") + `</div>`;
     return;
   }
   let body;
@@ -120,6 +120,23 @@ async function resendAll() {
 }
 setInterval(() => { if (notes().some(n => !n.gesendet) || outbox().length) resendAll(); }, 20000);
 
+// Ersatzweg, wenn ntfy blockiert ist: alles Offene über den Kurzbefehl „Fokus Check senden“ (Mail an Lukas' Gmail)
+function pendingText() {
+  const ns = notes().filter(n => !n.gesendet), ob = outbox();
+  return ["CHECK-IN NACHTRAG " + today() + " " + nowHM(), ...ns.map(n => `NOTIZ ${n.datum} ${n.zeit}: ${n.text}`), ...ob.map(m => `ANTWORT ${m.datum} ${m.zeit} | ${m.frage} -> ${m.antwort}`)].join("\n");
+}
+function sendByMail() {
+  localStorage.setItem("ci-mailwait", JSON.stringify({ n: notes().filter(n => !n.gesendet).map(n => n.nid), a: outbox().map(m => m.aid) }));
+  const back = location.origin + location.pathname + "#mailok=1";
+  location.href = "shortcuts://x-callback-url/run-shortcut?name=" + encodeURIComponent("Fokus Check senden") + "&input=text&text=" + encodeURIComponent(pendingText()) + "&x-success=" + encodeURIComponent(back) + "&x-cancel=" + encodeURIComponent(location.origin + location.pathname);
+}
+if (h.get("mailok")) {
+  const w = JSON.parse(localStorage.getItem("ci-mailwait") || '{"n":[],"a":[]}');
+  const l = notes(); for (const n of l) if (w.n.includes(n.nid)) { n.gesendet = Date.now(); n.perMail = true; } saveNotes(l);
+  saveOut(outbox().filter(m => !w.a.includes(m.aid))); localStorage.removeItem("ci-mailwait");
+  history.replaceState(null, "", location.pathname);
+}
+
 function answer(v) {
   const q = current().open[0]; if (!q) return;
   const a = store(); a[q.id] = v; localStorage.setItem("ci-a-" + today(), JSON.stringify(a));
@@ -131,6 +148,7 @@ function answer(v) {
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.mail) { sendByMail(); return; }
   if (b.dataset.n) { const t = document.getElementById("n").value.trim(); if (t) sendNote(t); return; }
   if (b.dataset.t) { const t = document.getElementById("t").value.trim(); if (t) answer(t); return; }
   answer(isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v);
