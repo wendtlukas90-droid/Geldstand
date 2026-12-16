@@ -142,6 +142,9 @@ details[open]>.todo{animation:rise .3s both}
 .todo.late i{border-color:#ff9f6b}.todo.late b small{color:#ff9f6b}
 .duo{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.duo>details{flex:1 1 40%;margin:0;min-width:0}.duo>details[open]{flex-basis:100%}
 .duo .gh b{font-size:15px}.duo .gh em{font-size:12px;padding:2px 8px}.duo summary.gh{margin:0}
+.todo span b{background:none!important}.todo.on span.tx b{text-decoration:line-through!important;text-decoration-color:rgba(255,255,255,.5)!important}
+.todo.on.late i{border-color:#fff}.todo.on b small{color:inherit!important}
+.duo .gh{gap:6px}.duo .gh>span{font-size:18px}.duo em{white-space:nowrap}.duo .cx{padding:8px 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -295,7 +298,7 @@ async function viewHeute(){
   const groupHtml = (g, gi) => {
     if (SCHRITTE(g)) {
       if ((g.key === "m" && hr >= 12) || (g.key === "a" && hr < 16)) return "";
-      return `<details class="card grp ${g.cls} cx" style="--i:${gi}"><summary class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} Schritte ›</em></summary>
+      return `<details class="card grp ${g.cls} cx" style="--i:${gi}"><summary class="gh"><span>${g.icon}</span><b>${g.name}</b><em>${g.items.length} ›</em></summary>
       ${g.items.map(([id, t, info], i) => `<div class="todo step"><i>${i + 1}</i><span><b>${esc(t)}</b>${info ? ` <small class="muted">· ${esc(info)}</small>` : ""}</span></div>`).join("")}
     </details>`;
     }
@@ -310,7 +313,7 @@ async function viewHeute(){
     </div>`;
   };
   // Morgen (eingeklappt)
-  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? "⏰ " + esc(morgen.wecker) + " · " : ""}${(morgen.punkte || []).length} Punkte ›</em></summary>
+  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? "⏰" + esc(morgen.wecker) : (morgen.punkte || []).length} ›</em></summary>
       ${(morgen.punkte || []).map(([z, t]) => `<div class="todo step"><i style="border:0;color:#888;font-size:12px;flex-basis:38px">${esc(z)}</i><span>${esc(t)}</span></div>`).join("")}
       ${(morgen.packen || []).length ? `<div class="todo step"><i style="border:0;flex-basis:38px">🎒</i><span class="muted">${esc(morgen.packen.join(", "))}</span></div>` : ""}
     </details>` : "";
@@ -335,7 +338,7 @@ async function viewHeute(){
   document.querySelectorAll("button.todo").forEach(b => b.onclick = () => {
     const s2 = load(), h2 = heuteState(s2), id = b.dataset.id; h2.c[id] = !h2.c[id]; save(s2);
     if (navigator.vibrate) navigator.vibrate(h2.c[id] ? [8, 30, 8] : 6);
-    b.classList.toggle("on", !!h2.c[id]); b.querySelector("i").textContent = h2.c[id] ? "✓" : "";
+    b.classList.toggle("on", !!h2.c[id]); if (h2.c[id]) b.classList.remove("late"); b.querySelector("i").textContent = h2.c[id] ? "✓" : "";
     if (h2.c[id]) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
     const card = b.closest("[data-g]"); if (card) { const bs = card.querySelectorAll("button.todo"); card.querySelector(".gh em").textContent = [...bs].filter(x => x.classList.contains("on")).length + "/" + bs.length; }
     const all = document.querySelectorAll("[data-g] button.todo"), dn = [...all].filter(x => x.classList.contains("on")).length;
