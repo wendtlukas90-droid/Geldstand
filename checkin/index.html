@@ -96,6 +96,8 @@ if (!localStorage.getItem("ci-mailmig")) {
   for (const id in a) if (!ob.some(x => x.id === id)) { const q = fr.find(x => x.id === id); ob.push({ datum: today(), zeit: "?", id, frage: q ? q.text : id, antwort: a[id], aid: "a-m-" + id }); }
   saveOut(ob); localStorage.setItem("ci-mailmig", "1");
 }
+// einmalig (16.12.): alles bis 20:38 ist schon bei Claude angekommen, also leeren
+if (!localStorage.getItem("ci-clear1")) { saveNotes([]); saveOut([]); localStorage.setItem("ci-clear1", "1"); }
 function pendingText() {
   const ns = notes().filter(n => !n.gesendet), ob = outbox();
   return ["CHECK-IN " + today() + " " + nowHM(), ...ns.map(n => `NOTIZ ${n.datum} ${n.zeit}: ${n.text}`), ...ob.map(m => `ANTWORT ${m.datum} ${m.zeit} | ${m.frage} -> ${m.antwort}`)].join("\n");
