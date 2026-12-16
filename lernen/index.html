@@ -17,7 +17,7 @@
 html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
 body{min-height:100svh;padding:max(18px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));
   background:radial-gradient(120% 60% at 50% -10%,rgba(139,92,246,.35),rgba(139,92,246,0) 60%),var(--bg);background-attachment:fixed}
-main{max-width:480px;margin:0 auto}
+main{max-width:720px;margin:0 auto}
 h1{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.muted{color:var(--muted)}.small{font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
 .lvl{display:flex;align-items:center;gap:14px}.lvl b{font-size:34px;line-height:1;color:var(--gold)}
@@ -41,6 +41,8 @@ h1{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.muted{color:var(--mute
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 .big{font-size:64px;text-align:center;margin:8px 0 0;animation:pop .4s}.center{text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:var(--card2);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--muted)}.stats b{display:block;font-size:22px;color:var(--text)}
+.blatt{margin:4px 0 12px}.blatt canvas{display:block;width:100%;height:380px;border-radius:16px;touch-action:none;background-color:#fdfdfb;background-image:linear-gradient(#dfe6f5 1px,transparent 1px),linear-gradient(90deg,#dfe6f5 1px,transparent 1px);background-size:22px 22px}
+.tools{display:flex;gap:8px;margin:0 0 6px}.tools button{flex:1;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.tools button.on{background:var(--acc)}
 .conf{position:fixed;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 </style>
 </head>
@@ -125,23 +127,24 @@ function frage() {
   else if (q.t === "order") { G.sel = []; G.mix = shuffle(q.o.map((x, i) => i)); body = `<p class="small muted">Tippe in der richtigen Reihenfolge.</p>${G.mix.map(i => `<button class="opt" data-o="${i}">${esc(q.o[i])}</button>`).join("")}`; }
   else { G.mix = shuffle(q.o.map((x, i) => i)); body = G.mix.map(i => `<button class="opt" data-v="${i}">${esc(q.o[i])}</button>`).join(""); }
   $("#app").innerHTML = `<div class="hud"><span>${"❤️".repeat(G.hp)}${"🖤".repeat(3 - G.hp)}</span><span class="cmb">x${G.c}</span><span class="pts">${G.pts}</span></div>
-    <div class="small muted">Frage ${G.n + 1} von ${G.order.length} · ${esc(G.d.name)}</div><div class="timer"><i id="tb" style="width:100%"></i></div>
-    ${q.boss ? `<div class="boss">BOSS-FRAGE · DOPPELTE PUNKTE</div>` : ""}<div class="q">${esc(q.q)}</div>${bild(q.bild)}<div id="opts">${body}</div><div id="fb"></div>`;
+    <div class="small muted" style="margin-bottom:10px">Frage ${G.n + 1} von ${G.order.length} · ${esc(G.d.name)} · ohne Zeitlimit</div>
+    ${q.boss ? `<div class="boss">BOSS-FRAGE · DOPPELTE PUNKTE</div>` : ""}<div class="q">${esc(q.q)}</div>${bild(q.bild)}<div class="tools"><button id="bl">✏️ Rechenblatt</button></div><div id="blatt"></div><div id="opts">${body}</div><div id="fb"></div>`;
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => antwort(q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v, b));
   document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
     if (G.lock || b.disabled) return; G.sel.push(+b.dataset.o); b.disabled = true; b.classList.add("dim"); b.textContent = G.sel.length + ". " + b.textContent;
     if (G.sel.length === q.o.length) antwort(G.sel.every((v, i) => v === i), null);
   });
-  clearInterval(G.tm); const lim = (q.zeit || (q.t === "order" ? 35 : 20)) * 1000;
-  G.tm = setInterval(() => { const r = Math.max(0, 1 - (Date.now() - G.t0) / lim); const tb = $("#tb"); if (tb) tb.style.width = r * 100 + "%"; if (r <= 0 && !G.lock) antwort(null, null); }, 100);
-  G.lim = lim;
+  const auf = () => { const o = localStorage.getItem("blatt-" + (G.d.fach || "")); return o === null ? G.d.fach === "mathe" : o === "1"; };
+  const zeig = an => { $("#bl").classList.toggle("on", an); $("#blatt").innerHTML = an ? `<div class="blatt"><div class="tools"><button id="b-stift" class="on">🖊️ Stift</button><button id="b-rad">🧽 Radierer</button><button id="b-undo">↩︎ Zurück</button><button id="b-weg">🗑️ Leeren</button></div><canvas id="cv"></canvas></div>` : ""; if (an) blatt(); };
+  $("#bl").onclick = () => { const an = !$("#cv"); localStorage.setItem("blatt-" + (G.d.fach || ""), an ? "1" : "0"); zeig(an); };
+  zeig(auf());
 }
 function antwort(v, btn) {
-  if (G.lock) return; G.lock = true; clearInterval(G.tm);
+  if (G.lock) return; G.lock = true;
   const q = G.q, ok = v !== null && (q.t === "order" ? v === true : v === q.a), s = S(), key = G.id + ":" + G.qi, w = s.w[key] || { r: 0, f: 0 };
   if (q.t !== "order") document.querySelectorAll("[data-v]").forEach(b => { const bv = q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v; if (bv === q.a) b.classList.add("ok"); else if (b === btn) b.classList.add("bad"); else b.classList.add("dim"); b.disabled = true; });
   let plus = 0;
-  if (ok) { plus = Math.round((100 + 50 * Math.max(0, 1 - (Date.now() - G.t0) / G.lim)) * G.c * (q.boss ? 2 : 1)); G.pts += plus; G.c = Math.min(5, G.c + 1); G.richtig++; w.r++; w.f = Math.max(0, w.f - 1); if (navigator.vibrate) navigator.vibrate(15); }
+  if (ok) { plus = Math.round(120 * G.c * (q.boss ? 2 : 1)); G.pts += plus; G.c = Math.min(5, G.c + 1); G.richtig++; w.r++; w.f = Math.max(0, w.f - 1); if (navigator.vibrate) navigator.vibrate(15); }
   else { G.hp--; G.c = 1; G.wrong.push(q.q); w.f++; w.r = 0; $("#opts").classList.add("shake"); if (navigator.vibrate) navigator.vibrate([40, 40, 40]); }
   s.w[key] = w; save(s);
   const loesung = q.t === "order" ? `<br><b>Richtig:</b> ${q.o.map(esc).join(" → ")}` : "";
@@ -149,6 +152,33 @@ function antwort(v, btn) {
     <button class="btn" id="nx">${G.hp <= 0 ? "Ergebnis" : G.n + 1 >= G.order.length ? "Zum Ergebnis" : "Weiter"}</button>`;
   $("#nx").onclick = () => { G.n++; frage(); };
   $("#nx").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+/* ---------- Rechenblatt (Apple Pencil: Druckstärke, Handballen wird ignoriert) ---------- */
+function blatt() {
+  const c = $("#cv"), dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  const x = c.getContext("2d"); x.scale(dpr, dpr); x.lineCap = x.lineJoin = "round";
+  let st = [], cur = null, rad = false;
+  const male = () => {
+    x.clearRect(0, 0, r.width, r.height);
+    for (const z of st) {
+      x.globalCompositeOperation = z.rad ? "destination-out" : "source-over"; x.strokeStyle = x.fillStyle = "#3750aa";
+      if (z.p.length === 1) { x.beginPath(); x.arc(z.p[0][0], z.p[0][1], z.rad ? 11 : 2, 0, 7); x.fill(); continue; }
+      for (let i = 1; i < z.p.length; i++) { const a = z.p[i - 1], b = z.p[i]; x.lineWidth = z.rad ? 22 : 1.2 + b[2] * 3; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+    }
+    x.globalCompositeOperation = "source-over";
+  };
+  const pt = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, e.pointerType === "pen" ? e.pressure : .5]; };
+  c.onpointerdown = e => {
+    if (e.pointerType === "pen") localStorage.setItem("stift", "1");
+    if (e.pointerType === "touch" && localStorage.getItem("stift")) return;
+    try { c.setPointerCapture(e.pointerId); } catch {} cur = { rad, p: [pt(e)] }; st.push(cur); male();
+  };
+  c.onpointermove = e => { if (!cur) return; const vs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; for (const v of (vs.length ? vs : [e])) cur.p.push(pt(v)); male(); };
+  c.onpointerup = c.onpointercancel = () => { cur = null; };
+  const modus = r2 => { rad = r2; $("#b-rad").classList.toggle("on", rad); $("#b-stift").classList.toggle("on", !rad); };
+  $("#b-stift").onclick = () => modus(false); $("#b-rad").onclick = () => modus(true);
+  $("#b-undo").onclick = () => { st.pop(); male(); }; $("#b-weg").onclick = () => { st = []; male(); };
 }
 function konfetti() { const c = ["#8b5cf6", "#fde047", "#34d399", "#fb7185", "#c4b5fd"]; for (let i = 0; i < 60; i++) { const e = document.createElement("i"); e.className = "conf"; e.style.left = Math.random() * 100 + "vw"; e.style.background = c[i % 5]; e.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(e); setTimeout(() => e.remove(), 2400); } }
 function ende() {
