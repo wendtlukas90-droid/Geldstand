@@ -140,6 +140,18 @@
           "Mir fehlen Grundlagen von früher",
           "Alles ein bisschen"
         ]
+      },
+      {
+        "id": "16-mathe-block",
+        "zeit": "20:35",
+        "thema": "Mathe Do 17.12.",
+        "typ": "auswahl",
+        "text": "Mathe kurz (Extremwerte: GTR Min/Max, Abstand, Flächen) geschafft?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
       }
     ]
   }
