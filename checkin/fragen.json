@@ -1,233 +1,241 @@
 {
-  "tage": {
-    "2026-12-17": [
-      {
-        "id": "17-wasser",
-        "zeit": "06:40",
-        "thema": "Wasser",
-        "typ": "janein",
-        "text": "Wasserflasche eingepackt?"
-      },
-      {
-        "id": "17-bio-kurve",
-        "zeit": "09:22",
-        "thema": "Bio-LK heute",
-        "typ": "janein",
-        "text": "Bio-Kurve kurz (10 min) nochmal durchgegangen?"
-      },
-      {
-        "id": "17-mathe8",
-        "zeit": "09:22",
-        "thema": "Mathe",
-        "typ": "auswahl",
-        "text": "Thema 8 (min/max Abstände, Flächen): Brauchst du dazu noch Übung?",
-        "optionen": [
-          "Nein, verstanden",
-          "Ja, kurz",
-          "Ja, mehr",
-          "Kam nicht dran"
-        ]
-      },
-      {
-        "id": "17-neu",
-        "zeit": "12:57",
-        "thema": "Schule",
-        "typ": "text",
-        "text": "Bio-LK geschafft! Gab es heute neue Hausaufgaben, Termine oder Noten?",
-        "hinweis": "„Nein“ reicht auch"
-      },
-      {
-        "id": "17-facharbeit",
-        "zeit": "12:57",
-        "thema": "Facharbeit",
-        "typ": "text",
-        "text": "Weißt du schon, bis wann die Facharbeit abgegeben werden muss?",
-        "hinweis": "z. B. „Ende Februar“ oder „frag ich noch“"
-      },
-      {
-        "id": "17-deutsch",
-        "zeit": "15:55",
-        "thema": "Deutsch (Abgabe Fr)",
-        "typ": "auswahl",
-        "text": "Ist die Deutsch-Hausaufgabe (Erörterung Teil 1) fertig?",
-        "optionen": [
-          "Ja",
-          "Halb",
-          "Nein"
-        ]
-      },
-      {
-        "id": "17-ausflug-zettel",
-        "zeit": "15:55",
-        "thema": "Ausflug",
-        "typ": "janein",
-        "text": "Zettel für den Ausflug ausgefüllt?"
-      },
-      {
-        "id": "17-ausflug-wann",
-        "zeit": "15:55",
-        "thema": "Ausflug",
-        "typ": "text",
-        "text": "Wann ist der Ausflug, und musst du was bezahlen oder mitbringen?",
-        "hinweis": "z. B. „Di 22.01., 15 € bis Freitag“"
-      },
-      {
-        "id": "17-sport",
-        "zeit": "17:55",
-        "thema": "Sport",
-        "typ": "auswahl",
-        "text": "Sport Beine geschafft?",
-        "optionen": [
-          "Ja, ganz",
-          "Teilweise",
-          "Nein"
-        ]
-      },
-      {
-        "id": "17-emma",
-        "zeit": "17:55",
-        "thema": "Wochenende",
-        "typ": "auswahl",
-        "text": "Samstag nach dem Familienessen: Triffst du Emma?",
-        "optionen": [
-          "Ja",
-          "Nein",
-          "Weiß noch nicht"
-        ]
-      },
-      {
-        "id": "17-oma",
-        "zeit": "17:55",
-        "thema": "Weihnachten",
-        "typ": "auswahl",
-        "text": "Familienessen mittags und danach zu Oma: An welchem Tag ist das?",
-        "optionen": [
-          "25.12. (1. Feiertag)",
-          "24.12.",
-          "26.12.",
-          "Anderer Tag"
-        ]
-      },
-      {
-        "id": "17-untis-sek",
-        "zeit": "19:05",
-        "thema": "Neue Mail",
-        "typ": "janein",
-        "text": "Untis-Mitteilung vom Sekretariat (heute 09:28) ist noch ungelesen: Hast du sie gelesen?"
-      },
-      {
-        "id": "17-zettel2",
-        "zeit": "19:05",
-        "thema": "Ausflug",
-        "typ": "janein",
-        "text": "Ausflug-Zettel jetzt ausgefüllt und eingepackt?"
-      },
-      {
-        "id": "17-wmarkt",
-        "zeit": "19:05",
-        "thema": "Di 22.12.",
-        "typ": "text",
-        "text": "Weihnachtsmarkt Dresden mit Oma: Ungefähr bis wann bist du wieder zu Hause?",
-        "hinweis": "z. B. „gegen 17 Uhr“ oder „weiß ich nicht“"
-      }
-    ],
-    "2026-12-18": [
-      {
-        "id": "18-zettel",
-        "zeit": "06:10",
-        "thema": "Ausflug",
-        "typ": "janein",
-        "text": "Ausflug-Zettel ausgefüllt und eingepackt?"
-      },
-      {
-        "id": "18-ausweis",
-        "zeit": "09:22",
-        "thema": "Kino So",
-        "typ": "janein",
-        "text": "Schülerausweis schon erneuert? (fürs Kino am Sonntag)"
-      },
-      {
-        "id": "18-sek",
-        "zeit": "09:22",
-        "thema": "Untis",
-        "typ": "text",
-        "text": "Die Untis-Mitteilung vom Sekretariat: Musst du da was erledigen oder abgeben?",
-        "hinweis": "„Nein“ reicht auch"
-      },
-      {
-        "id": "18-neu",
-        "zeit": "12:57",
-        "thema": "Schule",
-        "typ": "text",
-        "text": "Gab es heute neue Hausaufgaben, Termine oder Noten? Und weißt du jetzt, wann der Ausflug ist und was er kostet?",
-        "hinweis": "z. B. „Ausflug 20.01., 12 €“"
-      },
-      {
-        "id": "18-vbr",
-        "zeit": "14:11",
-        "thema": "VBR-KA Di 19.01.",
-        "typ": "auswahl",
-        "text": "Hat VBR heute was zur KA gesagt (Umfang, Material)?",
-        "optionen": [
-          "Nein",
-          "Ja, schreib ich als Notiz"
-        ]
-      },
-      {
-        "id": "18-joggen",
-        "zeit": "17:50",
-        "thema": "Sport",
-        "typ": "auswahl",
-        "text": "Joggen geschafft?",
-        "optionen": [
-          "Ja, ganz",
-          "Teilweise",
-          "Nein"
-        ]
-      },
-      {
-        "id": "18-emma",
-        "zeit": "17:50",
-        "thema": "Emma",
-        "typ": "text",
-        "text": "Schläfst du heute bei Emma? Wann ungefähr bist du zurück, damit ich Rossmann auf den Rückweg legen kann?",
-        "hinweis": "z. B. „bleib über Nacht, Sa gegen 11“"
-      }
-    ],
-    "2026-12-19": [
-      {
-        "id": "19-rossmann",
-        "zeit": "09:50",
-        "thema": "Samstag",
-        "typ": "auswahl",
-        "text": "Rossmann + Oma-Geschenk: Wann passt es heute?",
-        "optionen": [
-          "Wie geplant 13:00",
-          "Auf dem Rückweg von Emma",
-          "Später am Nachmittag",
-          "Schon erledigt"
-        ]
-      },
-      {
-        "id": "19-26",
-        "zeit": "09:50",
-        "thema": "26.12.",
-        "typ": "text",
-        "text": "Essen mit Emmas Familie am 26.12.: Um wie viel Uhr ungefähr?",
-        "hinweis": "z. B. „mittags“ oder „weiß ich noch nicht“"
-      },
-      {
-        "id": "19-sport",
-        "zeit": "14:45",
-        "thema": "Sport",
-        "typ": "auswahl",
-        "text": "Sport Oberkörper geschafft?",
-        "optionen": [
-          "Ja, ganz",
-          "Teilweise",
-          "Nein"
-        ]
-      }
+ "tage": {
+  "2026-12-17": [
+   {
+    "id": "17-wasser",
+    "zeit": "06:40",
+    "thema": "Wasser",
+    "typ": "janein",
+    "text": "Wasserflasche eingepackt?"
+   },
+   {
+    "id": "17-bio-kurve",
+    "zeit": "09:22",
+    "thema": "Bio-LK heute",
+    "typ": "janein",
+    "text": "Bio-Kurve kurz (10 min) nochmal durchgegangen?"
+   },
+   {
+    "id": "17-mathe8",
+    "zeit": "09:22",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Thema 8 (min/max Abstände, Flächen): Brauchst du dazu noch Übung?",
+    "optionen": [
+     "Nein, verstanden",
+     "Ja, kurz",
+     "Ja, mehr",
+     "Kam nicht dran"
     ]
-  }
+   },
+   {
+    "id": "17-neu",
+    "zeit": "12:57",
+    "thema": "Schule",
+    "typ": "text",
+    "text": "Bio-LK geschafft! Gab es heute neue Hausaufgaben, Termine oder Noten?",
+    "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "17-facharbeit",
+    "zeit": "12:57",
+    "thema": "Facharbeit",
+    "typ": "text",
+    "text": "Weißt du schon, bis wann die Facharbeit abgegeben werden muss?",
+    "hinweis": "z. B. „Ende Februar“ oder „frag ich noch“"
+   },
+   {
+    "id": "17-deutsch",
+    "zeit": "15:55",
+    "thema": "Deutsch (Abgabe Fr)",
+    "typ": "auswahl",
+    "text": "Ist die Deutsch-Hausaufgabe (Erörterung Teil 1) fertig?",
+    "optionen": [
+     "Ja",
+     "Halb",
+     "Nein"
+    ]
+   },
+   {
+    "id": "17-ausflug-zettel",
+    "zeit": "15:55",
+    "thema": "Ausflug",
+    "typ": "janein",
+    "text": "Zettel für den Ausflug ausgefüllt?"
+   },
+   {
+    "id": "17-ausflug-wann",
+    "zeit": "15:55",
+    "thema": "Ausflug",
+    "typ": "text",
+    "text": "Wann ist der Ausflug, und musst du was bezahlen oder mitbringen?",
+    "hinweis": "z. B. „Di 22.01., 15 € bis Freitag“"
+   },
+   {
+    "id": "17-sport",
+    "zeit": "17:55",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Sport Beine geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "17-emma",
+    "zeit": "17:55",
+    "thema": "Wochenende",
+    "typ": "auswahl",
+    "text": "Samstag nach dem Familienessen: Triffst du Emma?",
+    "optionen": [
+     "Ja",
+     "Nein",
+     "Weiß noch nicht"
+    ]
+   },
+   {
+    "id": "17-oma",
+    "zeit": "17:55",
+    "thema": "Weihnachten",
+    "typ": "auswahl",
+    "text": "Familienessen mittags und danach zu Oma: An welchem Tag ist das?",
+    "optionen": [
+     "25.12. (1. Feiertag)",
+     "24.12.",
+     "26.12.",
+     "Anderer Tag"
+    ]
+   },
+   {
+    "id": "17-untis-sek",
+    "zeit": "19:05",
+    "thema": "Neue Mail",
+    "typ": "janein",
+    "text": "Untis-Mitteilung vom Sekretariat (heute 09:28) ist noch ungelesen: Hast du sie gelesen?"
+   },
+   {
+    "id": "17-zettel2",
+    "zeit": "19:05",
+    "thema": "Ausflug",
+    "typ": "janein",
+    "text": "Ausflug-Zettel jetzt ausgefüllt und eingepackt?"
+   },
+   {
+    "id": "17-wmarkt",
+    "zeit": "19:05",
+    "thema": "Di 22.12.",
+    "typ": "text",
+    "text": "Weihnachtsmarkt Dresden mit Oma: Ungefähr bis wann bist du wieder zu Hause?",
+    "hinweis": "z. B. „gegen 17 Uhr“ oder „weiß ich nicht“"
+   }
+  ],
+  "2026-12-18": [
+   {
+    "id": "18-abgabe",
+    "zeit": "09:22",
+    "thema": "Schule",
+    "typ": "janein",
+    "text": "Ausflug-Zettel und Deutsch-HA abgegeben?"
+   },
+   {
+    "id": "18-ausweis",
+    "zeit": "09:22",
+    "thema": "Kino So",
+    "typ": "janein",
+    "text": "Schülerausweis schon erneuert? (fürs Kino am Sonntag)"
+   },
+   {
+    "id": "18-sek",
+    "zeit": "09:22",
+    "thema": "Untis",
+    "typ": "text",
+    "text": "Die Untis-Mitteilung vom Sekretariat: Musst du da was erledigen oder abgeben?",
+    "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "18-neu",
+    "zeit": "12:57",
+    "thema": "Schule",
+    "typ": "text",
+    "text": "Gab es heute neue Hausaufgaben, Termine oder Noten? Und weißt du jetzt, wann der Ausflug ist und was er kostet?",
+    "hinweis": "z. B. „Ausflug 20.01., 12 €“"
+   },
+   {
+    "id": "18-vbr",
+    "zeit": "14:11",
+    "thema": "VBR-KA Di 19.01.",
+    "typ": "auswahl",
+    "text": "Hat VBR heute was zur KA gesagt (Umfang, Material)?",
+    "optionen": [
+     "Nein",
+     "Ja, schreib ich als Notiz"
+    ]
+   },
+   {
+    "id": "18-joggen",
+    "zeit": "17:50",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Joggen geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "18-emma",
+    "zeit": "17:50",
+    "thema": "Emma",
+    "typ": "text",
+    "text": "Schläfst du heute bei Emma? Wann ungefähr bist du morgen zurück (für Rossmann + Oma-Geschenk)?",
+    "hinweis": "z. B. „bleib über Nacht, Sa gegen 11“"
+   }
+  ],
+  "2026-12-19": [
+   {
+    "id": "19-rossmann",
+    "zeit": "09:50",
+    "thema": "Samstag",
+    "typ": "auswahl",
+    "text": "Rossmann + Oma-Geschenk: Wann passt es heute?",
+    "optionen": [
+     "Wie geplant 13:00",
+     "Auf dem Rückweg von Emma",
+     "Später am Nachmittag",
+     "Schon erledigt"
+    ]
+   },
+   {
+    "id": "19-26",
+    "zeit": "09:50",
+    "thema": "26.12.",
+    "typ": "text",
+    "text": "Essen mit Emmas Familie am 26.12.: Um wie viel Uhr ungefähr?",
+    "hinweis": "z. B. „mittags“ oder „weiß ich noch nicht“"
+   },
+   {
+    "id": "19-sport",
+    "zeit": "14:45",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Sport Oberkörper geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "19-emma26",
+    "zeit": "12:00",
+    "thema": "26.12.",
+    "typ": "text",
+    "text": "Essen mit Emmas Familie am 26.12.: Um wie viel Uhr?",
+    "hinweis": "z. B. „18 Uhr“"
+   }
+  ]
+ }
 }

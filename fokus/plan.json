@@ -144,6 +144,11 @@
    "sport": true,
    "punkte": [
     [
+     "07:45",
+     "Deutsch-HA abgeben + Ausflug-Zettel abgeben",
+     "Erörterung Teil 1 bei Herrn Wünschmann, Zettel gleich mit"
+    ],
+    [
      "09:22",
      "Schülerausweis erneuern",
      "im Sekretariat, brauchst du Sonntag fürs Kino"
@@ -165,12 +170,23 @@
     ],
     [
      "18:30",
-     "Bett machen",
-     "bevor Emma um 19:00 kommt"
+     "Bett machen + Sachen für Emma packen",
+     "Zahnbürste, Sachen für morgen, Ladekabel"
+    ],
+    [
+     "19:00",
+     "Zu Emma",
+     "Essen dort, Rückweg morgen mit Rossmann"
     ]
    ],
    "packen": [
-    "Essen für die Schule"
+    "Deutsch (Erörterung)",
+    "VBR",
+    "Rechtskunde",
+    "Ausflug-Zettel",
+    "Schülerausweis",
+    "Essen",
+    "Wasserflasche"
    ]
   },
   "2026-12-19": {
@@ -238,17 +254,13 @@
     ]
    ],
    "packen": [
+    "Fächer: in Untis noch prüfen (letzter Schultag)",
     "Essen für die Schule",
     "Fußballsachen"
    ]
   }
  },
  "pruefungen": [
-  {
-   "datum": "2026-12-17",
-   "fach": "Bio-LK",
-   "thema": "Aktionspotenzial"
-  },
   {
    "datum": "2027-01-06",
    "fach": "Mathe-KA",
