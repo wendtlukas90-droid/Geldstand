@@ -135,8 +135,6 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 .blatt canvas.p-linien{background-image:linear-gradient(#e3e3e3 1px,transparent 1px)}.blatt canvas.p-leer{background-image:none}
 .ergring{position:relative;width:140px;height:140px;margin:6px auto 4px}.ergring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ergring b{font-size:30px;letter-spacing:-.03em}.ergring span{font-size:12px;color:var(--muted)}
 .fl svg{vertical-align:-3px;color:var(--gold)}
-.archivkopf{display:flex;justify-content:space-between;align-items:center;width:100%;margin:18px 0 4px;background:transparent;border:1px solid var(--line);border-radius:14px;padding:11px 13px;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}.archivkopf span{text-align:left}.archivkopf b{color:var(--text);font-size:12px;margin-left:10px}
-.archiv .deck{opacity:.7}.archiv .deck .ic{background:#151515}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -256,7 +254,6 @@ async function load() {
   try { DATA = await (await fetch("spiele.json?t=" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("lernen-data", JSON.stringify(DATA)); } catch {}
   if (!G) home();
 }
-const archiv = () => Object.entries((DATA && DATA.stapel) || {}).filter(([, d]) => d.bis && d.bis < dk()).sort((a, b) => a[1].bis < b[1].bis ? 1 : -1);
 const aktiv = () => Object.entries((DATA && DATA.stapel) || {}).filter(([, d]) => (!d.ab || d.ab <= dk()) && (!d.bis || d.bis >= dk()));
 function meister(id, d, s) { const n = d.fragen.length; let m = 0; d.fragen.forEach((q, i) => { const w = s.w[id + ":" + i]; if (w && w.r >= 2 && w.f === 0) m++; }); return Math.round(100 * m / n); }
 function faecher(list) {
@@ -292,7 +289,6 @@ function home() {
   const kand = list.map(([id, d]) => { const f = fachVon(d), p = naechste(d.fach), n = p ? tage(p.datum) : tage(d.bis), m = meister(id, d, s); return { id, d, n, m, f, w: (n === null ? 60 : n) * (istHF(f) ? .7 : 1) * (d.fach === "extra" ? 3 : 1) + m / 4 + (m >= 100 ? 99 : 0) }; }).sort((a, b) => a.w - b.w);
   const tip = kand[0];
   const leer = faecher(list).filter(([, ds]) => !ds.length).map(([f]) => f.name.replace(" · Hauptfach", ""));
-  const arch = archiv(), archOffen = localStorage.getItem("archiv") === "1";
   const prName = p => { const f = fs.find(x => x.id === p.fach); return (f ? f.name.replace(" · Hauptfach", "") : p.fach) + " · " + p.was; };
   $("#app").innerHTML = `<div class="kopf"><div><div class="small muted">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div><div class="gruss">${gruss()}</div></div><button class="ico" id="ton" aria-label="Ton">${tonAn() ? IC.ton : IC.stumm}</button></div>
     <div class="leiste"><span class="${serie ? "gold" : ""} ${risiko ? "warn" : ""}">${IC.flamme}<b>${serie}</b>${risiko ? "heute retten" : "Tage"}</span><span><b>Lvl ${lv.l}</b><i class="mini"><i style="width:${Math.round(100 * lv.x / lv.need)}%"></i></i></span><span class="${hx >= ZIEL ? "gruen" : ""}"><b>${Math.min(hx, ZIEL)}</b>/${ZIEL} XP</span><span><b>${mh}</b>min</span></div>
@@ -301,9 +297,7 @@ function home() {
     ${tip ? `<button class="card hero" id="los"><div class="lab">ALS NÄCHSTES ÜBEN</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span class="ic">${esc(kuerzel(tip.d, tip.f))}</span><div style="flex:1;text-align:left"><div class="hn">${esc(tip.d.name)}</div><div class="small muted">${tip.m}% sitzt${istHF(tip.f) ? ' · <span class="tag">HAUPTFACH</span>' : ""}</div></div><span class="pfeil">Start</span></div></button>` : ""}
     ${faecher(list).filter(([, ds]) => ds.length).map(([f, ds]) => { const p = naechste(f.id); return `<div class="fach">${esc(f.name.replace(" · Hauptfach", ""))}${istHF(f) ? '<span class="tag">HF</span>' : ""}${p ? `<span class="fp">${esc(p.art === "Abgabe" ? "Abgabe" : "KA")} in ${tageText(tage(p.datum))}</span>` : ""}</div>` + ds.map(([id, d]) => { const m = meister(id, d, s), auf = d.fragen.filter(q => q.t === "auf").length; return `<button class="deck" data-id="${id}"><span class="ic">${esc(kuerzel(d, f))}</span><span><b>${esc(d.name)}</b><span class="sub"><span>${d.fragen.length} Fragen${auf ? " · " + auf + " Prüfungsaufgaben" : ""}</span>${s.best[id] ? "<span>· Rekord " + s.best[id] + "</span>" : ""}</span><span class="mb"><i class="${m >= 100 ? "voll" : ""}" style="width:${m}%"></i></span></span><span class="pct ${m >= 100 ? "voll" : ""}">${m}%</span></button>`; }).join(""); }).join("")}
     ${leer.length ? `<p class="leer">Noch ohne Spiel: ${leer.map(esc).join(", ")}. Material ins Repo <b>schule</b> unter <b>Fach/Uploads</b>, dann baut Claude eins.</p>` : ""}
-    ${arch.length ? `<button class="archivkopf" id="arch"><span>Archiv · ${arch.length} ${arch.length === 1 ? "Spiel" : "Spiele"} von geschriebenen Arbeiten</span><b>${archOffen ? "Zuklappen" : "Anzeigen"}</b></button>${archOffen ? `<div class="archiv">${arch.map(([id, d]) => { const f = fachVon(d), m = meister(id, d, s); return `<button class="deck" data-id="${id}"><span class="ic">${esc(kuerzel(d, f))}</span><span><b>${esc(d.name)}</b><span class="sub"><span>${f ? esc(f.name.replace(" · Hauptfach", "")) + " · " : ""}bis ${datumKurz(d.bis)} · ${d.fragen.length} Fragen</span></span></span><span class="pct">${m}%</span></button>`; }).join("")}</div>` : ""}` : ""}
     <div class="card gedanke"><b>GEDANKE FÜR HEUTE</b>${esc(GEDANKEN[Math.floor(Date.now() / 864e5) % GEDANKEN.length])}</div>`;
-  if ($("#arch")) $("#arch").onclick = () => { localStorage.setItem("archiv", archOffen ? "0" : "1"); home(); };
   document.querySelectorAll(".deck").forEach(b => b.onclick = () => start(b.dataset.id));
   if (tip) $("#los").onclick = () => start(tip.id);
   $("#ton").onclick = () => { localStorage.setItem("ton", tonAn() ? "0" : "1"); home(); };
