@@ -138,7 +138,8 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 .ico .hk{display:none}.ico.syok{color:var(--ok)}.ico.syok .hk{display:inline}.ico.syf{color:var(--bad)}
 .panel{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px;animation:rein .2s both}
 .karte{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.karte p{color:var(--muted);font-size:14px}
-.karte input{width:100%;margin-top:10px;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:12px;-webkit-user-select:text;user-select:text}
+.code{font:800 19px ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap;text-align:center;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0;-webkit-user-select:all;user-select:all}
+.karte input{width:100%;margin-top:4px;text-transform:uppercase;letter-spacing:.06em;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:12px;-webkit-user-select:text;user-select:text}
 a.btn{box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -255,9 +256,23 @@ const heute = s => (s.tag && s.tag.d === dk()) ? s.tag.xp : 0;
 const minHeute = s => (s.tag && s.tag.d === dk()) ? (s.tag.min || 0) : 0;
 
 
-/* ---------- Sync iPhone <-> iPad über einen privaten GitHub-Gist (Token nur lokal, nie im Code) ---------- */
-const SY = { tok: () => localStorage.getItem("sync-tok"), id: () => localStorage.getItem("sync-id"), zuletzt: () => +(localStorage.getItem("sync-zeit") || 0) };
-const GH = (pfad, opt = {}) => fetch("https://api.github.com" + pfad, Object.assign({}, opt, { headers: { Authorization: "Bearer " + SY.tok(), Accept: "application/vnd.github+json", "Content-Type": "application/json" } }));
+/* ---------- Sync iPhone <-> iPad: Koppel-Code, Daten laufen gepackt über ntfy.sh (Code = Schlüssel, nur lokal gespeichert) ---------- */
+const SY = { code: () => localStorage.getItem("sync-code"), zuletzt: () => +(localStorage.getItem("sync-zeit") || 0) };
+const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const neuerCode = () => { const a = crypto.getRandomValues(new Uint8Array(16)); return [...a].map(x => ABC[x % ABC.length]).join(""); };
+const codeZeigen = c => c.match(/.{1,4}/g).join("-");
+const thema = () => "https://ntfy.sh/lernen-sync-" + SY.code();
+async function packen(o) {
+  const t = JSON.stringify(o);
+  if (!window.CompressionStream) return "j:" + t;
+  const buf = new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+  let b = ""; for (let i = 0; i < buf.length; i += 8192) b += String.fromCharCode(...buf.subarray(i, i + 8192)); return "z:" + btoa(b);
+}
+async function auspacken(t) {
+  if (!t) return {}; if (t.startsWith("j:")) return JSON.parse(t.slice(2));
+  if (!t.startsWith("z:")) return {}; const bin = Uint8Array.from(atob(t.slice(2)), c => c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+}
 function mischen(a, b) {
   const m = { xp: Math.max(a.xp || 0, b.xp || 0), w: {}, best: {}, streak: 0, last: "", geaendert: Math.max(a.geaendert || 0, b.geaendert || 0) };
   for (const k of new Set([...Object.keys(a.w || {}), ...Object.keys(b.w || {})])) { const x = (a.w || {})[k], y = (b.w || {})[k]; m.w[k] = !x ? y : !y ? x : (y.t || 0) > (x.t || 0) ? y : x; }
@@ -267,39 +282,38 @@ function mischen(a, b) {
   return m;
 }
 let syncT = null, syncLaeuft = false;
-function syncBald() { if (!SY.tok()) return; clearTimeout(syncT); syncT = setTimeout(sync, 1500); }
+function syncBald() { if (!SY.code()) return; clearTimeout(syncT); syncT = setTimeout(sync, 1500); }
 async function sync() {
-  if (!SY.tok() || syncLaeuft) return; syncLaeuft = true;
+  if (!SY.code() || syncLaeuft) return; syncLaeuft = true;
   try {
-    let id = SY.id();
-    if (!id) {
-      const l = await (await GH("/gists?per_page=100")).json(); const g = Array.isArray(l) && l.find(x => x.description === "lernen-sync");
-      if (g) id = g.id; else { const n = await (await GH("/gists", { method: "POST", body: JSON.stringify({ description: "lernen-sync", public: false, files: { "lernen.json": { content: "{}" } } }) })).json(); id = n.id; }
-      if (!id) throw 0; localStorage.setItem("sync-id", id);
-    }
-    const g = await (await GH("/gists/" + id)).json(); let fern = {}; try { fern = JSON.parse(g.files["lernen.json"].content || "{}"); } catch {}
+    const txt = await (await fetch(thema() + "/json?poll=1&since=all", { cache: "no-store" })).text();
+    const msgs = txt.split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(m => m.event === "message");
+    let fern = {}; const m0 = msgs[msgs.length - 1];
+    if (m0) fern = await auspacken(m0.attachment ? await (await fetch(m0.attachment.url)).text() : m0.message);
     const lokal = S(), m = mischen(lokal, fern);
     localStorage.setItem("lernen", JSON.stringify(m));
-    if (JSON.stringify(m) !== JSON.stringify(fern)) await GH("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files: { "lernen.json": { content: JSON.stringify(m) } } }) });
+    if (!m0 || JSON.stringify(m) !== JSON.stringify(fern) || Date.now() - m0.time * 1000 > 6 * 36e5) await fetch(thema(), { method: "POST", body: await packen(m) });
     localStorage.setItem("sync-zeit", Date.now()); localStorage.removeItem("sync-fehler");
     if (!G && JSON.stringify(m) !== JSON.stringify(lokal)) home();
   } catch { localStorage.setItem("sync-fehler", "1"); }
   syncLaeuft = false; const b = $("#sy"); if (b) b.className = "ico " + syncKlasse();
 }
-const syncKlasse = () => !SY.tok() ? "" : localStorage.getItem("sync-fehler") ? "syf" : "syok";
+const syncKlasse = () => !SY.code() ? "" : localStorage.getItem("sync-fehler") ? "syf" : "syok";
 function syncPanel() {
-  const d = document.createElement("div"); d.className = "panel";
-  const z = SY.zuletzt();
-  d.innerHTML = `<div class="karte"><b>iPhone und iPad synchronisieren</b>${SY.tok() ? `<p>Verbunden. ${z ? "Zuletzt: " + new Date(z).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Noch nicht abgeglichen."}${localStorage.getItem("sync-fehler") ? "<br><span style='color:#ef4444'>Letzter Abgleich fehlgeschlagen. Internet da? Token noch gültig?</span>" : ""}</p><button class="btn" id="sy-jetzt">Jetzt abgleichen</button><button class="btn ghost" id="sy-weg">Trennen</button>`
-    : `<p>Einmal auf jedem Gerät: Den Schlüssel bei GitHub erstellen (nur Recht „gist“), kopieren und hier einfügen. Auf dem zweiten Gerät denselben Schlüssel einfügen.</p><a class="btn ghost" href="https://github.com/settings/tokens/new?scopes=gist&description=Lern-App%20Sync" target="_blank" rel="noopener">1. Schlüssel bei GitHub erstellen</a><input id="sy-in" placeholder="2. Schlüssel hier einfügen (ghp_…)" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="sy-ok">3. Verbinden</button>`}
+  const d = document.createElement("div"), z = SY.zuletzt(); d.className = "panel";
+  d.innerHTML = `<div class="karte"><b>iPhone und iPad koppeln</b>${SY.code() ? `<p>Gekoppelt. Dein Code:</p><div class="code">${codeZeigen(SY.code())}</div><p>Diesen Code auf dem anderen Gerät eingeben.${z ? " Zuletzt abgeglichen: " + new Date(z).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + "." : ""}${localStorage.getItem("sync-fehler") ? "<br><span style='color:#ef4444'>Letzter Abgleich fehlgeschlagen, kein Internet?</span>" : ""}</p><button class="btn" id="sy-jetzt">Jetzt abgleichen</button><button class="btn ghost" id="sy-weg">Entkoppeln</button>`
+    : `<p>Auf dem <b>ersten</b> Gerät einen Code erstellen. Auf dem <b>zweiten</b> Gerät denselben Code eingeben. Danach gleichen sich beide von selbst ab.</p><button class="btn" id="sy-neu">Code erstellen</button><p style="margin-top:16px">Code schon da?</p><input id="sy-in" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn ghost" id="sy-ok">Mit Code koppeln</button>`}
     <button class="wn" id="sy-zu">Schließen</button></div>`;
   document.body.appendChild(d);
   const zu = () => d.remove(); $("#sy-zu").onclick = zu; d.onclick = e => { if (e.target === d) zu(); };
-  if ($("#sy-ok")) $("#sy-ok").onclick = async () => { const t = $("#sy-in").value.trim(); if (!t) return; localStorage.setItem("sync-tok", t); localStorage.removeItem("sync-id"); $("#sy-ok").textContent = "Verbinde …"; await sync(); zu(); home(); if (!localStorage.getItem("sync-fehler")) toast("Synchronisiert"); };
+  const koppeln = async (c, knopf, txt) => { localStorage.setItem("sync-code", c); knopf.textContent = txt; await sync(); zu(); home(); syncPanel(); };
+  if ($("#sy-neu")) $("#sy-neu").onclick = () => koppeln(neuerCode(), $("#sy-neu"), "Erstelle …");
+  if ($("#sy-ok")) $("#sy-ok").onclick = () => { const c = $("#sy-in").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length !== 16) { $("#sy-in").classList.add("shake"); return; } koppeln(c, $("#sy-ok"), "Kopple …"); };
   if ($("#sy-jetzt")) $("#sy-jetzt").onclick = async () => { $("#sy-jetzt").textContent = "Gleiche ab …"; await sync(); zu(); home(); };
-  if ($("#sy-weg")) $("#sy-weg").onclick = () => { ["sync-tok", "sync-id", "sync-zeit", "sync-fehler"].forEach(k => localStorage.removeItem(k)); zu(); home(); };
+  if ($("#sy-weg")) $("#sy-weg").onclick = () => { ["sync-code", "sync-zeit", "sync-fehler"].forEach(k => localStorage.removeItem(k)); zu(); home(); };
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); else if (SY.tok()) sync(); });
+document.addEventListener("visibilitychange", () => { if (SY.code()) sync(); });
+setInterval(() => { if (SY.code() && document.visibilityState === "visible" && !G) sync(); }, 120000);
 
 /* ---------- Start ---------- */
 async function load() {
