@@ -74,18 +74,28 @@ h1{font-size:26px;margin:0;letter-spacing:-.03em;font-weight:800}.muted{color:va
 .big{font-size:60px;text-align:center;margin:6px 0 0;animation:pop .45s}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}.stats b{display:block;font-size:22px;color:var(--text)}
 .xpbar{height:8px;border-radius:6px;background:var(--card2);overflow:hidden;margin:6px 0 4px}.xpbar i{display:block;height:100%;background:var(--gold);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.kiste{font-size:54px;display:block;margin:4px auto;background:none;border:0;cursor:pointer;animation:wackel 1.6s infinite}
-@keyframes wackel{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}85%{transform:rotate(12deg)}92%{transform:rotate(-6deg)}}
-.kiste.auf{animation:pop .4s}
 .conf{position:fixed;top:-20px;width:8px;height:13px;border-radius:2px;animation:fall 1.6s linear forwards;pointer-events:none;z-index:9}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 /* Rechenblatt */
-.blatt{margin:4px 0 10px}.blatt canvas{display:block;width:100%;height:360px;border-radius:14px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;background-color:#fdfdfb;background-image:linear-gradient(#e3e3e3 1px,transparent 1px),linear-gradient(90deg,#e3e3e3 1px,transparent 1px);background-size:22px 22px}
+.blatt{margin:4px 0 10px}.blatt canvas{display:block;width:100%;height:360px;background-position:0 0;border-radius:14px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;background-color:#fdfdfb;background-image:linear-gradient(#e3e3e3 1px,transparent 1px),linear-gradient(90deg,#e3e3e3 1px,transparent 1px);background-size:22px 22px}
 .bw{display:grid;grid-template-columns:1fr;gap:8px}.bw.mitf{grid-template-columns:minmax(0,1fr) 230px}
 .formeln{background:#fdfdfb;color:#3750aa;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.3;max-height:360px;overflow:auto}
 .formeln b{display:block;color:#d33;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}.formeln div{padding:5px 0;border-bottom:1px dashed #ddd}.formeln div:last-child{border:0}
 .formeln span{display:block;font-size:11px;color:#777}.formeln i{font-style:normal;font-weight:700;font-size:15px}
 @media (max-width:640px){.bw.mitf{grid-template-columns:1fr}.formeln{order:-1;max-height:none}}
 .tools{display:flex;gap:6px;margin:0 0 6px}.tools button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.tools button.on{background:var(--text);color:#000}
+#app>*{animation:rein .32s cubic-bezier(.2,.8,.2,1) both}#app>*:nth-child(2){animation-delay:.03s}#app>*:nth-child(3){animation-delay:.06s}#app>*:nth-child(4){animation-delay:.09s}#app>*:nth-child(5){animation-delay:.12s}
+@keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#opts .opt{animation:rein .3s cubic-bezier(.2,.8,.2,1) both}#opts .opt:nth-child(2){animation-delay:.05s}#opts .opt:nth-child(3){animation-delay:.1s}#opts .opt:nth-child(4){animation-delay:.15s}#opts .opt:nth-child(5){animation-delay:.2s}#opts .opt:nth-child(6){animation-delay:.25s}
+.opt.ok{box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:jupp .35s,ring .7s}@keyframes ring{to{box-shadow:0 0 0 12px rgba(34,197,94,0)}}
+.opt.gew{border-color:#777;background:var(--card2)}.opt .nr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--text);color:#000;font-size:12px;font-weight:900;margin-right:8px}
+.pts.hops{animation:hops .4s}@keyframes hops{40%{transform:scale(1.35);color:var(--gold)}}
+.cmb.heiss{animation:flacker 1.2s infinite}@keyframes flacker{50%{text-shadow:0 0 18px rgba(250,204,21,.9)}}
+.st.fire svg{animation:flacker 1.6s infinite}
+.seg i.ok,.seg i.bad{animation:fuell .35s}@keyframes fuell{from{transform:scaleY(2.2)}}
+.seg i.nach{background:#444}.nachbanner{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin-bottom:6px}
+.wn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:10px;width:100%;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ex.bad .richtig{display:block;margin-top:6px;color:var(--ok);font-weight:800}
+.zoom{flex:0 0 auto!important;min-width:64px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -180,7 +190,7 @@ function ton(art) {
   if (!tonAn()) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const N = { ok: [[660, 0], [990, .08]], bad: [[180, 0], [140, .1]], combo: [[660, 0], [830, .07], [990, .14], [1320, .21]], kiste: [[523, 0], [659, .09], [784, .18], [1047, .27], [1319, .36]] }[art] || [];
+    const N = { ok: [[660, 0], [990, .08]], bad: [[180, 0], [140, .1]], combo: [[660, 0], [830, .07], [990, .14], [1320, .21]], level: [[523, 0], [659, .09], [784, .18], [1047, .27], [1319, .36]] }[art] || [];
     N.forEach(([f, t]) => { const o = AC.createOscillator(), g = AC.createGain(), z = AC.currentTime + t; o.type = art === "bad" ? "square" : "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.0001, z); g.gain.exponentialRampToValueAtTime(art === "bad" ? .05 : .12, z + .01); g.gain.exponentialRampToValueAtTime(.0001, z + .18); o.connect(g).connect(AC.destination); o.start(z); o.stop(z + .2); });
   } catch {}
 }
@@ -238,90 +248,119 @@ function start(id) {
   const idx = d.fragen.map((_, i) => i).filter(i => !d.fragen[i].boss).sort((a, b) => score(b) - score(a)).slice(0, 9);
   const boss = d.fragen.findIndex(q => q.boss);
   const order = shuffle(idx); if (boss >= 0) order.push(boss);
-  G = { id, d, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [] };
+  G = { id, d, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [], falschIdx: [], nach: false, ab: 99, haupt: order.length };
   frage();
 }
 function frage() {
-  if (G.n >= G.order.length || G.hp <= 0) return ende();
+  if ((G.n >= G.order.length || G.hp <= 0) && !G.nach && G.falschIdx.length) { G.nach = true; G.order = G.order.slice(0, G.n).concat(G.falschIdx); G.ab = G.n; G.hp = Math.max(G.hp, 1); toast("✍️ Fehler verbessern"); }
+  if (G.n >= G.order.length) return ende();
   const qi = G.order[G.n], q = G.d.fragen[qi]; G.q = q; G.qi = qi; G.lock = false; G.t0 = Date.now();
   let body;
   if (q.t === "tf") body = `<div class="tf"><button class="opt" data-v="1">Wahr</button><button class="opt" data-v="0">Falsch</button></div>`;
-  else if (q.t === "order") { G.sel = []; G.mix = shuffle(q.o.map((x, i) => i)); body = `<p class="small muted">Tippe in der richtigen Reihenfolge.</p>${G.mix.map(i => `<button class="opt" data-o="${i}">${esc(q.o[i])}</button>`).join("")}`; }
+  else if (q.t === "order") { G.sel = []; G.mix = shuffle(q.o.map((x, i) => i)); body = `<p class="small muted">Tippe in der richtigen Reihenfolge. Nochmal tippen nimmt den letzten zurück.</p>${G.mix.map(i => `<button class="opt" data-o="${i}">${esc(q.o[i])}</button>`).join("")}`; }
   else { G.mix = shuffle(q.o.map((x, i) => i)); body = G.mix.map(i => `<button class="opt" data-v="${i}">${esc(q.o[i])}</button>`).join(""); }
-  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Beenden">✕</button><div class="seg">${G.order.map((_, i) => `<i class="${G.res[i] === true ? "ok" : G.res[i] === false ? "bad" : i === G.n ? "jetzt" : ""}"></i>`).join("")}</div><span class="herz">${"♥".repeat(G.hp)}<s>${"♥".repeat(3 - G.hp)}</s></span></div>
-    <div class="meta2"><span>${G.n + 1}/${G.order.length} · ${esc(G.d.name)}</span><span><span class="cmb ${G.c >= 3 ? "heiss" : ""}">🔥 x${G.c}</span> · <span class="pts" id="pts">${G.pts}</span></span></div>
-    ${q.boss ? `<div class="boss">BOSS · DOPPELTE PUNKTE</div>` : ""}<div class="q">${esc(q.q)}</div>${bild(q.bild)}<div class="tools"><button id="bl">✏️ Rechenblatt</button></div><div id="blatt"></div><div id="opts">${body}</div><div id="fb"></div>`;
+  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Beenden">✕</button><div class="seg">${G.order.map((_, i) => `<i class="${G.res[i] === true ? "ok" : G.res[i] === false ? "bad" : i === G.n ? "jetzt" : i >= G.ab ? "nach" : ""}"></i>`).join("")}</div><span class="herz">${"♥".repeat(G.hp)}<s>${"♥".repeat(3 - G.hp)}</s></span></div>
+    <div class="meta2"><span>${G.n >= G.ab ? "Verbessern " + (G.n - G.ab + 1) + "/" + (G.order.length - G.ab) : (G.n + 1) + "/" + G.order.length} · ${esc(G.d.name)}</span><span><span class="cmb ${G.c >= 3 ? "heiss" : ""}">🔥 x${G.c}</span> · <span class="pts" id="pts">${G.pts}</span></span></div>
+    ${G.n >= G.ab ? `<div class="nachbanner">✍️ DIESE HATTEST DU FALSCH · JETZT RICHTIG MACHEN</div>` : ""}${q.boss && G.n < G.ab ? `<div class="boss">BOSS · DOPPELTE PUNKTE</div>` : ""}<div class="q">${esc(q.q)}</div>${bild(q.bild)}<div class="tools"><button id="bl">✏️ Rechenblatt</button></div><div id="blatt"></div><div id="opts">${body}</div><button class="wn" id="wn">🤷 Weiß ich nicht – Lösung zeigen</button><div id="fb"></div>`;
+  $("#wn").onclick = () => antwort(null, null, true);
   $("#zu").onclick = () => { clearTimeout(G.auto); home(); };
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => antwort(q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v, b));
   document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
-    if (G.lock || b.disabled) return; G.sel.push(+b.dataset.o); b.disabled = true; b.classList.add("dim"); b.textContent = G.sel.length + ". " + b.textContent;
+    if (G.lock) return; const o = +b.dataset.o, k = G.sel.indexOf(o);
+    if (k >= 0) { if (k !== G.sel.length - 1) return; G.sel.pop(); b.classList.remove("gew"); b.querySelector(".nr").remove(); return; } // letzten Tipp zurücknehmen
+    G.sel.push(o); b.classList.add("gew"); b.insertAdjacentHTML("afterbegin", `<span class="nr">${G.sel.length}</span>`);
     if (G.sel.length === q.o.length) antwort(G.sel.every((v, i) => v === i), null);
   });
   const auf = () => { const o = localStorage.getItem("blatt-" + (G.d.fach || "")); return o === null ? (G.d.fach === "mathe" || !!G.d.formeln) : o === "1"; };
-  const zeig = an => { $("#bl").classList.toggle("on", an); $("#blatt").innerHTML = an ? `<div class="blatt"><div class="tools"><button id="b-stift" class="on">🖊️ Stift</button><button id="b-rad">🧽 Radierer</button><button id="b-undo">↩︎ Zurück</button><button id="b-weg">🗑️ Leeren</button></div><div class="bw${G.d.formeln ? " mitf" : ""}"><canvas id="cv"></canvas>${G.d.formeln ? `<aside class="formeln"><b>${esc(G.d.formeltitel || "Formeln")}</b>${G.d.formeln.map(([n, f]) => `<div><span>${esc(n)}</span><i>${esc(f)}</i></div>`).join("")}</aside>` : ""}</div></div>` : ""; if (an) blatt(); };
+  const zeig = an => { $("#bl").classList.toggle("on", an); $("#blatt").innerHTML = an ? `<div class="blatt"><div class="tools"><button id="b-stift" class="on">🖊️ Stift</button><button id="b-rad">🧽 Radierer</button><button id="b-undo">↩︎ Zurück</button><button id="b-weg">🗑️ Leeren</button><button id="b-zoom" class="zoom">🔍 100%</button></div><div class="bw${G.d.formeln ? " mitf" : ""}"><canvas id="cv"></canvas>${G.d.formeln ? `<aside class="formeln"><b>${esc(G.d.formeltitel || "Formeln")}</b>${G.d.formeln.map(([n, f]) => `<div><span>${esc(n)}</span><i>${esc(f)}</i></div>`).join("")}</aside>` : ""}</div></div>` : ""; if (an) blatt(); };
   $("#bl").onclick = () => { const an = !$("#cv"); localStorage.setItem("blatt-" + (G.d.fach || ""), an ? "1" : "0"); zeig(an); };
   zeig(auf());
 }
-function antwort(v, btn) {
-  if (G.lock) return; G.lock = true;
+function antwort(v, btn, weissNicht) {
+  if (G.lock) return; G.lock = true; const nach = G.n >= G.ab; $("#wn").remove();
   const q = G.q, ok = v !== null && (q.t === "order" ? v === true : v === q.a), s = S(), key = G.id + ":" + G.qi, w = s.w[key] || { r: 0, f: 0 };
   let okBtn = null;
   if (q.t !== "order") document.querySelectorAll("[data-v]").forEach(b => { const bv = q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v; if (bv === q.a) { b.classList.add("ok"); okBtn = b; } else if (b === btn) b.classList.add("bad"); else b.classList.add("dim"); b.disabled = true; });
   let plus = 0; G.res[G.n] = ok;
+  if (q.t === "order") document.querySelectorAll("[data-o]").forEach(b => { b.disabled = true; b.classList.add(ok ? "ok" : "dim"); });
   const segs = document.querySelectorAll(".seg i"); if (segs[G.n]) segs[G.n].className = ok ? "ok" : "bad";
   if (ok) {
-    plus = Math.round(120 * G.c * (q.boss ? 2 : 1)); const alt = G.pts; G.pts += plus; G.c = Math.min(5, G.c + 1); G.richtig++; w.r++; w.f = Math.max(0, w.f - 1);
-    const ziel = okBtn || $("#opts"); funken(ziel, "#22c55e"); schwebe(ziel, "+" + plus); zaehl($("#pts"), alt, G.pts, 500);
+    plus = nach ? 60 : Math.round(120 * G.c * (q.boss ? 2 : 1)); const alt = G.pts; G.pts += plus; G.c = Math.min(5, G.c + 1); if (!nach) G.richtig++; w.r++; w.f = Math.max(0, w.f - 1);
+    const ziel = okBtn || $("#opts"); funken(ziel, "#22c55e"); schwebe(ziel, "+" + plus); zaehl($("#pts"), alt, G.pts, 500); $("#pts").classList.add("hops");
     if (G.c === 3) { toast("🔥 Combo x3!"); ton("combo"); } else if (G.c === 5 && plus === 600 * (q.boss ? 2 : 1)) { toast("⚡ Unaufhaltsam x5!"); ton("combo"); } else ton("ok");
     const cm = $(".cmb"); if (cm) { cm.textContent = "🔥 x" + G.c; cm.classList.toggle("heiss", G.c >= 3); }
     if (navigator.vibrate) navigator.vibrate(15);
   } else {
-    G.hp--; G.c = 1; { const cm = $(".cmb"); if (cm) { cm.textContent = "🔥 x1"; cm.classList.remove("heiss"); } } G.wrong.push(q.q); w.f++; w.r = 0; $("#opts").classList.add("shake"); ton("bad");
-    const h = $(".herz"); if (h) { h.innerHTML = "♥".repeat(G.hp) + `<s class="weg">♥</s><s>${"♥".repeat(Math.max(0, 2 - G.hp))}</s>`; }
+    if (!nach && !weissNicht) G.hp--; if (!nach) G.falschIdx.push(G.qi); G.c = 1; { const cm = $(".cmb"); if (cm) { cm.textContent = "🔥 x1"; cm.classList.remove("heiss"); } } if (!nach) G.wrong.push(q.q); w.f++; w.r = 0; if (!weissNicht) { $("#opts").classList.add("shake"); ton("bad"); }
+    const h = $(".herz"); if (h && !nach && !weissNicht) { h.innerHTML = "♥".repeat(G.hp) + `<s class="weg">♥</s><s>${"♥".repeat(Math.max(0, 2 - G.hp))}</s>`; }
     if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
   }
   s.w[key] = w; save(s);
-  const loesung = q.t === "order" ? `<br><b>Richtig:</b> ${q.o.map(esc).join(" → ")}` : "";
+  const loesung = ok ? "" : `<span class="richtig">✓ ${q.t === "order" ? q.o.map(esc).join(" → ") : q.t === "tf" ? (q.a ? "Wahr" : "Falsch") : esc(q.o[q.a])}</span>`;
   const lob = ["Richtig!", "Stark!", "Sitzt!", "Genau!", "Sauber!"][Math.floor(Math.random() * 5)];
-  $("#fb").innerHTML = `<div class="ex ${ok ? "ok" : "bad"}"><b>${ok ? lob + " +" + plus : "Leider falsch."}</b> ${esc(q.e || "")}${loesung}</div>
-    <button class="btn" id="nx">${G.hp <= 0 ? "Ergebnis" : G.n + 1 >= G.order.length ? "Zum Ergebnis" : "Weiter →"}</button>`;
+  $("#fb").innerHTML = `<div class="ex ${ok ? "ok" : "bad"}"><b>${ok ? (nach ? "Verbessert! +" + plus : lob + " +" + plus) : weissNicht ? "Kein Problem, so geht's:" : nach ? "Noch nicht, merk dir:" : "Leider falsch."}</b> ${esc(q.e || "")}${loesung}</div>
+    <button class="btn" id="nx">${G.n + 1 >= G.order.length && (G.nach || !G.falschIdx.length) ? "Zum Ergebnis" : "Weiter →"}</button>`;
   const weiter = () => { clearTimeout(G.auto); if (G.weiter === G.n) { G.weiter = -1; G.n++; frage(); } };
   G.weiter = G.n; $("#nx").onclick = weiter;
-  if (ok && G.hp > 0) G.auto = setTimeout(weiter, 1600);
+  if (ok) G.auto = setTimeout(weiter, 1500);
   $("#nx").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function zaehl(el, von, bis, ms) { if (!el) return; const t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / ms); el.textContent = Math.round(von + (bis - von) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 /* ---------- Rechenblatt (nur Apple Pencil/Maus, Druckstärke; Finger scrollt nur) ---------- */
 function blatt() {
   const c = $("#cv"), x = c.getContext("2d");
-  let st = [], cur = null, rad = false, r, dpr;
-  const groesse = () => { r = c.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.lineCap = x.lineJoin = "round"; alles(); };
-  const strich = (z, a, b) => {
-    x.globalCompositeOperation = z.rad ? "destination-out" : "source-over"; x.strokeStyle = x.fillStyle = "#3750aa";
-    if (!a) { x.beginPath(); x.arc(b[0], b[1], z.rad ? 11 : 1.6, 0, 7); x.fill(); return; }
-    x.lineWidth = z.rad ? 22 : 1.3 + b[2] * 2.6; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+  let st = [], cur = null, rad = false, r, dpr, z = 1, ox = 0, oy = 0;
+  const finger = new Map(); let pinch = null;
+  const T = () => { x.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy); c.style.backgroundSize = 22 * z + "px " + 22 * z + "px"; c.style.backgroundPosition = ox + "px " + oy + "px"; const zb = $("#b-zoom"); if (zb) zb.textContent = "🔍 " + Math.round(z * 100) + "%"; };
+  const groesse = () => { r = c.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr; x.lineCap = x.lineJoin = "round"; alles(); };
+  const strich = (zz, a, b) => {
+    x.globalCompositeOperation = zz.rad ? "destination-out" : "source-over"; x.strokeStyle = x.fillStyle = "#3750aa";
+    if (!a) { x.beginPath(); x.arc(b[0], b[1], zz.rad ? 11 : 1.6, 0, 7); x.fill(); return; }
+    x.lineWidth = zz.rad ? 22 : 1.3 + b[2] * 2.6; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
   };
-  const alles = () => { x.clearRect(0, 0, c.width, c.height); for (const z of st) z.p.forEach((q, i) => strich(z, z.p[i - 1], q)); x.globalCompositeOperation = "source-over"; };
-  const pt = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, e.pointerType === "pen" && e.pressure > 0 ? e.pressure : .5]; };
+  const alles = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); T(); for (const s2 of st) s2.p.forEach((q, i) => strich(s2, s2.p[i - 1], q)); x.globalCompositeOperation = "source-over"; };
+  const pt = e => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left - ox) / z, (e.clientY - b.top - oy) / z, e.pointerType === "pen" && e.pressure > 0 ? e.pressure : .5]; };
+  const klemm = () => { z = Math.min(4, Math.max(1, z)); ox = Math.min(0, Math.max(r.width - r.width * z, ox)); oy = Math.min(0, Math.max(r.height - r.height * z, oy)); };
+  const lok = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
   c.addEventListener("pointerdown", e => {
-    if (e.pointerType === "touch") return; // nur Stift (und Maus am PC), Finger malt nie
+    if (e.pointerType === "touch") { // Finger: zwei = zoomen, einer = verschieben (wenn gezoomt). Malt nie.
+      if (cur) return; e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {}
+      finger.set(e.pointerId, lok(e));
+      if (finger.size === 2) { const [a, b] = [...finger.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], z, ox, oy }; }
+      return;
+    }
     e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {}
+    finger.clear(); pinch = null;
     cur = { rad, id: e.pointerId, p: [pt(e)] }; st.push(cur); strich(cur, null, cur.p[0]);
   });
   c.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") {
+      if (!finger.has(e.pointerId) || cur) return; const alt = finger.get(e.pointerId), neu = lok(e); finger.set(e.pointerId, neu);
+      if (finger.size === 2 && pinch) { const [a, b] = [...finger.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        z = pinch.z * d / pinch.d; const px = (pinch.m[0] - pinch.ox) / pinch.z, py = (pinch.m[1] - pinch.oy) / pinch.z; z = Math.min(4, Math.max(1, z)); ox = m[0] - px * z; oy = m[1] - py * z; klemm(); alles(); }
+      else if (finger.size === 1 && z > 1) { ox += neu[0] - alt[0]; oy += neu[1] - alt[1]; klemm(); alles(); }
+      return;
+    }
     if (!cur || e.pointerId !== cur.id) return;
     const vs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
-    for (const v of (vs.length ? vs : [e])) { const q = pt(v); strich(cur, cur.p[cur.p.length - 1], q); cur.p.push(q); } // nur das neue Stück malen, nicht alles neu
+    for (const v of (vs.length ? vs : [e])) { const q = pt(v); strich(cur, cur.p[cur.p.length - 1], q); cur.p.push(q); }
   });
-  const ende = e => { if (cur && e.pointerId === cur.id) cur = null; };
-  c.addEventListener("pointerup", ende); c.addEventListener("pointercancel", ende); c.addEventListener("lostpointercapture", ende);
-  // iPad: Stift darf nie scrollen, zoomen oder Text markieren
-  const halt = e => { if ([...e.changedTouches].some(t => t.touchType === "stylus")) e.preventDefault(); };
+  const ende = e => { if (e.pointerType === "touch") { finger.delete(e.pointerId); if (finger.size < 2) pinch = null; return; } if (cur && e.pointerId === cur.id) cur = null; };
+  c.addEventListener("pointerup", ende); c.addEventListener("pointercancel", ende);
+  // Doppeltipp mit einem Finger = Zoom zurück (nicht beim Loslassen nach dem Zwei-Finger-Zoom)
+  let tap = 0, zwei = false, t0 = 0, bew = 0;
+  c.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; if (finger.size >= 2) zwei = true; if (finger.size === 1) { t0 = Date.now(); bew = 0; } });
+  c.addEventListener("pointermove", e => { if (e.pointerType === "touch") bew++; });
+  c.addEventListener("pointerup", e => { if (e.pointerType !== "touch") return; const t = Date.now(), kurz = !zwei && t - t0 < 250 && bew < 4;
+    if (kurz && t - tap < 350) { z = 1; ox = oy = 0; alles(); tap = 0; } else tap = kurz ? t : 0; if (!finger.size) zwei = false; });
+  const halt = e => e.preventDefault();
   c.addEventListener("touchstart", halt, { passive: false }); c.addEventListener("touchmove", halt, { passive: false });
+  c.addEventListener("gesturestart", halt); c.addEventListener("gesturechange", halt);
   const modus = r2 => { rad = r2; $("#b-rad").classList.toggle("on", rad); $("#b-stift").classList.toggle("on", !rad); };
   $("#b-stift").onclick = () => modus(false); $("#b-rad").onclick = () => modus(true);
   $("#b-undo").onclick = () => { st.pop(); alles(); }; $("#b-weg").onclick = () => { st = []; alles(); };
-  groesse(); new ResizeObserver(() => { if (c.isConnected && Math.abs(c.getBoundingClientRect().width - r.width) > 1) groesse(); }).observe(c);
+  $("#b-zoom").onclick = () => { z = 1; ox = oy = 0; alles(); };
+  groesse(); new ResizeObserver(() => { if (c.isConnected && Math.abs(c.getBoundingClientRect().width - r.width) > 1) { groesse(); klemm(); alles(); } }).observe(c);
 }
 function konfetti() { const c = ["#facc15", "#22c55e", "#f5f5f5", "#60a5fa", "#ef4444"]; for (let i = 0; i < 70; i++) { const e = document.createElement("i"); e.className = "conf"; e.style.left = Math.random() * 100 + "vw"; e.style.background = c[i % 5]; e.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(e); setTimeout(() => e.remove(), 2400); } }
 function ende() {
@@ -329,27 +368,20 @@ function ende() {
   s.xp += xp; s.tag = { d: dk(), xp: vorHeute + xp };
   let serieNeu = false; if (s.last !== dk()) { const y = new Date(); y.setDate(y.getDate() - 1); s.streak = s.last === dk(y) ? s.streak + 1 : 1; s.last = dk(); serieNeu = true; }
   const rekord = G.pts > (s.best[G.id] || 0) && G.pts > 0; if (rekord) s.best[G.id] = G.pts; save(s);
-  const lv = LV(s.xp), quote = G.richtig / G.order.length, zielJetzt = vorHeute < ZIEL && s.tag.xp >= ZIEL;
-  const rang = G.hp <= 0 ? "Keine Leben mehr" : quote === 1 ? "Perfekt!" : quote >= .8 ? "Stark!" : quote >= .6 ? "Gut dabei" : "Nochmal ran";
-  if (KEY) fetch("https://ntfy.sh/" + KEY, { method: "POST", body: JSON.stringify({ typ: "lernspiel", datum: dk(), stapel: G.id, punkte: G.pts, richtig: G.richtig, von: G.order.length, falsch: G.wrong }) }).catch(() => {});
-  $("#app").innerHTML = `<p class="big">${G.hp <= 0 ? "💔" : quote === 1 ? "👑" : quote >= .8 ? "🏆" : "💪"}</p><h1 class="center">${rang}</h1>
+  const lv = LV(s.xp), quote = G.richtig / G.haupt, zielJetzt = vorHeute < ZIEL && s.tag.xp >= ZIEL;
+  const rang = quote === 1 ? "Perfekt!" : quote >= .8 ? "Stark!" : quote >= .6 ? "Gut dabei" : "Nochmal ran";
+  if (KEY) fetch("https://ntfy.sh/" + KEY, { method: "POST", body: JSON.stringify({ typ: "lernspiel", datum: dk(), stapel: G.id, punkte: G.pts, richtig: G.richtig, von: G.haupt, falsch: G.wrong }) }).catch(() => {});
+  $("#app").innerHTML = `<p class="big">${ quote === 1 ? "👑" : quote >= .8 ? "🏆" : "💪"}</p><h1 class="center">${rang}</h1>
     <p class="center muted small">${esc(G.d.name)}${rekord ? ' · <b style="color:#facc15">neuer Rekord!</b>' : ""}</p>
-    <div class="stats"><div><b id="ep">0</b>Punkte</div><div><b>${G.richtig}/${G.order.length}</b>richtig</div><div><b id="ex">+0</b>XP</div></div>
+    <div class="stats"><div><b id="ep">0</b>Punkte</div><div><b>${G.richtig}/${G.haupt}</b>richtig</div><div><b id="ex">+0</b>XP</div></div>
     <div class="card"><div class="small" style="display:flex;justify-content:space-between"><b>Level ${lv.l}</b><span class="muted">${lv.x} / ${lv.need} XP</span></div><div class="xpbar"><i id="xb"></i></div>
       <div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>🔥 ${s.streak} ${s.streak === 1 ? "Tag" : "Tage"}${serieNeu && s.streak > 1 ? " · Serie verlängert!" : ""}</span><span>Heute ${Math.min(s.tag.xp, ZIEL)}/${ZIEL} XP${s.tag.xp >= ZIEL ? " ✓" : ""}</span></div></div>
-    <div class="card center" id="kb"><div class="small muted">Deine Belohnung</div><button class="kiste" id="kiste" aria-label="Kiste öffnen">🎁</button><div class="small muted">Tippen zum Öffnen</div></div>
-    ${G.wrong.length ? `<div class="card"><b class="small">Das übst du nochmal:</b><ul class="small muted" style="padding-left:18px;margin:6px 0 0">${G.wrong.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${G.wrong.length ? `<div class="card"><b class="small">Falsch gehabt und verbessert, kommen nächstes Mal öfter:</b><ul class="small muted" style="padding-left:18px;margin:6px 0 0">${G.wrong.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
     <button class="btn" id="again">Nochmal spielen</button><button class="btn ghost" id="home">Zur Übersicht</button>`;
   zaehl($("#ep"), 0, G.pts, 900); const xe = $("#ex"), t0 = performance.now(); (function f(t) { const p = Math.min(1, (t - t0) / 900); xe.textContent = "+" + Math.round(xp * p); if (p < 1) requestAnimationFrame(f); })(t0);
   const xb = $("#xb"); xb.style.width = (lv.l > vorLv.l ? 0 : Math.round(100 * vorLv.x / vorLv.need)) + "%"; setTimeout(() => xb.style.width = Math.round(100 * lv.x / lv.need) + "%", 150);
-  setTimeout(() => { if (lv.l > vorLv.l) { toast("⭐ Level " + lv.l + "!"); ton("kiste"); konfetti(); } else if (zielJetzt) { toast("✓ Tagesziel geschafft!"); ton("combo"); } }, 900);
-  if (quote >= .8 && G.hp > 0) konfetti();
-  $("#kiste").onclick = () => {
-    const r = Math.random(), bonus = r < .05 ? 150 : r < .3 ? 50 + Math.floor(Math.random() * 31) : 10 + Math.floor(Math.random() * 31);
-    const s2 = S(); s2.xp += bonus; s2.tag = { d: dk(), xp: heute(s2) + bonus }; save(s2); ton("kiste");
-    $("#kb").innerHTML = `<div class="small muted">Deine Belohnung</div><div class="kiste auf">${bonus >= 150 ? "💎" : bonus >= 50 ? "🌟" : "✨"}</div><b style="font-size:22px;color:#facc15">${bonus >= 150 ? "JACKPOT! " : ""}+${bonus} XP</b>`;
-    if (bonus >= 50) konfetti();
-  };
+  setTimeout(() => { if (lv.l > vorLv.l) { toast("⭐ Level " + lv.l + "!"); ton("level"); konfetti(); } else if (zielJetzt) { toast("✓ Tagesziel geschafft!"); ton("combo"); } }, 900);
+  if (quote >= .8) konfetti();
   $("#again").onclick = () => start(G.id); $("#home").onclick = home;
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
