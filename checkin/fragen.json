@@ -166,6 +166,21 @@
     ]
    },
    {
+    "id": "17-ausflug-zettel",
+    "zeit": "15:55",
+    "thema": "Ausflug",
+    "typ": "janein",
+    "text": "Zettel für den Ausflug ausgefüllt?"
+   },
+   {
+    "id": "17-ausflug-wann",
+    "zeit": "15:55",
+    "thema": "Ausflug",
+    "typ": "text",
+    "text": "Wann ist der Ausflug, und musst du was bezahlen oder mitbringen?",
+    "hinweis": "z. B. „Di 22.01., 15 € bis Freitag“"
+   },
+   {
     "id": "17-sport",
     "zeit": "17:55",
     "thema": "Sport",
