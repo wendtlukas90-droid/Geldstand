@@ -1624,6 +1624,12 @@
    "art": "Abgabe"
   },
   {
+   "fach": "informatik",
+   "was": "Abgabe Webseite (bis 18:00 in Lernsax)",
+   "datum": "2027-01-04",
+   "art": "Abgabe"
+  },
+  {
    "fach": "mathe",
    "was": "KA Vektoren",
    "datum": "2027-01-06"
@@ -1642,6 +1648,12 @@
    "fach": "mathe",
    "was": "KA Differenzial- und Integralrechnung",
    "datum": "2027-01-27"
+  },
+  {
+   "fach": "extra",
+   "was": "Abgabe Facharbeit",
+   "datum": "2027-02-05",
+   "art": "Abgabe"
   }
  ]
 }
