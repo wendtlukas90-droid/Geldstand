@@ -452,12 +452,12 @@
    "fach": "extra"
   },
   "mathe-t8": {
-   "name": "Mathe: Abstand & Flächen",
-   "icon": "📏",
+   "name": "Mathe: Optimierung & Abstände",
+   "icon": "Op",
    "fach": "mathe",
-   "anlass": "Thema 8, Do 17.12. · Wiederholung",
+   "anlass": "Thema D.8 Optimierungsprobleme · KA Mi 27.01.",
    "ab": "2026-12-16",
-   "bis": "2026-12-17",
+   "bis": "2027-01-27",
    "fragen": [
     {
      "t": "mc",
@@ -722,36 +722,172 @@
       "= √(9 + 16) = √25 = 5 LE"
      ],
      "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Zielfunktion?",
+     "o": [
+      "Die Rechenvorschrift für die Größe, die minimal oder maximal werden soll",
+      "Die Ableitung von f",
+      "Die Funktion, die man zuerst zeichnet",
+      "Die Gleichung für die Schnittpunkte"
+     ],
+     "a": 0,
+     "e": "Zielfunktion = Formel für das, was optimiert wird, z. B. d(x) oder A(u)."
+    },
+    {
+     "t": "mc",
+     "q": "Variante 1: Zielfunktion für den senkrechten Abstand der Graphen von f und g?",
+     "o": [
+      "d(x) = |f(x) − g(x)|",
+      "d(x) = f(x) + g(x)",
+      "d(x) = √(f(x)² + g(x)²)",
+      "d(x) = f'(x) − g'(x)"
+     ],
+     "a": 0,
+     "e": "Senkrechter Abstand = Unterschied der y-Werte. Der Betrag sorgt dafür, dass egal ist, wer oben liegt."
+    },
+    {
+     "t": "tf",
+     "q": "Mit d(x) = |f(x) − g(x)| ist es egal, welcher Graph oben liegt.",
+     "a": true,
+     "e": "Genau dafür ist der Betrag da."
+    },
+    {
+     "t": "mc",
+     "q": "Variante 2: Abstand von P(0|5) zum Kurvenpunkt Q(x|g(x))?",
+     "o": [
+      "d = √((x − 0)² + (g(x) − 5)²)",
+      "d = |g(x) − 5|",
+      "d = (x − 0) + (g(x) − 5)",
+      "d = √(x² + g(x)²)"
+     ],
+     "a": 0,
+     "e": "Abstandsformel zweier Punkte mit Q(x|g(x)) als zweitem Punkt."
+    },
+    {
+     "t": "mc",
+     "q": "Variante 3: Rechteck mit Ecke P(u|f(u)) und Seiten auf den Achsen. Fläche?",
+     "o": [
+      "A(u) = u · f(u)",
+      "A(u) = u + f(u)",
+      "A(u) = ½ · u · f(u)",
+      "A(u) = u²"
+     ],
+     "a": 0,
+     "e": "Breite u, Höhe f(u), also A = u · f(u)."
+    },
+    {
+     "t": "order",
+     "q": "GTR-Weg bei Variante 1 in die richtige Reihenfolge:",
+     "o": [
+      "Y1 = f(x), Y2 = g(x) eingeben",
+      "Y1 und Y2 abwählen",
+      "Y3 = |Y1 − Y2| eingeben",
+      "Max bzw. Min von Y3 bestimmen",
+      "x und dmax/dmin ablesen"
+     ],
+     "e": "Nur Y3 wird gezeichnet, dann Max/Min."
+    },
+    {
+     "t": "tf",
+     "q": "Bei f(x) = x² − 6x + 9 mit 0 < u < 3 darf man auch u = 4 als Lösung nehmen.",
+     "a": false,
+     "e": "Das Intervall 0 < u < 3 gilt immer. Lösungen außerhalb fallen weg."
+    },
+    {
+     "t": "mc",
+     "q": "f(x) = −x² + 4x − 2 und g(x) = x² − 2. Schnittpunkte?",
+     "o": [
+      "(0|−2) und (2|2)",
+      "(0|2) und (2|−2)",
+      "(1|1) und (−1|−3)",
+      "(0|0) und (4|−2)"
+     ],
+     "a": 0,
+     "e": "−x² + 4x − 2 = x² − 2 ⇒ 2x² − 4x = 0 ⇒ x = 0 oder x = 2."
+    },
+    {
+     "t": "auf",
+     "q": "AB S. 101: f(x) = −x² + 2x, g(x) = 0,5x + 2. Bestimme den minimalen senkrechten Abstand von f und g.",
+     "be": 4,
+     "l": [
+      "d(x) = |f(x) − g(x)|",
+      "GTR: Y1 = f, Y2 = g abwählen, Y3 = |Y1 − Y2|",
+      "Minimum: x = 0,75",
+      "dmin ≈ 1,44 LE"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "S. 102/13: f(x) = −x² + 4x − 2, g(x) = x² − 2. a) Schnittpunkte. b) Größter senkrechter Abstand zwischen den Schnittpunkten.",
+     "be": 5,
+     "l": [
+      "a) f(x) = g(x) ⇒ 2x² − 4x = 0 ⇒ x = 0, x = 2",
+      "S₁(0|−2), S₂(2|2)",
+      "b) d(x) = |f(x) − g(x)| = |−2x² + 4x|",
+      "GTR Max: x = 1, dmax = 2 LE"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Variante 2: P(0|5) und g(x) = (x − 5)² + 3. Welcher Punkt auf g liegt P am nächsten?",
+     "be": 4,
+     "l": [
+      "Q(x | g(x))",
+      "d = √((x − 0)² + (g(x) − 5)²)",
+      "GTR: Y1 = (x − 5)² + 3, Y2 = √(x² + (Y1 − 5)²), Min",
+      "x ≈ 3,28, dmin ≈ 3,42 LE, Q(3,28 | 5,96)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Variante 3: f(x) = x² − 6x + 9. Von P(u|f(u)) mit 0 < u < 3 zieht man Parallelen zu den Achsen. Für welches u wird das Rechteck maximal?",
+     "be": 4,
+     "l": [
+      "A(u) = u · f(u)",
+      "GTR: Y1 = x² − 6x + 9, Y2 = |x| · |Y1|, Max im Bereich 0 < x < 3",
+      "u = 1",
+      "Amax = 4 FE"
+     ],
+     "e": ""
     }
    ],
    "formeln": [
+    [
+     "Senkrechter Abstand f und g",
+     "d(x) = |f(x) − g(x)|"
+    ],
+    [
+     "Punkt P zu Kurvenpunkt Q(x|f(x))",
+     "d = √((x − x_P)² + (f(x) − y_P)²)"
+    ],
+    [
+     "Rechteck an den Achsen",
+     "A(u) = u · f(u)"
+    ],
     [
      "Abstand zweier Punkte",
      "d = √((x₂−x₁)² + (y₂−y₁)²)"
     ],
     [
-     "Rechteck",
-     "A = a · b"
+     "GTR",
+     "Y1 = f, Y2 = g abwählen, Y3 = |Y1 − Y2|, dann Max/Min"
     ],
     [
-     "Quadrat",
-     "A = a²"
+     "Betrag im GTR",
+     "OPTN → Numeric → Abs"
     ],
     [
      "Dreieck",
      "A = ½ · g · h"
     ],
     [
-     "Parallelogramm",
-     "A = g · h"
-    ],
-    [
      "Trapez",
      "A = ½ · (a + c) · h"
-    ],
-    [
-     "Kreis",
-     "A = π · r²"
     ]
    ]
   },
