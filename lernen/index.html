@@ -286,22 +286,22 @@ function syncBald() { if (!SY.code()) return; clearTimeout(syncT); syncT = setTi
 async function sync() {
   if (!SY.code() || syncLaeuft) return; syncLaeuft = true;
   try {
-    const txt = await (await fetch(thema() + "/json?poll=1&since=all", { cache: "no-store" })).text();
-    const msgs = txt.split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(m => m.event === "message");
+    let schritt = "Laden"; const r1 = await fetch(thema() + "/json?poll=1&since=all"); if (!r1.ok) throw new Error("Laden: HTTP " + r1.status); const txt = await r1.text();
+    schritt = "Lesen"; const msgs = txt.split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(m => m.event === "message");
     let fern = {}; const m0 = msgs[msgs.length - 1];
     if (m0) fern = await auspacken(m0.attachment ? await (await fetch(m0.attachment.url)).text() : m0.message);
-    const lokal = S(), m = mischen(lokal, fern);
+    schritt = "Mischen"; const lokal = S(), m = mischen(lokal, fern);
     localStorage.setItem("lernen", JSON.stringify(m));
-    if (!m0 || JSON.stringify(m) !== JSON.stringify(fern) || Date.now() - m0.time * 1000 > 6 * 36e5) await fetch(thema(), { method: "POST", body: await packen(m) });
+    if (!m0 || JSON.stringify(m) !== JSON.stringify(fern) || Date.now() - m0.time * 1000 > 6 * 36e5) { schritt = "Senden"; const r2 = await fetch(thema(), { method: "POST", body: await packen(m) }); if (!r2.ok) throw new Error("Senden: HTTP " + r2.status); }
     localStorage.setItem("sync-zeit", Date.now()); localStorage.removeItem("sync-fehler");
     if (!G && JSON.stringify(m) !== JSON.stringify(lokal)) home();
-  } catch { localStorage.setItem("sync-fehler", "1"); }
+  } catch (e) { localStorage.setItem("sync-fehler", String(e && e.message || e).slice(0, 160)); }
   syncLaeuft = false; const b = $("#sy"); if (b) b.className = "ico " + syncKlasse();
 }
 const syncKlasse = () => !SY.code() ? "" : localStorage.getItem("sync-fehler") ? "syf" : "syok";
 function syncPanel() {
   const d = document.createElement("div"), z = SY.zuletzt(); d.className = "panel";
-  d.innerHTML = `<div class="karte"><b>iPhone und iPad koppeln</b>${SY.code() ? `<p>Gekoppelt. Dein Code:</p><div class="code">${codeZeigen(SY.code())}</div><p>Diesen Code auf dem anderen Gerät eingeben.${z ? " Zuletzt abgeglichen: " + new Date(z).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + "." : ""}${localStorage.getItem("sync-fehler") ? "<br><span style='color:#ef4444'>Letzter Abgleich fehlgeschlagen, kein Internet?</span>" : ""}</p><button class="btn" id="sy-jetzt">Jetzt abgleichen</button><button class="btn ghost" id="sy-weg">Entkoppeln</button>`
+  d.innerHTML = `<div class="karte"><b>iPhone und iPad koppeln</b>${SY.code() ? `<p>Gekoppelt. Dein Code:</p><div class="code">${codeZeigen(SY.code())}</div><p>Diesen Code auf dem anderen Gerät eingeben.${z ? " Zuletzt abgeglichen: " + new Date(z).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + "." : ""}${localStorage.getItem("sync-fehler") ? "<br><span style='color:#ef4444'>Letzter Abgleich fehlgeschlagen: " + esc(localStorage.getItem("sync-fehler")) + "</span>" : ""}</p><button class="btn" id="sy-jetzt">Jetzt abgleichen</button><button class="btn ghost" id="sy-weg">Entkoppeln</button>`
     : `<p>Auf dem <b>ersten</b> Gerät einen Code erstellen. Auf dem <b>zweiten</b> Gerät denselben Code eingeben. Danach gleichen sich beide von selbst ab.</p><button class="btn" id="sy-neu">Code erstellen</button><p style="margin-top:16px">Code schon da?</p><input id="sy-in" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn ghost" id="sy-ok">Mit Code koppeln</button>`}
     <button class="wn" id="sy-zu">Schließen</button></div>`;
   document.body.appendChild(d);
