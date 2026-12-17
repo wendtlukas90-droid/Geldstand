@@ -1,5 +1,5 @@
 {
- "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv. fach = id aus 'faecher' (gruppiert die Startseite). Material liegt im privaten Repo schule unter <Fach>/Uploads. formeln = [[Name, Formel], ...] erscheinen neben dem Rechenblatt.",
+ "hinweis": "Claude pflegt diese Datei beim Abend-Check. Typen: mc (o = Optionen, a = Index der richtigen), tf (a = true/false), order (o in richtiger Reihenfolge). bild: {typ: ap, mark: ruhe|schwelle|depol|overshoot|repol|hyper} oder {typ: vek, A: [x,y], B: [x,y]}. Ein Stapel ist von ab bis bis (Prüfungstag) aktiv. fach = id aus 'faecher' (gruppiert die Startseite). Material liegt im privaten Repo schule unter <Fach>/Uploads. formeln = [[Name, Formel], ...] erscheinen neben dem Rechenblatt. Neu: auf = Prüfungsaufgabe (q, be = Bewertungseinheiten, l = Musterlösung in Schritten, e = Merke), Lukas löst auf dem Blatt und bewertet sich selbst. pruefungen = Liste {fach, was, datum, art} für den Countdown, beim Abend-Check aktuell halten. formeltitel = Titel des Merkblatts. Keine Emojis in Texten.",
  "faecher": [
   {
    "id": "vbr",
@@ -229,6 +229,83 @@
      "a": 0,
      "e": "Skalarprodukt geteilt durch das Produkt der Längen, dann cos⁻¹.",
      "boss": true
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben sind A(1|2|3) und B(4|6|3). Berechne den Vektor AB und seine Länge.",
+     "be": 2,
+     "l": [
+      "AB = B − A = (4−1 | 6−2 | 3−3) = (3|4|0)",
+      "|AB| = √(3² + 4² + 0²) = √25 = 5"
+     ],
+     "e": "Spitze minus Fuß, dann Wurzel aus der Quadratsumme."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme den Mittelpunkt M der Strecke AB mit A(−3|4|7) und B(2|1|1).",
+     "be": 2,
+     "l": [
+      "M = (A + B) : 2",
+      "M = ((−3+2):2 | (4+1):2 | (7+1):2)",
+      "M(−0,5 | 2,5 | 4)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "ABCD ist ein Parallelogramm mit A(1|0|−3), B(4|2|−1) und C(−2|−1|3). Berechne die Koordinaten von D.",
+     "be": 3,
+     "l": [
+      "BC = C − B = (−6|−3|4)",
+      "D = A + BC = (1−6 | 0−3 | −3+4)",
+      "D(−5|−3|1)"
+     ],
+     "e": "Im Parallelogramm gilt AD = BC."
+    },
+    {
+     "t": "auf",
+     "q": "Für welchen Wert von a sind die Vektoren (3|a|2) und (2|−4|1) orthogonal?",
+     "be": 2,
+     "l": [
+      "Orthogonal heißt: Skalarprodukt = 0",
+      "3·2 + a·(−4) + 2·1 = 0",
+      "8 − 4a = 0, also a = 2"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Prüfe, ob der Punkt P(1|5|2) auf der Geraden g: x = (3|1|4) + t·(1|−2|1) liegt.",
+     "be": 3,
+     "l": [
+      "Gleichsetzen: (1|5|2) = (3|1|4) + t·(1|−2|1)",
+      "I: 1 = 3 + t, also t = −2",
+      "II: 5 = 1 − 2t, also t = −2   III: 2 = 4 + t, also t = −2",
+      "Überall t = −2, also liegt P auf g"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Untersuche, ob das Dreieck ABC mit A(1|2|−1), B(3|0|2) und C(1|1|−2) bei A einen rechten Winkel hat.",
+     "be": 3,
+     "l": [
+      "AB = (2|−2|3), AC = (0|−1|−1)",
+      "AB ∘ AC = 2·0 + (−2)·(−1) + 3·(−1) = −1",
+      "−1 ≠ 0, also kein rechter Winkel bei A"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Untersuche die gegenseitige Lage von g: x = (1|0|2) + t·(2|1|−1) und h: x = (3|1|1) + s·(−4|−2|2).",
+     "be": 4,
+     "l": [
+      "Richtungsvektoren: (−4|−2|2) = −2·(2|1|−1), also Vielfache: parallel oder identisch",
+      "Punktprobe (3|1|1) in g: 3 = 1+2t → t = 1; 1 = 0+t → t = 1; 1 = 2−t → t = 1",
+      "Der Punkt liegt auf g, also sind g und h identisch"
+     ],
+     "e": "Erst Richtungen vergleichen, dann Punktprobe."
     }
    ],
    "fach": "mathe",
@@ -598,6 +675,53 @@
      "e": "Δx = 6, Δy = 8. d = √(36 + 64) = √100 = 10.",
      "boss": true,
      "zeit": 30
+    },
+    {
+     "t": "auf",
+     "q": "Unter dem Graphen von f(x) = −x² + 9 liegt ein Rechteck, symmetrisch zur y-Achse. Die oberen Ecken liegen auf dem Graphen. Bestimme den maximalen Flächeninhalt.",
+     "be": 5,
+     "l": [
+      "Gegeben: Parabel, Ecken auf dem Graphen. Gesucht: maximale Fläche",
+      "Rechte obere Ecke (u | f(u)): Breite 2u, Höhe −u² + 9",
+      "Zielfunktion A(u) = 2u · (−u² + 9) = −2u³ + 18u",
+      "GTR: Maximum bei u ≈ 1,73",
+      "A_max ≈ 20,78 FE"
+     ],
+     "e": "Hauptbedingung, Nebenbedingung einsetzen, GTR-Maximum."
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben sind f(x) = −x² + 4 und g(x) = x − 2. Bestimme den größten senkrechten Abstand der Graphen zwischen ihren Schnittpunkten.",
+     "be": 4,
+     "l": [
+      "d(x) = f(x) − g(x) = −x² − x + 6 (oben minus unten)",
+      "Schnittpunkte: −x² − x + 6 = 0, abc-Formel: x = −3 und x = 2",
+      "GTR: Maximum von d bei x = −0,5",
+      "d_max = 6,25 LE"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Welcher Punkt Q auf dem Graphen von f(x) = x² hat den kleinsten Abstand zu P(0|2)? Gib auch den Abstand an.",
+     "be": 4,
+     "l": [
+      "Q(x | x²) liegt auf dem Graphen",
+      "d(x) = √((x − 0)² + (x² − 2)²)",
+      "GTR: Minimum bei x ≈ ±1,22",
+      "Q(±1,22 | 1,5), d ≈ 1,32 LE"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Berechne den Abstand der Punkte A(−1|2) und B(2|−2).",
+     "be": 2,
+     "l": [
+      "d = √((2 − (−1))² + (−2 − 2)²)",
+      "= √(9 + 16) = √25 = 5 LE"
+     ],
+     "e": ""
     }
    ],
    "formeln": [
@@ -638,7 +762,7 @@
    "anlass": "Bio-LK · Mikroskop und Gehirn",
    "ab": "2026-12-16",
    "bis": "2027-01-21",
-   "formeltitel": "Merken",
+   "formeltitel": "Merkblatt",
    "formeln": [
     [
      "Lichtweg",
@@ -1216,8 +1340,81 @@
      "a": 1,
      "e": "Reflex über das Rückenmark: das Signal muss nicht erst ins Gehirn.",
      "boss": true
+    },
+    {
+     "t": "auf",
+     "q": "Beschreibe den Weg des Lichts durch das Lichtmikroskop.",
+     "be": 3,
+     "l": [
+      "Die Lampe im Fuß erzeugt Licht, die Blende regelt die Menge",
+      "Der Kondensor bündelt das Licht auf das Objekt",
+      "Durch Objektiv und Tubus ins Okular, dann ins Auge"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Okular 10x, Objektiv 40x: Berechne die Gesamtvergrößerung. Erkläre, warum man immer mit der kleinsten Vergrößerung beginnt.",
+     "be": 3,
+     "l": [
+      "Gesamtvergrößerung = Okular × Objektiv = 10 × 40 = 400-fach",
+      "Kleinste Vergrößerung: großes Sichtfeld, das Objekt ist leichter zu finden",
+      "Grobtrieb nur dabei benutzen, sonst kann das Objektiv das Präparat berühren"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Nenne die Teile des Hirnstamms von oben nach unten mit je einer Aufgabe.",
+     "be": 3,
+     "l": [
+      "Mittelhirn: Augenbewegungen, Seh- und Hörreflexe",
+      "Brücke: verbindet Großhirn und Kleinhirn, Atemrhythmus",
+      "Verlängertes Mark: Atmung, Herzschlag, Kreislauf"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Ordne den vier Großhirnlappen je eine Hauptaufgabe zu.",
+     "be": 4,
+     "l": [
+      "Frontallappen: Planen, Persönlichkeit, Bewegung",
+      "Parietallappen: Fühlen (Berührung, Schmerz, Temperatur)",
+      "Temporallappen: Hören, Sprache, Gedächtnis",
+      "Okzipitallappen: Sehen"
+     ],
+     "e": ""
     }
    ]
   }
- }
+ },
+ "pruefungen": [
+  {
+   "fach": "deutsch",
+   "was": "Erörterung Teil 1",
+   "datum": "2026-12-18",
+   "art": "Abgabe"
+  },
+  {
+   "fach": "mathe",
+   "was": "KA Vektoren",
+   "datum": "2027-01-06"
+  },
+  {
+   "fach": "vbr",
+   "was": "KA Material, Marketing, Finanzierung, Personal, KLR",
+   "datum": "2027-01-19"
+  },
+  {
+   "fach": "bio",
+   "was": "KA Neurologie",
+   "datum": "2027-01-21"
+  },
+  {
+   "fach": "mathe",
+   "was": "KA Differenzial- und Integralrechnung",
+   "datum": "2027-01-27"
+  }
+ ]
 }
