@@ -96,6 +96,17 @@ h1{font-size:26px;margin:0;letter-spacing:-.03em;font-weight:800}.muted{color:va
 .wn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:10px;width:100%;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ex.bad .richtig{display:block;margin-top:6px;color:var(--ok);font-weight:800}
 .zoom{flex:0 0 auto!important;min-width:64px}
+body{background:radial-gradient(90% 40% at 50% -5%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),var(--bg);background-attachment:fixed}
+.gruss{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.fokusinfo{font-size:13px;color:var(--muted);margin-top:4px}.fokusinfo b{color:var(--text)}
+.gedanke{border:1px dashed #333;background:transparent;font-size:14px;color:#bdbdbd;line-height:1.45}.gedanke b{display:block;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.fokus{position:fixed;inset:0;z-index:20;background:#050505;display:grid;place-items:center;text-align:center;padding:24px;animation:rein .3s both}
+.fokus .atem{width:170px;height:170px;margin:0 auto 26px;border-radius:50%;border:3px solid #f5f5f5;display:grid;place-items:center;font-size:54px;font-weight:900;animation:atmen 3s ease-in-out both}
+@keyframes atmen{0%{transform:scale(.6);opacity:.3}45%{transform:scale(1);opacity:1}100%{transform:scale(.92)}}
+.fokus h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}.fokus p{color:var(--muted);margin:0 auto;max-width:320px;font-size:15px}
+.fokus .skip{margin-top:28px;font-size:13px;color:#666}
+.q{font-size:22px;margin:6px 0 16px}
+@media (max-width:520px){.st{flex-direction:column;text-align:center;gap:4px;padding:10px 4px}.st b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -203,8 +214,12 @@ function toast(text) { const t = document.createElement("div"); t.className = "t
 function ring(p, farbe, mitte) { const u = 2 * Math.PI * 16; return `<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#262626" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="${farbe}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${u}" stroke-dashoffset="${u * (1 - Math.min(1, p))}" transform="rotate(-90 20 20)"/><text x="20" y="24.5" text-anchor="middle" font-size="12" font-weight="800" fill="#f5f5f5">${mitte}</text></svg>`; }
 const tage = bis => { if (!bis) return null; const a = new Date(dk() + "T00:00"), b = new Date(bis + "T00:00"); return Math.round((b - a) / 864e5); };
 const countdown = n => n === null ? "" : `<span class="pill ${n <= 3 ? "rot" : n <= 10 ? "orange" : n <= 21 ? "gelb" : ""}">${n <= 0 ? "heute!" : n === 1 ? "morgen" : "in " + n + " Tagen"}</span>`;
+const GEDANKEN = ["Fehler sind keine Niederlage. Genau da baut dein Gehirn neue Verbindungen.", "Nicht „Ich kann das nicht“, sondern „Ich kann das NOCH nicht“.", "10 Minuten fokussiert schlagen 60 Minuten nebenbei.", "Erinnern ist Lernen. Jede Frage, die du dir abrufst, sitzt danach fester.", "Ein Thema, ein Ziel, Handy nur für die App. Mehr braucht's nicht.", "Kleine Schritte jeden Tag schlagen einen großen am Abend vor der Arbeit.", "Wer übt, wird besser. Talent ist nur der Startpunkt.", "Pausen gehören zum Lernen: nach einer Runde kurz aufstehen, dann weiter."];
+const TROST = ["Fehler gehören dazu, genau hier lernst du.", "Gut, dass es jetzt passiert und nicht in der Arbeit.", "Merk dir den Grund, nicht nur die Antwort.", "Noch nicht, kommt gleich nochmal dran."];
+const gruss = () => { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 17 ? "Hallo" : h < 22 ? "Guten Abend" : "Noch wach?"; };
 const istHF = f => /Hauptfach/.test(f && f.name || "");
 const heute = s => (s.tag && s.tag.d === dk()) ? s.tag.xp : 0;
+const minHeute = s => (s.tag && s.tag.d === dk()) ? (s.tag.min || 0) : 0;
 
 /* ---------- Start ---------- */
 async function load() {
@@ -227,15 +242,17 @@ function home() {
   const kand = list.map(([id, d]) => { const n = tage(d.bis), m = meister(id, d, s), f = fachVon(d); return { id, d, n, m, f, w: (n === null ? 60 : n) * (istHF(f) ? .7 : 1) * (d.fach === "extra" ? 3 : 1) + m / 4 + (m >= 100 ? 99 : 0) }; }).sort((a, b) => a.w - b.w);
   const tip = kand[0];
   const leer = faecher(list).filter(([, ds]) => !ds.length).map(([f]) => f.name.replace(" · Hauptfach", ""));
-  $("#app").innerHTML = `<div class="kopf"><div><div class="small muted">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div><h1>Lernen</h1></div><button class="ico" id="ton" aria-label="Ton">${tonAn() ? "🔊" : "🔇"}</button></div>
+  const mh = minHeute(s);
+  $("#app").innerHTML = `<div class="kopf"><div><div class="small muted">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div><div class="gruss">${gruss()}</div><div class="fokusinfo">${mh ? `Heute <b>${mh} min</b> fokussiert gelernt` : "Eine Runde, volle Konzentration. Los geht's."}</div></div><button class="ico" id="ton" aria-label="Ton">${tonAn() ? "🔊" : "🔇"}</button></div>
     <div class="top">
       <div class="st ${serie ? "fire" : ""} ${risiko ? "risk" : ""}">${ring(serie ? 1 : 0, serie ? "#facc15" : "#333", "🔥")}<div><b>${serie}</b><span>${risiko ? "Heute retten!" : serie ? "Tage am Stück" : "Serie starten"}</span></div></div>
-      <div class="st">${ring(lv.x / lv.need, "#f5f5f5", lv.l)}<div><b>Lvl ${lv.l}</b><span>${lv.need - lv.x} XP bis ${lv.l + 1}</span></div></div>
-      <div class="st">${ring(hx / ZIEL, hx >= ZIEL ? "#22c55e" : "#f5f5f5", hx >= ZIEL ? "✓" : Math.round(100 * hx / ZIEL) + "")}<div><b>${Math.min(hx, ZIEL)}<small class="muted">/${ZIEL}</small></b><span>${hx >= ZIEL ? "Tagesziel geschafft" : "Tagesziel XP"}</span></div></div>
+      <div class="st">${ring(lv.x / lv.need, "#f5f5f5", lv.l)}<div><b>Lvl ${lv.l}</b><span>noch ${lv.need - lv.x} XP</span></div></div>
+      <div class="st">${ring(hx / ZIEL, hx >= ZIEL ? "#22c55e" : "#f5f5f5", hx >= ZIEL ? "✓" : Math.round(100 * hx / ZIEL) + "")}<div><b>${Math.min(hx, ZIEL)}<small class="muted" style="font-size:11px">/${ZIEL}</small></b><span>${hx >= ZIEL ? "Tagesziel geschafft" : "Tagesziel XP"}</span></div></div>
     </div>
     ${tip ? `<div class="card hero"><div class="lab">ALS NÄCHSTES</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span class="ic">${esc(tip.d.icon || "🎯")}</span><div style="flex:1"><h2>${esc(tip.d.name)}</h2><div class="small muted" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${countdown(tip.n)}<span>${tip.m}% sitzt</span>${istHF(tip.f) ? '<span class="tag">HAUPTFACH</span>' : ""}</div></div></div><button class="btn" id="los">▶ Los geht's</button></div>` : ""}
     ${faecher(list).filter(([, ds]) => ds.length).map(([f, ds]) => `<div class="fach">${esc(f.name.replace(" · Hauptfach", ""))}${istHF(f) ? '<span class="tag">HF</span>' : ""}</div>` + ds.map(([id, d]) => { const m = meister(id, d, s); return `<button class="deck" data-id="${id}"><span class="ic">${esc(d.icon || f.icon || "🎯")}</span><span><b>${esc(d.name)}</b><span class="sub">${countdown(tage(d.bis))}${s.best[id] ? "<span>Rekord " + s.best[id] + "</span>" : "<span>neu</span>"}</span><span class="mb"><i class="${m >= 100 ? "voll" : ""}" style="width:${m}%"></i></span></span><span class="pct ${m >= 100 ? "voll" : ""}">${m}%</span></button>`; }).join("")).join("")}
     ${leer.length ? `<p class="leer">Noch ohne Spiel: ${leer.map(esc).join(", ")}. Material ins Repo <b>schule</b> unter <b>Fach/Uploads</b>, dann baut Claude eins.</p>` : ""}
+    <div class="card gedanke"><b>GEDANKE FÜR HEUTE</b>${esc(GEDANKEN[Math.floor(Date.now() / 864e5) % GEDANKEN.length])}</div>
     <p class="leer center">% = Fragen, die sitzen (2× richtig). Falsche kommen öfter dran.</p>`;
   document.querySelectorAll(".deck").forEach(b => b.onclick = () => start(b.dataset.id));
   if (tip) $("#los").onclick = () => start(tip.id);
@@ -249,7 +266,15 @@ function start(id) {
   const boss = d.fragen.findIndex(q => q.boss);
   const order = shuffle(idx); if (boss >= 0) order.push(boss);
   G = { id, d, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [], falschIdx: [], nach: false, ab: 99, haupt: order.length };
-  frage();
+  G.t = Date.now(); fokusStart();
+}
+function fokusStart() {
+  const f = document.createElement("div"); f.className = "fokus";
+  f.innerHTML = `<div><div class="atem" id="cd">3</div><h2>${esc(G.d.name)}</h2><p>${G.order.length} Fragen · ohne Zeitlimit. Atme einmal tief durch, dann nur das hier.</p><div class="skip">Tippen zum Starten</div></div>`;
+  document.body.appendChild(f); let n = 3, fertig = false;
+  const los = () => { if (fertig) return; fertig = true; clearInterval(iv); f.remove(); frage(); };
+  const iv = setInterval(() => { n--; if (n <= 0) return los(); const cd = f.querySelector("#cd"); cd.textContent = n; }, 1000);
+  f.onclick = los;
 }
 function frage() {
   if ((G.n >= G.order.length || G.hp <= 0) && !G.nach && G.falschIdx.length) { G.nach = true; G.order = G.order.slice(0, G.n).concat(G.falschIdx); G.ab = G.n; G.hp = Math.max(G.hp, 1); toast("✍️ Fehler verbessern"); }
@@ -298,7 +323,7 @@ function antwort(v, btn, weissNicht) {
   s.w[key] = w; save(s);
   const loesung = ok ? "" : `<span class="richtig">✓ ${q.t === "order" ? q.o.map(esc).join(" → ") : q.t === "tf" ? (q.a ? "Wahr" : "Falsch") : esc(q.o[q.a])}</span>`;
   const lob = ["Richtig!", "Stark!", "Sitzt!", "Genau!", "Sauber!"][Math.floor(Math.random() * 5)];
-  $("#fb").innerHTML = `<div class="ex ${ok ? "ok" : "bad"}"><b>${ok ? (nach ? "Verbessert! +" + plus : lob + " +" + plus) : weissNicht ? "Kein Problem, so geht's:" : nach ? "Noch nicht, merk dir:" : "Leider falsch."}</b> ${esc(q.e || "")}${loesung}</div>
+  $("#fb").innerHTML = `<div class="ex ${ok ? "ok" : "bad"}"><b>${ok ? (nach ? "Verbessert! +" + plus : lob + " +" + plus) : weissNicht ? "Ehrlich ist gut. So geht's:" : nach ? "Noch nicht, merk dir:" : TROST[Math.floor(Math.random() * TROST.length)]}</b> ${esc(q.e || "")}${loesung}</div>
     <button class="btn" id="nx">${G.n + 1 >= G.order.length && (G.nach || !G.falschIdx.length) ? "Zum Ergebnis" : "Weiter →"}</button>`;
   const weiter = () => { clearTimeout(G.auto); if (G.weiter === G.n) { G.weiter = -1; G.n++; frage(); } };
   G.weiter = G.n; $("#nx").onclick = weiter;
@@ -365,20 +390,21 @@ function blatt() {
 function konfetti() { const c = ["#facc15", "#22c55e", "#f5f5f5", "#60a5fa", "#ef4444"]; for (let i = 0; i < 70; i++) { const e = document.createElement("i"); e.className = "conf"; e.style.left = Math.random() * 100 + "vw"; e.style.background = c[i % 5]; e.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(e); setTimeout(() => e.remove(), 2400); } }
 function ende() {
   clearTimeout(G.auto); const s = S(), xp = Math.round(G.pts / 10) + 20, vorLv = LV(s.xp), vorHeute = heute(s);
-  s.xp += xp; s.tag = { d: dk(), xp: vorHeute + xp };
+  const min = Math.max(1, Math.round((Date.now() - (G.t || Date.now())) / 6e4)); s.xp += xp; s.tag = { d: dk(), xp: vorHeute + xp, min: minHeute(s) + min };
   let serieNeu = false; if (s.last !== dk()) { const y = new Date(); y.setDate(y.getDate() - 1); s.streak = s.last === dk(y) ? s.streak + 1 : 1; s.last = dk(); serieNeu = true; }
   const rekord = G.pts > (s.best[G.id] || 0) && G.pts > 0; if (rekord) s.best[G.id] = G.pts; save(s);
   const lv = LV(s.xp), quote = G.richtig / G.haupt, zielJetzt = vorHeute < ZIEL && s.tag.xp >= ZIEL;
   const rang = quote === 1 ? "Perfekt!" : quote >= .8 ? "Stark!" : quote >= .6 ? "Gut dabei" : "Nochmal ran";
   if (KEY) fetch("https://ntfy.sh/" + KEY, { method: "POST", body: JSON.stringify({ typ: "lernspiel", datum: dk(), stapel: G.id, punkte: G.pts, richtig: G.richtig, von: G.haupt, falsch: G.wrong }) }).catch(() => {});
   $("#app").innerHTML = `<p class="big">${ quote === 1 ? "👑" : quote >= .8 ? "🏆" : "💪"}</p><h1 class="center">${rang}</h1>
-    <p class="center muted small">${esc(G.d.name)}${rekord ? ' · <b style="color:#facc15">neuer Rekord!</b>' : ""}</p>
-    <div class="stats"><div><b id="ep">0</b>Punkte</div><div><b>${G.richtig}/${G.haupt}</b>richtig</div><div><b id="ex">+0</b>XP</div></div>
+    <p class="center muted small">${esc(G.d.name)} · ${G.pts} Punkte${rekord ? ' · <b style="color:#facc15">neuer Rekord!</b>' : ""}</p>
+    <div class="card gedanke center"><b>DEIN GEHIRN</b>${G.wrong.length ? `Du hast ${G.wrong.length} ${G.wrong.length === 1 ? "Fehler" : "Fehler"} gefunden und gleich verbessert. Genau so wird's fest.` : "Alles richtig. Jetzt kurz aufstehen und Wasser trinken, dann sitzt es noch besser."}</div>
+    <div class="stats"><div><b>${G.richtig}/${G.haupt}</b>richtig</div><div><b id="ex">+0</b>XP</div><div><b>${min} min</b>Fokus</div></div>
     <div class="card"><div class="small" style="display:flex;justify-content:space-between"><b>Level ${lv.l}</b><span class="muted">${lv.x} / ${lv.need} XP</span></div><div class="xpbar"><i id="xb"></i></div>
       <div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>🔥 ${s.streak} ${s.streak === 1 ? "Tag" : "Tage"}${serieNeu && s.streak > 1 ? " · Serie verlängert!" : ""}</span><span>Heute ${Math.min(s.tag.xp, ZIEL)}/${ZIEL} XP${s.tag.xp >= ZIEL ? " ✓" : ""}</span></div></div>
     ${G.wrong.length ? `<div class="card"><b class="small">Falsch gehabt und verbessert, kommen nächstes Mal öfter:</b><ul class="small muted" style="padding-left:18px;margin:6px 0 0">${G.wrong.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
     <button class="btn" id="again">Nochmal spielen</button><button class="btn ghost" id="home">Zur Übersicht</button>`;
-  zaehl($("#ep"), 0, G.pts, 900); const xe = $("#ex"), t0 = performance.now(); (function f(t) { const p = Math.min(1, (t - t0) / 900); xe.textContent = "+" + Math.round(xp * p); if (p < 1) requestAnimationFrame(f); })(t0);
+  const xe = $("#ex"), t0 = performance.now(); (function f(t) { const p = Math.min(1, (t - t0) / 900); xe.textContent = "+" + Math.round(xp * p); if (p < 1) requestAnimationFrame(f); })(t0);
   const xb = $("#xb"); xb.style.width = (lv.l > vorLv.l ? 0 : Math.round(100 * vorLv.x / vorLv.need)) + "%"; setTimeout(() => xb.style.width = Math.round(100 * lv.x / lv.need) + "%", 150);
   setTimeout(() => { if (lv.l > vorLv.l) { toast("⭐ Level " + lv.l + "!"); ton("level"); konfetti(); } else if (zielJetzt) { toast("✓ Tagesziel geschafft!"); ton("combo"); } }, 900);
   if (quote >= .8) konfetti();
