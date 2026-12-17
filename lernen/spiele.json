@@ -1546,6 +1546,72 @@
       "Okzipitallappen: Sehen"
      ],
      "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Woran bindet Capsaicin aus der Chili?",
+     "o": [
+      "An den Ionenkanal TRPV1",
+      "An den Kälterezeptor",
+      "An die Geschmacksknospen für süß",
+      "An das Myelin"
+     ],
+     "a": 0,
+     "e": "Capsaicin passt wie ein Schlüssel ins Schloss von TRPV1."
+    },
+    {
+     "t": "mc",
+     "q": "Ab welcher Temperatur öffnet TRPV1 normalerweise?",
+     "o": [
+      "ca. 43 °C",
+      "ca. 20 °C",
+      "ca. 37 °C",
+      "ca. 60 °C"
+     ],
+     "a": 0,
+     "e": "Normal ab ca. 43 °C. Mit Capsaicin schon bei Körpertemperatur."
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt „polymodaler Rezeptor“?",
+     "o": [
+      "Er reagiert auf mehrere Reizarten, z. B. Hitze, Capsaicin und Säure",
+      "Er sitzt an mehreren Organen",
+      "Er leitet besonders schnell",
+      "Er ist myelinisiert"
+     ],
+     "a": 0,
+     "e": "Verschiedene Reize, aber dieselbe Meldung ans Gehirn: Hitze."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Fasern leiten das langsame, anhaltende Nachbrennen?",
+     "o": [
+      "C-Fasern (unmyelinisiert, langsam)",
+      "Aδ-Fasern (myelinisiert, schnell)",
+      "Motorische Fasern",
+      "Sehnerv"
+     ],
+     "a": 0,
+     "e": "C-Fasern: 0,5–2 m/s, dumpfer Dauerschmerz. Aδ: schneller, stechender Erstschmerz."
+    },
+    {
+     "t": "tf",
+     "q": "Wasser löscht das Chili-Brennen besser als Milch.",
+     "a": false,
+     "e": "Capsaicin ist fettlöslich. Fett und Kasein der Milch lösen und binden es, Wasser kühlt nur kurz."
+    },
+    {
+     "t": "auf",
+     "q": "Erkläre, warum Chili auf der Zunge „heiß“ wirkt, obwohl sie nur 20 °C hat (Schlüssel-Schloss-Prinzip, polymodaler Rezeptor).",
+     "be": 4,
+     "l": [
+      "Capsaicin bindet wie ein Schlüssel an TRPV1 an freien Nervenendigungen",
+      "Kanal öffnet schon bei Körpertemperatur (normal ab 43 °C)",
+      "Na⁺/Ca²⁺ strömen ein → Depolarisation → Aktionspotenziale",
+      "TRPV1 ist polymodal: gleiche Bahn für Hitze und Capsaicin → Gehirn deutet es als Hitze, ohne Verbrennung"
+     ],
+     "e": ""
     }
    ]
   }
