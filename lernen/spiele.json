@@ -676,6 +676,295 @@
    "fragen": [
     {
      "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Kondensor",
+      "Objektiv",
+      "Lampe",
+      "Okular"
+     ],
+     "a": 3,
+     "e": "Okular = Auge. Da schaust du oben rein.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "okular"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Okular",
+      "Blende",
+      "Objektiv",
+      "Kondensor"
+     ],
+     "a": 2,
+     "e": "Objektiv = nah am Objekt.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "objektiv"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Stativfuß",
+      "Tubus",
+      "Objektivrevolver",
+      "Lampe"
+     ],
+     "a": 2,
+     "e": "Die Drehscheibe mit den Objektiven.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "revolver"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Tubus",
+      "Kondensor",
+      "Blende",
+      "Okular"
+     ],
+     "a": 1,
+     "e": "Sammellinse unter dem Tisch, bündelt das Licht.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "kondensor"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Objekttisch",
+      "Stativfuß",
+      "Kondensor",
+      "Blende"
+     ],
+     "a": 3,
+     "e": "Regelt die Helligkeit.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "blende"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Stativsäule",
+      "Objektivrevolver",
+      "Grobtrieb",
+      "Objektklammer"
+     ],
+     "a": 2,
+     "e": "Großer Knopf: grob scharfstellen, nur bei kleinster Vergrößerung.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "grob"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Stativsäule",
+      "Objektklammer",
+      "Objekttisch",
+      "Blende"
+     ],
+     "a": 2,
+     "e": "Darauf liegt der Objektträger.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "tisch"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Objektführer",
+      "Objekttisch",
+      "Tubus",
+      "Lampe"
+     ],
+     "a": 3,
+     "e": "Lichtquelle im Fuß, Licht von unten.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "lampe"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Tubus",
+      "Objektklammer",
+      "Blende",
+      "Stativsäule"
+     ],
+     "a": 0,
+     "e": "Das Rohr zwischen Okular und Objektiv.",
+     "bild": {
+      "typ": "zeich",
+      "was": "mikro",
+      "mark": "tubus"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Okzipitallappen",
+      "Mittelhirn",
+      "Frontallappen",
+      "Verlängertes Mark"
+     ],
+     "a": 2,
+     "e": "Vorne: denken, planen, Bewegung.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "frontal"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Parietallappen",
+      "Kleinhirn",
+      "Zentralfurche",
+      "Verlängertes Mark"
+     ],
+     "a": 0,
+     "e": "Oben: fühlen (Berührung, Schmerz, Temperatur).",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "parietal"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Zentralfurche",
+      "Kleinhirn",
+      "Okzipitallappen",
+      "Frontallappen"
+     ],
+     "a": 2,
+     "e": "Hinten: sehen.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "occipital"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Parietallappen",
+      "Okzipitallappen",
+      "Verlängertes Mark",
+      "Temporallappen"
+     ],
+     "a": 3,
+     "e": "Seitlich über den Ohren: hören, Sprache, Gedächtnis.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "temporal"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Kleinhirn",
+      "Rückenmark",
+      "Parietallappen",
+      "Mittelhirn"
+     ],
+     "a": 0,
+     "e": "Unten hinten: Gleichgewicht und Koordination.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "kleinhirn"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Brücke",
+      "Parietallappen",
+      "Verlängertes Mark",
+      "Zentralfurche"
+     ],
+     "a": 3,
+     "e": "Trennt Frontal- und Parietallappen. Davor motorisch, dahinter sensorisch.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "zentral"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Brücke",
+      "Zentralfurche",
+      "Kleinhirn",
+      "Frontallappen"
+     ],
+     "a": 0,
+     "e": "Mitte vom Hirnstamm, verbindet Groß- und Kleinhirn.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "bruecke"
+     }
+    },
+    {
+     "t": "mc",
+     "q": "Was ist hier markiert?",
+     "o": [
+      "Kleinhirn",
+      "Temporallappen",
+      "Verlängertes Mark",
+      "Mittelhirn"
+     ],
+     "a": 2,
+     "e": "Unterster Teil vom Hirnstamm: Atmung, Herzschlag.",
+     "bild": {
+      "typ": "zeich",
+      "was": "hirn",
+      "mark": "vmark"
+     }
+    },
+    {
+     "t": "mc",
      "q": "Durch diese Linse schaust du ins Mikroskop. Auf der Fassung steht oft 10x.",
      "o": [
       "Okular",

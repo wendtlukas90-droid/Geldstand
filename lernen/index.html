@@ -36,7 +36,7 @@ h1{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.muted{color:var(--mute
 .ex{border-radius:16px;padding:12px 14px;margin:10px 0;font-size:16px;animation:pop .25s}.ex.ok{background:rgba(52,211,153,.14)}.ex.bad{background:rgba(251,113,133,.14)}
 .btn{display:block;width:100%;text-align:center;background:var(--acc);color:#fff;border:0;border-radius:16px;padding:15px;font-family:inherit;font-weight:800;font-size:18px;margin:10px 0;cursor:pointer;text-decoration:none}
 .btn.ghost{background:var(--card2);color:var(--text)}
-.pic{background:var(--card2);border-radius:16px;padding:8px;margin:0 0 12px}.pic svg{display:block;width:100%;height:auto;max-height:300px;margin:0 auto}
+.zeich [data-part]{opacity:.38}.zeich [data-part].mk{opacity:1;filter:drop-shadow(0 0 5px #f59e0b)}.pic.zeich svg{max-height:340px}.pic{background:var(--card2);border-radius:16px;padding:8px;margin:0 0 12px}.pic svg{display:block;width:100%;height:auto;max-height:300px;margin:0 auto}
 .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 .big{font-size:64px;text-align:center;margin:8px 0 0;animation:pop .4s}.center{text-align:center}
@@ -88,7 +88,50 @@ function bildVek(A, B, zeige) {
   const pt = (P, n) => `<circle cx="${X(P[0])}" cy="${Y(P[1])}" r="6" fill="#c4b5fd"/><text x="${X(P[0]) + 8}" y="${Y(P[1]) - 8}" font-size="14" font-weight="700" fill="#f4f2ff">${n}(${P[0]}|${P[1]})</text>`;
   return `<div class="pic"><svg viewBox="0 0 320 205">${g}${arr}${pt(A, "A")}${pt(B, "B")}</svg></div>`;
 }
-const bild = b => !b ? "" : b.typ === "ap" ? bildAP(b.mark) : b.typ === "vek" ? bildVek(b.A, b.B, b.pfeil) : "";
+const MIKRO_DRAW = `
+<path d="M180 450 L180 206" stroke="#f2c230" stroke-width="12" opacity=".22" stroke-linecap="round"/>
+<g data-part="saeule"><path d="M238 462 L238 205 Q238 152 198 140" fill="none" stroke="#8e9bb0" stroke-width="26" stroke-linecap="round"/><path d="M231 462 L231 205 Q231 160 196 146" fill="none" stroke="#a9b5c6" stroke-width="6" stroke-linecap="round" opacity=".7"/><rect x="150" y="112" width="72" height="42" rx="12" fill="#76849b"/></g>
+<g data-part="fuss"><rect x="96" y="468" width="168" height="34" rx="12" fill="#5d6b82"/><rect x="116" y="452" width="128" height="22" rx="8" fill="#76849b"/></g>
+<g data-part="lampe"><circle cx="180" cy="454" r="9" fill="#ffd54a" stroke="#f2a900" stroke-width="1.5"/><path d="M180 438v-6M166 444l-5-5M194 444l5-5" stroke="#f2a900" stroke-width="2" stroke-linecap="round"/></g>
+<g data-part="tubus" transform="translate(172,120) rotate(-28)"><rect x="-12" y="-96" width="24" height="96" rx="5" fill="#2e3a4d"/></g>
+<g data-part="okular" transform="translate(172,120) rotate(-28)"><rect x="-9" y="-116" width="18" height="24" rx="4" fill="#44546b"/><rect x="-10.5" y="-120" width="21" height="6" rx="2" fill="#1c2636"/></g>
+<path data-part="revolver" d="M152 154 h66 l-8 14 h-50 z" fill="#5d6b82"/>
+<g data-part="objektiv"><rect x="158" y="168" width="13" height="26" rx="3" fill="#aab4c4"/><rect x="199" y="168" width="13" height="26" rx="3" fill="#aab4c4"/><rect x="176" y="168" width="18" height="40" rx="3" fill="#c9d1de" stroke="#76849b"/><rect x="176" y="177" width="18" height="4" fill="#2e3a4d"/><rect x="176" y="184" width="18" height="2" fill="#2e3a4d"/></g>
+<rect data-part="tisch" x="108" y="225" width="154" height="12" rx="3" fill="#33415a"/>
+<g data-part="fuehrer"><rect x="116" y="237" width="40" height="16" rx="3" fill="#44546b"/><circle cx="110" cy="246" r="8" fill="#2e3a4d"/><circle cx="110" cy="246" r="3" fill="#8e9bb0"/></g>
+<g data-part="objekt"><rect x="146" y="218" width="68" height="7" rx="1.5" fill="#cfe9f2" stroke="#6aa9bd"/><ellipse cx="180" cy="216.5" rx="7" ry="3" fill="#c2418c"/></g>
+<g data-part="klammer"><rect x="145" y="213" width="7" height="12" rx="1.5" fill="#1c2636"/><rect x="208" y="213" width="7" height="12" rx="1.5" fill="#1c2636"/></g>
+<path data-part="kondensor" d="M166 237 h28 l-6 24 h-16 z" fill="#aab4c4" stroke="#76849b"/>
+<g data-part="blende"><rect x="162" y="263" width="36" height="6" rx="2" fill="#1c2636"/><rect x="198" y="264" width="26" height="4" rx="2" fill="#1c2636"/></g>
+<g data-part="grob"><circle cx="238" cy="352" r="20" fill="#2e3a4d"/><circle cx="238" cy="352" r="19" fill="none" stroke="#8e9bb0" stroke-width="2" stroke-dasharray="3 4"/></g>
+<g data-part="fein"><circle cx="238" cy="352" r="9" fill="#8e9bb0"/><circle cx="238" cy="352" r="3" fill="#2e3a4d"/></g>`;
+const CER = "M36 135 C34 80 90 32 150 28 C215 24 285 32 316 88 C334 122 326 158 298 172 C275 182 262 180 250 190 C235 208 205 212 178 205 C155 214 118 214 100 192 C88 178 62 176 50 160 C40 152 37 145 36 135 Z";
+const HIRN_DRAW = `<defs><clipPath id="cerClip"><path d="${CER}"/></clipPath></defs>
+<g transform="translate(0,40) scale(.74)" stroke-linejoin="round">
+<path data-part="rueckenmark" d="M202 300 L222 300 L219 335 L205 335 Z" fill="#d7ccc8" stroke="#33415a" stroke-width="1.6"/>
+<path data-part="vmark" d="M193 258 L231 258 L222 300 L202 300 Z" fill="#26a69a" stroke="#33415a" stroke-width="1.6"/>
+<ellipse data-part="bruecke" cx="212" cy="246" rx="28" ry="17" fill="#4db6ac" stroke="#33415a" stroke-width="1.6"/>
+<path data-part="mittelhirn" d="M192 198 h40 l-3 34 h-34 z" fill="#80cbc4" stroke="#33415a" stroke-width="1.6"/>
+<g data-part="kleinhirn"><path d="M240 195 C250 175 300 170 325 182 C345 195 335 232 305 240 C275 248 245 232 240 195 Z" fill="#ce93d8" stroke="#33415a" stroke-width="1.6"/><path d="M255 200 q40 -12 75 2 M252 215 q45 -10 82 4 M258 230 q40 -8 68 4" fill="none" stroke="#33415a" stroke-opacity=".35" stroke-width="1.6"/></g>
+<g clip-path="url(#cerClip)">
+<polygon data-part="frontal" points="0,0 190,0 160,144 95,158 0,176" fill="#ef9a9a" stroke="#33415a" stroke-width="1.4"/>
+<polygon data-part="parietal" points="190,0 272,0 250,125 160,144" fill="#ffd180" stroke="#33415a" stroke-width="1.4"/>
+<polygon data-part="occipital" points="272,0 380,0 380,200 240,200 250,125" fill="#90caf9" stroke="#33415a" stroke-width="1.4"/>
+<polygon data-part="temporal" points="0,176 95,158 160,144 250,125 240,200 240,300 0,300" fill="#a5d6a7" stroke="#33415a" stroke-width="1.4"/>
+<path data-part="zentral" d="M190 25 L160 144" stroke="#14213d" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g><path d="${CER}" fill="none" stroke="#33415a" stroke-width="2.2"/></g>`;
+const ZEICH = {
+  mikro: { vb: [360, 520], draw: MIKRO_DRAW, t: { okular: [118, 22], tubus: [146, 80], revolver: [158, 160], objektiv: [178, 198], klammer: [148, 219], fuehrer: [126, 248], kondensor: [172, 252], lampe: [172, 456], saeule: [240, 180], objekt: [212, 221], tisch: [256, 231], blende: [214, 266], fein: [238, 352], grob: [252, 366], fuss: [252, 486] } },
+  hirn: { vb: [360, 300], draw: HIRN_DRAW, t: { frontal: [70, 110], zentral: [130, 99], parietal: [167, 88], occipital: [222, 133], temporal: [111, 177], kleinhirn: [216, 199], mittelhirn: [157, 204], bruecke: [157, 222], vmark: [157, 247], rueckenmark: [157, 275] } }
+};
+function bildZeich(was, mark) {
+  const Z = ZEICH[was]; if (!Z) return "";
+  const [x, y] = Z.t[mark] || [0, 0], [w, h] = Z.vb;
+  const svg = Z.draw.replace(new RegExp(`data-part="${mark}"`, "g"), `data-part="${mark}" class="mk"`);
+  const pfeil = `<line x1="${x < w / 2 ? 8 : w - 8}" y1="${y}" x2="${x < w / 2 ? x - 14 : x + 14}" y2="${y}" stroke="#e11d48" stroke-width="3.5" marker-end="url(#zp)"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#e11d48" stroke-width="3"/><text x="${x < w / 2 ? 10 : w - 10}" y="${y - 8}" text-anchor="${x < w / 2 ? "start" : "end"}" font-size="22" font-weight="800" fill="#e11d48">?</text>`;
+  return `<div class="pic zeich"><svg viewBox="0 0 ${w} ${h}"><defs><marker id="zp" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e11d48"/></marker></defs><rect width="${w}" height="${h}" rx="14" fill="#f3f6fa"/>${svg}${pfeil}</svg></div>`;
+}
+const bild = b => !b ? "" : b.typ === "ap" ? bildAP(b.mark) : b.typ === "vek" ? bildVek(b.A, b.B, b.pfeil) : b.typ === "zeich" ? bildZeich(b.was, b.mark) : "";
 
 /* ---------- Start ---------- */
 async function load() {
