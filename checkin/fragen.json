@@ -1,262 +1,284 @@
 {
- "tage": {
-  "2026-12-16": [
-   {
-    "id": "16-neu",
-    "zeit": "12:57",
-    "thema": "Schule",
-    "typ": "text",
-    "text": "Gab es heute was Neues? Hausaufgaben, Termine, Noten?",
-    "hinweis": "z. B. Mathe-HA bis Fr"
-   },
-   {
-    "id": "16-essen",
-    "zeit": "12:57",
-    "thema": "Essen",
-    "typ": "auswahl",
-    "text": "Was isst du meistens mittags?",
-    "optionen": [
-     "Was vom Simmel",
-     "Skyr oder Snack",
-     "Was Warmes in der Schule",
-     "Nichts"
+  "tage": {
+    "2026-12-16": [
+      {
+        "id": "16-neu",
+        "zeit": "12:57",
+        "thema": "Schule",
+        "typ": "text",
+        "text": "Gab es heute was Neues? Hausaufgaben, Termine, Noten?",
+        "hinweis": "z. B. Mathe-HA bis Fr"
+      },
+      {
+        "id": "16-essen",
+        "zeit": "12:57",
+        "thema": "Essen",
+        "typ": "auswahl",
+        "text": "Was isst du meistens mittags?",
+        "optionen": [
+          "Was vom Simmel",
+          "Skyr oder Snack",
+          "Was Warmes in der Schule",
+          "Nichts"
+        ]
+      },
+      {
+        "id": "16-kino",
+        "zeit": "14:11",
+        "thema": "Termine",
+        "typ": "text",
+        "text": "Sonntag Kino mit der Familie statt mit Emma: Weißt du schon die Uhrzeit? Und siehst du Emma am Wochenende trotzdem noch?",
+        "hinweis": "z. B. „15:30, Emma nur Fr“"
+      },
+      {
+        "id": "16-joggen",
+        "zeit": "17:50",
+        "thema": "Sport",
+        "typ": "auswahl",
+        "text": "Joggen geschafft?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
+      },
+      {
+        "id": "16-uebungen",
+        "zeit": "17:50",
+        "thema": "Sport",
+        "typ": "text",
+        "text": "Welche Übungen machst du beim Krafttraining, mit wie vielen Wiederholungen?",
+        "hinweis": "z. B. Liegestütze 3×15, Klimmzüge 3×6"
+      },
+      {
+        "id": "16-bio-block",
+        "zeit": "20:10",
+        "thema": "Bio-LK Do 17.12.",
+        "typ": "auswahl",
+        "text": "Bio-Lernblock geschafft (Kurve ohne Hefter gezeichnet)?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
+      },
+      {
+        "id": "16-bio",
+        "zeit": "20:10",
+        "thema": "Schule",
+        "typ": "auswahl",
+        "text": "Brauchst du morgen früh noch eine kurze Bio-Wiederholung?",
+        "optionen": [
+          "Nein, sitzt",
+          "Ja, 10 Minuten",
+          "Ja, länger"
+        ]
+      },
+      {
+        "id": "16-freunde",
+        "zeit": "20:00",
+        "thema": "Termine",
+        "typ": "text",
+        "text": "Hast du neue Pläne mit Freunden oder Termine, die ich eintragen soll?",
+        "hinweis": "„Nein“ reicht auch"
+      },
+      {
+        "id": "16-mathe",
+        "zeit": "20:00",
+        "thema": "Mathe-KA Mi 06.01.",
+        "typ": "auswahl",
+        "text": "Was fällt dir in Mathe am schwersten?",
+        "optionen": [
+          "Vektoren rechnen",
+          "Aufgaben verstehen (was ist gefragt?)",
+          "Formeln merken",
+          "Mir fehlen Grundlagen von früher",
+          "Alles ein bisschen"
+        ]
+      },
+      {
+        "id": "16-mathe-block",
+        "zeit": "20:35",
+        "thema": "Mathe Do 17.12.",
+        "typ": "auswahl",
+        "text": "Mathe kurz (Extremwerte: GTR Min/Max, Abstand, Flächen) geschafft?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
+      }
+    ],
+    "2026-12-17": [
+      {
+        "id": "17-wasser",
+        "zeit": "06:40",
+        "thema": "Wasser",
+        "typ": "janein",
+        "text": "Wasserflasche eingepackt?"
+      },
+      {
+        "id": "17-bio-kurve",
+        "zeit": "09:22",
+        "thema": "Bio-LK heute",
+        "typ": "janein",
+        "text": "Bio-Kurve kurz (10 min) nochmal durchgegangen?"
+      },
+      {
+        "id": "17-mathe8",
+        "zeit": "09:22",
+        "thema": "Mathe",
+        "typ": "auswahl",
+        "text": "Thema 8 (min/max Abstände, Flächen): Brauchst du dazu noch Übung?",
+        "optionen": [
+          "Nein, verstanden",
+          "Ja, kurz",
+          "Ja, mehr",
+          "Kam nicht dran"
+        ]
+      },
+      {
+        "id": "17-neu",
+        "zeit": "12:57",
+        "thema": "Schule",
+        "typ": "text",
+        "text": "Bio-LK geschafft! Gab es heute neue Hausaufgaben, Termine oder Noten?",
+        "hinweis": "„Nein“ reicht auch"
+      },
+      {
+        "id": "17-facharbeit",
+        "zeit": "12:57",
+        "thema": "Facharbeit",
+        "typ": "text",
+        "text": "Weißt du schon, bis wann die Facharbeit abgegeben werden muss?",
+        "hinweis": "z. B. „Ende Februar“ oder „frag ich noch“"
+      },
+      {
+        "id": "17-deutsch",
+        "zeit": "15:55",
+        "thema": "Deutsch (Abgabe Fr)",
+        "typ": "auswahl",
+        "text": "Ist die Deutsch-Hausaufgabe (Erörterung Teil 1) fertig?",
+        "optionen": [
+          "Ja",
+          "Halb",
+          "Nein"
+        ]
+      },
+      {
+        "id": "17-ausflug-zettel",
+        "zeit": "15:55",
+        "thema": "Ausflug",
+        "typ": "janein",
+        "text": "Zettel für den Ausflug ausgefüllt?"
+      },
+      {
+        "id": "17-ausflug-wann",
+        "zeit": "15:55",
+        "thema": "Ausflug",
+        "typ": "text",
+        "text": "Wann ist der Ausflug, und musst du was bezahlen oder mitbringen?",
+        "hinweis": "z. B. „Di 22.01., 15 € bis Freitag“"
+      },
+      {
+        "id": "17-sport",
+        "zeit": "17:55",
+        "thema": "Sport",
+        "typ": "auswahl",
+        "text": "Sport Beine geschafft?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
+      },
+      {
+        "id": "17-emma",
+        "zeit": "17:55",
+        "thema": "Wochenende",
+        "typ": "auswahl",
+        "text": "Samstag nach dem Familienessen: Triffst du Emma?",
+        "optionen": [
+          "Ja",
+          "Nein",
+          "Weiß noch nicht"
+        ]
+      },
+      {
+        "id": "17-oma",
+        "zeit": "17:55",
+        "thema": "Weihnachten",
+        "typ": "auswahl",
+        "text": "Familienessen mittags und danach zu Oma: An welchem Tag ist das?",
+        "optionen": [
+          "25.12. (1. Feiertag)",
+          "24.12.",
+          "26.12.",
+          "Anderer Tag"
+        ]
+      },
+      {
+        "id": "17-untis-sek",
+        "zeit": "19:05",
+        "thema": "Neue Mail",
+        "typ": "janein",
+        "text": "Untis-Mitteilung vom Sekretariat (heute 09:28) ist noch ungelesen: Hast du sie gelesen?"
+      },
+      {
+        "id": "17-zettel2",
+        "zeit": "19:05",
+        "thema": "Ausflug",
+        "typ": "janein",
+        "text": "Ausflug-Zettel jetzt ausgefüllt und eingepackt?"
+      },
+      {
+        "id": "17-wmarkt",
+        "zeit": "19:05",
+        "thema": "Di 22.12.",
+        "typ": "text",
+        "text": "Weihnachtsmarkt Dresden mit Oma: Ungefähr bis wann bist du wieder zu Hause?",
+        "hinweis": "z. B. „gegen 17 Uhr“ oder „weiß ich nicht“"
+      }
+    ],
+    "2026-12-18": [
+      {
+        "id": "18-ausweis",
+        "zeit": "09:22",
+        "thema": "Kino So",
+        "typ": "janein",
+        "text": "Schülerausweis schon erneuert? (fürs Kino am Sonntag)"
+      },
+      {
+        "id": "18-neu",
+        "zeit": "12:57",
+        "thema": "Schule",
+        "typ": "text",
+        "text": "Gab es heute neue Hausaufgaben, Termine oder Noten?",
+        "hinweis": "„Nein“ reicht auch"
+      },
+      {
+        "id": "18-vbr",
+        "zeit": "14:11",
+        "thema": "VBR-KA Di 19.01.",
+        "typ": "auswahl",
+        "text": "Hat VBR heute was zur KA gesagt (Umfang, Material)?",
+        "optionen": [
+          "Nein",
+          "Ja, schreib ich als Notiz"
+        ]
+      },
+      {
+        "id": "18-joggen",
+        "zeit": "17:50",
+        "thema": "Sport",
+        "typ": "auswahl",
+        "text": "Joggen geschafft?",
+        "optionen": [
+          "Ja, ganz",
+          "Teilweise",
+          "Nein"
+        ]
+      }
     ]
-   },
-   {
-    "id": "16-kino",
-    "zeit": "14:11",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Sonntag Kino mit der Familie statt mit Emma: Weißt du schon die Uhrzeit? Und siehst du Emma am Wochenende trotzdem noch?",
-    "hinweis": "z. B. „15:30, Emma nur Fr“"
-   },
-   {
-    "id": "16-joggen",
-    "zeit": "17:50",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Joggen geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "16-uebungen",
-    "zeit": "17:50",
-    "thema": "Sport",
-    "typ": "text",
-    "text": "Welche Übungen machst du beim Krafttraining, mit wie vielen Wiederholungen?",
-    "hinweis": "z. B. Liegestütze 3×15, Klimmzüge 3×6"
-   },
-   {
-    "id": "16-bio-block",
-    "zeit": "20:10",
-    "thema": "Bio-LK Do 17.12.",
-    "typ": "auswahl",
-    "text": "Bio-Lernblock geschafft (Kurve ohne Hefter gezeichnet)?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "16-bio",
-    "zeit": "20:10",
-    "thema": "Schule",
-    "typ": "auswahl",
-    "text": "Brauchst du morgen früh noch eine kurze Bio-Wiederholung?",
-    "optionen": [
-     "Nein, sitzt",
-     "Ja, 10 Minuten",
-     "Ja, länger"
-    ]
-   },
-   {
-    "id": "16-freunde",
-    "zeit": "20:00",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Hast du neue Pläne mit Freunden oder Termine, die ich eintragen soll?",
-    "hinweis": "„Nein“ reicht auch"
-   },
-   {
-    "id": "16-mathe",
-    "zeit": "20:00",
-    "thema": "Mathe-KA Mi 06.01.",
-    "typ": "auswahl",
-    "text": "Was fällt dir in Mathe am schwersten?",
-    "optionen": [
-     "Vektoren rechnen",
-     "Aufgaben verstehen (was ist gefragt?)",
-     "Formeln merken",
-     "Mir fehlen Grundlagen von früher",
-     "Alles ein bisschen"
-    ]
-   },
-   {
-    "id": "16-mathe-block",
-    "zeit": "20:35",
-    "thema": "Mathe Do 17.12.",
-    "typ": "auswahl",
-    "text": "Mathe kurz (Extremwerte: GTR Min/Max, Abstand, Flächen) geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   }
-  ],
-  "2026-12-17": [
-   {
-    "id": "17-wasser",
-    "zeit": "06:40",
-    "thema": "Wasser",
-    "typ": "janein",
-    "text": "Wasserflasche eingepackt?"
-   },
-   {
-    "id": "17-bio-kurve",
-    "zeit": "09:22",
-    "thema": "Bio-LK heute",
-    "typ": "janein",
-    "text": "Bio-Kurve kurz (10 min) nochmal durchgegangen?"
-   },
-   {
-    "id": "17-mathe8",
-    "zeit": "09:22",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Thema 8 (min/max Abstände, Flächen): Brauchst du dazu noch Übung?",
-    "optionen": [
-     "Nein, verstanden",
-     "Ja, kurz",
-     "Ja, mehr",
-     "Kam nicht dran"
-    ]
-   },
-   {
-    "id": "17-neu",
-    "zeit": "12:57",
-    "thema": "Schule",
-    "typ": "text",
-    "text": "Bio-LK geschafft! Gab es heute neue Hausaufgaben, Termine oder Noten?",
-    "hinweis": "„Nein“ reicht auch"
-   },
-   {
-    "id": "17-facharbeit",
-    "zeit": "12:57",
-    "thema": "Facharbeit",
-    "typ": "text",
-    "text": "Weißt du schon, bis wann die Facharbeit abgegeben werden muss?",
-    "hinweis": "z. B. „Ende Februar“ oder „frag ich noch“"
-   },
-   {
-    "id": "17-deutsch",
-    "zeit": "15:55",
-    "thema": "Deutsch (Abgabe Fr)",
-    "typ": "auswahl",
-    "text": "Ist die Deutsch-Hausaufgabe (Erörterung Teil 1) fertig?",
-    "optionen": [
-     "Ja",
-     "Halb",
-     "Nein"
-    ]
-   },
-   {
-    "id": "17-ausflug-zettel",
-    "zeit": "15:55",
-    "thema": "Ausflug",
-    "typ": "janein",
-    "text": "Zettel für den Ausflug ausgefüllt?"
-   },
-   {
-    "id": "17-ausflug-wann",
-    "zeit": "15:55",
-    "thema": "Ausflug",
-    "typ": "text",
-    "text": "Wann ist der Ausflug, und musst du was bezahlen oder mitbringen?",
-    "hinweis": "z. B. „Di 22.01., 15 € bis Freitag“"
-   },
-   {
-    "id": "17-sport",
-    "zeit": "17:55",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Sport Beine geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "17-emma",
-    "zeit": "17:55",
-    "thema": "Wochenende",
-    "typ": "auswahl",
-    "text": "Samstag nach dem Familienessen: Triffst du Emma?",
-    "optionen": [
-     "Ja",
-     "Nein",
-     "Weiß noch nicht"
-    ]
-   },
-   {
-    "id": "17-oma",
-    "zeit": "17:55",
-    "thema": "Weihnachten",
-    "typ": "auswahl",
-    "text": "Familienessen mittags und danach zu Oma: An welchem Tag ist das?",
-    "optionen": [
-     "25.12. (1. Feiertag)",
-     "24.12.",
-     "26.12.",
-     "Anderer Tag"
-    ]
-   }
-  ],
-  "2026-12-18": [
-   {
-    "id": "18-ausweis",
-    "zeit": "09:22",
-    "thema": "Kino So",
-    "typ": "janein",
-    "text": "Schülerausweis schon erneuert? (fürs Kino am Sonntag)"
-   },
-   {
-    "id": "18-neu",
-    "zeit": "12:57",
-    "thema": "Schule",
-    "typ": "text",
-    "text": "Gab es heute neue Hausaufgaben, Termine oder Noten?",
-    "hinweis": "„Nein“ reicht auch"
-   },
-   {
-    "id": "18-vbr",
-    "zeit": "14:11",
-    "thema": "VBR-KA Di 19.01.",
-    "typ": "auswahl",
-    "text": "Hat VBR heute was zur KA gesagt (Umfang, Material)?",
-    "optionen": [
-     "Nein",
-     "Ja, schreib ich als Notiz"
-    ]
-   },
-   {
-    "id": "18-joggen",
-    "zeit": "17:50",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Joggen geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   }
-  ]
- }
+  }
 }
