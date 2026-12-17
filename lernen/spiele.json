@@ -8,28 +8,28 @@
    "ordner": "VBR"
   },
   {
-   "id": "bio",
-   "name": "Bio",
-   "icon": "🧬",
-   "ordner": "Bio"
-  },
-  {
    "id": "mathe",
-   "name": "Mathe",
+   "name": "Mathe · Hauptfach",
    "icon": "📐",
    "ordner": "Mathe"
   },
   {
    "id": "deutsch",
-   "name": "Deutsch",
+   "name": "Deutsch · Hauptfach",
    "icon": "📖",
    "ordner": "Deutsch"
   },
   {
    "id": "englisch",
-   "name": "Englisch",
+   "name": "Englisch · Hauptfach",
    "icon": "🇬🇧",
    "ordner": "Englisch"
+  },
+  {
+   "id": "bio",
+   "name": "Bio",
+   "icon": "🧬",
+   "ordner": "Bio"
   },
   {
    "id": "recht",
