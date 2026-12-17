@@ -821,7 +821,7 @@
     },
     {
      "t": "auf",
-     "q": "S. 102/13: f(x) = −x² + 4x − 2, g(x) = x² − 2. a) Schnittpunkte. b) Größter senkrechter Abstand zwischen den Schnittpunkten.",
+     "q": "S. 102/3: f(x) = −x² + 4x − 2, g(x) = x² − 2. a) Schnittpunkte. b) Größter senkrechter Abstand zwischen den Schnittpunkten.",
      "be": 5,
      "l": [
       "a) f(x) = g(x) ⇒ 2x² − 4x = 0 ⇒ x = 0, x = 2",
@@ -854,6 +854,31 @@
       "Amax = 4 FE"
      ],
      "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "S. 108/4: f(x) = −0,4x² + 1,2x + 1,6. A(−1|0), B(u|0) und C(u|f(u)) bilden für −1 < u < 4 ein rechtwinkliges Dreieck. a) Fläche für u = 2. b) Für welches u ist die Fläche am größten?",
+     "be": 5,
+     "l": [
+      "Katheten: AB = u + 1, BC = f(u)",
+      "A(u) = ½ · (u + 1) · f(u)",
+      "a) f(2) = 2,4 ⇒ A = ½ · 3 · 2,4 = 3,6 FE",
+      "b) GTR: Y1 = f(x), Y2 = 0,5 · (x + 1) · Y1, Max im Bereich −1 < x < 4",
+      "u ≈ 2,33, Amax ≈ 3,70 FE"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Rechtwinkliges Dreieck A(−1|0), B(u|0), C(u|f(u)). Zielfunktion?",
+     "o": [
+      "A(u) = ½ · (u + 1) · f(u)",
+      "A(u) = u · f(u)",
+      "A(u) = ½ · u · f(u)",
+      "A(u) = (u + 1) · f(u)"
+     ],
+     "a": 0,
+     "e": "Kathete AB = u − (−1) = u + 1, Kathete BC = f(u). Dreieck = ½ · Katheten."
     }
    ],
    "formeln": [
