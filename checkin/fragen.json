@@ -203,6 +203,19 @@
      "Nein",
      "Weiß noch nicht"
     ]
+   },
+   {
+    "id": "17-oma",
+    "zeit": "17:55",
+    "thema": "Weihnachten",
+    "typ": "auswahl",
+    "text": "Familienessen mittags und danach zu Oma: An welchem Tag ist das?",
+    "optionen": [
+     "25.12. (1. Feiertag)",
+     "24.12.",
+     "26.12.",
+     "Anderer Tag"
+    ]
    }
   ],
   "2026-12-18": [
