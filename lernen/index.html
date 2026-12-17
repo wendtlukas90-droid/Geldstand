@@ -494,6 +494,15 @@ function ende() {
   $("#again").onclick = () => start(G.id); $("#home").onclick = home;
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Immer aktuell: beim Zurückkehren in die App neue Spiele/Termine laden und neue App-Version übernehmen
+let neuGeladen = 0;
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || G || Date.now() - neuGeladen < 30000) return;
+  neuGeladen = Date.now();
+  try { const r = await navigator.serviceWorker?.getRegistration(); r && r.update(); } catch {}
+  try { DATA = await (await fetch("spiele.json?t=" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("lernen-data", JSON.stringify(DATA)); if (!G) home(); } catch {}
+});
+if ("serviceWorker" in navigator) { let neu = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (neu || G) return; neu = true; location.reload(); }); }
 if (DATA) home(); else $("#app").innerHTML = `<h1>Lernen</h1><p class="muted">Lädt …</p>`;
 load();
 ["sync-code","sync-zeit","sync-fehler"].forEach(k => localStorage.removeItem(k));
