@@ -155,6 +155,21 @@
     "hinweis": "„Nein“ reicht auch"
    },
    {
+    "id": "18-mail-untis",
+    "zeit": "12:57",
+    "thema": "Neue Mail",
+    "typ": "text",
+    "text": "Neue Untis-Mitteilung von Frau Döring (heute gegen 10 Uhr): Musst du da was erledigen?",
+    "hinweis": "„Nein“ reicht auch, sonst kurz was und bis wann"
+   },
+   {
+    "id": "18-mail-dvb",
+    "zeit": "12:57",
+    "thema": "Neue Mail",
+    "typ": "janein",
+    "text": "Neue Mail von den Dresdner Verkehrsbetrieben (Bewerbung duales Studium): hast du sie gelesen?"
+   },
+   {
     "id": "18-neu",
     "zeit": "12:57",
     "thema": "Schule",
