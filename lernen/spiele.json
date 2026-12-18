@@ -1614,6 +1614,533 @@
      "e": ""
     }
    ]
+  },
+  "recht-verw": {
+   "name": "Recht: Verwaltung",
+   "icon": "§",
+   "fach": "recht",
+   "anlass": "Kapitel 6: Rechte und Pflichten im Verwaltungshandeln · nächste Arbeit",
+   "ab": "2026-12-18",
+   "bis": "2027-03-31",
+   "formeln": [
+    [
+     "Verwaltung",
+     "= Exekutive, setzt Gesetze um (Art. 20 III GG)"
+    ],
+    [
+     "Hoheit / Fiskal",
+     "befiehlt / kauft wie ein Privater"
+    ],
+    [
+     "Eingriff / Leistung",
+     "belastet / gewährt Hilfe"
+    ],
+    [
+     "Träger",
+     "Bund · Länder · Kommunen"
+    ],
+    [
+     "Mittelbar",
+     "Körperschaft (Mitglieder), Anstalt (Benutzer), Stiftung (Vermögen)"
+    ],
+    [
+     "Vorrang",
+     "nicht GEGEN das Gesetz"
+    ],
+    [
+     "Vorbehalt",
+     "nicht OHNE Gesetz"
+    ],
+    [
+     "Ermessen § 40 VwVfG",
+     "Spielraum, aber zweckgemäß"
+    ],
+    [
+     "Verhältnismäßig",
+     "geeignet · erforderlich · angemessen"
+    ],
+    [
+     "VA § 35 VwVfG",
+     "Verfügung · Behörde · Einzelfall · öff. Recht · Außenwirkung"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Zu welcher Staatsgewalt gehört die Verwaltung?",
+     "o": [
+      "Exekutive (vollziehende Gewalt)",
+      "Legislative",
+      "Judikative",
+      "Keiner, sie ist unabhängig"
+     ],
+     "a": 0,
+     "e": "Verwaltung = Exekutive: sie setzt die Gesetze des Parlaments um."
+    },
+    {
+     "t": "mc",
+     "q": "Was macht die Legislative?",
+     "o": [
+      "Sie beschließt Gesetze (z. B. Bundestag)",
+      "Sie setzt Gesetze um",
+      "Sie spricht Recht",
+      "Sie stellt Ausweise aus"
+     ],
+     "a": 0,
+     "e": "Legislative = Gesetzgebung, also das Parlament."
+    },
+    {
+     "t": "mc",
+     "q": "Was macht die Judikative?",
+     "o": [
+      "Sie kontrolliert die Gesetze und spricht Recht (Gerichte)",
+      "Sie beschließt Gesetze",
+      "Sie verwaltet den Staat",
+      "Sie zieht Steuern ein"
+     ],
+     "a": 0,
+     "e": "Judikative = Rechtsprechung durch Gerichte."
+    },
+    {
+     "t": "mc",
+     "q": "Woraus besteht die Exekutive?",
+     "o": [
+      "Regierung und Verwaltungsapparat",
+      "Bundestag und Bundesrat",
+      "Gerichte und Polizei",
+      "Nur aus den Ministerien"
+     ],
+     "a": 0,
+     "e": "Die Regierung leitet, der Verwaltungsapparat (Behörden) führt aus."
+    },
+    {
+     "t": "tf",
+     "q": "Die Verwaltung ist an Recht und Gesetz gebunden (Art. 20 Abs. 3 GG).",
+     "a": true,
+     "e": "Genau, das ist der Kern der Gesetzmäßigkeit der Verwaltung."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist Hoheitsverwaltung?",
+     "o": [
+      "Der Staat entscheidet mit besonderen Befugnissen verbindlich, der Bürger muss folgen",
+      "Der Staat kauft wie ein Privater ein",
+      "Der Staat zahlt Leistungen aus",
+      "Verwaltung ohne Außenwirkung"
+     ],
+     "a": 0,
+     "e": "Über-/Unterordnung: z. B. Personalausweis, Baugenehmigung, Steuerbescheid."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist Fiskalverwaltung?",
+     "o": [
+      "Der Staat handelt wie ein Privater nach Privatrecht",
+      "Der Staat erlässt Verbote",
+      "Der Staat zahlt Kindergeld",
+      "Der Staat erlässt Satzungen"
+     ],
+     "a": 0,
+     "e": "Z. B. Stadt kauft Bürostühle oder beauftragt Handwerker (Kaufvertrag)."
+    },
+    {
+     "t": "mc",
+     "q": "Die Stadt kauft Büromaterial. Welche Verwaltungsart?",
+     "o": [
+      "Fiskalverwaltung",
+      "Hoheitsverwaltung",
+      "Eingriffsverwaltung",
+      "Leistungsverwaltung"
+     ],
+     "a": 0,
+     "e": "Normaler Kauf nach Privatrecht = Fiskalverwaltung."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist Eingriffsverwaltung?",
+     "o": [
+      "Der Staat greift in Rechte ein und schränkt die Freiheit ein",
+      "Der Staat gewährt Hilfen",
+      "Der Staat kauft ein",
+      "Interne Anweisungen"
+     ],
+     "a": 0,
+     "e": "Belastet den Bürger, notfalls mit Zwang: z. B. Führerscheinentzug, Bauverbot."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist Leistungsverwaltung?",
+     "o": [
+      "Der Staat unterstützt Bürger mit Leistungen",
+      "Der Staat verhängt Bußgelder",
+      "Der Staat schließt Lieferverträge",
+      "Der Staat erlässt Gesetze"
+     ],
+     "a": 0,
+     "e": "Begünstigt: Kindergeld, Wohngeld, BAföG, Sozialhilfe."
+    },
+    {
+     "t": "mc",
+     "q": "Führerscheinentzug ist ein Beispiel für …",
+     "o": [
+      "Eingriffsverwaltung",
+      "Leistungsverwaltung",
+      "Fiskalverwaltung",
+      "schlichtes Verwaltungshandeln"
+     ],
+     "a": 0,
+     "e": "Der Staat schränkt dich ein → Eingriff."
+    },
+    {
+     "t": "mc",
+     "q": "Wohngeld ist ein Beispiel für …",
+     "o": [
+      "Leistungsverwaltung",
+      "Eingriffsverwaltung",
+      "Fiskalverwaltung",
+      "Rechtsverordnung"
+     ],
+     "a": 0,
+     "e": "Du bekommst etwas → Leistung."
+    },
+    {
+     "t": "mc",
+     "q": "Welche drei Ebenen von Trägern gibt es?",
+     "o": [
+      "Bund, Länder, Kommunen",
+      "Bund, EU, Gemeinden",
+      "Ministerien, Ämter, Gerichte",
+      "Bund, Kreise, Bürger"
+     ],
+     "a": 0,
+     "e": "Bund (ganz D), Länder (z. B. Schulen), Kommunen (z. B. Bürgeramt)."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist unmittelbare Verwaltung?",
+     "o": [
+      "Der Staat handelt direkt durch eigene Behörden",
+      "Körperschaften und Anstalten erledigen Aufgaben",
+      "Private mit hoheitlichen Aufgaben",
+      "Verwaltung über Verträge"
+     ],
+     "a": 0,
+     "e": "Bund und Länder mit ihrem eigenen Behördenapparat."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist mittelbare Verwaltung?",
+     "o": [
+      "Eigenständige juristische Personen des öffentlichen Rechts (Körperschaften, Anstalten, Stiftungen)",
+      "Die Bundesministerien",
+      "Die Landratsämter",
+      "Die Gerichte"
+     ],
+     "a": 0,
+     "e": "Z. B. IHK, AOK, Universitäten, Rundfunkanstalten."
+    },
+    {
+     "t": "mc",
+     "q": "Was sind Beliehene?",
+     "o": [
+      "Private, denen hoheitliche Aufgaben übertragen wurden",
+      "Beamte auf Probe",
+      "Ministerien",
+      "Gemeinden"
+     ],
+     "a": 0,
+     "e": "Z. B. TÜV-Prüfer bei der Hauptuntersuchung."
+    },
+    {
+     "t": "order",
+     "q": "Bundesverwaltung von oben nach unten:",
+     "o": [
+      "Oberste Bundesbehörde (Bundesministerium)",
+      "Obere Bundesbehörde (z. B. Bundeskriminalamt)",
+      "Untere Bundesbehörde (z. B. örtliches Zollamt)"
+     ],
+     "e": "Ministerium → Bundesamt → örtliche Stelle."
+    },
+    {
+     "t": "order",
+     "q": "Landesverwaltung von oben nach unten:",
+     "o": [
+      "Oberste Landesbehörde (Landesministerium)",
+      "Obere Landesbehörde (z. B. Landesamt)",
+      "Untere Landesbehörde (z. B. Landratsamt)"
+     ],
+     "e": "In Sachsen z. B. Staatsministerium → Landesdirektion → Landratsamt."
+    },
+    {
+     "t": "mc",
+     "q": "Was unterscheidet Körperschaft, Anstalt und Stiftung?",
+     "o": [
+      "Körperschaft hat Mitglieder, Anstalt hat Benutzer, Stiftung verwaltet Vermögen",
+      "Alle drei haben Mitglieder",
+      "Anstalt hat Mitglieder, Körperschaft Benutzer",
+      "Stiftungen sind immer privat"
+     ],
+     "a": 0,
+     "e": "Körperschaft: IHK, Gemeinde · Anstalt: Rundfunk, Schule · Stiftung: Stiftung Warentest."
+    },
+    {
+     "t": "mc",
+     "q": "Die IHK ist eine …",
+     "o": [
+      "Personalkörperschaft",
+      "Gebietskörperschaft",
+      "Anstalt",
+      "Stiftung"
+     ],
+     "a": 0,
+     "e": "Mitglieder sind Personen einer bestimmten Gruppe (Unternehmen)."
+    },
+    {
+     "t": "mc",
+     "q": "Eine Gemeinde ist eine …",
+     "o": [
+      "Gebietskörperschaft",
+      "Anstalt",
+      "Stiftung",
+      "Personalkörperschaft"
+     ],
+     "a": 0,
+     "e": "Mitglieder sind alle Bürger, die auf ihrem Gebiet wohnen."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Vorrang des Gesetzes“?",
+     "o": [
+      "Die Verwaltung darf nicht gegen ein Gesetz handeln",
+      "Die Verwaltung braucht für jeden Eingriff ein Gesetz",
+      "Gesetze gelten erst nach einem Jahr",
+      "Bundesrecht bricht Landesrecht"
+     ],
+     "a": 0,
+     "e": "Kein Handeln GEGEN das Gesetz. Bsp.: Wohngeld trotz zu hohem Einkommen wäre falsch."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Vorbehalt des Gesetzes“?",
+     "o": [
+      "Kein Eingriff in Rechte ohne gesetzliche Grundlage",
+      "Kein Handeln gegen das Gesetz",
+      "Das Parlament darf Gesetze zurückhalten",
+      "Gesetze gelten nur unter Vorbehalt"
+     ],
+     "a": 0,
+     "e": "Kein Handeln OHNE Gesetz. Bsp.: Enteignung nur mit Gesetz (§§ 85 ff. BauGB)."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist eine gebundene Entscheidung?",
+     "o": [
+      "Das Gesetz sagt genau, was passiert, wenn die Voraussetzungen erfüllt sind",
+      "Die Behörde hat Spielraum",
+      "Der Bürger entscheidet mit",
+      "Ein Vertrag zwischen Behörde und Bürger"
+     ],
+     "a": 0,
+     "e": "Bsp.: Voraussetzungen erfüllt → Sozialhilfe muss gezahlt werden."
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt pflichtgemäßes Ermessen (§ 40 VwVfG)?",
+     "o": [
+      "Die Behörde hat Spielraum, muss ihn aber zweckgemäß und im gesetzlichen Rahmen nutzen",
+      "Die Behörde darf frei entscheiden, wie sie will",
+      "Die Behörde muss immer das Mildeste wählen",
+      "Der Bürger bestimmt die Höhe"
+     ],
+     "a": 0,
+     "e": "Bsp.: Gebühr 10–25 € erlaubt, 40 € wäre falsch. Gerichte prüfen das (§ 114 VwGO)."
+    },
+    {
+     "t": "order",
+     "q": "Die drei Prüfschritte der Verhältnismäßigkeit:",
+     "o": [
+      "geeignet: hilft es beim Ziel?",
+      "erforderlich: gibt es kein milderes Mittel?",
+      "angemessen: steht der Nachteil im Verhältnis?"
+     ],
+     "e": "Bsp.: Anlage stößt zu viel Schadstoff aus → Filter reicht, kein Abriss."
+    },
+    {
+     "t": "mc",
+     "q": "Eine Anlage stößt zu viel Schadstoff aus. Die Behörde ordnet den Abriss an, obwohl ein Filter reichen würde. Was ist verletzt?",
+     "o": [
+      "Erforderlichkeit (milderes Mittel)",
+      "Vorrang des Gesetzes",
+      "Gleichheitsgrundsatz",
+      "Vertrauensschutz"
+     ],
+     "a": 0,
+     "e": "Es gibt ein milderes, gleich wirksames Mittel → nicht erforderlich."
+    },
+    {
+     "t": "mc",
+     "q": "Was sagt der Gleichheitsgrundsatz (Art. 3 GG)?",
+     "o": [
+      "Niemand darf wegen Geschlecht, Herkunft, Glauben usw. bevorzugt oder benachteiligt werden",
+      "Alle zahlen gleich viel Steuern",
+      "Jeder bekommt die gleiche Leistung",
+      "Alle Behörden sind gleich groß"
+     ],
+     "a": 0,
+     "e": "Gilt bei jeder Entscheidung der Verwaltung."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet Vertrauensschutz?",
+     "o": [
+      "Bürger dürfen sich auf Entscheidungen der Behörde verlassen",
+      "Behörden müssen Daten schützen",
+      "Beamte dürfen nicht lügen",
+      "Verträge sind geheim"
+     ],
+     "a": 0,
+     "e": "Z. B. darf eine Genehmigung nicht einfach grundlos zurückgenommen werden."
+    },
+    {
+     "t": "mc",
+     "q": "Was erwarten Bürger von der Verwaltung (aus dem Unterricht)?",
+     "o": [
+      "Gleichbehandlung, Gerechtigkeit, Sorgfalt, Schnelligkeit, Datensicherheit, Transparenz",
+      "Nur Schnelligkeit",
+      "Dass sie Gesetze beschließt",
+      "Dass sie Strafen verhängt"
+     ],
+     "a": 0,
+     "e": "Bestätigt wurden: Gleichbehandlung, gerecht, nachvollziehbare Entscheidungen."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Handlungsform ist eine generelle Maßnahme?",
+     "o": [
+      "Rechtsverordnung oder Satzung",
+      "Verwaltungsakt",
+      "Vertrag",
+      "interne Verwaltungsvorschrift"
+     ],
+     "a": 0,
+     "e": "Gilt für viele Fälle. Rechtsverordnung nur mit Ermächtigungsgesetz."
+    },
+    {
+     "t": "mc",
+     "q": "Welche ist die wichtigste individuelle Maßnahme der Verwaltung?",
+     "o": [
+      "Der Verwaltungsakt",
+      "Die Satzung",
+      "Die Hausordnung",
+      "Die Verwaltungsvorschrift"
+     ],
+     "a": 0,
+     "e": "Damit regelt die Behörde einen Einzelfall gegenüber dem Bürger."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist eine Maßnahme ohne Außenwirkung?",
+     "o": [
+      "Interne Verwaltungsvorschrift (VwV), gilt nur innerhalb der Behörde",
+      "Bußgeldbescheid",
+      "Baugenehmigung",
+      "Satzung der Gemeinde"
+     ],
+     "a": 0,
+     "e": "Bsp. Schule: Ablauf des Schuljahres, Bedarf. Bürger ist nicht direkt betroffen."
+    },
+    {
+     "t": "mc",
+     "q": "Die Bewertung einer Leistungskontrolle ist …",
+     "o": [
+      "schlichtes Verwaltungshandeln",
+      "ein Verwaltungsakt",
+      "eine Satzung",
+      "eine Rechtsverordnung"
+     ],
+     "a": 0,
+     "e": "So im Unterricht notiert: keine verbindliche Regelung, nur Bewertung."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Liefervertrag der Behörde ist eine …",
+     "o": [
+      "individuelle Maßnahme (Vertrag)",
+      "generelle Maßnahme",
+      "Maßnahme ohne Außenwirkung",
+      "Rechtsverordnung"
+     ],
+     "a": 0,
+     "e": "Individuell, aber eben ein Vertrag und kein Verwaltungsakt."
+    },
+    {
+     "t": "order",
+     "q": "Die 5 Merkmale des Verwaltungsakts (§ 35 VwVfG):",
+     "o": [
+      "Verfügung (Regelung)",
+      "einer Behörde",
+      "im Einzelfall",
+      "auf dem Gebiet des öffentlichen Rechts",
+      "mit Wirkung nach außen"
+     ],
+     "e": "Bsp.: Baustoppverfügung, TÜV-Plakette, Hundesteuerbescheid."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist KEIN Verwaltungsakt?",
+     "o": [
+      "Die Stadt kauft Bürostühle",
+      "Hundesteuerbescheid",
+      "Baustoppverfügung",
+      "Erteilung der TÜV-Plakette"
+     ],
+     "a": 0,
+     "e": "Kauf = Privatrecht (fiskalisch), kein öffentliches Recht."
+    },
+    {
+     "t": "tf",
+     "q": "Eine interne Dienstanweisung an Beamte ist ein Verwaltungsakt.",
+     "a": false,
+     "e": "Nein, es fehlt die Wirkung nach außen."
+    },
+    {
+     "t": "auf",
+     "q": "Erläutern Sie die Stellung der Verwaltung im Staat.",
+     "be": 4,
+     "l": [
+      "Gewaltenteilung: Legislative (Parlament, Gesetze), Exekutive, Judikative (Gerichte).",
+      "Die Verwaltung gehört zur Exekutive (vollziehende Gewalt).",
+      "Exekutive = Regierung (leitet) + Verwaltungsapparat (führt aus).",
+      "Die Verwaltung setzt die Gesetze in reale Handlungen um und ist an Recht und Gesetz gebunden (Art. 20 III GG)."
+     ],
+     "e": "Immer mit den drei Gewalten starten, dann einordnen."
+    },
+    {
+     "t": "auf",
+     "q": "Erläutern Sie Hoheits- und Fiskalverwaltung mit je einem Beispiel.",
+     "be": 4,
+     "l": [
+      "Hoheitsverwaltung: Staat handelt mit besonderen Befugnissen, Über-/Unterordnung, Bürger muss folgen.",
+      "Bsp.: Personalausweis, Baugenehmigung.",
+      "Fiskalverwaltung: Staat handelt wie ein Privater nach Privatrecht, ohne Sonderbefugnisse.",
+      "Bsp.: Kauf von Büromaterial, Handwerker beauftragen."
+     ],
+     "e": "Definition + Beispiel je Art = volle Punkte."
+    },
+    {
+     "t": "auf",
+     "q": "Prüfen Sie, ob ein Hundesteuerbescheid ein Verwaltungsakt ist.",
+     "be": 5,
+     "l": [
+      "Verfügung: Er regelt verbindlich, dass Steuer zu zahlen ist.",
+      "Behörde: Die Gemeinde erlässt ihn.",
+      "Einzelfall: Er betrifft einen bestimmten Hundehalter.",
+      "Öffentliches Recht: Steuerrecht (Kommunalabgabengesetz).",
+      "Außenwirkung: Er richtet sich an den Bürger → alle 5 Merkmale erfüllt, also Verwaltungsakt."
+     ],
+     "e": "Jedes Merkmal aus § 35 VwVfG einzeln abhaken."
+    }
+   ]
   }
  },
  "pruefungen": [
