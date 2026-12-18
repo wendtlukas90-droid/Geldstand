@@ -159,8 +159,8 @@
     "zeit": "12:57",
     "thema": "Schule",
     "typ": "text",
-    "text": "Gab es heute neue Hausaufgaben, Termine oder Noten? Und weißt du jetzt, wann der Ausflug ist und was er kostet?",
-    "hinweis": "z. B. „Ausflug 20.01., 12 €“"
+    "text": "Gab es heute neue Hausaufgaben, Termine oder Noten? Und was kostet der Ausflug am 15.01.?",
+    "hinweis": "z. B. „Mathe S. 40, Ausflug 12 €“"
    },
    {
     "id": "18-vbr",
@@ -202,30 +202,10 @@
     "typ": "auswahl",
     "text": "Rossmann + Oma-Geschenk: Wann passt es heute?",
     "optionen": [
-     "Wie geplant 13:00",
+     "Wie geplant 12:30",
      "Auf dem Rückweg von Emma",
      "Später am Nachmittag",
      "Schon erledigt"
-    ]
-   },
-   {
-    "id": "19-26",
-    "zeit": "09:50",
-    "thema": "26.12.",
-    "typ": "text",
-    "text": "Essen mit Emmas Familie am 26.12.: Um wie viel Uhr ungefähr?",
-    "hinweis": "z. B. „mittags“ oder „weiß ich noch nicht“"
-   },
-   {
-    "id": "19-sport",
-    "zeit": "14:45",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Sport Oberkörper geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
     ]
    },
    {
@@ -235,6 +215,18 @@
     "typ": "text",
     "text": "Essen mit Emmas Familie am 26.12.: Um wie viel Uhr?",
     "hinweis": "z. B. „18 Uhr“"
+   },
+   {
+    "id": "19-sport",
+    "zeit": "16:05",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Sport Oberkörper geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
    }
   ]
  }
