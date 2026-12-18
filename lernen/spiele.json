@@ -1662,6 +1662,14 @@
     [
      "VA § 35 VwVfG",
      "Verfügung · Behörde · Einzelfall · öff. Recht · Außenwirkung"
+    ],
+    [
+     "VA-Arten",
+     "gebunden/Ermessen · befehlend/gestaltend/feststellend · begünstigend/belastend/Doppel"
+    ],
+    [
+     "Wirksam § 43",
+     "mit Bekanntgabe, Post + 3 Tage"
     ]
    ],
    "fragen": [
@@ -2139,6 +2147,172 @@
       "Außenwirkung: Er richtet sich an den Bürger → alle 5 Merkmale erfüllt, also Verwaltungsakt."
      ],
      "e": "Jedes Merkmal aus § 35 VwVfG einzeln abhaken."
+    },
+    {
+     "t": "mc",
+     "q": "Baugenehmigung nach Erfüllung aller Vorschriften – welche Art VA?",
+     "o": [
+      "gebundener VA",
+      "Ermessens-VA",
+      "Allgemeinverfügung",
+      "feststellender VA"
+     ],
+     "a": 0,
+     "e": "Sind alle Voraussetzungen erfüllt, MUSS sie erteilt werden."
+    },
+    {
+     "t": "mc",
+     "q": "Ernennung eines Beamten ist ein …",
+     "o": [
+      "gestaltender VA",
+      "befehlender VA",
+      "feststellender VA",
+      "belastender VA"
+     ],
+     "a": 0,
+     "e": "Gestaltend: begründet/ändert/beendet ein Rechtsverhältnis."
+    },
+    {
+     "t": "mc",
+     "q": "Einberufung zum Wehrdienst ist ein …",
+     "o": [
+      "befehlender VA",
+      "gestaltender VA",
+      "feststellender VA",
+      "begünstigender VA"
+     ],
+     "a": 0,
+     "e": "Befehlend: verpflichtet zu Tun, Dulden oder Unterlassen."
+    },
+    {
+     "t": "mc",
+     "q": "Wohngeldbescheid über weniger als beantragt ist ein VA mit …",
+     "o": [
+      "Doppelwirkung",
+      "Dauerwirkung",
+      "Allgemeinwirkung",
+      "nur belastender Wirkung"
+     ],
+     "a": 0,
+     "e": "Gleichzeitig begünstigend (Geld) und belastend (weniger)."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Verkehrszeichen ist ein VA als …",
+     "o": [
+      "Allgemeinverfügung",
+      "Einzelverfügung",
+      "Satzung",
+      "Rechtsverordnung"
+     ],
+     "a": 0,
+     "e": "Gilt für einen Personenkreis nach allgemeinen Merkmalen."
+    },
+    {
+     "t": "mc",
+     "q": "Rentenbescheid: welche zeitliche Wirkung?",
+     "o": [
+      "Dauerwirkung",
+      "Einmalwirkung",
+      "keine",
+      "rückwirkend"
+     ],
+     "a": 0,
+     "e": "Dauerrechtsverhältnis. Steuerbescheid = Einmalwirkung."
+    },
+    {
+     "t": "mc",
+     "q": "Sozialhilfebescheid nach Antrag ist …",
+     "o": [
+      "mitwirkungsbedürftig",
+      "nicht mitwirkungsbedürftig",
+      "eine Allgemeinverfügung",
+      "fiskalisch"
+     ],
+     "a": 0,
+     "e": "Der Bürger wirkt mit (Antrag). Enteignung = ohne Mitwirkung."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Form braucht ein VA grundsätzlich (§ 37 II VwVfG)?",
+     "o": [
+      "keine besondere: schriftlich, mündlich, elektronisch oder anders",
+      "immer schriftlich",
+      "immer mit Urkunde",
+      "immer elektronisch"
+     ],
+     "a": 0,
+     "e": "Ausnahmen nur per Spezialvorschrift, z. B. Beamtenernennung per Urkunde."
+    },
+    {
+     "t": "mc",
+     "q": "Wann wird ein VA wirksam (§ 43 I)?",
+     "o": [
+      "Mit der Bekanntgabe an den Betroffenen",
+      "Mit der Unterschrift des Beamten",
+      "Nach Ablauf der Widerspruchsfrist",
+      "Wenn er im Archiv liegt"
+     ],
+     "a": 0,
+     "e": "Bekanntgabe = äußere Wirksamkeit."
+    },
+    {
+     "t": "mc",
+     "q": "VA am 15.02. per Post aufgegeben. Wann gilt er als bekannt gegeben?",
+     "o": [
+      "18.02. (3 Tage nach Aufgabe)",
+      "15.02.",
+      "16.02.",
+      "nach 4 Wochen"
+     ],
+     "a": 0,
+     "e": "§ 41 II VwVfG: drei Tage nach Aufgabe zur Post."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die innere Wirksamkeit?",
+     "o": [
+      "Ab wann die Rechtsfolge greifen soll",
+      "Wann der Brief ankommt",
+      "Wann der VA unanfechtbar wird",
+      "Wann der Beamte ihn schreibt"
+     ],
+     "a": 0,
+     "e": "Ab der inneren Wirksamkeit ist der VA vollziehbar."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet Bestandskraft?",
+     "o": [
+      "Der VA ist nach Ablauf der Anfechtungsfrist nicht mehr anfechtbar",
+      "Der VA ist sofort vollziehbar",
+      "Der VA ist nichtig",
+      "Der VA gilt für alle"
+     ],
+     "a": 0,
+     "e": "Unanfechtbarkeit nach Fristablauf."
+    },
+    {
+     "t": "mc",
+     "q": "Ein nichtiger VA …",
+     "o": [
+      "wirkt, als wäre er nie erlassen worden",
+      "gilt trotzdem",
+      "muss erst angefochten werden",
+      "wird automatisch geheilt"
+     ],
+     "a": 0,
+     "e": "Rechtswidrig/unwirksam = nichtig."
+    },
+    {
+     "t": "order",
+     "q": "Prüfschema rechtmäßiger VA:",
+     "o": [
+      "Rechtsnorm: Vorbehalt/Vorrang beachtet?",
+      "Formelle Rechtmäßigkeit: Zuständigkeit, Verfahren, Form",
+      "Materielle Rechtmäßigkeit: keine inhaltlichen Mängel"
+     ],
+     "e": "Erst Grundlage, dann formell, dann materiell."
     }
    ]
   }
