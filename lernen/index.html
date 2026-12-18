@@ -134,7 +134,10 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 #b-dicke i{display:block;border-radius:50%}
 .dwrap{position:relative}.dicken{position:absolute;top:40px;left:-6px;z-index:5;display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}.dicken[hidden]{display:none}
 .dicken button{width:36px;height:36px;display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:9px;cursor:pointer}.dicken button.on{border-color:#fff}.dicken i{display:block;border-radius:50%}
-.formeln.allein{max-height:none;margin:4px 0 10px}
+.formeln.allein{max-height:none;margin:4px 0 10px;padding:8px 11px;font-size:12px;line-height:1.2;display:grid;grid-template-columns:1fr;column-gap:16px}
+.formeln.allein b{margin:0 0 3px;font-size:10px}.formeln.allein div{display:flex;gap:6px;align-items:baseline;padding:2.5px 0}
+.formeln.allein span{display:inline;flex:0 0 auto;font-size:10px;color:#888}.formeln.allein i{font-size:12.5px;font-weight:700}
+@media (min-width:600px){.formeln.allein{grid-template-columns:1fr 1fr}.formeln.allein b{grid-column:1/-1}}
 .blatt canvas.p-linien{background-image:linear-gradient(#e3e3e3 1px,transparent 1px)}.blatt canvas.p-leer{background-image:none}
 .ergring{position:relative;width:140px;height:140px;margin:6px auto 4px}.ergring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ergring b{font-size:30px;letter-spacing:-.03em}.ergring span{font-size:12px;color:var(--muted)}
 .fl svg{vertical-align:-3px;color:var(--gold)}
