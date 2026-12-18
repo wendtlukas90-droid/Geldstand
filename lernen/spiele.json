@@ -2315,15 +2315,377 @@
      "e": "Erst Grundlage, dann formell, dann materiell."
     }
    ]
+  },
+  "vbr-markt": {
+   "name": "Wirtschaft: Markt und Preisbildung",
+   "icon": "M",
+   "fach": "vbr",
+   "anlass": "Marktformen, vollkommener Markt, Polypol · VBR-KA 19.01.",
+   "ab": "2026-12-18",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "poly / oligo / mono",
+     "viele / wenige / einer"
+    ],
+    [
+     "Spalte · Zeile",
+     "Anbieter (verkaufen) · Nachfrager (kaufen)"
+    ],
+    [
+     "Angebots-... / Nachfrage-...",
+     "Verkäufer / Käufer haben die Macht"
+    ],
+    [
+     "weniger Teilnehmer",
+     "mehr Macht, weniger Wettbewerb"
+    ],
+    [
+     "Polypol",
+     "Preis = Datum → Mengenanpasser"
+    ],
+    [
+     "vollkommener Markt",
+     "homogen · keine Präferenzen (ZRP) · offen · transparent · schnell · rational"
+    ],
+    [
+     "ein Merkmal fehlt",
+     "unvollkommen → verschiedene Preise"
+    ],
+    [
+     "Angebot / Nachfrage",
+     "Preis hoch → Angebot hoch / Nachfrage niedrig"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wonach richtet sich die Bezeichnung einer Marktform?",
+     "o": [
+      "Nach der Marktmacht der Teilnehmer (Anzahl Anbieter und Nachfrager)",
+      "Nach dem Preis der Ware",
+      "Nach dem Ort des Marktes",
+      "Nach der Qualität der Güter"
+     ],
+     "a": 0,
+     "e": "Marktmacht = wie viel Macht habe ich auf den Preis? Hängt an der Anzahl."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeuten poly, oligo, mono?",
+     "o": [
+      "viele, wenige, einer",
+      "einer, wenige, viele",
+      "wenige, viele, einer",
+      "viele, einer, wenige"
+     ],
+     "a": 0,
+     "e": "Poly = viele (Polygon), oligo = wenige, mono = einer."
+    },
+    {
+     "t": "mc",
+     "q": "Viele Anbieter, viele Nachfrager. Welche Marktform?",
+     "o": [
+      "Polypol",
+      "Angebotsoligopol",
+      "zweiseitiges Oligopol",
+      "Nachfragemonopol"
+     ],
+     "a": 0,
+     "e": "Polypol: niemand kann den Preis bestimmen (Wochenmarkt, Börse)."
+    },
+    {
+     "t": "mc",
+     "q": "Wenige Anbieter, viele Nachfrager (z. B. Tankstellen). Welche Marktform?",
+     "o": [
+      "Angebotsoligopol",
+      "Nachfrageoligopol",
+      "Polypol",
+      "Angebotsmonopol"
+     ],
+     "a": 0,
+     "e": "Wenige verkaufen → die Verkäufer haben viel Macht auf den Preis."
+    },
+    {
+     "t": "mc",
+     "q": "Viele Anbieter, wenige Nachfrager (z. B. Molkereien kaufen Milch). Welche Marktform?",
+     "o": [
+      "Nachfrageoligopol",
+      "Angebotsoligopol",
+      "zweiseitiges Oligopol",
+      "Polypol"
+     ],
+     "a": 0,
+     "e": "Wenige kaufen → die Käufer können den Preis drücken."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Anbieter, viele Nachfrager (z. B. Wasserwerk). Welche Marktform?",
+     "o": [
+      "Angebotsmonopol",
+      "Nachfragemonopol",
+      "zweiseitiges Monopol",
+      "beschränktes Angebotsmonopol"
+     ],
+     "a": 0,
+     "e": "Nur einer verkauft → er bestimmt den Preis allein."
+    },
+    {
+     "t": "mc",
+     "q": "Viele Anbieter, ein Nachfrager (Bauunternehmen bauen das Bundeskanzleramt). Welche Marktform?",
+     "o": [
+      "Nachfragemonopol",
+      "Angebotsmonopol",
+      "Nachfrageoligopol",
+      "zweiseitiges Monopol"
+     ],
+     "a": 0,
+     "e": "Nur einer kauft (der Staat) → er bestimmt den Preis."
+    },
+    {
+     "t": "mc",
+     "q": "Wenige Anbieter, wenige Nachfrager (Werften und Reedereien). Welche Marktform?",
+     "o": [
+      "zweiseitiges Oligopol",
+      "Angebotsoligopol",
+      "Polypol",
+      "beschränktes Nachfragemonopol"
+     ],
+     "a": 0,
+     "e": "Zweiseitig = auf beiden Seiten gleich viele. Macht verteilt."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Nachfrager, wenige Anbieter (U-Boote für die Bundesmarine). Welche Marktform?",
+     "o": [
+      "beschränktes Nachfragemonopol",
+      "Nachfragemonopol",
+      "beschränktes Angebotsmonopol",
+      "zweiseitiges Monopol"
+     ],
+     "a": 0,
+     "e": "Beschränkt = einer gegen wenige. Der Käufer ist stärker."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Anbieter, ein Nachfrager (Anlage nur für Firma Solar). Welche Marktform?",
+     "o": [
+      "zweiseitiges Monopol",
+      "Angebotsmonopol",
+      "Nachfragemonopol",
+      "zweiseitiges Oligopol"
+     ],
+     "a": 0,
+     "e": "Einer gegen einen: beide müssen verhandeln."
+    },
+    {
+     "t": "mc",
+     "q": "Je geringer die Zahl der Marktteilnehmer, desto ...",
+     "o": [
+      "größer die Marktmacht und geringer der Wettbewerb",
+      "kleiner die Marktmacht und größer der Wettbewerb",
+      "größer der Wettbewerb",
+      "gleich bleibt alles"
+     ],
+     "a": 0,
+     "e": "Wenige Teilnehmer = viel Macht, wenig Wettbewerb."
+    },
+    {
+     "t": "mc",
+     "q": "Wer muss den Preis als gegebene Größe (Datum) hinnehmen und kann nur die Menge ändern?",
+     "o": [
+      "Der Teilnehmer im Polypol (Mengenanpasser)",
+      "Der Monopolist",
+      "Der Oligopolist",
+      "Niemand"
+     ],
+     "a": 0,
+     "e": "Bei vollständiger Konkurrenz kein Einfluss auf den Preis → Mengenanpasser."
+    },
+    {
+     "t": "mc",
+     "q": "Was muss ein Oligopolist bei seiner Preispolitik beachten?",
+     "o": [
+      "Die Reaktionen der Konkurrenten und der Nachfrager",
+      "Nichts, er bestimmt allein",
+      "Nur den Staat",
+      "Nur das Wetter"
+     ],
+     "a": 0,
+     "e": "Wenige Konkurrenten: senkt einer den Preis, ziehen die anderen nach."
+    },
+    {
+     "t": "tf",
+     "q": "Die tatsächliche Entwicklung geht oft zum Oligopol. Das nennt man Unternehmenskonzentration.",
+     "a": true,
+     "e": "Ziel wäre das Polypol, real entstehen oft Oligopole."
+    },
+    {
+     "t": "mc",
+     "q": "Welches ist KEIN Merkmal des vollkommenen Marktes?",
+     "o": [
+      "Werbung beeinflusst den Kauf",
+      "homogene Güter",
+      "vollständige Markttransparenz",
+      "hohe Anpassungsgeschwindigkeit"
+     ],
+     "a": 0,
+     "e": "Werbung/Verpackung = kein rationales Verhalten → unvollkommen."
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt 'homogene Güter'?",
+     "o": [
+      "Gleiche Güter, z. B. nur Gouda mit geprüfter Qualität",
+      "Verschiedene Sorten und Qualitäten",
+      "Güter aus dem Ausland",
+      "Güter mit Rabatt"
+     ],
+     "a": 0,
+     "e": "Homogen = gleichartig. Alkmaar: nur Gouda."
+    },
+    {
+     "t": "mc",
+     "q": "Welche drei Arten von Präferenzen darf es im vollkommenen Markt NICHT geben?",
+     "o": [
+      "zeitlich, räumlich, persönlich",
+      "preislich, mengenmäßig, qualitativ",
+      "staatlich, privat, öffentlich",
+      "kurz, mittel, lang"
+     ],
+     "a": 0,
+     "e": "Merkhilfe ZRP: Zeit, Raum, Person. Gegenbeispiel Weihnachtsmarkt."
+    },
+    {
+     "t": "mc",
+     "q": "Vollständige Markttransparenz bedeutet ...",
+     "o": [
+      "Jeder kennt Preis und Qualität aller Angebote",
+      "Der Markt ist überdacht",
+      "Alle Preise sind gleich hoch",
+      "Es gibt nur einen Anbieter"
+     ],
+     "a": 0,
+     "e": "Alkmaar: der Einheitspreis wird allen zugerufen."
+    },
+    {
+     "t": "mc",
+     "q": "Hohe Anpassungsgeschwindigkeit bedeutet ...",
+     "o": [
+      "Alle reagieren sofort auf Änderungen",
+      "Die Ware wird schnell geliefert",
+      "Der Markt öffnet früh",
+      "Die Preise steigen schnell"
+     ],
+     "a": 0,
+     "e": "Alkmaar: Preis sofort zugerufen, sofort kassiert."
+    },
+    {
+     "t": "tf",
+     "q": "Trifft nur ein Merkmal des vollkommenen Marktes nicht zu, ist der Markt unvollkommen.",
+     "a": true,
+     "e": "Alle Merkmale müssen stimmen."
+    },
+    {
+     "t": "mc",
+     "q": "Was ergibt sich im vollkommenen Markt (Polypol) aus Angebot und Nachfrage?",
+     "o": [
+      "Ein Einheitspreis",
+      "Viele verschiedene Preise",
+      "Ein Höchstpreis vom Staat",
+      "Gar kein Preis"
+     ],
+     "a": 0,
+     "e": "Alkmaar = einheitlicher Preis, Ravensburg = unterschiedliche Preise."
+    },
+    {
+     "t": "mc",
+     "q": "Käsemarkt Ravensburg (Kaufland, EDEKA, Alma): welcher Markt?",
+     "o": [
+      "unvollkommener Markt",
+      "vollkommener Markt",
+      "Angebotsmonopol",
+      "zweiseitiges Monopol"
+     ],
+     "a": 0,
+     "e": "Sortiment, Lage, Öffnungszeiten, Bedienung verschieden, kein Überblick → unvollkommen."
+    },
+    {
+     "t": "mc",
+     "q": "Angebot: Je höher der Preis, desto ...",
+     "o": [
+      "höher die angebotene Menge",
+      "niedriger die angebotene Menge",
+      "gleich bleibt die Menge",
+      "weniger Anbieter"
+     ],
+     "a": 0,
+     "e": "Hoher Preis lohnt sich für Verkäufer → sie bieten mehr an (600 € → 3000, 1500 € → 8100)."
+    },
+    {
+     "t": "mc",
+     "q": "Nachfrage: Je höher der Preis, desto ...",
+     "o": [
+      "niedriger die nachgefragte Menge",
+      "höher die nachgefragte Menge",
+      "gleich bleibt die Menge",
+      "mehr Käufer"
+     ],
+     "a": 0,
+     "e": "Teurer = weniger gekauft. (In der Mitschrift S. 8 steht es falsch herum.)"
+    },
+    {
+     "t": "order",
+     "q": "Vom meisten zum wenigsten Wettbewerb:",
+     "o": [
+      "Polypol",
+      "Oligopol",
+      "Monopol"
+     ],
+     "e": "Viele → wenige → einer: der Wettbewerb nimmt ab."
+    },
+    {
+     "t": "auf",
+     "q": "Ordnen Sie den Benzinmarkt und den Wochenmarkt jeweils einer Marktform zu und begründen Sie.",
+     "be": 4,
+     "l": [
+      "Benzinmarkt: wenige Anbieter (große Mineralölkonzerne), viele Nachfrager (Autofahrer).",
+      "→ Angebotsoligopol: die Anbieter haben viel Macht auf den Preis.",
+      "Wochenmarkt: viele Anbieter (Händler), viele Nachfrager (Kunden).",
+      "→ Polypol: niemand kann den Preis allein bestimmen."
+     ],
+     "e": "Immer erst zählen: wie viele verkaufen, wie viele kaufen? Dann ins Schema."
+    },
+    {
+     "t": "auf",
+     "q": "Prüfen Sie, ob die Käsebörse Alkmaar ein vollkommener Markt ist.",
+     "be": 6,
+     "l": [
+      "Homogene Güter: ja, nur Gouda, Qualität geprüft.",
+      "Keine Präferenzen: ja, ein Ort, immer freitags, alle gleich behandelt.",
+      "Offener Marktzugang: ja, alle Händler und Käufer gleich behandelt.",
+      "Markttransparenz: ja, der Einheitspreis wird allen zugerufen.",
+      "Anpassungsgeschwindigkeit: ja, Preis sofort zugerufen, sofort kassiert.",
+      "Fazit: alle Merkmale erfüllt → vollkommener Markt mit Einheitspreis."
+     ],
+     "e": "Jedes Merkmal einzeln: Merkmal, ja/nein, Beleg aus dem Text. Dann Fazit."
+    },
+    {
+     "t": "auf",
+     "q": "Erläutern Sie den Zusammenhang zwischen Anzahl der Marktteilnehmer, Marktmacht und Wettbewerb.",
+     "be": 4,
+     "l": [
+      "Je weniger Marktteilnehmer, desto größer die Marktmacht.",
+      "Desto größer auch die Möglichkeit, den Preis zu beeinflussen (Monopolist: eigene Preispolitik).",
+      "Desto geringer der Wettbewerb (keiner: zweiseitiges Monopol).",
+      "Im Polypol: keine Marktmacht, Preis ist Datum, Teilnehmer sind Mengenanpasser."
+     ],
+     "e": "Je-desto-Satz und die zwei Extreme Polypol / Monopol nennen."
+    }
+   ]
   }
  },
  "pruefungen": [
-  {
-   "fach": "deutsch",
-   "was": "Erörterung Teil 1",
-   "datum": "2026-12-18",
-   "art": "Abgabe"
-  },
   {
    "fach": "informatik",
    "was": "Abgabe Webseite (bis 18:00 in Lernsax)",
