@@ -207,6 +207,13 @@
     "typ": "text",
     "text": "Schläfst du heute bei Emma? Wann ungefähr bist du morgen zurück (für Rossmann + Oma-Geschenk)?",
     "hinweis": "z. B. „bleib über Nacht, Sa gegen 11“"
+   },
+   {
+    "id": "18-wallet",
+    "zeit": "17:50",
+    "thema": "Kino So",
+    "typ": "janein",
+    "text": "Digitalen Schülerausweis schon in der Apple Wallet? (Mail von schuelerausweis.de, heute 09:09)"
    }
   ],
   "2026-12-19": [
