@@ -132,6 +132,9 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 .farbe{width:26px;height:26px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px var(--card);outline:1px solid #444}.farbe.on{border-color:#fff;outline-color:#fff}
 .wz{display:grid;place-items:center;min-width:36px;height:34px;background:transparent;color:var(--text);border:1px solid transparent;border-radius:9px;cursor:pointer;font:inherit;font-size:12px;font-weight:800}.wz.on{background:var(--text);color:#000}
 #b-dicke i{display:block;border-radius:50%}
+.dwrap{position:relative}.dicken{position:absolute;top:40px;left:-6px;z-index:5;display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}.dicken[hidden]{display:none}
+.dicken button{width:36px;height:36px;display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:9px;cursor:pointer}.dicken button.on{border-color:#fff}.dicken i{display:block;border-radius:50%}
+.formeln.allein{max-height:none;margin:4px 0 10px}
 .blatt canvas.p-linien{background-image:linear-gradient(#e3e3e3 1px,transparent 1px)}.blatt canvas.p-leer{background-image:none}
 .ergring{position:relative;width:140px;height:140px;margin:6px auto 4px}.ergring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ergring b{font-size:30px;letter-spacing:-.03em}.ergring span{font-size:12px;color:var(--muted)}
 .fl svg{vertical-align:-3px;color:var(--gold)}
@@ -359,11 +362,12 @@ function hilfsmittel() {
   const offen = get("blatt", mathe || hat || G.q.t === "auf" ? "1" : "0") === "1" || G.q.t === "auf";
   const papier = get("papier", mathe ? "karo" : f === "bio" ? "leer" : "linien"), merk = get("merk", "1") === "1" && hat;
   const titel = G.d.formeltitel || (f === "mathe" ? "Formeln" : "Merkblatt");
-  $("#blatt").innerHTML = `<div class="hm"><button id="h-blatt" class="${offen ? "on" : ""}">${mathe ? "Rechenblatt" : "Notizblatt"}</button>${hat ? `<button id="h-merk" class="${merk && offen ? "on" : ""}">${esc(titel)}</button>` : ""}${offen ? `<span class="seg2">${[["karo", "Karo"], ["linien", "Linien"], ["leer", "Leer"]].map(([k, n]) => `<button data-p="${k}" class="${papier === k ? "on" : ""}">${n}</button>`).join("")}</span>` : ""}</div>
-    ${offen ? `<div class="blatt"><div class="tools"><span class="farben">${[["#2f4fb5", "Blau"], ["#111111", "Schwarz"], ["#d32f2f", "Rot"]].map(([c, n]) => `<button class="farbe" data-c="${c}" aria-label="${n}" style="--c:${c}"></button>`).join("")}</span><button class="wz" id="b-dicke" aria-label="Stärke"><i></i></button><button class="wz" id="b-mark" aria-label="Marker">${IC.marker}</button><button class="wz" id="b-rad" aria-label="Radierer">${IC.radierer}</button><span class="sp"></span><button class="wz" id="b-undo" aria-label="Zurück">${IC.zurueck}</button><button class="wz" id="b-weg" aria-label="Leeren">${IC.leeren}</button><button class="wz zoom" id="b-zoom">100%</button></div>
-      <div class="bw${merk ? " mitf" : ""}"><canvas id="cv" class="p-${papier}"></canvas>${merk ? `<aside class="formeln"><b>${esc(titel)}</b>${G.d.formeln.map(([n, t]) => `<div><span>${esc(n)}</span><i>${esc(t)}</i></div>`).join("")}</aside>` : ""}</div></div>` : ""}`;
+  const merkHtml = hat ? `<aside class="formeln${offen ? "" : " allein"}"><b>${esc(titel)}</b>${G.d.formeln.map(([n, t]) => `<div><span>${esc(n)}</span><i>${esc(t)}</i></div>`).join("")}</aside>` : "";
+  $("#blatt").innerHTML = `<div class="hm"><button id="h-blatt" class="${offen ? "on" : ""}">${mathe ? "Rechenblatt" : "Notizblatt"}</button>${hat ? `<button id="h-merk" class="${merk ? "on" : ""}">${esc(titel)}</button>` : ""}${offen ? `<span class="seg2">${[["karo", "Karo"], ["linien", "Linien"], ["leer", "Leer"]].map(([k, n]) => `<button data-p="${k}" class="${papier === k ? "on" : ""}">${n}</button>`).join("")}</span>` : ""}</div>
+    ${offen ? `<div class="blatt"><div class="tools"><span class="farben">${[["#2f4fb5", "Blau"], ["#111111", "Schwarz"], ["#d32f2f", "Rot"]].map(([c, n]) => `<button class="farbe" data-c="${c}" aria-label="${n}" style="--c:${c}"></button>`).join("")}</span><span class="dwrap"><button class="wz" id="b-dicke" aria-label="Stiftgröße"><i></i></button><span class="dicken" hidden>${[0, 1, 2, 3, 4].map(n => `<button data-d="${n}" aria-label="Größe ${n + 1}"><i style="width:${[3, 5, 8, 12, 17][n]}px;height:${[3, 5, 8, 12, 17][n]}px"></i></button>`).join("")}</span></span><button class="wz" id="b-mark" aria-label="Marker">${IC.marker}</button><button class="wz" id="b-rad" aria-label="Radierer">${IC.radierer}</button><span class="sp"></span><button class="wz" id="b-undo" aria-label="Zurück">${IC.zurueck}</button><button class="wz" id="b-weg" aria-label="Leeren">${IC.leeren}</button><button class="wz zoom" id="b-zoom">100%</button></div>
+      <div class="bw${merk ? " mitf" : ""}"><canvas id="cv" class="p-${papier}"></canvas>${merk ? merkHtml : ""}</div></div>` : merk ? merkHtml : ""}`;
   $("#h-blatt").onclick = () => { localStorage.setItem("blatt-" + f, offen ? "0" : "1"); hilfsmittel(); };
-  if ($("#h-merk")) $("#h-merk").onclick = () => { if (!offen) localStorage.setItem("blatt-" + f, "1"); else localStorage.setItem("merk-" + f, merk ? "0" : "1"); hilfsmittel(); };
+  if ($("#h-merk")) $("#h-merk").onclick = () => { localStorage.setItem("merk-" + f, merk ? "0" : "1"); hilfsmittel(); };
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { localStorage.setItem("papier-" + f, b.dataset.p); hilfsmittel(); });
   if (offen) blatt(papier);
 }
@@ -401,12 +405,13 @@ function antwort(v, btn, weissNicht, stufe) {
 }
 function zaehl(el, von, bis, ms) { if (!el) return; const t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / ms); el.textContent = Math.round(von + (bis - von) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 /* ---------- Blatt: nur Stift/Maus schreibt; Finger: 2 = zoomen, 1 = verschieben, Doppeltipp = 100 % ---------- */
-const STIFT = JSON.parse(localStorage.getItem("stift") || '{"c":"#2f4fb5","d":1}');
+const STIFT = JSON.parse(localStorage.getItem("stift") || '{"c":"#2f4fb5","d":2,"v":2}');
+if (!STIFT.v) { STIFT.d = Math.min(4, (STIFT.d || 0) + 1); STIFT.v = 2; }
 function blatt(papier) {
   const c = $("#cv"), x = c.getContext("2d");
   let st = [], cur = null, wz = "stift", r, dpr, z = 1, ox = 0, oy = 0;
   const finger = new Map(); let pinch = null;
-  const DICK = [.8, 1.3, 2.2], RAST = { karo: [22, 22], linien: [0, 30], leer: [0, 0] }[papier] || [22, 22];
+  const DICK = [.5, .8, 1.3, 2.2, 3.4], RAST = { karo: [22, 22], linien: [0, 30], leer: [0, 0] }[papier] || [22, 22];
   const T = () => { x.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy); c.style.backgroundSize = papier === "linien" ? `100% ${RAST[1] * z}px` : `${RAST[0] * z}px ${RAST[1] * z}px`; c.style.backgroundPosition = ox + "px " + oy + "px"; const zb = $("#b-zoom"); if (zb) zb.textContent = Math.round(z * 100) + "%"; };
   const groesse = () => { r = c.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; c.width = r.width * dpr; c.height = r.height * dpr; x.lineCap = x.lineJoin = "round"; alles(); };
   const strich = (s2, a, b) => {
@@ -457,11 +462,13 @@ function blatt(papier) {
   const zeigWz = () => {
     document.querySelectorAll(".farbe").forEach(b => b.classList.toggle("on", wz === "stift" && b.dataset.c === STIFT.c));
     $("#b-mark").classList.toggle("on", wz === "mark"); $("#b-rad").classList.toggle("on", wz === "rad");
-    const i = $("#b-dicke i"); i.style.width = i.style.height = [5, 8, 12][STIFT.d] + "px"; i.style.background = STIFT.c;
+    const i = $("#b-dicke i"); i.style.width = i.style.height = [3, 5, 8, 12, 17][STIFT.d] + "px"; i.style.background = STIFT.c;
+    document.querySelectorAll(".dicken [data-d]").forEach(b => { b.classList.toggle("on", +b.dataset.d === STIFT.d); b.querySelector("i").style.background = STIFT.c; });
     localStorage.setItem("stift", JSON.stringify(STIFT));
   };
   document.querySelectorAll(".farbe").forEach(b => b.onclick = () => { STIFT.c = b.dataset.c; wz = "stift"; zeigWz(); });
-  $("#b-dicke").onclick = () => { STIFT.d = (STIFT.d + 1) % 3; wz = "stift"; zeigWz(); };
+  $("#b-dicke").onclick = e => { e.stopPropagation(); const d = $(".dicken"); d.hidden = !d.hidden; };
+  document.querySelectorAll(".dicken [data-d]").forEach(b => b.onclick = () => { STIFT.d = +b.dataset.d; wz = "stift"; $(".dicken").hidden = true; zeigWz(); });
   $("#b-mark").onclick = () => { wz = wz === "mark" ? "stift" : "mark"; zeigWz(); };
   $("#b-rad").onclick = () => { wz = wz === "rad" ? "stift" : "rad"; zeigWz(); };
   $("#b-undo").onclick = () => { st.pop(); alles(); }; $("#b-weg").onclick = () => { st = []; alles(); };
