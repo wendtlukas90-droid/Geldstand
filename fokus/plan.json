@@ -195,8 +195,8 @@
    "punkte": [
     [
      "12:30",
-     "Rückweg: Oma-Geschenk + Rossmann",
-     "Volumenpuder + Isana Waschcreme, Puffer bis 14:30"
+     "Rückweg: Oma-Geschenk + Rossmann + Plätzchen",
+     "Volumenpuder + Isana Waschcreme, Plätzchen fürs Naschbuffet am Montag"
     ],
     [
      "14:45",
@@ -258,15 +258,24 @@
    "sport": true,
    "punkte": [
     [
+     "10:25",
+     "Stuhl mit in die Aula nehmen",
+     "Weihnachtsfeier, danach wieder zurückbringen"
+    ],
+    [
      "19:00",
      "Sport: Fußball",
      "18:45 losfahren"
     ]
    ],
    "packen": [
-    "Fächer: in Untis noch prüfen (letzter Schultag)",
-    "Essen für die Schule",
-    "Fußballsachen"
+    "Informatik",
+    "VBR",
+    "Eigene Tasse (Weihnachtsfeier)",
+    "Plätzchen fürs Naschbuffet",
+    "Essen",
+    "Wasserflasche",
+    "Fußballsachen (abends)"
    ]
   }
  },
