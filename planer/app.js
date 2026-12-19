@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '35';
+var APPV = '36';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -128,12 +128,20 @@ function drawPhoto(src, w, h) {
 /* Hintergrundbild für „Tage zusammen“: schwarz-weiß, Ausschnitt wählbar, privat im Online-Speicher */
 var BGW = 1080, BGH = 560;
 /* Ausschnitt: z = Zoom (1–4), x/y = Lage in Prozent (0 = links/oben, 100 = rechts/unten) */
-function bgDef(b) { return { z: 1, x: 50, y: b.width / b.height > BGW / BGH ? 50 : 30 }; }
+/* kleinster Zoom = ganzes Foto sichtbar (Rest wird mit einer unscharfen Kopie aufgefüllt) */
+function bgZmin(b) { var a = BGW / b.width, c = BGH / b.height; return Math.min(1, Math.min(a, c) / Math.max(a, c)); }
+function bgDef(b) { return { z: bgZmin(b), x: 50, y: 50 }; }
 function bgCrop(bmp, p, W, H) {
   if (typeof p === 'number') p = { z: 1, x: p, y: p };
   var c = document.createElement('canvas'); c.width = W; c.height = H;
   var x = c.getContext('2d'), sc = Math.max(W / bmp.width, H / bmp.height) * (p.z || 1), dw = bmp.width * sc, dh = bmp.height * sc;
   x.imageSmoothingQuality = 'high';
+  if (dw < W - 1 || dh < H - 1) {
+    // Ränder: dasselbe Foto groß und unscharf dahinter
+    var cs = Math.max(W / bmp.width, H / bmp.height) / 24, t = document.createElement('canvas'); t.width = Math.max(1, Math.round(W / 24)); t.height = Math.max(1, Math.round(H / 24));
+    t.getContext('2d').drawImage(bmp, (t.width - bmp.width * cs) / 2, (t.height - bmp.height * cs) / 2, bmp.width * cs, bmp.height * cs);
+    x.drawImage(t, 0, 0, W, H); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 0, W, H);
+  }
   x.drawImage(bmp, (W - dw) * p.x / 100, (H - dh) * p.y / 100, dw, dh);
   return { c: c, x: x };
 }
@@ -159,7 +167,7 @@ function openBgSheet() {
   if (typeof S.bgPos !== 'object') S.bgPos = bgDef(S.bgSrc);
   openSheet('<h3>Ausschnitt wählen</h3><p class="mute" style="margin:-4px 0 12px">Mit dem Finger verschieben, mit zwei Fingern oder dem Regler zoomen. Das Bild wird schwarz-weiß.</p>' +
     '<div class="bgpv" id="bgPvW"><canvas id="bgPv" width="540" height="280"></canvas><div class="hshade"></div><div class="bgnum">' + daysTogether() + '</div><div class="bghint">✋ Ziehen zum Verschieben</div></div>' +
-    '<div class="bgr"><span class="bgzi">−</span><input type="range" id="bgZoom" min="100" max="400" value="' + Math.round(S.bgPos.z * 100) + '" aria-label="Zoom"><span class="bgzi">+</span><button class="bgrot" data-act="bgRot" aria-label="Drehen">↻</button></div>' +
+    '<div class="bgr"><span class="bgzi">−</span><input type="range" id="bgZoom" min="' + Math.floor(bgZmin(S.bgSrc) * 100) + '" max="400" value="' + Math.round(S.bgPos.z * 100) + '" aria-label="Zoom"><span class="bgzi">+</span><button class="bgrot" data-act="bgRot" aria-label="Drehen">↻</button></div>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="bgSave">Übernehmen</button></div>');
   bgPreview();
   $('#bgZoom').addEventListener('input', function () { S.bgPos.z = +this.value / 100; bgPreview(); });
@@ -175,7 +183,7 @@ function bgGestures(el) {
   el.addEventListener('pointermove', function (e) {
     if (!pts[e.pointerId] || !start) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
     var now = Object.keys(pts).map(function (i) { return pts[i]; }), b = S.bgSrc, r = start.r, p = start.p, z = p.z;
-    if (now.length > 1 && start.a.length > 1) { z = Math.max(1, Math.min(4, p.z * dist(now) / (dist(start.a) || 1))); S.bgPos.z = z; var zr = $('#bgZoom'); if (zr) zr.value = Math.round(z * 100); }
+    if (now.length > 1 && start.a.length > 1) { z = Math.max(bgZmin(b), Math.min(4, p.z * dist(now) / (dist(start.a) || 1))); S.bgPos.z = z; var zr = $('#bgZoom'); if (zr) zr.value = Math.round(z * 100); }
     var m0 = mid(start.a), m1 = mid(now), sc = Math.max(r.width / b.width, r.height / b.height) * z, ovX = b.width * sc - r.width, ovY = b.height * sc - r.height;
     S.bgPos.x = ovX > 0.5 ? Math.max(0, Math.min(100, p.x - (m1.x - m0.x) / ovX * 100)) : 50;
     S.bgPos.y = ovY > 0.5 ? Math.max(0, Math.min(100, p.y - (m1.y - m0.y) / ovY * 100)) : 50;
