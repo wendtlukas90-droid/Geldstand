@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '37';
+var APPV = '38';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -33,7 +33,7 @@ var S = {
 /* ---------- Speicher ---------- */
 /* Handy wie neu: Intro, Feiern, Rückblick-Merker vergessen */
 function forgetDevice(keepBg) { ['el.party', 'el.recap', 'el.think', 'el.wrap'].concat(keepBg ? [] : ['el.bg']).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); S.introSeen = false; }
-function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code, introSeen: S.introSeen, key: S.key, keySaved: S.keySaved })); } catch (e) {} }
+function saveState() { try { localStorage.setItem(LS, JSON.stringify({ role: S.role, code: S.code, introSeen: S.introSeen, key: S.key, keySaved: S.keySaved, helper: S.helper })); } catch (e) {} }
 function loadState() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function saveLocal() {
   if (S.cloud) return;
@@ -81,7 +81,7 @@ function storedStreak(role) {
 function streak(role) { return Math.max(localStreak(role), storedStreak(role)); }
 function visibleEvents() {
   return Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) {
-    return true;
+    return !e.del;
   });
 }
 function filtered() { return visibleEvents(); }
@@ -397,7 +397,7 @@ $('#file').addEventListener('change', async function () {
 /* ---------- Start / Verbindung ---------- */
 async function boot() {
   try { S.bg = localStorage.getItem('el.bg') || null; } catch (e) {}
-  var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen; S.key = st.key || null; S.keySaved = !!st.keySaved;
+  var st = loadState(); S.role = st.role || null; S.code = st.code || null; S.introSeen = !!st.introSeen; S.key = st.key || null; S.keySaved = !!st.keySaved; S.helper = st.helper || null;
   var m = (location.search + location.hash).match(/join=([A-Za-z0-9]+)/);
   if (m) { S.pending = S.code ? null : m[1]; if (!(iphone && !standalone)) history.replaceState(null, '', location.pathname); }
   if (S.cloud) {
@@ -850,6 +850,34 @@ function openRescue() {
     '<p class="mute" style="margin-bottom:14px">Mach einen Screenshot oder speicher ihn in deinen Notizen. Gib ihn niemandem außer dir selbst.</p>' +
     '<div class="actions"><button class="btn ghost" data-act="copyKey">Kopieren</button><button class="btn grad" data-act="keyDone">Hab ich gesichert</button></div>');
 }
+/* Kalender-Helfer: ein Agent trägt jeden Abend wichtige Termine aus dem Google Kalender ein */
+var KAL_URL = 'https://raw.githubusercontent.com/wendtlukas90-droid/Geldstand/main/planer/tools/kalender_sync.py';
+function kalText() {
+  var o = NAMES[other(S.role)], me = NAMES[S.role];
+  return 'Jeden Abend für den E/L Planer:\n' +
+    '1. Lies meinen Google Kalender für die nächsten 14 Tage (ab heute).\n' +
+    '2. Such nur die Termine raus, bei denen ' + o + ' wissen sollte, dass ich was vorhabe: Arbeit/Schichten, Schule/Prüfungen, Arzt, Reisen/Unterwegs, Treffen, Sport, Familie, Feiern. Lass Kleinkram, reine Erinnerungen, Aufgaben, Geburtstage anderer und sehr Privates weg.\n' +
+    '3. Schreib sie als JSON-Liste in die Datei termine.json, z. B.:\n' +
+    '[{"id":"<Google-Event-ID>","title":"Arbeit","date":"2026-12-22","time":"08:00","end":"16:30"},{"id":"<ID>","title":"Urlaub Oma","date":"2026-12-27"}]\n' +
+    '(Kurze Titel, ganztägig ohne time/end, bei mehrtägigen Terminen einen Eintrag pro Tag mit der ID + "_" + Datum.)\n' +
+    '4. Führ dann aus:\n' +
+    'curl -sL ' + KAL_URL + ' -o kalender_sync.py && python3 kalender_sync.py ' + S.helper + ' termine.json\n' +
+    '5. Sag mir in einer Zeile, was eingetragen wurde. Termine, die nicht mehr in der Liste sind, nimmt das Skript automatisch wieder raus.\n' +
+    '(Schlüssel gehört zu ' + me + '. Nicht weitergeben.)';
+}
+function openKal() {
+  if (!S.helper) {
+    openSheet('<h3>📅 Kalender-Helfer</h3>' +
+      '<p class="mute" style="margin-bottom:12px">Ein Claude-Chat kann jeden Abend deine wichtigsten Termine aus deinem Google Kalender hier eintragen. Dann sieht ' + NAMES[other(S.role)] + ' immer, wann du was vorhast. Die Termine bekommen deine Farbe.</p>' +
+      '<p class="mute" style="margin-bottom:14px">Dafür bekommt der Chat einen eigenen Schlüssel. Der darf nur Kalender-Termine eintragen, sonst nichts – keine Fotos sehen, nichts löschen. Du kannst ihn jederzeit ausschalten.</p>' +
+      '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="kalOn">Einschalten</button></div>');
+    return;
+  }
+  openSheet('<h3>📅 Kalender-Helfer ist an</h3>' +
+    '<p class="mute" style="margin-bottom:12px">Kopier die Anleitung und schick sie in deinen Planer-Chat als Aufgabe für jeden Abend.</p>' +
+    '<div class="code" style="font-size:13px;white-space:pre-wrap;text-align:left;max-height:180px;overflow:auto">' + esc(kalText()) + '</div>' +
+    '<div class="actions" style="margin-top:12px"><button class="btn ghost" data-act="kalOff">Ausschalten</button><button class="btn grad" data-act="kalCopy">Anleitung kopieren</button></div>');
+}
 function openSettings() {
   var members = S.couple && S.couple.members ? S.couple.members.length : 1;
   var status = !S.cloud ? 'Demo-Modus (nur dieses Handy)' : members >= 2 ? 'Verbunden mit ' + NAMES[other(S.role)] : 'Wartet noch auf ' + NAMES[other(S.role)];
@@ -859,6 +887,7 @@ function openSettings() {
     (S.cloud && members < 2 ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' : '') +
     (!S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>' : '') +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="rescue">🔑 Mein Notfall-Code</button>' : '') +
+    (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="kal">📅 Kalender-Helfer' + (S.helper ? ' · an' : '') + '</button>' : '') +
     (S.bg ? '<div class="two"><button class="btn ghost" data-act="bgPick">🖼️ Hintergrund ändern</button><button class="btn ghost" data-act="bgDel">Entfernen</button></div>'
       : '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="bgPick">🖼️ Hintergrund wählen</button>') +
     '<button class="btn main" style="width:100%;margin-top:4px" data-act="close">Fertig</button>' +
@@ -1161,7 +1190,7 @@ function yearStats(from, to) {
   var ms = meets().filter(function (m) { return m.date >= from && m.date < end && m.endTs && m.endTs <= Date.now(); }), hrs = 0, lon = 0, wd = {};
   ms.forEach(function (m) { var x = m.endTs - m.startTs; hrs += x; lon = Math.max(lon, x); var k = (parse(m.date).getDay() + 6) % 7; wd[k] = (wd[k] || 0) + 1; });
   st.meets = ms.length; st.hrs = hrs; st.longest = lon; st.wd = Object.keys(wd).sort(function (a, b) { return wd[b] - wd[a]; })[0];
-  st.shared = Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind !== 'meet' && e.scope === 'shared' && e.date >= from && e.date < end; }).length;
+  st.shared = Object.keys(S.events).map(function (k) { return S.events[k]; }).filter(function (e) { return e.kind !== 'meet' && !e.del && e.src !== 'kal' && e.scope === 'shared' && e.date >= from && e.date < end; }).length;
   st.topMonth = Object.keys(st.months).sort(function (a, b) { return st.months[b] - st.months[a]; })[0];
   return st;
 }
@@ -1382,6 +1411,16 @@ var A = {
   rescueScreen: function () { S.screen = 'rescue'; render(); },
   recover: recoverPlace,
   copyKey: function () { (navigator.clipboard ? navigator.clipboard.writeText(rescueCode()) : Promise.reject()).then(function () { toast('Notfall-Code kopiert'); }, function () { toast('Kopieren geht hier nicht – mach einen Screenshot.'); }); },
+  kal: function () { closeSheet(); setTimeout(openKal, 0); },
+  kalOn: function () {
+    V.makeHelper(S.code, S.role).then(function (k) { S.helper = k; saveState(); closeSheet(); setTimeout(openKal, 0); },
+      function () { toast('Hat nicht geklappt. Sind die neuen Regeln in Firebase drin?'); });
+  },
+  kalOff: function () {
+    var k = S.helper; S.helper = null; saveState(); closeSheet(); toast('Kalender-Helfer ist aus.');
+    if (k) V.delHelper(k).catch(function () {});
+  },
+  kalCopy: function () { (navigator.clipboard ? navigator.clipboard.writeText(kalText()) : Promise.reject()).then(function () { toast('Anleitung kopiert'); }, function () { toast('Kopieren geht hier nicht – mach einen Screenshot.'); }); },
   keyDone: function () { S.keySaved = true; saveState(); closeSheet(); render(); toast('Super, dann bist du abgesichert.'); },
   newplan: function () { S.screen = 'role'; render(); },
   havecode: function () { S.screen = 'code'; render(); },

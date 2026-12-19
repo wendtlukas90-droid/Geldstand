@@ -24,9 +24,17 @@ service cloud.firestore {
       }
       match /events/{eid} {
         allow read: if isMember() && (resource.data.scope == 'shared' || resource.data.owner == request.auth.uid || resource.data.role == myRole());
-        allow create: if isMember() && request.resource.data.role == myRole();
-        allow update: if isMember() && request.resource.data.role == resource.data.role
-          && (resource.data.role == myRole() || (resource.data.scope == 'shared' && request.resource.data.scope == 'shared'));
+        // Kalender-Helfer: schreibt nur kal_-Termine mit gültigem Helfer-Schlüssel
+        function helperOk() {
+          let h = get(/databases/$(database)/documents/helpers/$(request.resource.data.hk)).data;
+          return request.auth != null && eid.matches('kal_[A-Za-z0-9_-]+')
+            && h.cid == cid && h.role == request.resource.data.role
+            && request.resource.data.src == 'kal' && request.resource.data.scope == 'shared';
+        }
+        allow create: if (isMember() && request.resource.data.role == myRole()) || helperOk();
+        allow update: if (isMember() && request.resource.data.role == resource.data.role
+          && (resource.data.role == myRole() || (resource.data.scope == 'shared' && request.resource.data.scope == 'shared')))
+          || (helperOk() && resource.data.src == 'kal');
         allow delete: if isMember() && (resource.data.scope == 'shared' || resource.data.role == myRole());
       }
       match /keys/{k} {
@@ -39,6 +47,17 @@ service cloud.firestore {
         allow create, update: if request.auth != null && request.auth.uid == u
           && request.resource.data.keys().hasOnly(['key']) && request.resource.data.key is string;
       }
+    }
+    match /helpers/{k} {
+      function c(id) { return get(/databases/$(database)/documents/couples/$(id)).data; }
+      allow get: if request.auth != null && k.size() >= 24;
+      allow create: if request.auth != null && k.size() >= 24
+        && request.auth.uid in c(request.resource.data.cid).members
+        && c(request.resource.data.cid).roleOf[request.auth.uid] == request.resource.data.role
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null && k.size() >= 24
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ids', 'ts']);
+      allow delete: if request.auth != null && request.auth.uid in c(resource.data.cid).members;
     }
   }
 }
