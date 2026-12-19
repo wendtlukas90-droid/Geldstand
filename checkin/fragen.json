@@ -250,6 +250,46 @@
      "Nein"
     ]
    }
+  ],
+  "2026-12-20": [
+   {
+    "id": "20-webseite",
+    "zeit": "11:35",
+    "thema": "Informatik",
+    "typ": "text",
+    "text": "Webseite: Was fehlt noch, und wie lange brauchst du ungefähr?",
+    "hinweis": "z. B. „2 Unterseiten + Bilder, 2 Stunden“"
+   },
+   {
+    "id": "20-mathe",
+    "zeit": "15:15",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren: Wie lief die Aufgabe?",
+    "optionen": [
+     "Allein gelöst",
+     "Bis zur Hälfte",
+     "Aufgabe nicht verstanden",
+     "Nicht gemacht"
+    ]
+   },
+   {
+    "id": "20-montag",
+    "zeit": "18:00",
+    "thema": "Montag",
+    "typ": "janein",
+    "text": "Tasse und Plätzchen für die Weihnachtsfeier eingepackt?"
+   }
+  ],
+  "2026-12-23": [
+   {
+    "id": "23-essen26",
+    "zeit": "12:00",
+    "thema": "26.12.",
+    "typ": "text",
+    "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
+    "hinweis": "z. B. „18 Uhr“"
+   }
   ]
  }
 }
