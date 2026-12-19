@@ -79,16 +79,28 @@
     "hinweis": "„weiß noch nicht“ reicht auch"
    },
    {
-    "id": "20-lernen",
+    "id": "20-facharbeit",
     "zeit": "15:20",
-    "thema": "Lernblöcke",
+    "thema": "Facharbeit",
     "typ": "auswahl",
-    "text": "Facharbeit (60 min) und Mathe Vektoren (30 min) geschafft?",
+    "text": "Facharbeit (60 min) geschafft?",
     "optionen": [
-     "Beides",
-     "Nur Facharbeit",
-     "Nur Mathe",
-     "Keins"
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "20-mathe",
+    "zeit": "15:15",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren: Wie lief die Aufgabe?",
+    "optionen": [
+     "Allein gelöst",
+     "Bis zur Hälfte",
+     "Aufgabe nicht verstanden",
+     "Nicht gemacht"
     ]
    },
    {
@@ -97,16 +109,6 @@
     "thema": "Für morgen",
     "typ": "janein",
     "text": "Tasse und Plätzchen für die Weihnachtsfeier eingepackt?"
-   }
-  ],
-  "2026-12-23": [
-   {
-    "id": "23-essen26",
-    "zeit": "12:00",
-    "thema": "26.12.",
-    "typ": "text",
-    "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
-    "hinweis": "z. B. „18 Uhr“"
    }
   ],
   "2026-12-21": [
@@ -131,14 +133,6 @@
     "hinweis": "„Nein“ reicht auch"
    },
    {
-    "id": "21-essen26",
-    "zeit": "13:30",
-    "thema": "26.12.",
-    "typ": "text",
-    "text": "Essen am 26.12.: Weißt du jetzt die Uhrzeit?",
-    "hinweis": "z. B. „18 Uhr“ oder „noch nicht“"
-   },
-   {
     "id": "21-fussball",
     "zeit": "20:45",
     "thema": "Sport",
@@ -149,6 +143,16 @@
      "Nein",
      "Ist ausgefallen"
     ]
+   }
+  ],
+  "2026-12-23": [
+   {
+    "id": "23-essen26",
+    "zeit": "12:00",
+    "thema": "26.12.",
+    "typ": "text",
+    "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
+    "hinweis": "z. B. „18 Uhr“"
    }
   ]
  }
