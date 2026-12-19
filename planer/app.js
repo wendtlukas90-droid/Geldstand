@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '34';
+var APPV = '35';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -127,10 +127,14 @@ function drawPhoto(src, w, h) {
 }
 /* Hintergrundbild für „Tage zusammen“: schwarz-weiß, Ausschnitt wählbar, privat im Online-Speicher */
 var BGW = 1080, BGH = 560;
-function bgCrop(bmp, pos, W, H) {
+/* Ausschnitt: z = Zoom (1–4), x/y = Lage in Prozent (0 = links/oben, 100 = rechts/unten) */
+function bgDef(b) { return { z: 1, x: 50, y: b.width / b.height > BGW / BGH ? 50 : 30 }; }
+function bgCrop(bmp, p, W, H) {
+  if (typeof p === 'number') p = { z: 1, x: p, y: p };
   var c = document.createElement('canvas'); c.width = W; c.height = H;
-  var x = c.getContext('2d'), sc = Math.max(W / bmp.width, H / bmp.height), dw = bmp.width * sc, dh = bmp.height * sc;
-  x.drawImage(bmp, (W - dw) * pos / 100, (H - dh) * pos / 100, dw, dh);
+  var x = c.getContext('2d'), sc = Math.max(W / bmp.width, H / bmp.height) * (p.z || 1), dw = bmp.width * sc, dh = bmp.height * sc;
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(bmp, (W - dw) * p.x / 100, (H - dh) * p.y / 100, dw, dh);
   return { c: c, x: x };
 }
 function makeBg(bmp, pos, W, H) {
@@ -152,13 +156,33 @@ function bgPreview() {
   x.drawImage(c, 0, 0);
 }
 function openBgSheet() {
-  var land = S.bgSrc.width / S.bgSrc.height > BGW / BGH;
-  openSheet('<h3>Ausschnitt wählen</h3><p class="mute" style="margin:-4px 0 12px">Schieb den Regler, bis ihr gut zu sehen seid. Das Bild wird schwarz-weiß.</p>' +
-    '<div class="bgpv"><canvas id="bgPv" width="540" height="280"></canvas><div class="hshade"></div><div class="bgnum">' + daysTogether() + '</div></div>' +
-    '<div class="bgr"><span>' + (land ? '◀' : '▲') + '</span><input type="range" id="bgRange" min="0" max="100" value="' + S.bgPos + '" aria-label="Bildausschnitt"><span>' + (land ? '▶' : '▼') + '</span><button class="bgrot" data-act="bgRot" aria-label="Drehen">↻</button></div>' +
+  if (typeof S.bgPos !== 'object') S.bgPos = bgDef(S.bgSrc);
+  openSheet('<h3>Ausschnitt wählen</h3><p class="mute" style="margin:-4px 0 12px">Mit dem Finger verschieben, mit zwei Fingern oder dem Regler zoomen. Das Bild wird schwarz-weiß.</p>' +
+    '<div class="bgpv" id="bgPvW"><canvas id="bgPv" width="540" height="280"></canvas><div class="hshade"></div><div class="bgnum">' + daysTogether() + '</div><div class="bghint">✋ Ziehen zum Verschieben</div></div>' +
+    '<div class="bgr"><span class="bgzi">−</span><input type="range" id="bgZoom" min="100" max="400" value="' + Math.round(S.bgPos.z * 100) + '" aria-label="Zoom"><span class="bgzi">+</span><button class="bgrot" data-act="bgRot" aria-label="Drehen">↻</button></div>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="bgSave">Übernehmen</button></div>');
   bgPreview();
-  $('#bgRange').addEventListener('input', function () { S.bgPos = +this.value; bgPreview(); });
+  $('#bgZoom').addEventListener('input', function () { S.bgPos.z = +this.value / 100; bgPreview(); });
+  bgGestures($('#bgPvW'));
+}
+/* Verschieben mit einem Finger, Zoomen mit zwei Fingern (Pointer Events) */
+function bgGestures(el) {
+  var pts = {}, start = null;
+  function snap() { var k = Object.keys(pts), r = el.getBoundingClientRect(); return { k: k, r: r, p: { z: S.bgPos.z, x: S.bgPos.x, y: S.bgPos.y }, a: k.map(function (i) { return { x: pts[i].x, y: pts[i].y }; }) }; }
+  function dist(a) { return a.length > 1 ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0; }
+  function mid(a) { return a.length > 1 ? { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 } : a[0]; }
+  el.addEventListener('pointerdown', function (e) { try { el.setPointerCapture(e.pointerId); } catch (err) {} pts[e.pointerId] = { x: e.clientX, y: e.clientY }; start = snap(); el.classList.add('dragging'); e.preventDefault(); });
+  el.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId] || !start) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var now = Object.keys(pts).map(function (i) { return pts[i]; }), b = S.bgSrc, r = start.r, p = start.p, z = p.z;
+    if (now.length > 1 && start.a.length > 1) { z = Math.max(1, Math.min(4, p.z * dist(now) / (dist(start.a) || 1))); S.bgPos.z = z; var zr = $('#bgZoom'); if (zr) zr.value = Math.round(z * 100); }
+    var m0 = mid(start.a), m1 = mid(now), sc = Math.max(r.width / b.width, r.height / b.height) * z, ovX = b.width * sc - r.width, ovY = b.height * sc - r.height;
+    S.bgPos.x = ovX > 0.5 ? Math.max(0, Math.min(100, p.x - (m1.x - m0.x) / ovX * 100)) : 50;
+    S.bgPos.y = ovY > 0.5 ? Math.max(0, Math.min(100, p.y - (m1.y - m0.y) / ovY * 100)) : 50;
+    bgPreview(); e.preventDefault();
+  });
+  function up(e) { delete pts[e.pointerId]; start = Object.keys(pts).length ? snap() : null; if (!start) el.classList.remove('dragging'); }
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
 }
 function setBgImg(img) {
   S.bg = img || null;
@@ -340,7 +364,7 @@ $('#bgFile').addEventListener('change', async function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) return;
   try {
     S.bgSrc = await createImageBitmap(f, { imageOrientation: 'from-image' });
-    S.bgPos = S.bgSrc.width / S.bgSrc.height > BGW / BGH ? 50 : 30;
+    S.bgPos = bgDef(S.bgSrc);
     openBgSheet();
   } catch (e) { toast('Das Bild konnte nicht gelesen werden.'); }
 });
@@ -1320,7 +1344,7 @@ var A = {
   bgRot: function () {
     var b = S.bgSrc, c = document.createElement('canvas'); c.width = b.height; c.height = b.width;
     var x = c.getContext('2d'); x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(b, 0, 0);
-    S.bgSrc = c; S.bgPos = c.width / c.height > BGW / BGH ? 50 : 30; openBgSheet();
+    S.bgSrc = c; S.bgPos = bgDef(c); openBgSheet();
   },
   bgSave: function () {
     var img = makeBg(S.bgSrc, S.bgPos); S.bgSrc = null; closeSheet(); setBgImg(img);
@@ -1425,7 +1449,7 @@ document.addEventListener('touchmove', function (e) {
   }
   if (!tx.drag) {
     var sh = tx.el.closest('.sheet'), lb = tx.el.closest('.lb.open');
-    if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.3 && !tx.el.closest('input,textarea')) {
+    if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.3 && !tx.el.closest('input,textarea,.bgpv')) {
       if (sh && sh.scrollTop <= 0) tx.drag = sh;
       else if (lb && lb.scrollTop <= 0 && !tx.el.closest('.reply')) tx.drag = lb.querySelector('.lbw');
     }

@@ -488,6 +488,9 @@ body{background-image:none}
 @media (prefers-reduced-motion:reduce){.emlu.on .otter,.streakc .fl,.emlu.on::before{animation:none!important}}
 .bgpv{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:540/280;background:#222;margin-bottom:14px}
 .bgpv canvas{width:100%;height:100%;display:block}
+.bgpv{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.bgpv.dragging{cursor:grabbing}
+.bghint{position:absolute;top:10px;right:10px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);padding:4px 9px;border-radius:10px;pointer-events:none;transition:opacity .2s}.bgpv.dragging .bghint{opacity:0}
+.bgzi{font-size:20px;font-weight:700;color:var(--ink);width:14px;text-align:center}
 .bgpv .hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
 .bgnum{position:absolute;left:18px;bottom:12px;font-family:var(--serif);font-weight:700;font-size:52px;color:#fff;line-height:1}
 .bgr{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--mute);font-size:13px}
@@ -796,8 +799,8 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="intro" id="intro"></div>
 <div class="party" id="party"></div>
 <div id="toast"></div>
-<script src="config.js?v=34"></script>
-<script src="vendor.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="config.js?v=35"></script>
+<script src="vendor.js?v=35"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>
