@@ -33,6 +33,19 @@
      "Teilweise",
      "Nein"
     ]
+   },
+   {
+    "id": "19-einkauf",
+    "zeit": "16:05",
+    "thema": "Einkauf",
+    "typ": "auswahl",
+    "text": "Volumenpuder, Isana Waschcreme und was fürs Naschbuffet am Montag auch besorgt?",
+    "optionen": [
+     "Ja, alles",
+     "Naschbuffet fehlt noch",
+     "Rossmann fehlt noch",
+     "Beides fehlt noch"
+    ]
    }
   ],
   "2026-12-20": [
