@@ -875,7 +875,7 @@ function openKal() {
   }
   openSheet('<h3>📅 Kalender-Helfer ist an</h3>' +
     '<p class="mute" style="margin-bottom:12px">Kopier die Anleitung und schick sie in deinen Planer-Chat als Aufgabe für jeden Abend.</p>' +
-    '<div class="code" style="font-size:13px;white-space:pre-wrap;text-align:left;max-height:180px;overflow:auto">' + esc(kalText()) + '</div>' +
+    '<div class="code" style="font-size:13px;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;letter-spacing:0;font-family:var(--sans);text-align:left;max-height:180px;overflow:auto">' + esc(kalText()) + '</div>' +
     '<div class="actions" style="margin-top:12px"><button class="btn ghost" data-act="kalOff">Ausschalten</button><button class="btn grad" data-act="kalCopy">Anleitung kopieren</button></div>');
 }
 function openSettings() {
