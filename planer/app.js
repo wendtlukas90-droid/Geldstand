@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '32';
+var APPV = '33';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -194,6 +194,16 @@ function stEquiv() {
   if (out.length < 3) out.push(stPl(n * 24, 'Stunde', 'Stunden'));
   return out.slice(0, 3);
 }
+/* Optional: Mitteilung im iPhone-Stil über dem Bild */
+function stAlert(x, title, lines, top) {
+  var W = 760, X = (STW - W) / 2, H = 150 + lines.length * 50 + 120, cx = STW / 2;
+  x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, 0, STW, STH);
+  x.save(); stShadow(x, 'rgba(0,0,0,.22)', 50, 10); x.fillStyle = 'rgba(244,244,246,.97)'; stRR(x, X, top, W, H, 34); x.fill(); x.restore();
+  stText(x, title, cx, top + 92, '700 50px ' + ST_SANS, '#111');
+  lines.forEach(function (t, i) { var f = stFont(x, t, '400', ST_SANS, 40, W - 80); stText(x, t, cx, top + 156 + i * 50, '400 ' + f + 'px ' + ST_SANS, '#111'); });
+  var ly = top + H - 120; x.fillStyle = 'rgba(60,60,67,.29)'; x.fillRect(X, ly, W, 2);
+  stText(x, 'OK', cx, ly + 76, '500 50px ' + ST_SANS, '#0a7aff');
+}
 function stGray(x, X, Y, W, H, contrast) {
   var im = x.getImageData(X, Y, W, H), d = im.data, c = contrast || 1.1;
   for (var i = 0; i < d.length; i += 4) { var v = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2] - 128) * c + 128; v = v < 0 ? 0 : v > 255 ? 255 : v; d[i] = d[i + 1] = d[i + 2] = v; }
@@ -281,6 +291,7 @@ function drawStory(k, a) {
       if (j) stText(x, 'oder', 470, y, '400 58px ' + ST_SERIF, VAL, 0, 'right');
       stText(x, t, 528, y, '400 58px ' + ST_SERIF, VAL, 0, 'left');
     });
+    if (a.alert) stAlert(x, 'Besonderer Tag', ['Ihr seid heute zusammen seit:', stDuration()], pnY - 380);
   } else if (k === 'foto' || k === 'sw') {
     stCover(x, img, 0, 0, STW, STH, .35);
     if (k === 'sw') stGray(x, 0, 0, STW, STH, 1.12);
@@ -351,10 +362,11 @@ function openShot() {
     '<div class="stbig" id="stBig"><div class="stload">Bilder werden gemacht …</div></div>' +
     '<div class="stchips" id="stChips"></div>' +
     '<button class="stpickbtn" data-act="stPhoto">🖼️ Anderes Foto aus deiner Galerie</button>' +
+    '<label class="stopt"><span><b>🔔 Mitteilung einblenden</b><small>„Besonderer Tag“ über dem Bild, nur bei „Zusammen seit“</small></span><input type="checkbox" id="stAlert"' + (S.shotAlert ? ' checked' : '') + '><i></i></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Schließen</button><button class="btn grad" data-act="stShare" disabled>📤 Teilen</button></div>');
   var me = stLatest(S.role), ot = stLatest(other(S.role)), e = stLatest('E'), l = stLatest('L');
   Promise.all([stLoad((ot || me || {}).img || S.bg), stLoad(e && e.img), stLoad(l && l.img)]).then(function (im) {
-    shotBuild({ main: im[0], e: im[1], l: im[2] }, 'karte');
+    shotBuild({ main: im[0], e: im[1], l: im[2], alert: !!S.shotAlert }, 'karte');
   }).catch(shotFail);
 }
 function shotFail() { var sc = $('#stBig'); if (sc) sc.innerHTML = '<div class="stload">Das hat nicht geklappt. Versuch es nochmal.</div>'; }
@@ -387,7 +399,7 @@ function shotFile(f) {
     // großes Handyfoto auf Story-Größe verkleinern, das spart Speicher
     var sc = Math.min(1, 1920 / Math.max(img.width, img.height)), c = document.createElement('canvas');
     c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-    shotBuild({ main: c, e: a.e, l: a.l }, sel);
+    shotBuild({ main: c, e: a.e, l: a.l, alert: a.alert }, sel);
   });
 }
 function shotShow() { var b = $('#stBig'); if (b && S.shot && S.shot.urls[S.shot.sel]) b.innerHTML = '<img src="' + S.shot.urls[S.shot.sel] + '" alt="Vorschau">'; }
@@ -427,6 +439,11 @@ $('#bgFile').addEventListener('change', async function () {
   } catch (e) { toast('Das Bild konnte nicht gelesen werden.'); }
 });
 $('#stFile').addEventListener('change', function () { shotFile(this.files && this.files[0]); });
+document.addEventListener('change', function (e) {
+  if (e.target.id !== 'stAlert' || !S.shot) return;
+  S.shotAlert = e.target.checked; var a = S.shot.a; a.alert = S.shotAlert;
+  shotBuild(a, S.shot.sel === 'karte2' ? 'karte2' : 'karte');
+});
 $('#file').addEventListener('change', async function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) { S.camMode = null; return; }
   if (S.camMode) { var sid = S.camMode; S.camMode = null; try { var bm = await createImageBitmap(f, { imageOrientation: 'from-image' }); saveSelfie(sid, makeSelfie(bm, bm.width, bm.height, false)); } catch (e) { toast('Das Foto konnte nicht gelesen werden.'); } return; }
