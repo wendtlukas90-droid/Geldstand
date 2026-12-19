@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '36';
+var APPV = '37';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -158,6 +158,11 @@ function makeBg(bmp, pos, W, H) {
   r.x.putImageData(im, 0, 0);
   return W === BGW ? r.c.toDataURL('image/jpeg', 0.82) : r.c;
 }
+/* Gelbe Linien: so viel vom Hintergrund ist im Story-Bild zu sehen (Fotofeld 1080×920, mittig) */
+function bgStoryGuide() {
+  var vis = Math.min(1, BGH * STW / 920 / BGW), l = ((1 - vis) / 2 * 100).toFixed(2) + '%';
+  return '<div class="bgsg" style="left:' + l + ';right:' + l + '"><span>Story-Bild</span></div><div class="bgsd" style="left:0;width:' + l + '"></div><div class="bgsd" style="right:0;width:' + l + '"></div>';
+}
 function bgPreview() {
   var pv = $('#bgPv'); if (!pv || !S.bgSrc) return;
   var c = makeBg(S.bgSrc, S.bgPos, 540, 280), x = pv.getContext('2d');
@@ -166,7 +171,7 @@ function bgPreview() {
 function openBgSheet() {
   if (typeof S.bgPos !== 'object') S.bgPos = bgDef(S.bgSrc);
   openSheet('<h3>Ausschnitt wählen</h3><p class="mute" style="margin:-4px 0 12px">Mit dem Finger verschieben, mit zwei Fingern oder dem Regler zoomen. Das Bild wird schwarz-weiß.</p>' +
-    '<div class="bgpv" id="bgPvW"><canvas id="bgPv" width="540" height="280"></canvas><div class="hshade"></div><div class="bgnum">' + daysTogether() + '</div><div class="bghint">✋ Ziehen zum Verschieben</div></div>' +
+    '<div class="bgpv" id="bgPvW"><canvas id="bgPv" width="540" height="280"></canvas><div class="hshade"></div><div class="bgnum">' + daysTogether() + '</div><div class="bghint">✋ Ziehen zum Verschieben</div>' + bgStoryGuide() + '</div>' +
     '<div class="bgr"><span class="bgzi">−</span><input type="range" id="bgZoom" min="' + Math.floor(bgZmin(S.bgSrc) * 100) + '" max="400" value="' + Math.round(S.bgPos.z * 100) + '" aria-label="Zoom"><span class="bgzi">+</span><button class="bgrot" data-act="bgRot" aria-label="Drehen">↻</button></div>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn grad" data-act="bgSave">Übernehmen</button></div>');
   bgPreview();
@@ -303,7 +308,7 @@ function openShot() {
     '<label class="stopt"><span><b>🔔 Mitteilung einblenden</b><small>„Besonderer Tag“ als iPhone-Mitteilung über dem Bild</small></span><input type="checkbox" id="stAlert"' + (S.shotAlert ? ' checked' : '') + '><i></i></label>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Schließen</button><button class="btn grad" data-act="stShare" disabled>📤 Teilen</button></div>');
   var me = stLatest(S.role), ot = stLatest(other(S.role)), e = stLatest('E'), l = stLatest('L');
-  Promise.all([stLoad((ot || me || {}).img || S.bg), stLoad(e && e.img), stLoad(l && l.img)]).then(function (im) {
+  Promise.all([stLoad(S.bg || (ot || me || {}).img), stLoad(e && e.img), stLoad(l && l.img)]).then(function (im) {
     shotBuild({ main: im[0], e: im[1], l: im[2], alert: !!S.shotAlert }, 'karte');
   }).catch(shotFail);
 }
