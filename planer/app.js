@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '31';
+var APPV = '32';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -169,9 +169,31 @@ function setBgImg(img) {
 var STW = 1080, STH = 1920;
 var ST_SERIF = 'ui-serif,"New York",Georgia,"Times New Roman",serif', ST_SANS = '-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif';
 var ST_KINDS = [
+  { k: 'karte', n: 'Zusammen seit' }, { k: 'karte2', n: 'Zusammen seit · Duo', need: 'duo' },
   { k: 'foto', n: 'Foto', need: 'any' }, { k: 'sw', n: 'Schwarz-Weiß', need: 'any' }, { k: 'glas', n: 'Glas', need: 'any' }, { k: 'duo', n: 'Ihr zwei', need: 'duo' },
   { k: 'polaroid', n: 'Polaroid', need: 'any' }, { k: 'minimal', n: 'Weiß' }, { k: 'beige', n: 'Beige' }, { k: 'schwarz', n: 'Schwarz' }, { k: 'nacht', n: 'Nacht' }
 ];
+/* Dauer seit SINCE: Jahre, Monate, Tage (Kalender-genau) */
+function stSpan() {
+  var a = parse(SINCE), b = parse(today()), y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+  if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+  return { y: y, m: m, d: d, months: y * 12 + m };
+}
+function stPl(n, one, many) { return n.toLocaleString('de-DE') + ' ' + (n === 1 ? one : many); }
+function stDuration() {
+  var p = stSpan(), parts = [];
+  if (p.y) parts.push(stPl(p.y, 'Jahr', 'Jahre')); if (p.m) parts.push(stPl(p.m, 'Monat', 'Monate')); if (p.d || !parts.length) parts.push(stPl(p.d, 'Tag', 'Tage'));
+  return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' und ' + parts[parts.length - 1] : parts[0];
+}
+function stEquiv() {
+  var p = stSpan(), n = daysTogether(), out = [];
+  if (p.months) out.push(stPl(p.months, 'Monat', 'Monaten'));
+  if (n >= 7) out.push(stPl(Math.floor(n / 7), 'Woche', 'Wochen'));
+  out.push(stPl(n, 'Tag', 'Tagen'));
+  if (out.length < 3) out.push(stPl(n * 24, 'Stunde', 'Stunden'));
+  return out.slice(0, 3);
+}
 function stGray(x, X, Y, W, H, contrast) {
   var im = x.getImageData(X, Y, W, H), d = im.data, c = contrast || 1.1;
   for (var i = 0; i < d.length; i += 4) { var v = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2] - 128) * c + 128; v = v < 0 ? 0 : v > 255 ? 255 : v; d[i] = d[i + 1] = d[i + 2] = v; }
@@ -235,7 +257,31 @@ function drawStory(k, a) {
   var c = document.createElement('canvas'); c.width = STW; c.height = STH;
   var x = c.getContext('2d'), I = stInfo(), cx = STW / 2, g, r, i, fs, img = a.main, INK = '#1c1a1d';
   x.imageSmoothingQuality = 'high';
-  if (k === 'foto' || k === 'sw') {
+  if (k === 'karte' || k === 'karte2') {
+    var RED = '#7a2437', HEAD = '#8c2d42', VAL = '#5b5658', barH = 300, phY = barH, phH = 920, pnY = phY + phH;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, STW, STH);
+    x.fillStyle = RED; x.fillRect(0, 0, STW, barH);
+    stText(x, 'Emma & Lukas', cx, 190, '400 86px ' + ST_SERIF, '#fff');
+    stText(x, new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), cx, 262, '500 44px ' + ST_SANS, 'rgba(255,255,255,.92)');
+    if (k === 'karte2') { stCover(x, a.e, 0, phY, STW / 2 - 3, phH, .35); stCover(x, a.l, STW / 2 + 3, phY, STW / 2 - 3, phH, .35); x.fillStyle = '#fff'; x.fillRect(STW / 2 - 3, phY, 6, phH); }
+    else if (img) stCover(x, img, 0, phY, STW, phH, .35);
+    else {
+      g = x.createLinearGradient(0, phY, 0, pnY); g.addColorStop(0, '#2a1218'); g.addColorStop(1, '#4a1c28'); x.fillStyle = g; x.fillRect(0, phY, STW, phH);
+      stText(x, 'E  ♡  L', cx, phY + phH / 2 + 30, '400 110px ' + ST_SERIF, 'rgba(255,255,255,.85)', 10);
+    }
+    g = x.createLinearGradient(0, pnY - 260, 0, pnY); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); x.fillStyle = g; x.fillRect(0, pnY - 260, STW, 260);
+    x.save(); stShadow(x, 'rgba(0,0,0,.4)', 16, 2);
+    stText(x, parse(SINCE).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), cx, pnY - 44, 'italic 400 60px ' + ST_SERIF, '#fff'); x.restore();
+    stText(x, 'IHR SEID ZUSAMMEN SEIT', cx, pnY + 112, '500 50px ' + ST_SANS, HEAD, 1);
+    fs = stFont(x, stDuration(), '400', ST_SERIF, 64, 960); stText(x, stDuration(), cx, pnY + 196, '400 ' + fs + 'px ' + ST_SERIF, VAL);
+    x.fillStyle = '#e2dfe0'; x.fillRect(0, pnY + 262, STW, 3);
+    stText(x, 'DAS ENTSPRICHT', cx, pnY + 376, '500 50px ' + ST_SANS, HEAD, 1);
+    stEquiv().forEach(function (t, j) {
+      var y = pnY + 470 + j * 92;
+      if (j) stText(x, 'oder', 470, y, '400 58px ' + ST_SERIF, VAL, 0, 'right');
+      stText(x, t, 528, y, '400 58px ' + ST_SERIF, VAL, 0, 'left');
+    });
+  } else if (k === 'foto' || k === 'sw') {
     stCover(x, img, 0, 0, STW, STH, .35);
     if (k === 'sw') stGray(x, 0, 0, STW, STH, 1.12);
     g = x.createLinearGradient(0, 0, 0, STH); g.addColorStop(0, 'rgba(0,0,0,.18)'); g.addColorStop(.15, 'rgba(0,0,0,0)'); g.addColorStop(.48, 'rgba(0,0,0,0)'); g.addColorStop(.92, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,.7)');
@@ -301,26 +347,48 @@ function drawStory(k, a) {
 }
 function stBlob2(c) { return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.92); }); }
 function openShot() {
-  var me = stLatest(S.role), ot = stLatest(other(S.role)), e = stLatest('E'), l = stLatest('L');
   openSheet('<h3>Als Story teilen</h3>' +
     '<div class="stbig" id="stBig"><div class="stload">Bilder werden gemacht …</div></div>' +
     '<div class="stchips" id="stChips"></div>' +
+    '<button class="stpickbtn" data-act="stPhoto">🖼️ Anderes Foto aus deiner Galerie</button>' +
     '<div class="actions"><button class="btn ghost" data-act="close">Schließen</button><button class="btn grad" data-act="stShare" disabled>📤 Teilen</button></div>');
-  var main = ot || me;
-  Promise.all([stLoad(main && main.img), stLoad(e && e.img), stLoad(l && l.img)]).then(function (im) {
-    var a = { main: im[0], e: im[1], l: im[2] }, kinds = ST_KINDS.filter(function (o) { return !o.need || (o.need === 'duo' ? a.e && a.l : a.main); });
-    S.shot = { sel: kinds[0].k, files: {}, urls: {}, kinds: kinds };
-    return kinds.reduce(function (pr, o) {
-      return pr.then(function () {
-        if (!S.shot) return;
-        return stBlob2(drawStory(o.k, a)).then(function (b) { if (!S.shot) return; S.shot.files[o.k] = b; S.shot.urls[o.k] = URL.createObjectURL(b); if (o.k === S.shot.sel) shotShow(); });
+  var me = stLatest(S.role), ot = stLatest(other(S.role)), e = stLatest('E'), l = stLatest('L');
+  Promise.all([stLoad((ot || me || {}).img || S.bg), stLoad(e && e.img), stLoad(l && l.img)]).then(function (im) {
+    shotBuild({ main: im[0], e: im[1], l: im[2] }, 'karte');
+  }).catch(shotFail);
+}
+function shotFail() { var sc = $('#stBig'); if (sc) sc.innerHTML = '<div class="stload">Das hat nicht geklappt. Versuch es nochmal.</div>'; }
+function shotBuild(a, sel) {
+  var kinds = ST_KINDS.filter(function (o) { return !o.need || (o.need === 'duo' ? a.e && a.l : a.main); });
+  if (S.shot) Object.keys(S.shot.urls).forEach(function (k) { URL.revokeObjectURL(S.shot.urls[k]); });
+  var run = S.shot = { sel: kinds.some(function (o) { return o.k === sel; }) ? sel : kinds[0].k, files: {}, urls: {}, kinds: kinds, a: a };
+  var b0 = $('#sheet [data-act="stShare"]'); if (b0) b0.disabled = true;
+  return kinds.reduce(function (pr, o) {
+    return pr.then(function () {
+      if (S.shot !== run) return;
+      var c = drawStory(o.k, a);
+      return stBlob2(c).then(function (b) {
+        c.width = c.height = 0; // Speicher am iPhone gleich wieder freigeben
+        if (S.shot !== run || !b) return; run.files[o.k] = b; run.urls[o.k] = URL.createObjectURL(b); if (o.k === run.sel) shotShow();
       });
-    }, Promise.resolve()).then(function () {
-      if (!S.shot) return; var ch = $('#stChips'); if (!ch) return;
-      ch.innerHTML = kinds.map(function (o) { return '<button class="stc' + (o.k === S.shot.sel ? ' on' : '') + '" data-act="stPick" data-k="' + o.k + '"><img src="' + S.shot.urls[o.k] + '" alt=""><span>' + o.n + '</span></button>'; }).join('');
-      var b = $('#sheet [data-act="stShare"]'); if (b) b.disabled = false;
     });
-  }).catch(function () { var sc = $('#stBig'); if (sc) sc.innerHTML = '<div class="stload">Das hat nicht geklappt. Versuch es nochmal.</div>'; });
+  }, Promise.resolve()).then(function () {
+    if (S.shot !== run) return; var ch = $('#stChips'); if (!ch) return;
+    ch.innerHTML = kinds.filter(function (o) { return run.urls[o.k]; }).map(function (o) { return '<button class="stc' + (o.k === run.sel ? ' on' : '') + '" data-act="stPick" data-k="' + o.k + '"><img src="' + run.urls[o.k] + '" alt=""><span>' + o.n + '</span></button>'; }).join('');
+    var b = $('#sheet [data-act="stShare"]'); if (b) b.disabled = false;
+  }).catch(shotFail);
+}
+function shotFile(f) {
+  if (!f || !S.shot) return;
+  var a = S.shot.a, sel = S.shot.sel, url = URL.createObjectURL(f);
+  var bb = $('#stBig'); if (bb) bb.innerHTML = '<div class="stload">Bilder werden gemacht …</div>';
+  stLoad(url).then(function (img) {
+    if (!img) { URL.revokeObjectURL(url); toast('Das Foto konnte nicht geladen werden.'); return shotShow(); }
+    // großes Handyfoto auf Story-Größe verkleinern, das spart Speicher
+    var sc = Math.min(1, 1920 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    shotBuild({ main: c, e: a.e, l: a.l }, sel);
+  });
 }
 function shotShow() { var b = $('#stBig'); if (b && S.shot && S.shot.urls[S.shot.sel]) b.innerHTML = '<img src="' + S.shot.urls[S.shot.sel] + '" alt="Vorschau">'; }
 /* Eigene Kamera: Frontkamera, kein Blitz, Vorschau = Ergebnis */
@@ -358,6 +426,7 @@ $('#bgFile').addEventListener('change', async function () {
     openBgSheet();
   } catch (e) { toast('Das Bild konnte nicht gelesen werden.'); }
 });
+$('#stFile').addEventListener('change', function () { shotFile(this.files && this.files[0]); });
 $('#file').addEventListener('change', async function () {
   var f = this.files && this.files[0]; this.value = ''; if (!f) { S.camMode = null; return; }
   if (S.camMode) { var sid = S.camMode; S.camMode = null; try { var bm = await createImageBitmap(f, { imageOrientation: 'from-image' }); saveSelfie(sid, makeSelfie(bm, bm.width, bm.height, false)); } catch (e) { toast('Das Foto konnte nicht gelesen werden.'); } return; }
@@ -1239,6 +1308,7 @@ var A = {
   },
   shot: function () { openShot(); },
   stPick: function (t) { if (!S.shot) return; S.shot.sel = t.dataset.k; document.querySelectorAll('#stChips .stc').forEach(function (b) { b.classList.toggle('on', b === t); }); shotShow(); },
+  stPhoto: function () { var i = $('#stFile'); if (i) { i.value = ''; i.click(); } },
   stShare: function () {
     if (!S.shot) return; var b = S.shot.files[S.shot.sel]; if (!b) return;
     var name = 'EL-' + daysTogether() + '-Tage-' + S.shot.sel + '.jpg', file;

@@ -772,11 +772,13 @@ button{-webkit-tap-highlight-color:transparent}
 .stc span{display:block;font-size:11px;font-weight:600;margin-top:3px;white-space:nowrap}
 .stc.on img{border-color:var(--meet)}.stc.on span{color:var(--ink)}
 .btn[disabled]{opacity:.5}
+.stpickbtn{display:block;width:100%;margin:0 0 12px;padding:11px;border:1.5px dashed #d8cfdc;border-radius:14px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <input type="file" id="file" accept="image/*" capture="user" hidden>
+<input type="file" id="stFile" accept="image/*" hidden>
 <input type="file" id="bgFile" accept="image/*" hidden>
 <div class="cam" id="cam"><div class="camhead"><button class="xb" data-act="camClose" aria-label="Schließen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Dein Foto heute</b><span></span></div>
 <div class="finder"><video id="camV" playsinline muted autoplay></video><div class="camload">Kamera startet …</div></div>
@@ -788,8 +790,8 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="intro" id="intro"></div>
 <div class="party" id="party"></div>
 <div id="toast"></div>
-<script src="config.js?v=31"></script>
-<script src="vendor.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="config.js?v=32"></script>
+<script src="vendor.js?v=32"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
