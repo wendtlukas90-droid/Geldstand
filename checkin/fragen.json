@@ -56,20 +56,8 @@
     ]
    },
    {
-    "id": "20-app",
-    "zeit": "17:50",
-    "thema": "Heute",
-    "typ": "auswahl",
-    "text": "Deine 30 Minuten App-Arbeit von der Notiz gestern: geschafft?",
-    "optionen": [
-     "Ja, fertig",
-     "Teilweise",
-     "Nein, neu einplanen"
-    ]
-   },
-   {
     "id": "20-mittwoch",
-    "zeit": "17:50",
+    "zeit": "17:45",
     "thema": "Mittwoch",
     "typ": "text",
     "text": "Mittwoch mit Emma: Wann kommt sie ungefähr, und bis wann bleibt sie am Donnerstag?",
@@ -77,7 +65,7 @@
    },
    {
     "id": "20-einstellung",
-    "zeit": "17:50",
+    "zeit": "17:45",
     "thema": "Heute",
     "typ": "auswahl",
     "text": "Die Kalender-Einstellung, die du dir gestern notiert hast: erledigt?",
