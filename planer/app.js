@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '38';
+var APPV = '39';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -887,7 +887,7 @@ function openSettings() {
     (S.cloud && members < 2 ? '<button class="btn grad" style="width:100%;margin-bottom:10px" data-act="invite">QR-Code zum Einladen</button>' : '') +
     (!S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="swap">Zu ' + NAMES[other(S.role)] + ' wechseln (Demo)</button>' : '') +
     (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="rescue">🔑 Mein Notfall-Code</button>' : '') +
-    (S.cloud ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="kal">📅 Kalender-Helfer' + (S.helper ? ' · an' : '') + '</button>' : '') +
+    (S.cloud && S.role === 'L' ? '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="kal">📅 Kalender-Helfer' + (S.helper ? ' · an' : '') + '</button>' : '') +
     (S.bg ? '<div class="two"><button class="btn ghost" data-act="bgPick">🖼️ Hintergrund ändern</button><button class="btn ghost" data-act="bgDel">Entfernen</button></div>'
       : '<button class="btn ghost" style="width:100%;margin-bottom:10px" data-act="bgPick">🖼️ Hintergrund wählen</button>') +
     '<button class="btn main" style="width:100%;margin-top:4px" data-act="close">Fertig</button>' +
