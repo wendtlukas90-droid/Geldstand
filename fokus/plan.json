@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15 21:00",
+ "stand": "2026-12-20 13:40",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -244,6 +244,11 @@
      "14:45",
      "Lernen: Mathe Vektoren, 30 min",
      "eine Vektoraufgabe aus der Prüfung 2025 selbst rechnen, ohne KI und ohne Lösung"
+    ],
+    [
+     "",
+     "App vorbereiten, 30 min",
+     "hast du dir gestern für heute vorgenommen, am besten vor dem Abendessen"
     ],
     [
      "21:45",
