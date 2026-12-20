@@ -2,49 +2,8 @@
  "tage": {
   "2026-12-20": [
    {
-    "id": "20-plan",
-    "zeit": "09:50",
-    "thema": "Wochenplan",
-    "typ": "auswahl",
-    "text": "Wann hast du heute Zeit für den Wochenplan mit Claude?",
-    "optionen": [
-     "Heute vor 18 Uhr",
-     "Morgen nach der Schule",
-     "Schon gemacht",
-     "Passt gerade nicht"
-    ]
-   },
-   {
-    "id": "20-webseite",
-    "zeit": "11:40",
-    "thema": "Webseite (Abgabe 04.01.)",
-    "typ": "text",
-    "text": "Was fehlt bei der Informatik-Webseite noch, und wie lange brauchst du ungefähr?",
-    "hinweis": "z. B. „2 Seiten + Bilder, ca. 2 Stunden“"
-   },
-   {
-    "id": "20-dienste",
-    "zeit": "11:40",
-    "thema": "Ferien",
-    "typ": "text",
-    "text": "Dienste ab Montag (Kochen, Geschirr, Wäsche): Wann bist du dran?",
-    "hinweis": "„weiß noch nicht“ reicht auch"
-   },
-   {
-    "id": "20-facharbeit",
-    "zeit": "15:35",
-    "thema": "Facharbeit",
-    "typ": "auswahl",
-    "text": "Facharbeit (60 min) geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
     "id": "20-mathe",
-    "zeit": "16:12",
+    "zeit": "15:17",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Vektoren: Wie lief die Aufgabe?",
@@ -70,10 +29,10 @@
    {
     "id": "20-mittwoch",
     "zeit": "17:45",
-    "thema": "Mittwoch",
+    "thema": "Donnerstag",
     "typ": "text",
-    "text": "Mittwoch mit Emma: Wann kommt sie ungefähr, und bis wann bleibt sie am Donnerstag?",
-    "hinweis": "z. B. „ab 18 Uhr, bis mittags“, „weiß noch nicht“ reicht auch"
+    "text": "Bis wann bleibt Emma am Donnerstag ungefähr?",
+    "hinweis": "z. B. „bis mittags“, „weiß noch nicht“ reicht auch"
    },
    {
     "id": "20-einstellung",
@@ -129,6 +88,19 @@
     "hinweis": "„Nein“ reicht auch"
    },
    {
+    "id": "21-mathe",
+    "zeit": "15:12",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren (20 min): Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Geht so",
+     "Aufgabe nicht verstanden",
+     "Nicht gemacht"
+    ]
+   },
+   {
     "id": "21-oberkoerper",
     "zeit": "13:30",
     "thema": "Sport",
@@ -174,6 +146,18 @@
    }
   ],
   "2026-12-23": [
+   {
+    "id": "23-webseite",
+    "zeit": "10:32",
+    "thema": "Webseite",
+    "typ": "auswahl",
+    "text": "Webseite, Teil 1: Wie weit bist du?",
+    "optionen": [
+     "Mehr als die Hälfte",
+     "Etwas geschafft",
+     "Nicht gemacht"
+    ]
+   },
    {
     "id": "23-essen26",
     "zeit": "12:00",

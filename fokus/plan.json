@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20 13:40",
+ "stand": "2026-12-20 13:48",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -221,39 +221,39 @@
    "sport": true,
    "punkte": [
     [
-     "13:40",
-     "Zimmer sauber machen",
-     "20 min"
-    ],
-    [
      "10:00",
      "Sport: Dehnen",
      "1 Stunde"
     ],
     [
-     "14:00",
+     "13:40",
      "Neuer Plan mit Claude",
-     "am PC „Neuer Plan“ schreiben und in Untis einloggen"
+     "am PC, Untis einloggen"
     ],
     [
-     "14:30",
-     "Facharbeit schreiben, 60 min",
-     "Handy in ein anderes Zimmer"
+     "14:10",
+     "Zimmer sauber machen",
+     "25 min"
     ],
     [
-     "15:40",
+     "14:45",
      "Lernen: Mathe Vektoren, 30 min",
      "eine Vektoraufgabe aus der Prüfung 2025 selbst rechnen, ohne KI und ohne Lösung"
     ],
     [
      "17:15",
      "App vorbereiten, 30 min",
-     "hast du dir gestern für heute vorgenommen, am besten vor dem Abendessen"
+     "am besten vor dem Abendessen"
     ],
     [
-     "21:45",
+     "22:30",
+     "Duschen",
+     "nach dem Film"
+    ],
+    [
+     "23:00",
      "Handy weg",
-     "Wecker auf 06:00 gestellt? Dann Handy weg, 22:00 schlafen"
+     "Wecker auf 06:00 gestellt?"
     ]
    ],
    "packen": []
@@ -263,9 +263,24 @@
    "sport": true,
    "punkte": [
     [
+     "10:20",
+     "Frau Villmann ansprechen",
+     "Mathe-KA 27.01. nachschreiben (Auswahltag Lübeck)"
+    ],
+    [
      "10:25",
      "Stuhl mit in die Aula nehmen",
      "Weihnachtsfeier, danach wieder zurückbringen"
+    ],
+    [
+     "14:25",
+     "Bett machen",
+     "Schulsachen wegräumen"
+    ],
+    [
+     "14:50",
+     "Lernen: Mathe Vektoren, 20 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? Grundlagen: Länge, Skalarprodukt"
     ],
     [
      "19:00",
@@ -282,6 +297,199 @@
     "Wasserflasche",
     "Fußballsachen (abends)"
    ]
+  },
+  "2026-12-22": {
+   "wecker": "08:00",
+   "sport": true,
+   "punkte": [
+    [
+     "09:15",
+     "Lernen: Mathe Vektoren, 25 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? Geraden, Punktprobe, Lage"
+    ],
+    [
+     "19:00",
+     "Sport: Oberkörper",
+     "30 min, fällt aus, wenn du spät zurück bist"
+    ]
+   ],
+   "packen": []
+  },
+  "2026-12-23": {
+   "wecker": "08:00",
+   "sport": true,
+   "punkte": [
+    [
+     "09:30",
+     "Lernen: Webseite Informatik, 60 min",
+     "Teil 1 von 3, zuerst Liste machen, was fehlt"
+    ],
+    [
+     "10:45",
+     "Lernen: Mathe Vektoren, 30 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? Ebenen, Schnitt Gerade/Ebene"
+    ],
+    [
+     "14:30",
+     "App vorbereiten, 30 min",
+     "letzter Check"
+    ],
+    [
+     "15:30",
+     "Sport: Joggen",
+     "1 Stunde"
+    ]
+   ],
+   "packen": []
+  },
+  "2026-12-27": {
+   "wecker": "09:35",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Sport: Dehnen",
+     "1 Stunde"
+    ],
+    [
+     "11:45",
+     "Neuer Plan mit Claude",
+     "Untis einloggen"
+    ],
+    [
+     "12:25",
+     "Wischdienst",
+     "erst saugen, dann wischen, danach das Zimmer"
+    ],
+    [
+     "14:30",
+     "Facharbeit, 60 min",
+     "Quellen"
+    ],
+    [
+     "15:45",
+     "Lernen: Mathe Vektoren, 20 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? Wiederholen ohne Vorlage"
+    ]
+   ],
+   "packen": []
+  },
+  "2026-12-28": {
+   "wecker": "08:00",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Lernen: Mathe Vektoren, 30 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? Winkel und Abstände"
+    ],
+    [
+     "10:45",
+     "Lernen: Webseite Informatik, 60 min",
+     "Teil 2 von 3, heute inhaltlich fertig"
+    ],
+    [
+     "19:00",
+     "Sport: Fußball",
+     "18:45 losfahren"
+    ]
+   ],
+   "packen": [
+    "Fußballsachen (abends)"
+   ]
+  },
+  "2026-12-29": {
+   "wecker": "08:00",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Lernen: Mathe Vektoren, 30 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? eine ganze Prüfungsaufgabe"
+    ],
+    [
+     "10:45",
+     "Facharbeit, 60 min",
+     "Einleitung und Kapitel 2"
+    ],
+    [
+     "17:20",
+     "Sport: Oberkörper",
+     "30 min"
+    ]
+   ],
+   "packen": []
+  },
+  "2026-12-30": {
+   "wecker": "08:00",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Lernen: Mathe Thema 8, 30 min",
+     "Extremwerte, Material vorher im Schule-Chat hochladen"
+    ],
+    [
+     "10:45",
+     "Bundespolizei üben, 30 min",
+     "Kurzvortrag: 20 min Stichpunkte, 5 min sprechen"
+    ],
+    [
+     "16:45",
+     "Sport: Joggen",
+     "1 Stunde"
+    ]
+   ],
+   "packen": []
+  },
+  "2027-01-02": {
+   "wecker": "09:35",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Sport: Oberkörper",
+     "30 min"
+    ],
+    [
+     "11:45",
+     "Webseite prüfen + hochladen, 30 min",
+     "Lernsax, Frist Mo 04.01. 18:00"
+    ],
+    [
+     "12:30",
+     "Lernen: Mathe Vektoren, 30 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? nur was noch nicht klappt"
+    ]
+   ],
+   "packen": []
+  },
+  "2027-01-03": {
+   "wecker": "09:35",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Sport: Dehnen",
+     "1 Stunde"
+    ],
+    [
+     "11:45",
+     "Neuer Plan mit Claude",
+     "Untis einloggen"
+    ],
+    [
+     "14:00",
+     "Lernen: Mathe Probe-KA, 45 min",
+     "ohne Vorlage, mit Zeit"
+    ],
+    [
+     "15:00",
+     "Facharbeit, 60 min",
+     "Kapitel 3.1 und 3.2"
+    ]
+   ],
+   "packen": []
   }
  },
  "pruefungen": [
