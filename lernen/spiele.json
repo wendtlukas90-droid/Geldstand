@@ -63,256 +63,25 @@
   }
  ],
  "stapel": {
-  "mathe-vek": {
-   "name": "Mathe: Vektoren und Geraden",
-   "icon": "📐",
-   "anlass": "Mathe-KA Mi 06.01. (doppelt gewertet)",
-   "ab": "2026-12-16",
-   "bis": "2027-01-06",
-   "fragen": [
-    {
-     "t": "mc",
-     "q": "Welcher Vektor ist AB?",
-     "bild": {
-      "typ": "vek",
-      "A": [
-       1,
-       1
-      ],
-      "B": [
-       4,
-       3
-      ]
-     },
-     "o": [
-      "(3 | 2)",
-      "(5 | 4)",
-      "(−3 | −2)",
-      "(4 | 3)"
-     ],
-     "a": 0,
-     "e": "AB = B − A = (4−1 | 3−1) = (3 | 2). Ende minus Anfang."
-    },
-    {
-     "t": "mc",
-     "q": "Wie lang ist der Pfeil von A nach B?",
-     "bild": {
-      "typ": "vek",
-      "A": [
-       1,
-       1
-      ],
-      "B": [
-       4,
-       3
-      ]
-     },
-     "o": [
-      "√13 ≈ 3,61",
-      "5",
-      "√5 ≈ 2,24",
-      "13"
-     ],
-     "a": 0,
-     "e": "|AB| = √(3² + 2²) = √13."
-    },
-    {
-     "t": "mc",
-     "q": "Wo liegt der Mittelpunkt von A und B?",
-     "bild": {
-      "typ": "vek",
-      "A": [
-       1,
-       1
-      ],
-      "B": [
-       5,
-       3
-      ],
-      "pfeil": false
-     },
-     "o": [
-      "M(3 | 2)",
-      "M(2 | 1)",
-      "M(4 | 2)",
-      "M(6 | 4)"
-     ],
-     "a": 0,
-     "e": "M = (A + B) / 2 = ((1+5)/2 | (1+3)/2) = (3 | 2)."
-    },
-    {
-     "t": "mc",
-     "q": "Wie sieht eine Geradengleichung aus?",
-     "o": [
-      "x = p + t · u",
-      "y = m · x + b mit Vektoren",
-      "x = p · t · u",
-      "x = u − p"
-     ],
-     "a": 0,
-     "e": "p ist der Stützvektor (ein Punkt), u der Richtungsvektor, t der Parameter."
-    },
-    {
-     "t": "tf",
-     "q": "Zwei Vektoren sind senkrecht zueinander, wenn ihr Skalarprodukt 0 ist.",
-     "a": true,
-     "e": "Genau. a · b = 0 bedeutet orthogonal."
-    },
-    {
-     "t": "mc",
-     "q": "Skalarprodukt von (1 | 2 | 3) und (4 | 0 | −1)?",
-     "o": [
-      "1",
-      "4",
-      "7",
-      "−3"
-     ],
-     "a": 0,
-     "e": "1·4 + 2·0 + 3·(−1) = 4 + 0 − 3 = 1."
-    },
-    {
-     "t": "mc",
-     "q": "Die Richtungsvektoren sind Vielfache, aber der Punkt von g liegt nicht auf h. Lage?",
-     "o": [
-      "parallel",
-      "identisch",
-      "schneidend",
-      "windschief"
-     ],
-     "a": 0,
-     "e": "Vielfache bedeutet parallel oder identisch. Punkt nicht drauf, also parallel."
-    },
-    {
-     "t": "mc",
-     "q": "Richtungsvektoren keine Vielfachen, das Gleichungssystem hat keine Lösung. Lage?",
-     "o": [
-      "windschief",
-      "schneidend",
-      "parallel",
-      "identisch"
-     ],
-     "a": 0,
-     "e": "Nicht parallel und kein Schnittpunkt, das gibt es nur im Raum: windschief."
-    },
-    {
-     "t": "order",
-     "q": "Reihenfolge beim Prüfen der Lage zweier Geraden:",
-     "o": [
-      "Richtungsvektoren auf Vielfache prüfen",
-      "Gleichungen gleichsetzen",
-      "LGS nach t und s lösen",
-      "Lösung einsetzen und Schnittpunkt angeben"
-     ],
-     "e": "Erst parallel ja oder nein, dann gleichsetzen und rechnen."
-    },
-    {
-     "t": "mc",
-     "q": "Wie machst du eine Punktprobe?",
-     "o": [
-      "Punkt einsetzen und prüfen, ob überall dasselbe t rauskommt",
-      "Den Betrag ausrechnen",
-      "Das Skalarprodukt bilden",
-      "Die Vektoren addieren"
-     ],
-     "a": 0,
-     "e": "Dasselbe t in jeder Zeile bedeutet, dass der Punkt auf der Geraden liegt."
-    },
-    {
-     "t": "mc",
-     "q": "Mit welcher Formel berechnest du den Winkel zwischen zwei Vektoren?",
-     "o": [
-      "cos α = (a · b) / (|a| · |b|)",
-      "sin α = a · b",
-      "tan α = |a| / |b|",
-      "α = a · b · 90°"
-     ],
-     "a": 0,
-     "e": "Skalarprodukt geteilt durch das Produkt der Längen, dann cos⁻¹.",
-     "boss": true
-    },
-    {
-     "t": "auf",
-     "q": "Gegeben sind A(1|2|3) und B(4|6|3). Berechne den Vektor AB und seine Länge.",
-     "be": 2,
-     "l": [
-      "AB = B − A = (4−1 | 6−2 | 3−3) = (3|4|0)",
-      "|AB| = √(3² + 4² + 0²) = √25 = 5"
-     ],
-     "e": "Spitze minus Fuß, dann Wurzel aus der Quadratsumme."
-    },
-    {
-     "t": "auf",
-     "q": "Bestimme den Mittelpunkt M der Strecke AB mit A(−3|4|7) und B(2|1|1).",
-     "be": 2,
-     "l": [
-      "M = (A + B) : 2",
-      "M = ((−3+2):2 | (4+1):2 | (7+1):2)",
-      "M(−0,5 | 2,5 | 4)"
-     ],
-     "e": ""
-    },
-    {
-     "t": "auf",
-     "q": "ABCD ist ein Parallelogramm mit A(1|0|−3), B(4|2|−1) und C(−2|−1|3). Berechne die Koordinaten von D.",
-     "be": 3,
-     "l": [
-      "BC = C − B = (−6|−3|4)",
-      "D = A + BC = (1−6 | 0−3 | −3+4)",
-      "D(−5|−3|1)"
-     ],
-     "e": "Im Parallelogramm gilt AD = BC."
-    },
-    {
-     "t": "auf",
-     "q": "Für welchen Wert von a sind die Vektoren (3|a|2) und (2|−4|1) orthogonal?",
-     "be": 2,
-     "l": [
-      "Orthogonal heißt: Skalarprodukt = 0",
-      "3·2 + a·(−4) + 2·1 = 0",
-      "8 − 4a = 0, also a = 2"
-     ],
-     "e": ""
-    },
-    {
-     "t": "auf",
-     "q": "Prüfe, ob der Punkt P(1|5|2) auf der Geraden g: x = (3|1|4) + t·(1|−2|1) liegt.",
-     "be": 3,
-     "l": [
-      "Gleichsetzen: (1|5|2) = (3|1|4) + t·(1|−2|1)",
-      "I: 1 = 3 + t, also t = −2",
-      "II: 5 = 1 − 2t, also t = −2   III: 2 = 4 + t, also t = −2",
-      "Überall t = −2, also liegt P auf g"
-     ],
-     "e": ""
-    },
-    {
-     "t": "auf",
-     "q": "Untersuche, ob das Dreieck ABC mit A(1|2|−1), B(3|0|2) und C(1|1|−2) bei A einen rechten Winkel hat.",
-     "be": 3,
-     "l": [
-      "AB = (2|−2|3), AC = (0|−1|−1)",
-      "AB ∘ AC = 2·0 + (−2)·(−1) + 3·(−1) = −1",
-      "−1 ≠ 0, also kein rechter Winkel bei A"
-     ],
-     "e": ""
-    },
-    {
-     "t": "auf",
-     "q": "Untersuche die gegenseitige Lage von g: x = (1|0|2) + t·(2|1|−1) und h: x = (3|1|1) + s·(−4|−2|2).",
-     "be": 4,
-     "l": [
-      "Richtungsvektoren: (−4|−2|2) = −2·(2|1|−1), also Vielfache: parallel oder identisch",
-      "Punktprobe (3|1|1) in g: 3 = 1+2t → t = 1; 1 = 0+t → t = 1; 1 = 2−t → t = 1",
-      "Der Punkt liegt auf g, also sind g und h identisch"
-     ],
-     "e": "Erst Richtungen vergleichen, dann Punktprobe."
-    }
-   ],
+  "mathe-v1": {
+   "name": "Vektoren 1: Punkte, Pfeile, Länge",
+   "icon": "V1",
    "fach": "mathe",
+   "anlass": "Mathe-KA Mi 06.01. · Stufe 1 von 4: Grundlagen",
+   "ab": "2026-12-20",
+   "bis": "2027-01-06",
    "formeln": [
     [
      "Vektor AB",
-     "AB = B − A"
+     "AB = B − A (Ende minus Anfang)"
+    ],
+    [
+     "BA",
+     "BA = −AB"
+    ],
+    [
+     "Ortsvektor",
+     "OA = A"
     ],
     [
      "Länge",
@@ -323,21 +92,1475 @@
      "M = (A + B) : 2"
     ],
     [
+     "Addieren",
+     "Zeile für Zeile plus"
+    ],
+    [
+     "Malnehmen",
+     "k · v: jede Zahl mal k"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Was ist ein Vektor?",
+     "o": [
+      "Ein Pfeil: er sagt, wie weit und in welche Richtung man geht",
+      "Eine einzelne Zahl",
+      "Ein Punkt, der fest an einem Ort steht",
+      "Eine Gerade, die ewig weitergeht"
+     ],
+     "a": 0,
+     "e": "Ein Punkt hat einen festen Platz. Ein Vektor sagt nur: so weit nach rechts, so weit nach hinten, so weit nach oben. Er ist die Verschiebung von einem Punkt zum nächsten."
+    },
+    {
+     "t": "mc",
+     "q": "Wie liest du den Vektor (3 | −2 | 4)?",
+     "o": [
+      "3 Schritte in x, 2 Schritte zurück in y, 4 Schritte nach oben in z",
+      "x = −2, y = 3, z = 4",
+      "Alle drei Zahlen werden addiert",
+      "Er ist ein Punkt im Raum"
+     ],
+     "a": 0,
+     "e": "Die Zahlen stehen immer in der Reihenfolge x, y, z. Ein Minus heißt: in die Gegenrichtung gehen."
+    },
+    {
+     "t": "mc",
+     "q": "Wie berechnest du den Vektor AB (von A nach B)?",
+     "o": [
+      "B − A, also Ende minus Anfang",
+      "A − B",
+      "A + B",
+      "A · B"
+     ],
+     "a": 0,
+     "e": "Merksatz: Spitze minus Fuß. Der Pfeil beginnt bei A (Fuß) und endet bei B (Spitze). Deshalb zieht man den Anfang vom Ende ab."
+    },
+    {
+     "t": "mc",
+     "q": "A(1|2|3) und B(4|6|3). Was ist AB?",
+     "o": [
+      "(3 | 4 | 0)",
+      "(5 | 8 | 6)",
+      "(−3 | −4 | 0)",
+      "(3 | 4 | 3)"
+     ],
+     "a": 0,
+     "e": "Zeile für Zeile Ende minus Anfang: 4−1 = 3, 6−2 = 4, 3−3 = 0."
+    },
+    {
+     "t": "tf",
+     "q": "AB und BA haben dieselben Zahlen, nur mit umgekehrten Vorzeichen.",
+     "a": true,
+     "e": "Du gehst denselben Weg rückwärts. Deshalb gilt BA = −AB. Das stand auch in deinem Heft bei V1.1."
+    },
+    {
+     "t": "mc",
+     "q": "A(2|0|1) und B(5|2|−1). Was ist BA?",
+     "o": [
+      "(−3 | −2 | 2)",
+      "(3 | 2 | −2)",
+      "(7 | 2 | 0)",
+      "(−3 | −2 | −2)"
+     ],
+     "a": 0,
+     "e": "BA heißt Ende minus Anfang mit Anfang = B: A − B = (2−5 | 0−2 | 1−(−1)) = (−3 | −2 | 2). Vorsicht bei der letzten Zeile: minus minus ergibt plus."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist der Ortsvektor OA von A(2|3|1)?",
+     "o": [
+      "(2 | 3 | 1)",
+      "(−2 | −3 | −1)",
+      "(1 | 3 | 2)",
+      "(0 | 0 | 0)"
+     ],
+     "a": 0,
+     "e": "Der Ortsvektor ist der Pfeil vom Ursprung O(0|0|0) zum Punkt. Ende minus Anfang: A − O = A − 0 = A. Er hat also dieselben Zahlen wie der Punkt."
+    },
+    {
+     "t": "order",
+     "q": "Länge eines Vektors berechnen. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "Jede Zahl des Vektors quadrieren",
+      "Die Quadrate addieren",
+      "Aus der Summe die Wurzel ziehen"
+     ],
+     "e": "Das ist Pythagoras in 3D. Erst hoch 2, dann plus, dann Wurzel. Die Wurzel kommt immer zuletzt."
+    },
+    {
+     "t": "mc",
+     "q": "Wie lang ist der Vektor (2 | 3 | 6)?",
+     "o": [
+      "7",
+      "11",
+      "√11 ≈ 3,32",
+      "49"
+     ],
+     "a": 0,
+     "e": "2² + 3² + 6² = 4 + 9 + 36 = 49. Die Wurzel daraus ist 7. Nicht bei 49 aufhören: die Wurzel gehört dazu."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist der Mittelpunkt M der Strecke AB mit A(2|4|6) und B(4|0|2)?",
+     "o": [
+      "M(3 | 2 | 4)",
+      "M(6 | 4 | 8)",
+      "M(1 | −2 | −2)",
+      "M(3 | 2 | 3)"
+     ],
+     "a": 0,
+     "e": "M = (A + B) : 2. Zeile für Zeile den Durchschnitt: (2+4):2 = 3, (4+0):2 = 2, (6+2):2 = 4."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist (2 | 1 | 0) + (1 | 3 | −2)?",
+     "o": [
+      "(3 | 4 | −2)",
+      "(3 | 3 | −2)",
+      "(3 | 4 | 2)",
+      "(2 | 3 | 0)"
+     ],
+     "a": 0,
+     "e": "Vektoren addiert man Zeile für Zeile. Das heißt: erst den einen Pfeil gehen, dann den anderen."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist 3 · (1 | −2 | 0)?",
+     "o": [
+      "(3 | −6 | 0)",
+      "(3 | −2 | 0)",
+      "(4 | 1 | 3)",
+      "(1 | −6 | 0)"
+     ],
+     "a": 0,
+     "e": "Die 3 wird mit jeder Zahl einzeln malgenommen. Der Pfeil wird dreimal so lang, die Richtung bleibt."
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben: A(2|3|−1) und B(4|5|−3). Berechne den Vektor AB und seine Länge.",
+     "be": 3,
+     "l": [
+      "Gegeben: zwei Punkte. Gesucht: der Pfeil AB und wie lang er ist.",
+      "AB = B − A. Warum? Ende minus Anfang, so kommt man von A nach B.",
+      "AB = (4−2 | 5−3 | −3−(−1)) = (2 | 2 | −2). Achtung bei der dritten Zeile: minus minus ergibt plus, also −3 + 1 = −2.",
+      "|AB| = √(2² + 2² + (−2)²). Warum? Länge = Wurzel aus der Summe der Quadrate. (−2)² ist +4, nicht −4.",
+      "|AB| = √(4 + 4 + 4) = √12 ≈ 3,46"
+     ],
+     "e": "Immer zuerst den Vektor, dann die Länge. Zwei getrennte Schritte."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme den Mittelpunkt M der Strecke AB mit A(−3|4|7) und B(2|1|1).",
+     "be": 2,
+     "l": [
+      "Gegeben: zwei Endpunkte. Gesucht: der Punkt genau in der Mitte.",
+      "M = (A + B) : 2. Warum? In der Mitte ist man bei jeder Zahl genau beim Durchschnitt.",
+      "M = ((−3+2):2 | (4+1):2 | (7+1):2) = (−1:2 | 5:2 | 8:2)",
+      "M(−0,5 | 2,5 | 4)"
+     ],
+     "e": "Zuerst addieren, dann durch 2. Zeile für Zeile."
+    },
+    {
+     "t": "auf",
+     "q": "ABCD ist ein Parallelogramm mit A(1|0|−3), B(4|2|−1) und C(−2|−1|3). Berechne die Koordinaten von D.",
+     "be": 3,
+     "l": [
+      "Gegeben: drei Ecken eines Parallelogramms. Gesucht: die vierte Ecke D.",
+      "Im Parallelogramm ist die gegenüberliegende Seite gleich lang und gleich gerichtet, also AD = BC.",
+      "BC = C − B = (−2−4 | −1−2 | 3−(−1)) = (−6 | −3 | 4)",
+      "D = A + BC. Warum? Von A aus denselben Weg gehen wie von B nach C.",
+      "D = (1−6 | 0−3 | −3+4) = (−5 | −3 | 1), also D(−5|−3|1)"
+     ],
+     "e": "Skizze machen hilft: A, B, C, D reihum. Das Muster steht im Heft bei V1.4."
+    }
+   ]
+  },
+  "mathe-v2": {
+   "name": "Vektoren 2: Parallel, Dreieck, Skalarprodukt",
+   "icon": "V2",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 06.01. · Stufe 2 von 4",
+   "ab": "2026-12-20",
+   "bis": "2027-01-06",
+   "formeln": [
+    [
+     "Parallel",
+     "a = k · b (ein k für alle Zeilen)"
+    ],
+    [
+     "Dreieck",
+     "AB ≠ k · AC"
+    ],
+    [
+     "Skalarprodukt",
+     "a ∘ b = a₁b₁ + a₂b₂ + a₃b₃"
+    ],
+    [
+     "senkrecht",
+     "a ∘ b = 0"
+    ],
+    [
+     "Winkel",
+     "> 0 spitz, = 0 rechter, < 0 stumpf"
+    ],
+    [
+     "Parallelogramm",
+     "AB = DC"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wann sind zwei Vektoren parallel?",
+     "o": [
+      "Wenn der eine ein Vielfaches des anderen ist: a = k · b",
+      "Wenn ihr Skalarprodukt 0 ist",
+      "Wenn sie gleich lang sind",
+      "Wenn die erste Zahl gleich ist"
+     ],
+     "a": 0,
+     "e": "Parallel heißt: gleiche Richtung (oder genau die Gegenrichtung). Der Pfeil wird nur gestreckt oder gestaucht, deshalb gibt es ein k, das jede Zeile erklärt."
+    },
+    {
+     "t": "mc",
+     "q": "Sind (2 | −4 | 6) und (1 | −2 | 3) parallel?",
+     "o": [
+      "Ja, mit k = 2",
+      "Nein, die Zahlen sind verschieden",
+      "Ja, mit k = 3",
+      "Nein, die Längen sind verschieden"
+     ],
+     "a": 0,
+     "e": "2 = 2·1, −4 = 2·(−2), 6 = 2·3. Alle drei Zeilen passen mit demselben k = 2. Verschiedene Längen stören nicht."
+    },
+    {
+     "t": "mc",
+     "q": "Sind (1 | 2 | 3) und (2 | 4 | 7) parallel?",
+     "o": [
+      "Nein, Zeile 1 und 2 geben k = 2, Zeile 3 braucht aber k = 7/3",
+      "Ja, mit k = 2",
+      "Ja, mit k = 7",
+      "Nein, weil die Zahlen ungerade sind"
+     ],
+     "a": 0,
+     "e": "Das k muss in allen drei Zeilen gleich sein. 2 = k·1 und 4 = k·2 geben k = 2. Dann müsste 7 = 2·3 = 6 sein, stimmt nicht."
+    },
+    {
+     "t": "tf",
+     "q": "Drei Punkte A, B, C bilden nur dann ein Dreieck, wenn AB kein Vielfaches von AC ist.",
+     "a": true,
+     "e": "Wäre AB ein Vielfaches von AC, würden die drei Punkte auf einer Geraden liegen. Ein Dreieck hat aber eine Fläche."
+    },
+    {
+     "t": "order",
+     "q": "Prüfen, ob A, B, C ein Dreieck bilden. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "AB und AC ausrechnen",
+      "Ansatz AB = k · AC aufschreiben",
+      "k aus jeder Zeile berechnen",
+      "Verschiedene k oder Widerspruch? Dann kein Vielfaches, also Dreieck"
+     ],
+     "e": "Erst Pfeile, dann Ansatz, dann Zeile für Zeile k, am Ende der Schluss."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist das Skalarprodukt (1|2|3) ∘ (4|−1|2)?",
+     "o": [
+      "8",
+      "(4 | −2 | 6)",
+      "6",
+      "12"
+     ],
+     "a": 0,
+     "e": "Zeile mal Zeile, dann alles addieren: 1·4 + 2·(−1) + 3·2 = 4 − 2 + 6 = 8. Das Ergebnis ist eine einzelne Zahl, kein Vektor."
+    },
+    {
+     "t": "mc",
+     "q": "Das Skalarprodukt zweier Vektoren ist 0. Was heißt das?",
+     "o": [
+      "Sie stehen senkrecht aufeinander (orthogonal)",
+      "Sie sind parallel",
+      "Sie sind gleich lang",
+      "Sie haben dieselbe Richtung"
+     ],
+     "a": 0,
+     "e": "a ∘ b = 0 ist der Test für einen rechten Winkel. Merk dir: Null heißt senkrecht."
+    },
+    {
+     "t": "mc",
+     "q": "AB ∘ AC = −6. Was sagt das über den Winkel bei A?",
+     "o": [
+      "Der Winkel ist stumpf (größer als 90°)",
+      "Der Winkel ist spitz (kleiner als 90°)",
+      "Der Winkel ist genau 90°",
+      "Man kann nichts sagen"
+     ],
+     "a": 0,
+     "e": "Skalarprodukt größer 0: spitz. Gleich 0: rechter Winkel. Kleiner 0: stumpf."
+    },
+    {
+     "t": "tf",
+     "q": "Wenn AB ∘ AC = 0 ist, hat das Dreieck bei A einen rechten Winkel.",
+     "a": true,
+     "e": "Beide Seiten, die an A hängen, stehen dann senkrecht aufeinander. Den Punkt für den rechten Winkel erkennst du daran, dass beide Vektoren dort anfangen."
+    },
+    {
+     "t": "mc",
+     "q": "a = (k | 2 | 3) und b = (1 | 1 | 2). Für welches k gilt a ∘ b = 0?",
+     "o": [
+      "k = −8",
+      "k = 8",
+      "k = −4",
+      "k = 4"
+     ],
+     "a": 0,
+     "e": "k·1 + 2·1 + 3·2 = 0, also k + 2 + 6 = 0, also k = −8. Das ist das Beispiel aus deinem Heft."
+    },
+    {
+     "t": "auf",
+     "q": "Untersuche, ob A(1|2|−1), B(3|0|2) und C(1|1|−2) ein Dreieck bilden.",
+     "be": 3,
+     "l": [
+      "Gegeben: drei Punkte. Gesucht: Liegen sie auf einer Geraden oder gibt es ein Dreieck?",
+      "AB = B − A = (2 | −2 | 3) und AC = C − A = (0 | −1 | −1)",
+      "Ansatz: AB = k · AC. Warum? Wären die Pfeile parallel, läge alles auf einer Linie.",
+      "Zeile 1: 2 = k · 0 = 0. Das stimmt nie, egal welches k. Schon hier ist Schluss.",
+      "AB ist kein Vielfaches von AC, also bilden A, B, C ein Dreieck."
+     ],
+     "e": "Sobald eine Zeile nicht aufgeht, bist du fertig. Du musst nicht alle drei prüfen."
+    },
+    {
+     "t": "auf",
+     "q": "Untersuche, ob das Dreieck ABC mit A(1|2|−1), B(3|0|2) und C(1|1|−2) bei A einen rechten Winkel hat.",
+     "be": 3,
+     "l": [
+      "Gegeben: Dreieck. Gesucht: Ist der Winkel bei A genau 90°?",
+      "AB = (2 | −2 | 3) und AC = (0 | −1 | −1). Beide Vektoren müssen bei A anfangen, weil der Winkel bei A gemeint ist.",
+      "Skalarprodukt: AB ∘ AC = 2·0 + (−2)·(−1) + 3·(−1) = 0 + 2 − 3 = −1",
+      "−1 ≠ 0, also nicht senkrecht. Es gibt keinen rechten Winkel bei A. Wegen −1 < 0 ist der Winkel stumpf."
+     ],
+     "e": "Test für rechten Winkel: Skalarprodukt ausrechnen, ist es 0?"
+    },
+    {
+     "t": "auf",
+     "q": "Für welchen Wert von a sind die Vektoren (3 | a | 2) und (2 | −4 | 1) orthogonal?",
+     "be": 2,
+     "l": [
+      "Gegeben: zwei Vektoren mit einer Unbekannten a. Gesucht: a so, dass sie senkrecht sind.",
+      "Orthogonal heißt: Skalarprodukt = 0. Das ist der Ansatz.",
+      "3·2 + a·(−4) + 2·1 = 0, also 6 − 4a + 2 = 0",
+      "8 − 4a = 0, also 4a = 8 und a = 2"
+     ],
+     "e": "Erst Skalarprodukt aufschreiben, dann wie eine normale Gleichung lösen."
+    },
+    {
+     "t": "auf",
+     "q": "A(1|0|2), B(3|1|3), C(4|3|3), D(2|2|2). Prüfe, ob ABCD ein Parallelogramm und ob es ein Rechteck ist.",
+     "be": 4,
+     "l": [
+      "Gegeben: vier Ecken. Gesucht: Parallelogramm? Rechteck?",
+      "Parallelogramm, wenn AB = DC (gegenüberliegende Seiten gleich).",
+      "AB = (2 | 1 | 1) und DC = C − D = (2 | 1 | 1). Gleich, also Parallelogramm.",
+      "Rechteck braucht zusätzlich einen rechten Winkel: AD = (1 | 2 | 0), AB ∘ AD = 2·1 + 1·2 + 1·0 = 4.",
+      "4 ≠ 0, also kein rechter Winkel: Es ist ein Parallelogramm, aber kein Rechteck."
+     ],
+     "e": "So lief es in V1.5 im Heft: erst Parallelogramm, dann rechter Winkel, dann Seitenlängen."
+    }
+   ]
+  },
+  "mathe-v3": {
+   "name": "Vektoren 3: Geraden und ihre Lage",
+   "icon": "V3",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 06.01. · Stufe 3 von 4",
+   "ab": "2026-12-20",
+   "bis": "2027-01-06",
+   "formeln": [
+    [
      "Gerade",
      "x = p + t · u"
     ],
     [
-     "Skalarprodukt",
-     "a∘b = a₁b₁ + a₂b₂ + a₃b₃"
+     "Richtung",
+     "u = AB = B − A"
     ],
     [
-     "senkrecht",
-     "a∘b = 0"
+     "Punktprobe",
+     "gleichsetzen, ein t für alle Zeilen"
     ],
     [
      "parallel",
-     "a = k · b"
+     "Richtungen Vielfache"
+    ],
+    [
+     "schneiden",
+     "gleichsetzen, 2 Zeilen lösen, 3. Probe"
+    ],
+    [
+     "windschief",
+     "nicht parallel, kein Schnittpunkt"
     ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wie sieht eine Geradengleichung im Raum aus?",
+     "o": [
+      "x = p + t · u",
+      "x = m · x + n",
+      "x = p · u",
+      "x = t + u"
+     ],
+     "a": 0,
+     "e": "p ist ein Punkt auf der Geraden (Stützvektor). u gibt die Richtung vor (Richtungsvektor). t ist die Zahl, die sagt, wie weit man in diese Richtung geht."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist bei g: x = (1|2|3) + t · (2|−1|1) der Stützvektor?",
+     "o": [
+      "(1 | 2 | 3)",
+      "(2 | −1 | 1)",
+      "t",
+      "(3 | 1 | 4)"
+     ],
+     "a": 0,
+     "e": "Der Stützvektor ist der feste Punkt, bei dem man startet. Der Vektor hinter dem t ist die Richtung."
+    },
+    {
+     "t": "mc",
+     "q": "Eine Gerade geht durch A(1|2|3) und B(3|1|4). Welchen Richtungsvektor nimmst du?",
+     "o": [
+      "AB = (2 | −1 | 1)",
+      "A + B = (4 | 3 | 7)",
+      "(1 | 2 | 3)",
+      "BA ist verboten"
+     ],
+     "a": 0,
+     "e": "Die Richtung von A nach B ist AB. Als Stützvektor nimmst du A oder B. (BA wäre auch richtig, nur in die andere Richtung.)"
+    },
+    {
+     "t": "mc",
+     "q": "g: x = (1|2|3) + t · (2|−1|1). Liegt P(5|0|5) auf g?",
+     "o": [
+      "Ja, für t = 2",
+      "Nein, weil 5 ≠ 1",
+      "Ja, für t = 5",
+      "Nein, weil t fehlt"
+     ],
+     "a": 0,
+     "e": "Gleichsetzen: 5 = 1+2t gibt t = 2. 0 = 2−t gibt t = 2. 5 = 3+t gibt t = 2. Überall t = 2, also liegt P auf g."
+    },
+    {
+     "t": "order",
+     "q": "Lage zweier Geraden prüfen. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "Richtungsvektoren auf Vielfache prüfen",
+      "Bei Vielfachen: Punktprobe, sonst Gleichungen gleichsetzen",
+      "Bei Punktprobe nicht erfüllt: echt parallel",
+      "Beim Gleichsetzen: LGS lösen, Probe mit der dritten Zeile"
+     ],
+     "e": "Erst parallel ja oder nein. Wenn ja, nur noch Punktprobe. Wenn nein, gleichsetzen."
+    },
+    {
+     "t": "mc",
+     "q": "Zwei Geraden sind nicht parallel und das Gleichungssystem hat keine Lösung. Was heißt das?",
+     "o": [
+      "Sie sind windschief",
+      "Sie sind identisch",
+      "Sie schneiden sich",
+      "Sie sind parallel"
+     ],
+     "a": 0,
+     "e": "Im Raum können Geraden aneinander vorbeigehen, ohne sich zu treffen und ohne parallel zu sein. Das nennt man windschief. Im Flachen (2D) geht das nicht."
+    },
+    {
+     "t": "tf",
+     "q": "Zwei Geraden im Raum, die nicht parallel sind, schneiden sich immer.",
+     "a": false,
+     "e": "Das stimmt nur in 2D. Im Raum können sie windschief sein."
+    },
+    {
+     "t": "mc",
+     "q": "Richtungsvektoren (1|2|3) und (2|4|6). Was heißt das für die Geraden?",
+     "o": [
+      "Parallel oder identisch",
+      "Sie schneiden sich",
+      "Sie sind windschief",
+      "Sie stehen senkrecht"
+     ],
+     "a": 0,
+     "e": "(2|4|6) = 2·(1|2|3), die Richtungen sind Vielfache. Ob echt parallel oder identisch, zeigt erst die Punktprobe."
+    },
+    {
+     "t": "auf",
+     "q": "Stelle die Gleichung der Geraden g durch A(1|2|3) und B(3|1|4) auf.",
+     "be": 2,
+     "l": [
+      "Gegeben: zwei Punkte. Gesucht: Gleichung der Geraden durch beide.",
+      "Stützvektor: A als Ortsvektor, also (1 | 2 | 3).",
+      "Richtungsvektor: AB = B − A = (3−1 | 1−2 | 4−3) = (2 | −1 | 1)",
+      "g: x = (1|2|3) + t · (2|−1|1) mit t ∈ ℝ. Das t nicht vergessen."
+     ],
+     "e": "Immer: ein Punkt zum Starten, ein Vektor für die Richtung."
+    },
+    {
+     "t": "auf",
+     "q": "Prüfe, ob der Punkt P(1|5|2) auf der Geraden g: x = (3|1|4) + t · (1|−2|1) liegt.",
+     "be": 3,
+     "l": [
+      "Gegeben: Punkt und Gerade. Gesucht: Liegt P auf g? Das heißt: gibt es ein t, das P erzeugt?",
+      "Gleichsetzen: (1|5|2) = (3|1|4) + t · (1|−2|1)",
+      "Zeile I: 1 = 3 + t, also t = −2. Zeile II: 5 = 1 − 2t, also t = −2. Zeile III: 2 = 4 + t, also t = −2.",
+      "Überall dasselbe t = −2. Also liegt P auf g."
+     ],
+     "e": "Kommt in einer Zeile ein anderes t heraus, liegt P nicht auf g."
+    },
+    {
+     "t": "auf",
+     "q": "Untersuche die Lage von g: x = (1|0|2) + t · (2|1|−1) und h: x = (0|1|3) + s · (−4|−2|2).",
+     "be": 4,
+     "l": [
+      "Gegeben: zwei Geraden. Gesucht: Lage (identisch, parallel, schneiden, windschief).",
+      "Richtungsvektoren: (−4|−2|2) = −2 · (2|1|−1). Vielfache, also parallel oder identisch.",
+      "Punktprobe: Liegt der Stützpunkt (0|1|3) von h auf g? Zeile I: 0 = 1 + 2t, also t = −0,5. Zeile II: 1 = 0 + t, also t = 1.",
+      "−0,5 ≠ 1, also liegt der Punkt nicht auf g. Die Geraden sind echt parallel."
+     ],
+     "e": "Bei Vielfachen nie gleich gleichsetzen. Eine Punktprobe reicht."
+    },
+    {
+     "t": "auf",
+     "q": "Untersuche die Lage von g: x = (1|0|2) + t · (1|1|0) und h: x = (3|4|0) + s · (0|1|−1) und bestimme einen möglichen Schnittpunkt.",
+     "be": 5,
+     "l": [
+      "Gegeben: zwei Geraden. Gesucht: Lage und ggf. Schnittpunkt.",
+      "Richtungen (1|1|0) und (0|1|−1) sind keine Vielfachen, also nicht parallel. Jetzt gleichsetzen.",
+      "I: 1 + t = 3, also t = 2. II: 0 + t = 4 + s, also 2 = 4 + s und s = −2.",
+      "Probe mit Zeile III (die du noch nicht benutzt hast): 2 + 0·t = 0 − s, also 2 = 2. Stimmt, die Geraden schneiden sich.",
+      "t = 2 in g einsetzen: (1+2 | 0+2 | 2+0) = (3 | 2 | 2). Schnittpunkt S(3|2|2)."
+     ],
+     "e": "Zwei Zeilen lösen, die dritte als Probe. Geht die Probe nicht auf, sind sie windschief."
+    }
+   ]
+  },
+  "mathe-v4": {
+   "name": "Vektoren 4: Ebenen",
+   "icon": "V4",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 06.01. · Stufe 4 von 4",
+   "ab": "2026-12-20",
+   "bis": "2027-01-06",
+   "formeln": [
+    [
+     "Ebene (Para)",
+     "x = p + r·u + s·v"
+    ],
+    [
+     "Richtungen",
+     "u = AB, v = AC"
+    ],
+    [
+     "Kreuzprodukt",
+     "(a₂b₃−a₃b₂ | a₃b₁−a₁b₃ | a₁b₂−a₂b₁)"
+    ],
+    [
+     "Normalenvektor",
+     "n = AB × AC"
+    ],
+    [
+     "Normalform",
+     "ax + by + cz = d, d = n ∘ p"
+    ],
+    [
+     "g und E",
+     "n ∘ u = 0 parallel, sonst Schnittpunkt"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wie sieht eine Ebene in Parameterform aus?",
+     "o": [
+      "x = p + r · u + s · v",
+      "x = p + t · u",
+      "x = p · u · v",
+      "n ∘ x = 0"
+     ],
+     "a": 0,
+     "e": "Ein Punkt p zum Starten und zwei verschiedene Richtungen u und v. Mit r und s kann man alle Punkte der Fläche erreichen."
+    },
+    {
+     "t": "mc",
+     "q": "Wie bekommst du Richtungsvektoren, wenn die Ebene durch A, B und C geht?",
+     "o": [
+      "u = AB und v = AC",
+      "u = A + B und v = A + C",
+      "u = A und v = B",
+      "u = AB und v = BA"
+     ],
+     "a": 0,
+     "e": "Von A aus zu B und von A aus zu C. Die beiden Vektoren dürfen nicht parallel sein, sonst spannen sie keine Fläche auf."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist das Kreuzprodukt (1|2|3) × (0|1|1)?",
+     "o": [
+      "(−1 | −1 | 1)",
+      "(0 | 2 | 3)",
+      "6",
+      "(1 | 3 | 4)"
+     ],
+     "a": 0,
+     "e": "Rechenweg: erste Zeile 2·1 − 3·1 = −1. Zweite Zeile 3·0 − 1·1 = −1. Dritte Zeile 1·1 − 2·0 = 1. Das Ergebnis ist ein Vektor, der auf beiden senkrecht steht."
+    },
+    {
+     "t": "mc",
+     "q": "Wofür brauchst du das Kreuzprodukt AB × AC bei einer Ebene?",
+     "o": [
+      "Es liefert den Normalenvektor n, der senkrecht auf der Ebene steht",
+      "Es liefert den Abstand zum Ursprung",
+      "Es liefert den Mittelpunkt",
+      "Es liefert die Länge von AB"
+     ],
+     "a": 0,
+     "e": "Der Normalenvektor n steht senkrecht auf der ganzen Ebene. Mit ihm schreibt man die Ebene in Normalform auf."
+    },
+    {
+     "t": "mc",
+     "q": "Wie lautet die Normalform einer Ebene?",
+     "o": [
+      "n ∘ x = n ∘ p, also ax + by + cz = d",
+      "x = p + r·u + s·v",
+      "n × x = 0",
+      "x = n + p"
+     ],
+     "a": 0,
+     "e": "Alle Punkte x der Ebene erfüllen: der Pfeil von p nach x steht senkrecht zu n. Rechts steht eine feste Zahl d = n ∘ p."
+    },
+    {
+     "t": "mc",
+     "q": "E: 2x + y − z = 2. Liegt P(1|1|1) in E?",
+     "o": [
+      "Ja: 2 + 1 − 1 = 2",
+      "Nein: 1 ≠ 2",
+      "Nein: 2 + 1 + 1 = 4",
+      "Ja: weil alle Zahlen 1 sind"
+     ],
+     "a": 0,
+     "e": "Punktprobe: Zahlen von P für x, y, z einsetzen. Wenn links dasselbe herauskommt wie rechts, liegt P in E."
+    },
+    {
+     "t": "mc",
+     "q": "g hat den Richtungsvektor u, E den Normalenvektor n. Was gilt, wenn n ∘ u = 0 ist?",
+     "o": [
+      "g verläuft parallel zu E (oder liegt in E)",
+      "g schneidet E in genau einem Punkt",
+      "g steht senkrecht auf E",
+      "g ist windschief zu E"
+     ],
+     "a": 0,
+     "e": "n ∘ u = 0 heißt: Richtung von g steht senkrecht zu n, läuft also flach an der Ebene entlang. Ob drin oder nur parallel, zeigt die Punktprobe."
+    },
+    {
+     "t": "tf",
+     "q": "Wenn n ∘ u ≠ 0 ist, schneidet die Gerade die Ebene in genau einem Punkt.",
+     "a": true,
+     "e": "Die Gerade läuft dann nicht flach an der Ebene entlang, sie muss irgendwo hindurch."
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben: A(1|0|2), B(3|1|2), C(1|2|5). Bestimme die Ebene durch A, B und C in Normalform.",
+     "be": 5,
+     "l": [
+      "Gegeben: drei Punkte. Gesucht: Ebene als ax + by + cz = d.",
+      "AB = (2 | 1 | 0) und AC = (0 | 2 | 3). Das sind die zwei Richtungen in der Ebene.",
+      "Normalenvektor n = AB × AC. Erste Zeile: 1·3 − 0·2 = 3. Zweite Zeile: 0·0 − 2·3 = −6. Dritte Zeile: 2·2 − 1·0 = 4. n = (3 | −6 | 4).",
+      "d = n ∘ A = 3·1 + (−6)·0 + 4·2 = 11",
+      "E: 3x − 6y + 4z = 11. Probe mit B: 9 − 6 + 8 = 11. Stimmt. Probe mit C: 3 − 12 + 20 = 11. Stimmt."
+     ],
+     "e": "Die Probe mit den anderen Punkten schützt vor Rechenfehlern beim Kreuzprodukt."
+    },
+    {
+     "t": "auf",
+     "q": "E: 3x − 6y + 4z = 11 und g: x = t · (1|1|1). Bestimme den Schnittpunkt von g und E.",
+     "be": 4,
+     "l": [
+      "Gegeben: Ebene und Gerade. Gesucht: der gemeinsame Punkt.",
+      "Vorab: n ∘ u = 3·1 + (−6)·1 + 4·1 = 1 ≠ 0. Also schneidet g die Ebene in genau einem Punkt.",
+      "Punkte von g haben die Form (t | t | t). Das setzt du in E ein: 3t − 6t + 4t = 11.",
+      "t = 11. Warum? 3 − 6 + 4 ergibt 1, also 1·t = 11.",
+      "t = 11 in g einsetzen: S(11 | 11 | 11). Probe: 33 − 66 + 44 = 11."
+     ],
+     "e": "Gerade in die Ebene einsetzen: ein Gleichung, ein t."
+    },
+    {
+     "t": "auf",
+     "q": "E: x = (1|0|2) + r · (2|1|0) + s · (0|2|3). Liegt Q(3|3|5) in E?",
+     "be": 4,
+     "l": [
+      "Gegeben: Ebene und Punkt. Gesucht: Gibt es r und s, die Q erzeugen?",
+      "Gleichsetzen: (3|3|5) = (1|0|2) + r · (2|1|0) + s · (0|2|3)",
+      "I: 3 = 1 + 2r, also r = 1. II: 3 = 0 + r + 2s, also 3 = 1 + 2s und s = 1.",
+      "Probe mit III: 5 = 2 + 0·r + 3s = 2 + 3 = 5. Stimmt.",
+      "Alle drei Zeilen gehen auf, also liegt Q in E."
+     ],
+     "e": "Zwei Zeilen zum Lösen, die dritte zur Kontrolle, genau wie bei Geraden."
+    }
+   ]
+  },
+  "mathe-d1": {
+   "name": "Ableiten 1: Steigung und Grundregeln",
+   "icon": "D1",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 27.01. · Stufe 1 von 4: Grundlagen",
+   "ab": "2026-12-20",
+   "bis": "2027-01-27",
+   "formeln": [
+    [
+     "Steigung",
+     "m = Δy : Δx"
+    ],
+    [
+     "Potenzregel",
+     "xⁿ → n · xⁿ⁻¹"
+    ],
+    [
+     "Faktorregel",
+     "a · g(x) → a · g'(x)"
+    ],
+    [
+     "Summenregel",
+     "Teil für Teil ableiten"
+    ],
+    [
+     "Konstante",
+     "fällt weg (Ableitung 0)"
+    ],
+    [
+     "Steigung bei x₀",
+     "f'(x₀) ausrechnen"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Was sagt die Steigung einer Geraden?",
+     "o": [
+      "Wie viel y dazukommt, wenn man einen Schritt nach rechts geht",
+      "Wo die Gerade die y-Achse schneidet",
+      "Wie lang die Gerade ist",
+      "Wo die Gerade die x-Achse schneidet"
+     ],
+     "a": 0,
+     "e": "Steigung 2 heißt: ein Schritt nach rechts, zwei Schritte nach oben. Steigung −1: ein Schritt nach rechts, einer nach unten."
+    },
+    {
+     "t": "mc",
+     "q": "Die Punkte (3|1) und (5|3) liegen auf einer Geraden. Wie groß ist die Steigung m?",
+     "o": [
+      "m = 1",
+      "m = 2",
+      "m = 1/2",
+      "m = −1"
+     ],
+     "a": 0,
+     "e": "m = Δy : Δx = (3−1) : (5−3) = 2 : 2 = 1. Immer y-Unterschied durch x-Unterschied."
+    },
+    {
+     "t": "mc",
+     "q": "Was gibt die Ableitung f'(x) an?",
+     "o": [
+      "Die Steigung des Graphen an der Stelle x",
+      "Den y-Wert an der Stelle x",
+      "Die Nullstellen von f",
+      "Die Fläche unter dem Graphen"
+     ],
+     "a": 0,
+     "e": "Bei einer Kurve ändert sich die Steigung von Punkt zu Punkt. Die Ableitung ist die Formel, die dir an jeder Stelle die Steigung liefert."
+    },
+    {
+     "t": "mc",
+     "q": "Wie lautet die Potenzregel?",
+     "o": [
+      "f(x) = xⁿ  →  f'(x) = n · xⁿ⁻¹",
+      "f'(x) = n · xⁿ",
+      "f'(x) = xⁿ⁻¹",
+      "f'(x) = (n−1) · xⁿ"
+     ],
+     "a": 0,
+     "e": "Merksatz: Hochzahl nach vorne holen, dann die Hochzahl um 1 kleiner machen."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = x³?",
+     "o": [
+      "3x²",
+      "x²",
+      "3x³",
+      "x⁴/4"
+     ],
+     "a": 0,
+     "e": "Die 3 holst du nach vorne, aus x³ wird x². Also 3·x²."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = x²?",
+     "o": [
+      "2x",
+      "x",
+      "2x²",
+      "x³"
+     ],
+     "a": 0,
+     "e": "2 nach vorne, aus x² wird x¹ = x. Also 2·x = 2x."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = 5x⁴?",
+     "o": [
+      "20x³",
+      "5x³",
+      "4x³",
+      "20x⁴"
+     ],
+     "a": 0,
+     "e": "Faktorregel: die Zahl vorne bleibt stehen. Dann Potenzregel: 4 nach vorne gibt 5·4 = 20, Hochzahl 4−1 = 3."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = 3x² − 4x + 7?",
+     "o": [
+      "6x − 4",
+      "6x − 4x + 7",
+      "3x − 4",
+      "6x + 7"
+     ],
+     "a": 0,
+     "e": "Summenregel: jeden Teil einzeln. 3x² gibt 6x. −4x ist −4x¹, also −4·x⁰ = −4. Die 7 ist eine Konstante und fällt weg."
+    },
+    {
+     "t": "tf",
+     "q": "Eine Zahl ohne x (Konstante) fällt beim Ableiten weg.",
+     "a": true,
+     "e": "Eine Konstante hat keine Steigung: sie ist eine waagerechte Linie. Steigung 0."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = x⁻¹ (das ist 1/x)?",
+     "o": [
+      "f'(x) = −x⁻²",
+      "f'(x) = x⁻²",
+      "f'(x) = −x⁰",
+      "f'(x) = −x"
+     ],
+     "a": 0,
+     "e": "Potenzregel mit n = −1: −1 · x^(−1−1) = −1 · x⁻². Die Hochzahl wird um 1 kleiner, also von −1 auf −2."
+    },
+    {
+     "t": "order",
+     "q": "Steigung an einer Stelle ausrechnen. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "Funktion f(x) zu f'(x) ableiten",
+      "Die gewünschte Stelle für x in f'(x) einsetzen",
+      "Das Ergebnis ist die Steigung an der Stelle"
+     ],
+     "e": "Nicht in f(x) einsetzen. Das gibt den y-Wert, nicht die Steigung."
+    },
+    {
+     "t": "mc",
+     "q": "f(x) = x². Wie groß ist die Steigung bei x = 3?",
+     "o": [
+      "6",
+      "9",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "e": "f'(x) = 2x. Einsetzen: 2·3 = 6. (9 wäre f(3), der y-Wert.)"
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben: f(x) = 2x³ − 5x² + 3x − 7. Bestimme die Steigung an der Stelle x = 2.",
+     "be": 3,
+     "l": [
+      "Gegeben: Funktion und Stelle. Gesucht: Steigung dort. Steigung heißt immer: f'(x) bestimmen.",
+      "Ableiten, Teil für Teil: 2x³ gibt 6x², −5x² gibt −10x, 3x gibt 3, die −7 fällt weg.",
+      "f'(x) = 6x² − 10x + 3",
+      "x = 2 einsetzen: f'(2) = 6·4 − 10·2 + 3 = 24 − 20 + 3 = 7",
+      "Die Steigung bei x = 2 beträgt 7."
+     ],
+     "e": "Erst ableiten, dann einsetzen. Nie umgekehrt."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Stelle, an der der Graph von f(x) = x² − 4x die Steigung 3 hat.",
+     "be": 3,
+     "l": [
+      "Gegeben: f(x) = x² − 4x. Gesucht: x, bei dem die Steigung 3 ist.",
+      "Steigung heißt f'. Erst ableiten: f'(x) = 2x − 4",
+      "Steigung soll 3 sein, also f'(x) = 3 setzen: 2x − 4 = 3",
+      "Gleichung lösen: 2x = 7, also x = 3,5",
+      "Bei x = 3,5 hat der Graph die Steigung 3."
+     ],
+     "e": "Hier ist die Steigung gegeben und die Stelle gesucht. Das ist die umgekehrte Richtung."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Stelle, an der der Graph von g(x) = x² − 4x waagerecht verläuft (Steigung 0).",
+     "be": 3,
+     "l": [
+      "Gegeben: g(x) = x² − 4x. Gesucht: x, bei dem der Graph waagerecht ist.",
+      "Waagerecht heißt Steigung 0, also g'(x) = 0.",
+      "g'(x) = 2x − 4. Gleich 0 setzen: 2x − 4 = 0",
+      "2x = 4, also x = 2"
+     ],
+     "e": "Das ist der erste Schritt bei Extrempunkten: Ableitung gleich 0."
+    }
+   ]
+  },
+  "mathe-d2": {
+   "name": "Ableiten 2: Ketten- und Produktregel",
+   "icon": "D2",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 27.01. · Stufe 2 von 4",
+   "ab": "2026-12-20",
+   "bis": "2027-01-27",
+   "formeln": [
+    [
+     "Kettenregel",
+     "außen ableiten · innen ableiten"
+    ],
+    [
+     "Beispiel",
+     "(2x−4)³ → 3·(2x−4)²·2"
+    ],
+    [
+     "Produktregel",
+     "(u·v)' = u'·v + u·v'"
+    ],
+    [
+     "Probe",
+     "ausmultiplizieren und normal ableiten"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wann brauchst du die Kettenregel?",
+     "o": [
+      "Wenn eine Klammer hoch etwas steht, zum Beispiel (2x − 4)³",
+      "Wenn zwei Klammern mal genommen werden",
+      "Wenn nur ein x in der Funktion steht",
+      "Wenn die Funktion eine Zahl ist"
+     ],
+     "a": 0,
+     "e": "Die Funktion besteht aus einem Inneren (Klammer) und einem Äußeren (Hochzahl). Beides muss beim Ableiten berücksichtigt werden."
+    },
+    {
+     "t": "mc",
+     "q": "Wie leitest du f(x) = (2x − 4)³ ab?",
+     "o": [
+      "3 · (2x − 4)² · 2",
+      "3 · (2x − 4)²",
+      "3 · 2²",
+      "(2x − 4)³ · 2"
+     ],
+     "a": 0,
+     "e": "Äußere Ableitung: 3 nach vorne, Klammer bleibt stehen, Hochzahl 2. Innere Ableitung: (2x − 4)' = 2. Beides malnehmen."
+    },
+    {
+     "t": "order",
+     "q": "Kettenregel anwenden. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "Äußere Funktion ableiten, die Klammer bleibt unverändert stehen",
+      "Innere Funktion (die Klammer) ableiten",
+      "Beides miteinander malnehmen"
+     ],
+     "e": "Außen ableiten, innen stehen lassen, dann mal Innere Ableitung."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = (3x − 2)⁴?",
+     "o": [
+      "12 · (3x − 2)³",
+      "4 · (3x − 2)³",
+      "12 · (3x − 2)⁴",
+      "4 · 3³"
+     ],
+     "a": 0,
+     "e": "Außen: 4·(3x−2)³. Innen: (3x−2)' = 3. Malnehmen: 4·3 = 12."
+    },
+    {
+     "t": "mc",
+     "q": "f(x) = (2x − 4)³. Wie groß ist f'(3)?",
+     "o": [
+      "24",
+      "12",
+      "6",
+      "8"
+     ],
+     "a": 0,
+     "e": "f'(x) = 3·(2x−4)²·2 = 6·(2x−4)². Bei x = 3: 6·(6−4)² = 6·4 = 24."
+    },
+    {
+     "t": "mc",
+     "q": "Wann brauchst du die Produktregel?",
+     "o": [
+      "Wenn zwei Teile mit x miteinander malgenommen werden, zum Beispiel (x² − 4)·(x + 1)",
+      "Wenn eine Klammer hoch etwas steht",
+      "Wenn man Teile addiert",
+      "Wenn die Funktion konstant ist"
+     ],
+     "a": 0,
+     "e": "Zwei Funktionen mit x, die malgenommen werden, kann man nicht einzeln ableiten und malnehmen."
+    },
+    {
+     "t": "mc",
+     "q": "Wie lautet die Produktregel für f = u · v?",
+     "o": [
+      "f' = u' · v + u · v'",
+      "f' = u' · v'",
+      "f' = u · v'",
+      "f' = u' + v'"
+     ],
+     "a": 0,
+     "e": "Merksatz: Ableitung vom ersten mal zweites, plus erstes mal Ableitung vom zweiten."
+    },
+    {
+     "t": "order",
+     "q": "Produktregel anwenden. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "u und v festlegen",
+      "u' und v' ableiten",
+      "In u'·v + u·v' einsetzen",
+      "Zusammenfassen und vereinfachen"
+     ],
+     "e": "Erst alles aufschreiben, dann einsetzen. So passieren keine Flüchtigkeitsfehler."
+    },
+    {
+     "t": "tf",
+     "q": "Bei f(x) = (x² − 4)(x + 1) darf man jeden Teil einzeln ableiten und die Ableitungen malnehmen.",
+     "a": false,
+     "e": "Dann käme 2x·1 heraus. Das stimmt nicht. Du brauchst u'·v + u·v'."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist die Ableitung von f(x) = x² · (x + 2)?",
+     "o": [
+      "3x² + 4x",
+      "2x",
+      "3x² + 2x",
+      "2x · 1"
+     ],
+     "a": 0,
+     "e": "u = x², u' = 2x, v = x + 2, v' = 1. Dann 2x·(x+2) + x²·1 = 2x² + 4x + x² = 3x² + 4x. Probe: ausmultipliziert x³ + 2x², abgeleitet 3x² + 4x."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Ableitung von f(x) = (x² − 4x)³.",
+     "be": 3,
+     "l": [
+      "Gegeben: eine Klammer hoch 3. Also Kettenregel.",
+      "Äußere Ableitung: 3 nach vorne, Klammer bleibt, Hochzahl 2. Das gibt 3 · (x² − 4x)².",
+      "Innere Ableitung: (x² − 4x)' = 2x − 4",
+      "Malnehmen: f'(x) = 3 · (x² − 4x)² · (2x − 4)"
+     ],
+     "e": "Hier musst du nichts ausmultiplizieren. Die Klammerform reicht."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Ableitung von f(x) = (x² − 4) · (x + 1).",
+     "be": 3,
+     "l": [
+      "Gegeben: zwei Teile mit x, die malgenommen werden. Also Produktregel.",
+      "u = x² − 4, also u' = 2x. v = x + 1, also v' = 1.",
+      "f' = u'·v + u·v' = 2x·(x + 1) + (x² − 4)·1",
+      "Ausmultiplizieren: 2x² + 2x + x² − 4 = 3x² + 2x − 4",
+      "Probe: f(x) = x³ + x² − 4x − 4, abgeleitet 3x² + 2x − 4. Gleich."
+     ],
+     "e": "Wenn es schnell geht, kannst du auch ausmultiplizieren und normal ableiten. Zum Üben nimm die Produktregel."
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben ist g(x) = (3x − 2)³. Bestimme die Steigung an der Stelle x = 1.",
+     "be": 3,
+     "l": [
+      "Gegeben: Funktion mit Klammer hoch 3. Gesucht: Steigung bei x = 1, also g'(1).",
+      "Kettenregel: außen 3·(3x−2)², innen 3. Also g'(x) = 3·(3x−2)²·3 = 9·(3x−2)²",
+      "x = 1 einsetzen: g'(1) = 9·(3−2)² = 9·1² = 9",
+      "Die Steigung bei x = 1 beträgt 9."
+     ],
+     "e": "Erst Ableitung bilden, dann einsetzen."
+    }
+   ]
+  },
+  "mathe-d3": {
+   "name": "Ableiten 3: Extrema, Krümmung, Wendepunkte",
+   "icon": "D3",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 27.01. · Stufe 3 von 4",
+   "ab": "2026-12-20",
+   "bis": "2027-01-27",
+   "formeln": [
+    [
+     "Steigen / Fallen",
+     "f' > 0 steigt, f' < 0 fällt"
+    ],
+    [
+     "Extremstelle",
+     "f'(x) = 0"
+    ],
+    [
+     "Hochpunkt",
+     "f'' < 0 (Rechtskurve)"
+    ],
+    [
+     "Tiefpunkt",
+     "f'' > 0 (Linkskurve)"
+    ],
+    [
+     "Wendepunkt",
+     "f'' = 0 und f''' ≠ 0"
+    ],
+    [
+     "y-Wert",
+     "x in f(x) einsetzen"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Was bedeutet f'(x) > 0 auf einem Intervall?",
+     "o": [
+      "Der Graph steigt dort (streng monoton wachsend)",
+      "Der Graph fällt dort",
+      "Der Graph hat dort einen Hochpunkt",
+      "Der Graph ist dort rechtsgekrümmt"
+     ],
+     "a": 0,
+     "e": "f' ist die Steigung. Positive Steigung heißt: von links nach rechts geht es bergauf."
+    },
+    {
+     "t": "mc",
+     "q": "Was musst du lösen, um mögliche Extremstellen zu finden?",
+     "o": [
+      "f'(x) = 0",
+      "f(x) = 0",
+      "f''(x) = 0",
+      "f'(x) = 1"
+     ],
+     "a": 0,
+     "e": "An einem Hoch- oder Tiefpunkt ist die Tangente waagerecht, also Steigung 0."
+    },
+    {
+     "t": "mc",
+     "q": "f'(x₀) = 0 und f''(x₀) < 0. Was liegt vor?",
+     "o": [
+      "Ein Hochpunkt",
+      "Ein Tiefpunkt",
+      "Ein Wendepunkt",
+      "Ein Sattelpunkt"
+     ],
+     "a": 0,
+     "e": "f'' < 0 heißt Rechtskurve, der Graph sieht dort aus wie ein Berg. Oben auf dem Berg ist der Hochpunkt."
+    },
+    {
+     "t": "mc",
+     "q": "f'(x₀) = 0 und f''(x₀) > 0. Was liegt vor?",
+     "o": [
+      "Ein Tiefpunkt",
+      "Ein Hochpunkt",
+      "Ein Wendepunkt",
+      "Ein Sattelpunkt"
+     ],
+     "a": 0,
+     "e": "f'' > 0 heißt Linkskurve, der Graph sieht dort aus wie ein Tal (U). Unten im Tal ist der Tiefpunkt."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Bedingung gilt für einen Wendepunkt?",
+     "o": [
+      "f''(x) = 0 und f'''(x) ≠ 0",
+      "f'(x) = 0 und f''(x) = 0",
+      "f''(x) = 0 und f'''(x) = 0",
+      "f'(x) = 0 und f'''(x) ≠ 0"
+     ],
+     "a": 0,
+     "e": "Am Wendepunkt wechselt die Krümmung. Dafür muss f'' = 0 sein und danach das Vorzeichen wechseln, was f''' ≠ 0 sicherstellt."
+    },
+    {
+     "t": "tf",
+     "q": "Bei f''(x) > 0 ist der Graph rechtsgekrümmt.",
+     "a": false,
+     "e": "f'' > 0 heißt linksgekrümmt. Merk dir: plus = Linkskurve = U-Form, minus = Rechtskurve."
+    },
+    {
+     "t": "order",
+     "q": "Extrempunkte bestimmen. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "f'(x) und f''(x) ableiten",
+      "f'(x) = 0 setzen und nach x lösen",
+      "Lösungen in f''(x) einsetzen: Vorzeichen zeigt Hoch- oder Tiefpunkt",
+      "x in f(x) einsetzen für den y-Wert"
+     ],
+     "e": "Das ist der Standardablauf. Er kommt in fast jeder KA vor."
+    },
+    {
+     "t": "mc",
+     "q": "Aus der Angabe „Hochpunkt bei x = 2“ folgt für die Funktion:",
+     "o": [
+      "f'(2) = 0",
+      "f(2) = 0",
+      "f''(2) = 0",
+      "f'(0) = 2"
+     ],
+     "a": 0,
+     "e": "Hochpunkt heißt waagerechte Tangente, also Steigung 0. Gemeint ist f', nicht f."
+    },
+    {
+     "t": "mc",
+     "q": "Wo ist der Graph von f monoton fallend?",
+     "o": [
+      "Wo f'(x) < 0 ist",
+      "Wo f(x) < 0 ist",
+      "Wo f''(x) < 0 ist",
+      "Wo f'(x) = 0 ist"
+     ],
+     "a": 0,
+     "e": "Fallen heißt negative Steigung. Das sagt f', nicht f."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme Hoch- und Tiefpunkte von f(x) = x³ − 3x.",
+     "be": 5,
+     "l": [
+      "Gegeben: f(x) = x³ − 3x. Gesucht: alle Hoch- und Tiefpunkte.",
+      "Ableitungen: f'(x) = 3x² − 3 und f''(x) = 6x",
+      "f'(x) = 0: 3x² − 3 = 0, also x² = 1, also x₁ = 1 und x₂ = −1",
+      "f''(1) = 6 > 0, also Tiefpunkt. f''(−1) = −6 < 0, also Hochpunkt.",
+      "y-Werte: f(1) = 1 − 3 = −2 und f(−1) = −1 + 3 = 2",
+      "Tiefpunkt T(1 | −2), Hochpunkt H(−1 | 2)"
+     ],
+     "e": "Bei x² = 1 nicht die negative Lösung vergessen."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme den Wendepunkt von f(x) = x³ − 3x² + 3.",
+     "be": 4,
+     "l": [
+      "Gegeben: f(x) = x³ − 3x² + 3. Gesucht: Wendepunkt.",
+      "Ableitungen: f'(x) = 3x² − 6x, f''(x) = 6x − 6, f'''(x) = 6",
+      "Bedingung: f''(x) = 0. Also 6x − 6 = 0, also x = 1.",
+      "f'''(1) = 6 ≠ 0. Damit ist es wirklich ein Wendepunkt.",
+      "y-Wert: f(1) = 1 − 3 + 3 = 1. Wendepunkt W(1 | 1)."
+     ],
+     "e": "Wendepunkt: zweite Ableitung null, dritte ungleich null."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Intervalle, in denen f(x) = x³ − 3x steigt oder fällt.",
+     "be": 4,
+     "l": [
+      "Gegeben: f(x) = x³ − 3x. Gesucht: wo steigt der Graph, wo fällt er?",
+      "Steigen und Fallen sagt f'(x) = 3x² − 3. Nullstellen von f': x = −1 und x = 1.",
+      "Die Nullstellen teilen die x-Achse in drei Teile. In jedem Teil eine Probe: x = −2: f'(−2) = 9 > 0. x = 0: f'(0) = −3 < 0. x = 2: f'(2) = 9 > 0.",
+      "Ergebnis: steigend für x < −1 und x > 1, fallend für −1 < x < 1."
+     ],
+     "e": "Probe-Werte aus der Mitte jedes Abschnitts nehmen."
+    },
+    {
+     "t": "auf",
+     "q": "Gegeben: f_t(x) = x³ − 3t·x² + 1 mit t > 0. Bestimme die Extrempunkte in Abhängigkeit von t.",
+     "be": 6,
+     "l": [
+      "Gegeben: Funktion mit Parameter t. Gesucht: Extrempunkte. t ist einfach eine feste Zahl, die du mitschleppst.",
+      "f'(x) = 3x² − 6t·x und f''(x) = 6x − 6t",
+      "f'(x) = 0: 3x(x − 2t) = 0, also x₁ = 0 und x₂ = 2t",
+      "f''(0) = −6t < 0, weil t > 0. Also Hochpunkt. f''(2t) = 12t − 6t = 6t > 0. Also Tiefpunkt.",
+      "y-Werte: f(0) = 1 und f(2t) = 8t³ − 12t³ + 1 = −4t³ + 1",
+      "Hochpunkt H(0 | 1), Tiefpunkt T(2t | −4t³ + 1)"
+     ],
+     "e": "Der Parameter ändert nichts am Ablauf, nur am Rechnen mit Buchstaben."
+    }
+   ]
+  },
+  "mathe-d4": {
+   "name": "Ableiten 4: Tangente, Normale, Parameter",
+   "icon": "D4",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 27.01. · Stufe 4 von 4",
+   "ab": "2026-12-20",
+   "bis": "2027-01-27",
+   "formeln": [
+    [
+     "Tangente",
+     "y = m·x + n, m = f'(x₀)"
+    ],
+    [
+     "n",
+     "Berührpunkt einsetzen"
+    ],
+    [
+     "Normale",
+     "m_N = −1 : m_T"
+    ],
+    [
+     "Steigungswinkel",
+     "tan α = m"
+    ],
+    [
+     "Punkt auf Graph",
+     "f(x) = y"
+    ],
+    [
+     "Extremstelle",
+     "f'(x) = 0"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Welche Form hat die Gleichung einer Tangente?",
+     "o": [
+      "y = m · x + n mit m = f'(x₀)",
+      "y = f(x₀)",
+      "y = f'(x) + n",
+      "x = m · y + n"
+     ],
+     "a": 0,
+     "e": "Eine Tangente ist eine Gerade. Ihre Steigung m ist die Steigung der Kurve im Berührpunkt, also f'(x₀)."
+    },
+    {
+     "t": "mc",
+     "q": "Wie bekommst du das n der Tangente?",
+     "o": [
+      "Den Berührpunkt P einsetzen: y_P = m · x_P + n",
+      "n = f'(x₀)",
+      "n = m · 2",
+      "n ist immer 0"
+     ],
+     "a": 0,
+     "e": "Die Gerade muss durch den Berührpunkt gehen. Also setzt du x_P und y_P ein und löst nach n auf."
+    },
+    {
+     "t": "mc",
+     "q": "Die Tangente hat die Steigung m = −1. Welche Steigung hat die Normale?",
+     "o": [
+      "1",
+      "−1",
+      "0",
+      "−1/2"
+     ],
+     "a": 0,
+     "e": "Normale steht senkrecht auf der Tangente. Es gilt m_N = −1 : m_T. Hier −1 : (−1) = 1."
+    },
+    {
+     "t": "tf",
+     "q": "Tangente und Normale im selben Punkt stehen senkrecht aufeinander.",
+     "a": true,
+     "e": "Das ist die Definition der Normalen: die Gerade, die im Berührpunkt senkrecht zur Tangente steht."
+    },
+    {
+     "t": "mc",
+     "q": "Wie groß ist der Steigungswinkel α bei der Steigung m = 3?",
+     "o": [
+      "α = tan⁻¹(3) ≈ 71,57°",
+      "α = 3°",
+      "α = 1/3",
+      "α = 3 · 90°"
+     ],
+     "a": 0,
+     "e": "Es gilt tan(α) = m. Um den Winkel zu bekommen, nimmst du den Taschenrechner und tan⁻¹."
+    },
+    {
+     "t": "mc",
+     "q": "Aus „Der Punkt P(1 | 3) liegt auf dem Graphen von f“ folgt:",
+     "o": [
+      "f(1) = 3",
+      "f'(1) = 3",
+      "f(3) = 1",
+      "f''(1) = 3"
+     ],
+     "a": 0,
+     "e": "Punkt auf dem Graphen heißt: x einsetzen ergibt y. Erst f, nicht f'."
+    },
+    {
+     "t": "mc",
+     "q": "Aus „waagerechte Tangente bei x = −1“ folgt:",
+     "o": [
+      "f'(−1) = 0",
+      "f(−1) = 0",
+      "f''(−1) = 0",
+      "f'(0) = −1"
+     ],
+     "a": 0,
+     "e": "Waagerecht heißt Steigung 0, und die Steigung ist f'."
+    },
+    {
+     "t": "mc",
+     "q": "f_t(x) = x² − 3t·x + 4 geht durch P(5 | −1). Wie groß ist t?",
+     "o": [
+      "t = 2",
+      "t = −2",
+      "t = 6",
+      "t = 4"
+     ],
+     "a": 0,
+     "e": "P einsetzen: −1 = 25 − 15t + 4. Das ist −1 = 29 − 15t, also 15t = 30 und t = 2."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Gleichung der Tangente an f(x) = x³ + 2x² + 2 im Punkt P(−1 | 3).",
+     "be": 5,
+     "l": [
+      "Gegeben: Funktion und Berührpunkt P(−1|3). Gesucht: Tangente y = m·x + n.",
+      "Kontrolle: f(−1) = −1 + 2 + 2 = 3. Der Punkt liegt wirklich auf dem Graphen.",
+      "f'(x) = 3x² + 4x. Steigung m = f'(−1) = 3 − 4 = −1.",
+      "Punkt einsetzen: 3 = −1·(−1) + n, also 3 = 1 + n und n = 2.",
+      "Tangente: y = −x + 2"
+     ],
+     "e": "Reihenfolge: Ableiten, Steigung bei x_P, n über den Punkt."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme die Gleichung der Normalen an f(x) = x³ + 2x² + 2 im Punkt P(−1 | 3).",
+     "be": 4,
+     "l": [
+      "Gegeben: gleiche Funktion und gleicher Punkt. Gesucht: Normale.",
+      "Tangentensteigung: m_T = f'(−1) = −1.",
+      "Normalensteigung: m_N = −1 : m_T = −1 : (−1) = 1.",
+      "Punkt einsetzen: 3 = 1·(−1) + n, also n = 4.",
+      "Normale: y = x + 4"
+     ],
+     "e": "Normale und Tangente haben denselben Berührpunkt, nur andere Steigung."
+    },
+    {
+     "t": "auf",
+     "q": "Bestimme t so, dass der Scheitelpunkt von f_t(x) = x² − 3t·x + 4 den x-Wert 6 hat.",
+     "be": 4,
+     "l": [
+      "Gegeben: Parabel mit Parameter t. Gesucht: t, sodass der Scheitel bei x = 6 liegt.",
+      "Der Scheitel ist der tiefste Punkt, dort ist die Steigung 0. Also f'(6) = 0.",
+      "f'(x) = 2x − 3t. Mit x = 6: 12 − 3t = 0",
+      "3t = 12, also t = 4"
+     ],
+     "e": "Scheitel heißt Extrempunkt: Ableitung gleich 0."
+    },
+    {
+     "t": "auf",
+     "q": "Eine Parabel f(x) = ax² + bx + c hat den Hochpunkt H(1 | 4) und geht durch den Punkt (0 | 3). Bestimme die Funktionsgleichung.",
+     "be": 6,
+     "l": [
+      "Gegeben: Hochpunkt und ein weiterer Punkt. Gesucht: a, b und c. Drei Unbekannte brauchen drei Gleichungen.",
+      "Punkt (0|3): f(0) = 3, also c = 3.",
+      "Hochpunkt bei x = 1: waagerechte Tangente, also f'(1) = 0. Mit f'(x) = 2ax + b gilt 2a + b = 0.",
+      "Hochpunkt hat y = 4: f(1) = 4, also a + b + 3 = 4 und a + b = 1.",
+      "Aus 2a + b = 0 und a + b = 1: Subtrahiere beide Gleichungen. Das gibt a = −1. Dann b = 2.",
+      "f(x) = −x² + 2x + 3. Probe: f(1) = −1 + 2 + 3 = 4."
+     ],
+     "e": "Immer zuerst übersetzen: Punkt gibt f(x) = y, Extrempunkt gibt f'(x) = 0. Dann Gleichungssystem (GTR)."
+    }
    ]
   },
   "bpol": {
