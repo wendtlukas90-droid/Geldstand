@@ -56,6 +56,18 @@
     ]
    },
    {
+    "id": "20-app",
+    "zeit": "17:45",
+    "thema": "Heute",
+    "typ": "auswahl",
+    "text": "App vorbereiten (30 min) geschafft?",
+    "optionen": [
+     "Ja, fertig",
+     "Teilweise",
+     "Noch nicht"
+    ]
+   },
+   {
     "id": "20-mittwoch",
     "zeit": "17:45",
     "thema": "Mittwoch",
