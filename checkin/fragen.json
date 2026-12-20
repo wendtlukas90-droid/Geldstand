@@ -68,18 +68,6 @@
     ]
    },
    {
-    "id": "21-nachschreiben",
-    "zeit": "09:22",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Nachschreiben der Mathe-KA: Kannst du heute in der Schule kurz mit der Lehrerin reden?",
-    "optionen": [
-     "Schon geklärt",
-     "Mach ich heute",
-     "Lieber schreiben, Claude soll vorformulieren"
-    ]
-   },
-   {
     "id": "21-neu",
     "zeit": "13:30",
     "thema": "Schule",
