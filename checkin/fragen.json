@@ -31,8 +31,20 @@
     "hinweis": "„weiß noch nicht“ reicht auch"
    },
    {
+    "id": "20-facharbeit",
+    "zeit": "15:35",
+    "thema": "Facharbeit",
+    "typ": "auswahl",
+    "text": "Facharbeit (60 min) geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
     "id": "20-mathe",
-    "zeit": "15:15",
+    "zeit": "16:12",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Vektoren: Wie lief die Aufgabe?",
@@ -41,18 +53,6 @@
      "Bis zur Hälfte",
      "Aufgabe nicht verstanden",
      "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "20-facharbeit",
-    "zeit": "15:20",
-    "thema": "Facharbeit",
-    "typ": "auswahl",
-    "text": "Facharbeit (60 min) geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
     ]
    },
    {
