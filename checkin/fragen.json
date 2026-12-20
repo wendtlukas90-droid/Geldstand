@@ -1,53 +1,5 @@
 {
  "tage": {
-  "2026-12-19": [
-   {
-    "id": "19-rossmann",
-    "zeit": "09:50",
-    "thema": "Samstag",
-    "typ": "auswahl",
-    "text": "Rossmann + Oma-Geschenk: Wann passt es heute?",
-    "optionen": [
-     "Wie geplant 12:30",
-     "Auf dem Rückweg von Emma",
-     "Später am Nachmittag",
-     "Schon erledigt"
-    ]
-   },
-   {
-    "id": "19-emma26",
-    "zeit": "12:00",
-    "thema": "26.12.",
-    "typ": "text",
-    "text": "Essen mit Emmas Familie am 26.12.: Um wie viel Uhr?",
-    "hinweis": "z. B. „18 Uhr“"
-   },
-   {
-    "id": "19-sport",
-    "zeit": "16:05",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Sport Oberkörper geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "19-einkauf",
-    "zeit": "16:05",
-    "thema": "Einkauf",
-    "typ": "auswahl",
-    "text": "Volumenpuder, Isana Waschcreme und was fürs Naschbuffet am Montag auch besorgt?",
-    "optionen": [
-     "Ja, alles",
-     "Naschbuffet fehlt noch",
-     "Rossmann fehlt noch",
-     "Beides fehlt noch"
-    ]
-   }
-  ],
   "2026-12-20": [
    {
     "id": "20-plan",
@@ -56,10 +8,10 @@
     "typ": "auswahl",
     "text": "Wann hast du heute Zeit für den Wochenplan mit Claude?",
     "optionen": [
-     "Wie geplant 11:45",
-     "Nachmittags",
-     "Nach dem Abendessen",
-     "Heute gar nicht"
+     "Heute vor 18 Uhr",
+     "Morgen nach der Schule",
+     "Schon gemacht",
+     "Passt gerade nicht"
     ]
    },
    {
@@ -79,18 +31,6 @@
     "hinweis": "„weiß noch nicht“ reicht auch"
    },
    {
-    "id": "20-facharbeit",
-    "zeit": "15:20",
-    "thema": "Facharbeit",
-    "typ": "auswahl",
-    "text": "Facharbeit (60 min) geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
     "id": "20-mathe",
     "zeit": "15:15",
     "thema": "Mathe",
@@ -104,11 +44,67 @@
     ]
    },
    {
+    "id": "20-facharbeit",
+    "zeit": "15:20",
+    "thema": "Facharbeit",
+    "typ": "auswahl",
+    "text": "Facharbeit (60 min) geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "20-app",
+    "zeit": "17:45",
+    "thema": "Heute",
+    "typ": "auswahl",
+    "text": "App vorbereiten (30 min) geschafft?",
+    "optionen": [
+     "Ja, fertig",
+     "Teilweise",
+     "Noch nicht"
+    ]
+   },
+   {
     "id": "20-packen",
     "zeit": "18:35",
     "thema": "Für morgen",
     "typ": "janein",
     "text": "Tasse und Plätzchen für die Weihnachtsfeier eingepackt?"
+   },
+   {
+    "id": "20-app",
+    "zeit": "17:50",
+    "thema": "Heute",
+    "typ": "auswahl",
+    "text": "Deine 30 Minuten App-Arbeit von der Notiz gestern: geschafft?",
+    "optionen": [
+     "Ja, fertig",
+     "Teilweise",
+     "Nein, neu einplanen"
+    ]
+   },
+   {
+    "id": "20-mittwoch",
+    "zeit": "17:50",
+    "thema": "Mittwoch",
+    "typ": "text",
+    "text": "Mittwoch mit Emma: Wann kommt sie ungefähr, und bis wann bleibt sie am Donnerstag?",
+    "hinweis": "z. B. „ab 18 Uhr, bis mittags“, „weiß noch nicht“ reicht auch"
+   },
+   {
+    "id": "20-einstellung",
+    "zeit": "17:50",
+    "thema": "Heute",
+    "typ": "auswahl",
+    "text": "Die Kalender-Einstellung, die du dir gestern notiert hast: erledigt?",
+    "optionen": [
+     "Ja",
+     "Nein, noch offen",
+     "Brauche Hilfe"
+    ]
    }
   ],
   "2026-12-21": [
@@ -125,12 +121,35 @@
     ]
    },
    {
+    "id": "21-nachschreiben",
+    "zeit": "09:22",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Nachschreiben der Mathe-KA: Kannst du heute in der Schule kurz mit der Lehrerin reden?",
+    "optionen": [
+     "Schon geklärt",
+     "Mach ich heute",
+     "Lieber schreiben, Claude soll vorformulieren"
+    ]
+   },
+   {
     "id": "21-neu",
     "zeit": "13:30",
     "thema": "Schule",
     "typ": "text",
     "text": "Gab es heute noch Hausaufgaben über die Ferien, Noten oder Termine?",
     "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "21-oberkoerper",
+    "zeit": "13:30",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Oberkörper von Samstag: nachholen?",
+    "optionen": [
+     "Ja, einplanen",
+     "Nein, einfach weiter im Plan"
+    ]
    },
    {
     "id": "21-fussball",
@@ -143,6 +162,27 @@
      "Nein",
      "Ist ausgefallen"
     ]
+   }
+  ],
+  "2026-12-22": [
+   {
+    "id": "22-zurueck",
+    "zeit": "18:30",
+    "thema": "Heute",
+    "typ": "auswahl",
+    "text": "Schon zurück? Schaffst du Oberkörper heute noch?",
+    "optionen": [
+     "Ja",
+     "Nein, verschieben"
+    ]
+   },
+   {
+    "id": "22-neu",
+    "zeit": "18:30",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Gibt es neue Termine oder Pläne, die in den Kalender müssen?",
+    "hinweis": "„Nein“ reicht auch"
    }
   ],
   "2026-12-23": [
