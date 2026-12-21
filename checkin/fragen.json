@@ -68,6 +68,14 @@
     ]
    },
    {
+    "id": "21-emma",
+    "zeit": "12:57",
+    "thema": "Besuch",
+    "typ": "text",
+    "text": "Du hast geschrieben, Emma bleibt „So 14 Uhr“: Sonntag 27.12. oder meintest du Donnerstag 24.12.?",
+    "hinweis": "z. B. „Donnerstag 14 Uhr“"
+   },
+   {
     "id": "21-neu",
     "zeit": "13:30",
     "thema": "Schule",
