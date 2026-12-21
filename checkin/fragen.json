@@ -1,59 +1,5 @@
 {
  "tage": {
-  "2026-12-20": [
-   {
-    "id": "20-mathe",
-    "zeit": "15:17",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Mathe Vektoren: Wie lief die Aufgabe?",
-    "optionen": [
-     "Allein gelöst",
-     "Bis zur Hälfte",
-     "Aufgabe nicht verstanden",
-     "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "20-app",
-    "zeit": "17:45",
-    "thema": "Heute",
-    "typ": "auswahl",
-    "text": "App vorbereiten (30 min) geschafft?",
-    "optionen": [
-     "Ja, fertig",
-     "Teilweise",
-     "Noch nicht"
-    ]
-   },
-   {
-    "id": "20-mittwoch",
-    "zeit": "17:45",
-    "thema": "Donnerstag",
-    "typ": "text",
-    "text": "Bis wann bleibt Emma am Donnerstag ungefähr?",
-    "hinweis": "z. B. „bis mittags“, „weiß noch nicht“ reicht auch"
-   },
-   {
-    "id": "20-einstellung",
-    "zeit": "17:45",
-    "thema": "Heute",
-    "typ": "auswahl",
-    "text": "Die Kalender-Einstellung, die du dir gestern notiert hast: erledigt?",
-    "optionen": [
-     "Ja",
-     "Nein, noch offen",
-     "Brauche Hilfe"
-    ]
-   },
-   {
-    "id": "20-packen",
-    "zeit": "18:35",
-    "thema": "Für morgen",
-    "typ": "janein",
-    "text": "Tasse und Plätzchen für die Weihnachtsfeier eingepackt?"
-   }
-  ],
   "2026-12-21": [
    {
     "id": "21-webseite",
@@ -84,6 +30,19 @@
     "hinweis": "„Nein“ reicht auch"
    },
    {
+    "id": "21-villmann",
+    "zeit": "13:30",
+    "thema": "Schule",
+    "typ": "auswahl",
+    "text": "Hat Frau Villmann schon wegen dem Nachschreiben der Mathe-KA geantwortet?",
+    "optionen": [
+     "Ja, ist okay",
+     "Ja, mit Rückfrage",
+     "Noch keine Antwort",
+     "Nicht nachgeschaut"
+    ]
+   },
+   {
     "id": "21-mathe",
     "zeit": "15:12",
     "thema": "Mathe",
@@ -94,17 +53,6 @@
      "Geht so",
      "Aufgabe nicht verstanden",
      "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "21-oberkoerper",
-    "zeit": "13:30",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Oberkörper von Samstag: nachholen?",
-    "optionen": [
-     "Ja, einplanen",
-     "Nein, einfach weiter im Plan"
     ]
    },
    {
@@ -121,6 +69,19 @@
    }
   ],
   "2026-12-22": [
+   {
+    "id": "22-mathe",
+    "zeit": "09:45",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren (25 min): Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Geht so",
+     "Aufgabe nicht verstanden",
+     "Nicht gemacht"
+    ]
+   },
    {
     "id": "22-zurueck",
     "zeit": "18:30",
