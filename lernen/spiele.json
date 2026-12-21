@@ -3578,6 +3578,14 @@
     [
      "Angebot / Nachfrage",
      "Preis hoch → Angebot hoch / Nachfrage niedrig"
+    ],
+    [
+     "Abschluss",
+     "kleinere Menge aus Angebot und Nachfrage"
+    ],
+    [
+     "Umsatz",
+     "Preis · Abschluss"
     ]
    ],
    "fragen": [
@@ -3904,6 +3912,107 @@
       "Im Polypol: keine Marktmacht, Preis ist Datum, Teilnehmer sind Mengenanpasser."
      ],
      "e": "Je-desto-Satz und die zwei Extreme Polypol / Monopol nennen."
+    },
+    {
+     "t": "mc",
+     "q": "Weizenbörse: Bei welchem Preis liegt das Gleichgewicht? (8 $: N 1.500 / A 4.500 · 4 $: N 3.000 / A 3.000 · 2 $: N 5.000 / A 1.000)",
+     "o": [
+      "4 $",
+      "8 $",
+      "2 $",
+      "6 $"
+     ],
+     "a": 0,
+     "e": "Gleichgewicht: Angebot = Nachfrage (je 3.000 dz)."
+    },
+    {
+     "t": "mc",
+     "q": "Der Preis liegt über dem Gleichgewichtspreis. Was passiert?",
+     "o": [
+      "Angebotsüberhang, der Preis fällt",
+      "Nachfrageüberhang, der Preis steigt",
+      "Angebotsüberhang, der Preis steigt",
+      "Nichts ändert sich"
+     ],
+     "a": 0,
+     "e": "Zu teuer: viele wollen verkaufen, wenige kaufen."
+    },
+    {
+     "t": "mc",
+     "q": "Börse: Was bedeutet ein Verkaufsauftrag mit Limit 4,60?",
+     "o": [
+      "Verkaufen nur für mindestens 4,60",
+      "Verkaufen nur für höchstens 4,60",
+      "Verkaufen zu jedem Preis",
+      "Es werden höchstens 4,60 kg verkauft"
+     ],
+     "a": 0,
+     "e": "Verkäufer: Limit = Mindestpreis. Käufer: Limit = Höchstpreis."
+    },
+    {
+     "t": "mc",
+     "q": "Börse: Was bedeutet 'bestens' bzw. 'billigst' bei einem Auftrag?",
+     "o": [
+      "Er wird bei jedem Preis ausgeführt",
+      "Nur beim höchsten Preis",
+      "Nur beim niedrigsten Preis",
+      "Er verfällt am Mittag"
+     ],
+     "a": 0,
+     "e": "Ohne Limit: diese Menge zählt in jeder Tabellenzeile mit."
+    },
+    {
+     "t": "mc",
+     "q": "Bei einem Preis: Angebot 100.000 kg, Nachfrage 90.000 kg. Wie groß ist der Abschluss?",
+     "o": [
+      "90.000 kg",
+      "100.000 kg",
+      "10.000 kg",
+      "190.000 kg"
+     ],
+     "a": 0,
+     "e": "Abschluss = immer die kleinere Menge."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Preis wird an der Börse festgesetzt?",
+     "o": [
+      "Der mit dem größten Umsatz",
+      "Der höchste gebotene Preis",
+      "Der niedrigste Preis",
+      "Der Durchschnitt aller Limits"
+     ],
+     "a": 0,
+     "e": "Größter Umsatz = Gleichgewichtspreis."
+    },
+    {
+     "t": "auf",
+     "q": "Weizenbörse Chicago (Preis $ je dz: Nachfrage / Angebot): 8: 1.500 / 4.500 · 6: 2.000 / 4.000 · 4: 3.000 / 3.000 · 3: 4.000 / 2.000 · 2: 5.000 / 1.000. Welcher Marktpreis setzt sich durch? Begründen Sie.",
+     "be": 4,
+     "l": [
+      "Marktpreis 4 $ je dz.",
+      "Nur dort ist Angebot = Nachfrage (3.000 dz).",
+      "Darüber: Angebotsüberhang, der Preis fällt.",
+      "Darunter: Nachfrageüberhang, der Preis steigt."
+     ],
+     "e": "Preis nennen, Gleichheit zeigen, dann oben und unten erklären."
+    },
+    {
+     "t": "auf",
+     "q": "Baumwollbörse. Angebot: 30.000 kg bestens, 10.000 Limit 4,50, 40.000 Limit 4,60, 20.000 Limit 4,80, 50.000 Limit 5,10. Nachfrage: 40.000 kg billigst, 30.000 Limit 4,40, 20.000 Limit 4,60, 20.000 Limit 4,80, 20.000 Limit 4,90, 10.000 Limit 5,00. Bei welchem Preis ist der Umsatz am größten?",
+     "be": 8,
+     "l": [
+      "Angebot aufsummieren (alle mit Limit bis zum Preis), Nachfrage (alle mit Limit ab dem Preis).",
+      "4,40: A 30.000 / N 140.000 → Umsatz 132.000",
+      "4,50: A 40.000 / N 110.000 → 180.000",
+      "4,60: A 80.000 / N 110.000 → 368.000",
+      "4,80: A 100.000 / N 90.000 → 432.000",
+      "4,90: A 100.000 / N 70.000 → 343.000",
+      "5,00: A 100.000 / N 50.000 → 250.000",
+      "5,10: A 150.000 / N 40.000 → 204.000",
+      "Größter Umsatz bei 4,80 je kg, 10.000 kg Angebot bleiben übrig."
+     ],
+     "e": "Abschluss = kleinere Menge, Umsatz = Preis mal Abschluss."
     }
    ]
   }
