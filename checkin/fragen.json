@@ -1,52 +1,5 @@
 {
  "tage": {
-  "2026-12-22": [
-   {
-    "id": "22-mathe",
-    "zeit": "09:45",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Mathe Vektoren (25 min): Wie lief es?",
-    "optionen": [
-     "Gut",
-     "Geht so",
-     "Aufgabe nicht verstanden",
-     "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "22-zurueck",
-    "zeit": "20:15",
-    "thema": "Heute",
-    "typ": "auswahl",
-    "text": "Oberkörper geschafft?",
-    "optionen": [
-     "Ja",
-     "Nur teilweise",
-     "Nein, verschieben"
-    ]
-   },
-   {
-    "id": "22-neu",
-    "zeit": "18:30",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Gibt es neue Termine oder Pläne, die in den Kalender müssen?",
-    "hinweis": "„Nein“ reicht auch"
-   },
-   {
-    "id": "22-app",
-    "zeit": "19:20",
-    "thema": "App",
-    "typ": "auswahl",
-    "text": "App vorbereiten: Fertig?",
-    "optionen": [
-     "Ja, fertig",
-     "Noch nicht",
-     "Brauche Hilfe"
-    ]
-   }
-  ],
   "2026-12-23": [
    {
     "id": "23-essen26",
@@ -91,6 +44,18 @@
      "Ja, ganz",
      "Teilweise",
      "Nein"
+    ]
+   },
+   {
+    "id": "23-app",
+    "zeit": "14:40",
+    "thema": "App",
+    "typ": "auswahl",
+    "text": "App vorbereiten: Ist noch etwas offen für morgen?",
+    "optionen": [
+     "Nein, alles fertig",
+     "Ja, ein bisschen",
+     "Brauche Hilfe"
     ]
    }
   ],
