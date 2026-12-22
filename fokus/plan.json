@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22 18:05",
+ "stand": "2026-12-22 18:15",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -337,6 +337,36 @@
    ],
    "packen": []
   },
+  "2026-12-24": {
+   "wecker": "",
+   "sport": true,
+   "punkte": [
+    [
+     "17:20",
+     "Sport: Beine",
+     "30 min"
+    ]
+   ],
+   "packen": []
+  },
+  "2026-12-25": {
+   "wecker": "",
+   "sport": false,
+   "punkte": [],
+   "packen": []
+  },
+  "2026-12-26": {
+   "wecker": "09:35",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Sport: Oberkörper",
+     "30 min"
+    ]
+   ],
+   "packen": []
+  },
   "2026-12-27": {
    "wecker": "09:35",
    "sport": true,
@@ -437,6 +467,30 @@
    ],
    "packen": []
   },
+  "2026-12-31": {
+   "wecker": "",
+   "sport": true,
+   "punkte": [
+    [
+     "17:20",
+     "Sport: Beine",
+     "30 min"
+    ]
+   ],
+   "packen": []
+  },
+  "2027-01-01": {
+   "wecker": "",
+   "sport": true,
+   "punkte": [
+    [
+     "16:45",
+     "Sport: Joggen",
+     "1 Stunde"
+    ]
+   ],
+   "packen": []
+  },
   "2027-01-02": {
    "wecker": "09:35",
    "sport": true,
@@ -485,6 +539,31 @@
     ]
    ],
    "packen": []
+  },
+  "2027-01-04": {
+   "wecker": "06:50",
+   "sport": true,
+   "punkte": [
+    [
+     "18:00",
+     "Webseite Informatik abgegeben?",
+     "Frist 18:00 in Lernsax"
+    ],
+    [
+     "19:00",
+     "Sport: Fußball",
+     "18:45 losfahren"
+    ]
+   ],
+   "packen": [
+    "Sport",
+    "VBR",
+    "Ethik",
+    "Ge/Gk",
+    "Essen",
+    "Wasserflasche",
+    "Fußballsachen (abends)"
+   ]
   }
  },
  "pruefungen": [
