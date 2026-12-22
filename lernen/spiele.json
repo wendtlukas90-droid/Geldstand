@@ -275,6 +275,33 @@
      ],
      "e": "Skizze machen hilft: A, B, C, D reihum. Das Muster steht im Heft bei V1.4."
     }
+   ],
+   "lektion": [
+    {
+     "t": "Punkt oder Vektor?",
+     "e": "Ein Punkt ist ein Ort. Ein Vektor ist ein Weg: so weit in x, so weit in y, so weit in z.",
+     "b": "Punkt A(2|3|1) ist ein Ort. Vektor (1|0|−2) heißt: 1 vor, 0 seitlich, 2 runter."
+    },
+    {
+     "t": "Von A nach B",
+     "e": "Du willst wissen, welcher Weg von A nach B führt. Rechne immer Ende minus Anfang, Zeile für Zeile.",
+     "b": "A(1|2|3), B(4|6|3): AB = (4−1 | 6−2 | 3−3) = (3|4|0)"
+    },
+    {
+     "t": "Minus vor Minus",
+     "e": "Ziehst du eine negative Zahl ab, wird daraus plus. Das ist der häufigste Fehler.",
+     "b": "−3 − (−1) = −3 + 1 = −2"
+    },
+    {
+     "t": "Länge",
+     "e": "Jede Zahl quadrieren, alles addieren, Wurzel ziehen. Quadrate sind nie negativ.",
+     "b": "|(2|3|6)| = √(4+9+36) = √49 = 7"
+    },
+    {
+     "t": "Mitte",
+     "e": "Der Mittelpunkt ist bei jeder Zahl der Durchschnitt von A und B.",
+     "b": "A(2|4|6), B(4|0|2): M(3|2|4)"
+    }
    ]
   },
   "mathe-v2": {
@@ -468,6 +495,28 @@
      ],
      "e": "So lief es in V1.5 im Heft: erst Parallelogramm, dann rechter Winkel, dann Seitenlängen."
     }
+   ],
+   "lektion": [
+    {
+     "t": "Parallel",
+     "e": "Zwei Vektoren sind parallel, wenn man den einen nur strecken muss, um den anderen zu bekommen. Dieselbe Zahl k muss in jeder Zeile passen.",
+     "b": "(2|−4|6) = 2 · (1|−2|3): parallel"
+    },
+    {
+     "t": "Dreieck oder Linie?",
+     "e": "Bilde AB und AC. Sind sie parallel, liegen alle drei Punkte auf einer Linie. Sonst ist es ein Dreieck.",
+     "b": "Passt k in einer Zeile nicht zu den anderen: Dreieck."
+    },
+    {
+     "t": "Skalarprodukt",
+     "e": "Zeile mal Zeile, dann alles zusammenzählen. Heraus kommt eine einzige Zahl.",
+     "b": "(1|2|3) ∘ (4|−1|2) = 4 − 2 + 6 = 8"
+    },
+    {
+     "t": "Rechter Winkel",
+     "e": "Ist das Skalarprodukt 0, stehen die Vektoren senkrecht. Für den Winkel bei A müssen beide Vektoren bei A anfangen.",
+     "b": "AB ∘ AC = 0: rechter Winkel bei A"
+    }
    ]
   },
   "mathe-v3": {
@@ -642,6 +691,23 @@
      ],
      "e": "Zwei Zeilen lösen, die dritte als Probe. Geht die Probe nicht auf, sind sie windschief."
     }
+   ],
+   "lektion": [
+    {
+     "t": "Gerade",
+     "e": "Du startest an einem Punkt (Stützvektor) und läufst in eine Richtung (Richtungsvektor), so weit wie t sagt.",
+     "b": "g: x = (1|2|3) + t · (2|−1|1)"
+    },
+    {
+     "t": "Liegt P drauf?",
+     "e": "Setze P für x ein und rechne in jeder Zeile t aus. Überall dasselbe t: P liegt drauf.",
+     "b": "t = 2, 2, 2: ja. t = 2, 2, 5: nein."
+    },
+    {
+     "t": "Lage zweier Geraden",
+     "e": "Erste Frage: Sind die Richtungen parallel? Ja: identisch oder echt parallel (Punktprobe). Nein: schneiden oder windschief (gleichsetzen).",
+     "b": "Gleichsetzen ohne Lösung und nicht parallel: windschief"
+    }
    ]
   },
   "mathe-v4": {
@@ -806,6 +872,28 @@
       "Alle drei Zeilen gehen auf, also liegt Q in E."
      ],
      "e": "Zwei Zeilen zum Lösen, die dritte zur Kontrolle, genau wie bei Geraden."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Ebene",
+     "e": "Wie eine Gerade, nur mit zwei Richtungen. Damit erreichst du eine ganze Fläche.",
+     "b": "x = p + r · u + s · v"
+    },
+    {
+     "t": "Normalenvektor",
+     "e": "Ein Pfeil, der senkrecht auf der Ebene steht. Du bekommst ihn mit dem Kreuzprodukt AB × AC.",
+     "b": "n = (3|−6|4)"
+    },
+    {
+     "t": "Normalform",
+     "e": "Aus n werden die Zahlen vor x, y, z. Die rechte Seite bekommst du, indem du einen Punkt einsetzt.",
+     "b": "3x − 6y + 4z = 11"
+    },
+    {
+     "t": "Punktprobe",
+     "e": "Punkt einsetzen. Links gleich rechts: er liegt in der Ebene.",
+     "b": "2x + y − z = 2 mit P(1|1|1): 2 + 1 − 1 = 2, ja"
     }
    ]
   },
@@ -1017,6 +1105,28 @@
      ],
      "e": "Das ist der erste Schritt bei Extrempunkten: Ableitung gleich 0."
     }
+   ],
+   "lektion": [
+    {
+     "t": "Steigung",
+     "e": "Wie steil ist es? Ein Schritt nach rechts, wie viel geht es hoch oder runter?",
+     "b": "m = 2: ein nach rechts, zwei hoch"
+    },
+    {
+     "t": "Ableitung",
+     "e": "Bei Kurven ist die Steigung überall anders. f'(x) ist die Formel, die dir die Steigung an jeder Stelle liefert.",
+     "b": "f'(3) = Steigung an der Stelle 3"
+    },
+    {
+     "t": "Potenzregel",
+     "e": "Hochzahl nach vorne, dann Hochzahl minus 1. Zahlen ohne x fallen weg.",
+     "b": "3x² − 4x + 7 wird zu 6x − 4"
+    },
+    {
+     "t": "Steigung an einer Stelle",
+     "e": "Erst ableiten, dann einsetzen. Nie andersherum.",
+     "b": "f(x) = x²: f'(x) = 2x, bei x = 3 also 6"
+    }
    ]
   },
   "mathe-d2": {
@@ -1192,6 +1302,23 @@
       "Die Steigung bei x = 1 beträgt 9."
      ],
      "e": "Erst Ableitung bilden, dann einsetzen."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Kettenregel",
+     "e": "Klammer hoch etwas: außen ableiten (Klammer bleibt), dann mal die Ableitung der Klammer.",
+     "b": "(2x−4)³ wird zu 3 · (2x−4)² · 2"
+    },
+    {
+     "t": "Produktregel",
+     "e": "Zwei Teile mit x werden malgenommen: erster abgeleitet mal zweiter, plus erster mal zweiter abgeleitet.",
+     "b": "(u·v)' = u'·v + u·v'"
+    },
+    {
+     "t": "Welche Regel?",
+     "e": "Frag dich: Ist außen ein Hoch (Kette) oder ein Mal zwischen zwei Klammern (Produkt)?",
+     "b": "(x²−4)(x+1): Produkt. (x²−4x)³: Kette."
     }
    ]
   },
@@ -1383,6 +1510,28 @@
      ],
      "e": "Der Parameter ändert nichts am Ablauf, nur am Rechnen mit Buchstaben."
     }
+   ],
+   "lektion": [
+    {
+     "t": "Bergauf, bergab",
+     "e": "f' positiv: der Graph steigt. f' negativ: er fällt.",
+     "b": "f'(x) > 0 heißt bergauf"
+    },
+    {
+     "t": "Gipfel und Tal",
+     "e": "Ganz oben und ganz unten ist es kurz flach. Darum f'(x) = 0 lösen.",
+     "b": "3x² − 3 = 0 gibt x = 1 und x = −1"
+    },
+    {
+     "t": "Hoch oder Tief?",
+     "e": "Die Lösungen in f'' einsetzen. Minus: Hochpunkt (Berg). Plus: Tiefpunkt (Tal).",
+     "b": "f''(1) = 6 > 0: Tiefpunkt"
+    },
+    {
+     "t": "Wendepunkt",
+     "e": "Dort wechselt die Kurve die Krümmung: f'' = 0 und f''' nicht 0.",
+     "b": "Danach x in f(x) für den y-Wert"
+    }
    ]
   },
   "mathe-d4": {
@@ -1560,6 +1709,23 @@
       "f(x) = −x² + 2x + 3. Probe: f(1) = −1 + 2 + 3 = 4."
      ],
      "e": "Immer zuerst übersetzen: Punkt gibt f(x) = y, Extrempunkt gibt f'(x) = 0. Dann Gleichungssystem (GTR)."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Tangente",
+     "e": "Eine Gerade, die die Kurve in einem Punkt berührt. Ihre Steigung ist f' an dieser Stelle.",
+     "b": "m = f'(x₀), dann Punkt einsetzen für n"
+    },
+    {
+     "t": "Normale",
+     "e": "Steht senkrecht auf der Tangente im selben Punkt.",
+     "b": "m_N = −1 : m_T"
+    },
+    {
+     "t": "Text übersetzen",
+     "e": "„Punkt auf Graph“ heißt f(x) = y. „Extrempunkt“ oder „waagerecht“ heißt f'(x) = 0.",
+     "b": "H(1|4): f(1) = 4 und f'(1) = 0"
     }
    ]
   },
@@ -2137,6 +2303,28 @@
      "Trapez",
      "A = ½ · (a + c) · h"
     ]
+   ],
+   "lektion": [
+    {
+     "t": "Was wird gesucht?",
+     "e": "Etwas soll so groß oder so klein wie möglich sein. Schreib dafür eine Formel auf: die Zielfunktion.",
+     "b": "Abstand d(x) oder Fläche A(u)"
+    },
+    {
+     "t": "Abstand zweier Punkte",
+     "e": "Unterschied in x und in y, beide quadrieren, addieren, Wurzel.",
+     "b": "A(1|1), B(5|4): √(16+9) = 5"
+    },
+    {
+     "t": "Senkrechter Abstand",
+     "e": "Zwischen zwei Graphen zählt nur der Höhenunterschied.",
+     "b": "d(x) = |f(x) − g(x)|"
+    },
+    {
+     "t": "GTR",
+     "e": "Zielfunktion eingeben, Maximum oder Minimum ablesen, prüfen ob x im erlaubten Bereich liegt.",
+     "b": "Y3 = |Y1 − Y2|"
+    }
    ]
   },
   "bio-mikro-hirn": {
@@ -2836,6 +3024,28 @@
      ],
      "e": ""
     }
+   ],
+   "lektion": [
+    {
+     "t": "Mikroskop: der Lichtweg",
+     "e": "Das Licht geht von unten nach oben bis in dein Auge.",
+     "b": "Lampe, Blende, Kondensor, Objekt, Objektiv, Okular"
+    },
+    {
+     "t": "Richtig mikroskopieren",
+     "e": "Immer klein anfangen. Grobtrieb nur bei der kleinsten Vergrößerung, danach Feintrieb.",
+     "b": "Okular 10x mal Objektiv 40x = 400-fach"
+    },
+    {
+     "t": "Die vier Lappen",
+     "e": "Vorne denken, oben fühlen, seitlich hören, hinten sehen.",
+     "b": "Frontal, Parietal, Temporal, Okzipital"
+    },
+    {
+     "t": "Hirnstamm und Kleinhirn",
+     "e": "Kleinhirn hält das Gleichgewicht. Hirnstamm: Mittelhirn, Brücke, Verlängertes Mark.",
+     "b": "Atmung und Herzschlag: Verlängertes Mark"
+    }
    ]
   },
   "recht-verw": {
@@ -2892,7 +3102,7 @@
     ],
     [
      "Wirksam § 43",
-     "mit Bekanntgabe, Post + 3 Tage"
+     "mit Bekanntgabe, Post: 4. Tag"
     ]
    ],
    "fragen": [
@@ -3483,13 +3693,13 @@
      "t": "mc",
      "q": "VA am 15.02. per Post aufgegeben. Wann gilt er als bekannt gegeben?",
      "o": [
-      "18.02. (3 Tage nach Aufgabe)",
+      "19.02. (4. Tag nach Aufgabe)",
       "15.02.",
-      "16.02.",
+      "18.02.",
       "nach 4 Wochen"
      ],
      "a": 0,
-     "e": "§ 41 II VwVfG: drei Tage nach Aufgabe zur Post."
+     "e": "§ 41 II VwVfG: am vierten Tag nach der Aufgabe zur Post. Seit 2025. Älteres Unterrichtsmaterial sagt noch 3 Tage, frag im Zweifel nach."
     },
     {
      "t": "mc",
@@ -3525,7 +3735,7 @@
       "wird automatisch geheilt"
      ],
      "a": 0,
-     "e": "Rechtswidrig/unwirksam = nichtig."
+     "e": "Nichtig = von Anfang an unwirksam, nur bei besonders schweren, offensichtlichen Fehlern (§ 44). Nur rechtswidrig reicht nicht: so ein VA gilt, bis er angefochten und aufgehoben wird."
     },
     {
      "t": "order",
@@ -3536,6 +3746,28 @@
       "Materielle Rechtmäßigkeit: keine inhaltlichen Mängel"
      ],
      "e": "Erst Grundlage, dann formell, dann materiell."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Drei Gewalten",
+     "e": "Legislative macht Gesetze, Judikative urteilt, Exekutive setzt um. Die Verwaltung gehört zur Exekutive.",
+     "b": "Bürgeramt stellt Ausweis aus"
+    },
+    {
+     "t": "Vorrang und Vorbehalt",
+     "e": "Vorrang: nicht gegen ein Gesetz. Vorbehalt: nicht ohne Gesetz in deine Rechte eingreifen.",
+     "b": "Enteignung nur mit gesetzlicher Grundlage"
+    },
+    {
+     "t": "Verwaltungsakt",
+     "e": "Eine Behörde regelt verbindlich einen Einzelfall im öffentlichen Recht, mit Wirkung nach außen. Alle fünf Punkte müssen passen.",
+     "b": "Hundesteuerbescheid: ja. Bürostühle kaufen: nein."
+    },
+    {
+     "t": "Verhältnismäßigkeit",
+     "e": "Drei Fragen: Hilft es? Geht es milder? Steht der Nachteil im Verhältnis?",
+     "b": "Filter statt Abriss"
     }
    ]
   },
@@ -4013,6 +4245,1493 @@
       "Größter Umsatz bei 4,80 je kg, 10.000 kg Angebot bleiben übrig."
      ],
      "e": "Abschluss = kleinere Menge, Umsatz = Preis mal Abschluss."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Markt",
+     "e": "Verkäufer (Angebot) treffen Käufer (Nachfrage). Wie viele es sind, entscheidet, wer Macht über den Preis hat.",
+     "b": "Viele: Polypol. Wenige: Oligopol. Einer: Monopol."
+    },
+    {
+     "t": "Vollkommener Markt",
+     "e": "Gleiche Ware, keine Vorlieben (Zeit, Raum, Person), offener Zugang, jeder kennt alles, alle reagieren sofort. Fehlt eins, ist er unvollkommen.",
+     "b": "Käsebörse Alkmaar: nur Gouda, ein Ort, ein Preis"
+    },
+    {
+     "t": "Angebot und Nachfrage",
+     "e": "Teurer: Verkäufer wollen mehr verkaufen, Käufer weniger kaufen.",
+     "b": "Gleichgewicht, wo beide Mengen gleich sind"
+    },
+    {
+     "t": "Börse mit Limits",
+     "e": "Verkäufer mit Limit zählen ab ihrem Preis, Käufer bis zu ihrem Preis. Abschluss ist die kleinere Menge, Umsatz ist Preis mal Abschluss. Es gilt der Preis mit dem größten Umsatz.",
+     "b": "Baumwolle: 4,80 · 90.000 = 432.000"
+    }
+   ]
+  },
+  "vbr-klr": {
+   "name": "Wirtschaft: KLR (Kosten & Deckungsbeitrag)",
+   "icon": "K",
+   "fach": "vbr",
+   "anlass": "KA 19.01.",
+   "ab": "2026-12-22",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "DB je Stück",
+     "p − kv"
+    ],
+    [
+     "DB gesamt",
+     "DB je Stück · x"
+    ],
+    [
+     "Gewinn",
+     "Summe DB − Kf"
+    ],
+    [
+     "Engpass",
+     "DB je Stück : Minuten je Stück"
+    ],
+    [
+     "Beschäftigungsgrad",
+     "Ist : Kapazität · 100"
+    ],
+    [
+     "Kosten",
+     "betrieblich, Periode, ordentlich"
+    ],
+    [
+     "Neutral",
+     "betriebsfremd, außerordentlich, periodenfremd"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Du bezahlst eine alte Lieferantenrechnung per Überweisung. Was ist das?",
+     "o": [
+      "Auszahlung, aber keine Ausgabe",
+      "Ausgabe, aber keine Auszahlung",
+      "Aufwand",
+      "Ertrag"
+     ],
+     "a": 0,
+     "e": "Die Bank sinkt (Auszahlung). Die Schuld sinkt genauso, also bleibt das Geldvermögen gleich (keine Ausgabe)."
+    },
+    {
+     "t": "mc",
+     "q": "Rohstoffe auf Ziel (auf Rechnung) gekauft. Was trifft zu?",
+     "o": [
+      "Ausgabe, noch kein Aufwand",
+      "Auszahlung und Aufwand",
+      "Nur Aufwand",
+      "Gar nichts"
+     ],
+     "a": 0,
+     "e": "Schulden steigen: Ausgabe. Das Geld ist noch da und die Rohstoffe liegen erst im Lager."
+    },
+    {
+     "t": "mc",
+     "q": "Rohstoffe gehen aus dem Lager in die Fertigung. Was ist das?",
+     "o": [
+      "Aufwand (Verbrauch)",
+      "Auszahlung",
+      "Ausgabe",
+      "Einnahme"
+     ],
+     "a": 0,
+     "e": "Kein Geld bewegt sich, aber etwas wird verbraucht."
+    },
+    {
+     "t": "tf",
+     "q": "Die Abschreibung eines Firmenwagens ist ein Aufwand, aber keine Auszahlung.",
+     "a": true,
+     "e": "Das Geld ging beim Kauf raus. Die Abschreibung ist nur der Wertverlust."
+    },
+    {
+     "t": "mc",
+     "q": "Eine Spende an das Rote Kreuz ist …",
+     "o": [
+      "neutraler Aufwand (betriebsfremd)",
+      "Kosten",
+      "Leistung",
+      "neutraler Ertrag"
+     ],
+     "a": 0,
+     "e": "Hat nichts mit dem Betriebszweck zu tun."
+    },
+    {
+     "t": "mc",
+     "q": "Gewerbesteuer-Nachzahlung für drei alte Jahre ist …",
+     "o": [
+      "neutraler Aufwand (periodenfremd)",
+      "Kosten",
+      "Leistung",
+      "Einzahlung"
+     ],
+     "a": 0,
+     "e": "Gehört nicht in diese Periode."
+    },
+    {
+     "t": "mc",
+     "q": "Zinsgutschrift auf dem Bankkonto ist …",
+     "o": [
+      "neutraler Ertrag",
+      "Leistung",
+      "Kosten",
+      "neutraler Aufwand"
+     ],
+     "a": 0,
+     "e": "Ertrag ja, aber nicht aus dem Betriebszweck."
+    },
+    {
+     "t": "mc",
+     "q": "Der Lagerbestand fertiger Erzeugnisse steigt. Das ist …",
+     "o": [
+      "eine Leistung (Bestandsmehrung)",
+      "Kosten",
+      "neutraler Ertrag",
+      "eine Einzahlung"
+     ],
+     "a": 0,
+     "e": "Der Betrieb hat etwas geschaffen, auch ohne Verkauf."
+    },
+    {
+     "t": "mc",
+     "q": "Kapazität 500 Stunden, gearbeitet 425 Stunden. Beschäftigungsgrad?",
+     "o": [
+      "85 %",
+      "75 %",
+      "117,6 %",
+      "92,5 %"
+     ],
+     "a": 0,
+     "e": "425 : 500 = 0,85. Ist durch Kapazität."
+    },
+    {
+     "t": "mc",
+     "q": "Kapazität 6 Mio. t, Ist 4,6 Mio. t. Beschäftigungsgrad?",
+     "o": [
+      "76,67 %",
+      "130,43 %",
+      "46 %",
+      "72 %"
+     ],
+     "a": 0,
+     "e": "4,6 : 6 = 0,7667."
+    },
+    {
+     "t": "mc",
+     "q": "Preis 20 €, variable Kosten 12 €. Deckungsbeitrag je Stück?",
+     "o": [
+      "8 €",
+      "32 €",
+      "12 €",
+      "1,67 €"
+     ],
+     "a": 0,
+     "e": "p − kv = 20 − 12."
+    },
+    {
+     "t": "mc",
+     "q": "DB je Stück 5 €, 40.000 Stück. DB gesamt?",
+     "o": [
+      "200.000 €",
+      "8.000 €",
+      "40.005 €",
+      "20.000 €"
+     ],
+     "a": 0,
+     "e": "DB je Stück mal Menge."
+    },
+    {
+     "t": "mc",
+     "q": "Summe aller DB 480.000 €, Fixkosten 400.000 €. Gewinn?",
+     "o": [
+      "80.000 €",
+      "880.000 €",
+      "480.000 €",
+      "−80.000 €"
+     ],
+     "a": 0,
+     "e": "Gewinn = Summe DB − Kf."
+    },
+    {
+     "t": "order",
+     "q": "Optimales Programm bei Engpass. Richtige Reihenfolge:",
+     "o": [
+      "DB je Stück ausrechnen",
+      "DB je Minute ausrechnen",
+      "Rangfolge bilden",
+      "Minuten vom besten an verteilen",
+      "DB addieren und Fixkosten abziehen"
+     ],
+     "e": "Erst je Stück, dann je Engpasseinheit, dann verteilen."
+    },
+    {
+     "t": "tf",
+     "q": "Bei einem Engpass produziert man zuerst das Produkt mit dem höchsten DB je Stück.",
+     "a": false,
+     "e": "Es zählt der DB je Engpasseinheit, hier je Minute."
+    },
+    {
+     "t": "auf",
+     "q": "A: 10.000 Stk, p 20 €, kv 12 €. B: 40.000 Stk, p 15 €, kv 10 €. C: 50.000 Stk, p 10 €, kv 6 €. Fixkosten 400.000 €. Berechne DB und Gewinn.",
+     "be": 4,
+     "l": [
+      "DB je Stück = p − kv: A 8 €, B 5 €, C 4 €",
+      "DB gesamt = DB je Stück mal Menge: A 80.000 €, B 200.000 €, C 200.000 €",
+      "Summe DB = 480.000 €",
+      "Gewinn = 480.000 − 400.000 = 80.000 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Preis von C sinkt auf 9,80 € (kv 6 €), dafür steigt die Menge von 50.000 auf 55.000 Stück. Lohnt sich das?",
+     "be": 3,
+     "l": [
+      "Neuer DB je Stück: 9,80 − 6 = 3,80 €",
+      "Neuer DB gesamt: 3,80 · 55.000 = 209.000 €",
+      "Vergleich mit alt (200.000 €): +9.000 €, also lohnt es sich"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Kapazität 500 Maschinenstunden, Kostenstelle 518 lief 425 Stunden. Berechne den Beschäftigungsgrad.",
+     "be": 2,
+     "l": [
+      "518 ist nur die Nummer der Kostenstelle, keine Menge",
+      "Ist : Kapazität = 425 : 500 = 0,85",
+      "Beschäftigungsgrad 85 %"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Geld raus oder verbraucht?",
+     "e": "Auszahlung: Geld verlässt Kasse oder Bank. Ausgabe: dein Geldvermögen sinkt (auch durch neue Schulden). Aufwand: etwas wird verbraucht.",
+     "b": "Rohstoffe auf Rechnung kaufen: Ausgabe, aber noch keine Auszahlung und noch kein Aufwand."
+    },
+    {
+     "t": "Kosten oder neutral?",
+     "e": "Kosten gehören zum normalen Betrieb dieser Periode. Alles andere ist neutraler Aufwand: betriebsfremd, außerordentlich oder periodenfremd.",
+     "b": "Löhne: Kosten. Spende: neutral. Steuer-Nachzahlung für alte Jahre: neutral."
+    },
+    {
+     "t": "Beschäftigungsgrad",
+     "e": "Wie stark ist der Betrieb ausgelastet?",
+     "b": "425 h von 500 h möglich: 425 : 500 · 100 = 85 %"
+    },
+    {
+     "t": "Deckungsbeitrag",
+     "e": "Was nach Abzug der variablen Kosten von jedem Stück übrig bleibt, um die Fixkosten zu bezahlen.",
+     "b": "Preis 20 €, variabel 12 €: DB = 8 €"
+    },
+    {
+     "t": "Engpass",
+     "e": "Reichen die Maschinenminuten nicht, zählt nicht der DB je Stück, sondern der DB je Minute. Den höchsten zuerst produzieren.",
+     "b": "6 € bei 3 min = 2 € je Minute"
+    }
+   ]
+  },
+  "deu-erort": {
+   "name": "Deutsch: Textgebundene Erörterung",
+   "icon": "De",
+   "fach": "deutsch",
+   "anlass": "Erörterung",
+   "ab": "2026-12-22",
+   "bis": "2027-03-31",
+   "formeln": [
+    [
+     "I.",
+     "Argumentationsstruktur beschreiben (+ / +− / −)"
+    ],
+    [
+     "Überleitung",
+     "Themenfrage stellen"
+    ],
+    [
+     "II.",
+     "Textkritik: zustimmen oder widersprechen, mit denn"
+    ],
+    [
+     "III.",
+     "Schluss in Ich-Form: eigene Meinung"
+    ],
+    [
+     "Zustimmen",
+     "Wenn … behauptet, dass …, ist dem zuzustimmen, denn …"
+    ],
+    [
+     "Widersprechen",
+     "Zwar …, allerdings übersieht er, dass …"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "order",
+     "q": "Aufbau der textgebundenen Erörterung:",
+     "o": [
+      "Argumentationsstruktur beschreiben",
+      "Themenfrage als Überleitung",
+      "Textkritik",
+      "Persönliche Stellungnahme"
+     ],
+     "e": "So stand es an der Tafel: I, Überleitung, II, III."
+    },
+    {
+     "t": "mc",
+     "q": "Was machst du in Teil I?",
+     "o": [
+      "Die Argumente des Textes und ihre Anordnung beschreiben",
+      "Deine Meinung sagen",
+      "Eine neue Geschichte erzählen",
+      "Sprachliche Mittel auswendig aufzählen"
+     ],
+     "a": 0,
+     "e": "Erst wiedergeben, dann bewerten."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet das Zeichen +/− beim Markieren?",
+     "o": [
+      "neutrale Position",
+      "dafür",
+      "dagegen",
+      "unwichtig"
+     ],
+     "a": 0,
+     "e": "+ dafür, +/− neutral, − dagegen."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Formulierung widerspricht einem Argument?",
+     "o": [
+      "Zwar …, allerdings übersieht er, dass …",
+      "Dem ist zuzustimmen, denn …",
+      "J. B. bewertet positiv, dass …",
+      "Zu diesem Thema gibt es verschiedene Auffassungen."
+     ],
+     "a": 0,
+     "e": "„Zwar …, allerdings“ räumt kurz ein und widerspricht dann."
+    },
+    {
+     "t": "tf",
+     "q": "Im Hauptteil einer Erörterung schreibst du möglichst in der Ich-Form.",
+     "a": false,
+     "e": "Im Hauptteil allgemein (man, viele, einige). Ich nur im Schluss."
+    },
+    {
+     "t": "tf",
+     "q": "Jedes Argument braucht eine Begründung und am besten ein Beispiel.",
+     "a": true,
+     "e": "These, Argument (weil, denn), Beispiel."
+    },
+    {
+     "t": "order",
+     "q": "Ein Argument-Baustein:",
+     "o": [
+      "These (Behauptung)",
+      "Argument (weil, denn, da)",
+      "Beispiel (zum Beispiel)"
+     ],
+     "e": "Behaupten, begründen, zeigen."
+    },
+    {
+     "t": "mc",
+     "q": "Wie ordnet man bei der dialektischen Erörterung (Sanduhr) die Gegenargumente?",
+     "o": [
+      "Das stärkste zuerst, zum schwächsten",
+      "Das schwächste zuerst, zum stärksten",
+      "Egal, wie sie kommen",
+      "Nur das stärkste"
+     ],
+     "a": 0,
+     "e": "Gegenseite: stark nach schwach. Eigene Seite: schwach nach stark, das beste zuletzt."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist der Unterschied zwischen linear und dialektisch?",
+     "o": [
+      "Linear: nur eine Seite. Dialektisch: Pro und Contra",
+      "Linear ist länger",
+      "Dialektisch hat keine Einleitung",
+      "Kein Unterschied"
+     ],
+     "a": 0,
+     "e": "Linear = einseitig, dialektisch = abwägen."
+    },
+    {
+     "t": "auf",
+     "q": "Schreibe zu dieser Behauptung zwei Sätze Textkritik: „Gehirndoping sollte frei zugänglich sein.“",
+     "be": 4,
+     "l": [
+      "Aussage aufgreifen: Wenn gefordert wird, dass Gehirndoping frei zugänglich sein soll,",
+      "Urteil nennen: so ist dem zu widersprechen,",
+      "Begründen mit denn/da: da die Langzeitfolgen unbekannt sind und Druck entsteht, mitzumachen.",
+      "Beispiel anhängen: ähnlich wie beim Doping im Radsport."
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Formuliere eine Überleitung vom Textteil zu deiner Kritik.",
+     "be": 2,
+     "l": [
+      "Zusammenfassen, wohin der Text neigt: Der Text vertritt mehrheitlich positive / negative Haltungen.",
+      "Themenfrage stellen: Aber welche Auffassung ist überzeugend?"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Was ist das?",
+     "e": "Du erörterst nicht frei, sondern über einen Text: erst sagen, was der Autor meint und wie er vorgeht, dann prüfen, ob es überzeugt.",
+     "b": "Aufgabe: Setzen Sie sich mit der Position im Text auseinander."
+    },
+    {
+     "t": "Teil I: Struktur",
+     "e": "Markiere die Argumente: dafür (+), neutral (+/−), dagegen (−). Zähle, wohin der Autor neigt, und beschreibe die Reihenfolge.",
+     "b": "Negativ beurteilt die Journalistin, dass …"
+    },
+    {
+     "t": "Überleitung",
+     "e": "Stelle die Themenfrage, bevor du selbst bewertest.",
+     "b": "Aber welche Auffassung ist wirklich überzeugend?"
+    },
+    {
+     "t": "Teil II: Textkritik",
+     "e": "Greif ein Argument auf und begründe, ob du zustimmst.",
+     "b": "Wenn J. B. behauptet, dass …, so ist dem zu widersprechen, da …"
+    },
+    {
+     "t": "Teil III: Schluss",
+     "e": "Kurz deine eigene Meinung, hier in der Ich-Form, mit Grund.",
+     "b": "Ich würde … nicht nehmen, weil …"
+    }
+   ]
+  },
+  "deu-mittel": {
+   "name": "Deutsch: Sprachliche Mittel",
+   "icon": "Sm",
+   "fach": "deutsch",
+   "anlass": "Sprachanalyse",
+   "ab": "2026-12-22",
+   "bis": "2027-03-31",
+   "formeln": [
+    [
+     "Alliteration",
+     "mehrere Wörter beginnen mit dem gleichen Buchstaben"
+    ],
+    [
+     "Anapher",
+     "gleiches Wort am Anfang aufeinanderfolgender Sätze"
+    ],
+    [
+     "Antithese",
+     "Gegensatzpaare"
+    ],
+    [
+     "Ellipse",
+     "unvollständiger Satz, etwas fehlt"
+    ],
+    [
+     "Hyperbel",
+     "starke Über- oder Untertreibung"
+    ],
+    [
+     "Ironie",
+     "das Gegenteil ist gemeint"
+    ],
+    [
+     "Klimax",
+     "Steigerung"
+    ],
+    [
+     "Metapher",
+     "sprachliches Bild ohne „wie“"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Man muss Marmelade mögen“",
+     "o": [
+      "Alliteration",
+      "Ellipse",
+      "Metapher",
+      "Personifikation"
+     ],
+     "a": 0,
+     "e": "Alliteration: mehrere Wörter beginnen mit dem gleichen Buchstaben."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Alliteration“?",
+     "o": [
+      "mehrere Wörter beginnen mit dem gleichen Buchstaben",
+      "starke Über- oder Untertreibung",
+      "Wortneuschöpfung",
+      "Frage ohne erwartete Antwort"
+     ],
+     "a": 0,
+     "e": "Beispiel: Man muss Marmelade mögen."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Ich will lernen. Ich will bestehen.“",
+     "o": [
+      "Anapher",
+      "Hyperbel",
+      "Neologismus",
+      "Rhetorische Frage"
+     ],
+     "a": 0,
+     "e": "Anapher: gleiches Wort am Anfang aufeinanderfolgender Sätze."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Anapher“?",
+     "o": [
+      "gleiches Wort am Anfang aufeinanderfolgender Sätze",
+      "das Gegenteil ist gemeint",
+      "gleicher Satzbau wiederholt",
+      "Sinnbild mit höherer Bedeutung"
+     ],
+     "a": 0,
+     "e": "Beispiel: Ich will lernen. Ich will bestehen."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Er liebt das Schöne, verabscheut das Hässliche“",
+     "o": [
+      "Antithese",
+      "Ironie",
+      "Parallelismus",
+      "Symbol"
+     ],
+     "a": 0,
+     "e": "Antithese: Gegensatzpaare."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Antithese“?",
+     "o": [
+      "Gegensatzpaare",
+      "Steigerung",
+      "Einschub, der den Satz unterbricht",
+      "Verknüpfung mit „wie“ oder „als“"
+     ],
+     "a": 0,
+     "e": "Beispiel: Er liebt das Schöne, verabscheut das Hässliche."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Der Rest: Schweigen“",
+     "o": [
+      "Ellipse",
+      "Klimax",
+      "Parenthese",
+      "Vergleich"
+     ],
+     "a": 0,
+     "e": "Ellipse: unvollständiger Satz, etwas fehlt."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Ellipse“?",
+     "o": [
+      "unvollständiger Satz, etwas fehlt",
+      "sprachliches Bild ohne „wie“",
+      "Vermenschlichung von Dingen",
+      "mehrere Wörter beginnen mit dem gleichen Buchstaben"
+     ],
+     "a": 0,
+     "e": "Beispiel: Der Rest: Schweigen."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Das habe ich dir schon tausendmal gesagt“",
+     "o": [
+      "Hyperbel",
+      "Metapher",
+      "Personifikation",
+      "Alliteration"
+     ],
+     "a": 0,
+     "e": "Hyperbel: starke Über- oder Untertreibung."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Hyperbel“?",
+     "o": [
+      "starke Über- oder Untertreibung",
+      "Wortneuschöpfung",
+      "Frage ohne erwartete Antwort",
+      "gleiches Wort am Anfang aufeinanderfolgender Sätze"
+     ],
+     "a": 0,
+     "e": "Beispiel: Das habe ich dir schon tausendmal gesagt."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Mit Freunden wie dir braucht man keine Feinde“",
+     "o": [
+      "Ironie",
+      "Neologismus",
+      "Rhetorische Frage",
+      "Anapher"
+     ],
+     "a": 0,
+     "e": "Ironie: das Gegenteil ist gemeint."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Ironie“?",
+     "o": [
+      "das Gegenteil ist gemeint",
+      "gleicher Satzbau wiederholt",
+      "Sinnbild mit höherer Bedeutung",
+      "Gegensatzpaare"
+     ],
+     "a": 0,
+     "e": "Beispiel: Mit Freunden wie dir braucht man keine Feinde."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Gut, besser, am besten“",
+     "o": [
+      "Klimax",
+      "Parallelismus",
+      "Symbol",
+      "Antithese"
+     ],
+     "a": 0,
+     "e": "Klimax: Steigerung."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Klimax“?",
+     "o": [
+      "Steigerung",
+      "Einschub, der den Satz unterbricht",
+      "Verknüpfung mit „wie“ oder „als“",
+      "unvollständiger Satz, etwas fehlt"
+     ],
+     "a": 0,
+     "e": "Beispiel: Gut, besser, am besten."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Es regnet Bindfäden“",
+     "o": [
+      "Metapher",
+      "Parenthese",
+      "Ellipse",
+      "Alliteration"
+     ],
+     "a": 0,
+     "e": "Metapher: sprachliches Bild ohne „wie“."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Metapher“?",
+     "o": [
+      "sprachliches Bild ohne „wie“",
+      "Vermenschlichung von Dingen",
+      "mehrere Wörter beginnen mit dem gleichen Buchstaben",
+      "starke Über- oder Untertreibung"
+     ],
+     "a": 0,
+     "e": "Beispiel: Es regnet Bindfäden."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Wutbürger“",
+     "o": [
+      "Neologismus",
+      "Personifikation",
+      "Alliteration",
+      "Hyperbel"
+     ],
+     "a": 0,
+     "e": "Neologismus: Wortneuschöpfung."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Neologismus“?",
+     "o": [
+      "Wortneuschöpfung",
+      "Frage ohne erwartete Antwort",
+      "gleiches Wort am Anfang aufeinanderfolgender Sätze",
+      "das Gegenteil ist gemeint"
+     ],
+     "a": 0,
+     "e": "Beispiel: Wutbürger"
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Das Schiffchen fliegt, der Webstuhl kracht“",
+     "o": [
+      "Parallelismus",
+      "Rhetorische Frage",
+      "Ironie",
+      "Alliteration"
+     ],
+     "a": 0,
+     "e": "Parallelismus: gleicher Satzbau wiederholt."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Parallelismus“?",
+     "o": [
+      "gleicher Satzbau wiederholt",
+      "Sinnbild mit höherer Bedeutung",
+      "Gegensatzpaare",
+      "Steigerung"
+     ],
+     "a": 0,
+     "e": "Beispiel: Das Schiffchen fliegt, der Webstuhl kracht."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Wir werden (erst muss ich denken) das Rätsel lösen“",
+     "o": [
+      "Parenthese",
+      "Symbol",
+      "Antithese",
+      "Klimax"
+     ],
+     "a": 0,
+     "e": "Parenthese: Einschub, der den Satz unterbricht."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Parenthese“?",
+     "o": [
+      "Einschub, der den Satz unterbricht",
+      "Verknüpfung mit „wie“ oder „als“",
+      "unvollständiger Satz, etwas fehlt",
+      "sprachliches Bild ohne „wie“"
+     ],
+     "a": 0,
+     "e": "Beispiel: Wir werden (erst muss ich denken) das Rätsel lösen."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Ein Auto, das mitdenkt“",
+     "o": [
+      "Personifikation",
+      "Vergleich",
+      "Ellipse",
+      "Alliteration"
+     ],
+     "a": 0,
+     "e": "Personifikation: Vermenschlichung von Dingen."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Personifikation“?",
+     "o": [
+      "Vermenschlichung von Dingen",
+      "mehrere Wörter beginnen mit dem gleichen Buchstaben",
+      "starke Über- oder Untertreibung",
+      "Wortneuschöpfung"
+     ],
+     "a": 0,
+     "e": "Beispiel: Ein Auto, das mitdenkt."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Glauben Sie, ich hätte nichts zu tun?“",
+     "o": [
+      "Rhetorische Frage",
+      "Alliteration",
+      "Hyperbel",
+      "Neologismus"
+     ],
+     "a": 0,
+     "e": "Rhetorische Frage: Frage ohne erwartete Antwort."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Rhetorische Frage“?",
+     "o": [
+      "Frage ohne erwartete Antwort",
+      "gleiches Wort am Anfang aufeinanderfolgender Sätze",
+      "das Gegenteil ist gemeint",
+      "gleicher Satzbau wiederholt"
+     ],
+     "a": 0,
+     "e": "Beispiel: Glauben Sie, ich hätte nichts zu tun?"
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Die Taube für Frieden“",
+     "o": [
+      "Symbol",
+      "Anapher",
+      "Ironie",
+      "Parallelismus"
+     ],
+     "a": 0,
+     "e": "Symbol: Sinnbild mit höherer Bedeutung."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Symbol“?",
+     "o": [
+      "Sinnbild mit höherer Bedeutung",
+      "Gegensatzpaare",
+      "Steigerung",
+      "Einschub, der den Satz unterbricht"
+     ],
+     "a": 0,
+     "e": "Beispiel: Die Taube für Frieden."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Mittel ist das? „Sie hat Geld wie Heu“",
+     "o": [
+      "Vergleich",
+      "Antithese",
+      "Klimax",
+      "Parenthese"
+     ],
+     "a": 0,
+     "e": "Vergleich: Verknüpfung mit „wie“ oder „als“."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet „Vergleich“?",
+     "o": [
+      "Verknüpfung mit „wie“ oder „als“",
+      "unvollständiger Satz, etwas fehlt",
+      "sprachliches Bild ohne „wie“",
+      "Vermenschlichung von Dingen"
+     ],
+     "a": 0,
+     "e": "Beispiel: Sie hat Geld wie Heu."
+    },
+    {
+     "t": "auf",
+     "q": "Nenne den Unterschied zwischen Anapher und Parallelismus sowie zwischen Metapher und Vergleich.",
+     "be": 4,
+     "l": [
+      "Anapher: gleiches Wort am Satzanfang",
+      "Parallelismus: gleicher Satzbau, auch mit anderen Wörtern",
+      "Metapher: Bild ohne „wie“",
+      "Vergleich: Bild mit „wie“ oder „als“"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Wozu?",
+     "e": "Sprachliche Mittel sind Tricks, mit denen ein Text wirkt. In der Analyse nennst du: Mittel, Zitat, Wirkung.",
+     "b": "„Hirnschmiermittel“: Metapher, klingt spöttisch."
+    },
+    {
+     "t": "Wiederholungen",
+     "e": "Anapher: gleicher Anfang. Parallelismus: gleicher Satzbau. Alliteration: gleicher Anfangsbuchstabe.",
+     "b": "Man muss Marmelade mögen."
+    },
+    {
+     "t": "Bilder",
+     "e": "Vergleich mit „wie“, Metapher ohne „wie“, Personifikation vermenschlicht, Symbol steht für eine Idee.",
+     "b": "Geld wie Heu / Es regnet Bindfäden"
+    },
+    {
+     "t": "Stärker machen",
+     "e": "Hyperbel übertreibt, Klimax steigert, Antithese stellt Gegensätze nebeneinander, Ironie meint das Gegenteil.",
+     "b": "Er schimpfte, fluchte, tobte."
+    }
+   ]
+  },
+  "eng-div": {
+   "name": "Englisch: Diversity (Wörter & Präpositionen)",
+   "icon": "En",
+   "fach": "englisch",
+   "anlass": "Unit 7 Focus on Diversity",
+   "ab": "2026-12-22",
+   "bis": "2027-03-31",
+   "formeln": [
+    [
+     "discriminate",
+     "+ against"
+    ],
+    [
+     "assimilate",
+     "+ into"
+    ],
+    [
+     "correspond",
+     "+ to"
+    ],
+    [
+     "differ",
+     "+ from"
+    ],
+    [
+     "consist",
+     "+ of"
+    ],
+    [
+     "rebel",
+     "+ against"
+    ],
+    [
+     "suffer",
+     "+ from"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Noun form of \"to repress\"?",
+     "o": [
+      "repression",
+      "preference",
+      "legislation",
+      "reassignment"
+     ],
+     "a": 0,
+     "e": "to repress → repression (Unterdrückung)"
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt \"repression\"?",
+     "o": [
+      "Unterdrückung",
+      "Vorliebe",
+      "Gesetzgebung",
+      "Angleichung"
+     ],
+     "a": 0,
+     "e": "repression = Unterdrückung"
+    },
+    {
+     "t": "mc",
+     "q": "Noun form of \"to prefer\"?",
+     "o": [
+      "preference",
+      "repression",
+      "legislation",
+      "reassignment"
+     ],
+     "a": 0,
+     "e": "to prefer → preference (Vorliebe)"
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt \"preference\"?",
+     "o": [
+      "Vorliebe",
+      "Unterdrückung",
+      "Gesetzgebung",
+      "Angleichung"
+     ],
+     "a": 0,
+     "e": "preference = Vorliebe"
+    },
+    {
+     "t": "mc",
+     "q": "Noun form of \"to legislate\"?",
+     "o": [
+      "legislation",
+      "repression",
+      "preference",
+      "reassignment"
+     ],
+     "a": 0,
+     "e": "to legislate → legislation (Gesetzgebung)"
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt \"legislation\"?",
+     "o": [
+      "Gesetzgebung",
+      "Unterdrückung",
+      "Vorliebe",
+      "Angleichung"
+     ],
+     "a": 0,
+     "e": "legislation = Gesetzgebung"
+    },
+    {
+     "t": "mc",
+     "q": "Noun form of \"to reassign\"?",
+     "o": [
+      "reassignment",
+      "repression",
+      "preference",
+      "legislation"
+     ],
+     "a": 0,
+     "e": "to reassign → reassignment (Angleichung)"
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt \"reassignment\"?",
+     "o": [
+      "Angleichung",
+      "Unterdrückung",
+      "Vorliebe",
+      "Gesetzgebung"
+     ],
+     "a": 0,
+     "e": "reassignment = Angleichung"
+    },
+    {
+     "t": "mc",
+     "q": "Noun form of \"to separate\"?",
+     "o": [
+      "separation",
+      "repression",
+      "preference",
+      "legislation"
+     ],
+     "a": 0,
+     "e": "to separate → separation (Trennung)"
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt \"separation\"?",
+     "o": [
+      "Trennung",
+      "Unterdrückung",
+      "Vorliebe",
+      "Gesetzgebung"
+     ],
+     "a": 0,
+     "e": "separation = Trennung"
+    },
+    {
+     "t": "mc",
+     "q": "Noun form of \"to divorce\"?",
+     "o": [
+      "divorce",
+      "repression",
+      "preference",
+      "legislation"
+     ],
+     "a": 0,
+     "e": "to divorce → divorce (Scheidung)"
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt \"divorce\"?",
+     "o": [
+      "Scheidung",
+      "Unterdrückung",
+      "Vorliebe",
+      "Gesetzgebung"
+     ],
+     "a": 0,
+     "e": "divorce = Scheidung"
+    },
+    {
+     "t": "mc",
+     "q": "to discriminate ___",
+     "o": [
+      "against",
+      "into",
+      "to",
+      "from"
+     ],
+     "a": 0,
+     "e": "to discriminate against"
+    },
+    {
+     "t": "mc",
+     "q": "to assimilate ___",
+     "o": [
+      "into",
+      "against",
+      "to",
+      "from"
+     ],
+     "a": 0,
+     "e": "to assimilate into"
+    },
+    {
+     "t": "mc",
+     "q": "to correspond ___",
+     "o": [
+      "to",
+      "against",
+      "into",
+      "from"
+     ],
+     "a": 0,
+     "e": "to correspond to"
+    },
+    {
+     "t": "mc",
+     "q": "to differ ___",
+     "o": [
+      "from",
+      "against",
+      "into",
+      "to"
+     ],
+     "a": 0,
+     "e": "to differ from"
+    },
+    {
+     "t": "mc",
+     "q": "to consist ___",
+     "o": [
+      "of",
+      "against",
+      "into",
+      "to"
+     ],
+     "a": 0,
+     "e": "to consist of"
+    },
+    {
+     "t": "mc",
+     "q": "to rebel ___",
+     "o": [
+      "against",
+      "into",
+      "to",
+      "from"
+     ],
+     "a": 0,
+     "e": "to rebel against"
+    },
+    {
+     "t": "mc",
+     "q": "to suffer ___",
+     "o": [
+      "from",
+      "against",
+      "into",
+      "to"
+     ],
+     "a": 0,
+     "e": "to suffer from"
+    },
+    {
+     "t": "auf",
+     "q": "Complete: 1) to discriminate … 2) to assimilate … 3) to correspond … 4) to differ … 5) to consist … 6) to rebel … 7) to suffer …",
+     "be": 7,
+     "l": [
+      "discriminate against",
+      "assimilate into",
+      "correspond to",
+      "differ from",
+      "consist of",
+      "rebel against",
+      "suffer from"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Write the noun: repress, prefer, legislate, reassign, separate, divorce",
+     "be": 6,
+     "l": [
+      "repression",
+      "preference",
+      "legislation",
+      "reassignment",
+      "separation",
+      "divorce"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Verb wird Nomen",
+     "e": "Aus einem Verb wird oft mit -ion, -ence oder -ment ein Nomen.",
+     "b": "repress → repression, prefer → preference, reassign → reassignment"
+    },
+    {
+     "t": "Feste Präpositionen",
+     "e": "Manche Verben haben immer dieselbe Präposition. Lern sie als ein Stück.",
+     "b": "suffer from, consist of, rebel against"
+    },
+    {
+     "t": "So merkst du sie",
+     "e": "Sag beides zusammen laut und bau einen kurzen Satz.",
+     "b": "Teenagers often rebel against rules."
+    }
+   ],
+   "formeltitel": "Präpositionen"
+  },
+  "ge-ddr": {
+   "name": "Geschichte: BRD/DDR & Karl der Große",
+   "icon": "Ge",
+   "fach": "geschichte",
+   "anlass": "Wiederholung",
+   "ab": "2026-12-22",
+   "bis": "2027-03-31",
+   "formeln": [
+    [
+     "BRD",
+     "23.5.1949"
+    ],
+    [
+     "DDR",
+     "7.10.1949"
+    ],
+    [
+     "Mauer",
+     "1961 bis 9.11.1989"
+    ],
+    [
+     "Einheit",
+     "3.10.1990"
+    ],
+    [
+     "Kaiserkrönung",
+     "800"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wann war: Gründung der BRD?",
+     "o": [
+      "23.5.1949",
+      "7.10.1949",
+      "1961",
+      "9.11.1989"
+     ],
+     "a": 0,
+     "e": "23.5.1949: Gründung der BRD."
+    },
+    {
+     "t": "mc",
+     "q": "Wann war: Gründung der DDR?",
+     "o": [
+      "7.10.1949",
+      "1961",
+      "9.11.1989",
+      "3.10.1990"
+     ],
+     "a": 0,
+     "e": "7.10.1949: Gründung der DDR."
+    },
+    {
+     "t": "mc",
+     "q": "Wann war: Mauerbau?",
+     "o": [
+      "1961",
+      "9.11.1989",
+      "3.10.1990",
+      "1948"
+     ],
+     "a": 0,
+     "e": "1961: Mauerbau."
+    },
+    {
+     "t": "mc",
+     "q": "Wann war: Mauerfall?",
+     "o": [
+      "9.11.1989",
+      "3.10.1990",
+      "1948",
+      "1953"
+     ],
+     "a": 0,
+     "e": "9.11.1989: Mauerfall."
+    },
+    {
+     "t": "mc",
+     "q": "Wann war: Deutsche Einheit?",
+     "o": [
+      "3.10.1990",
+      "1948",
+      "1953",
+      "23.5.1949"
+     ],
+     "a": 0,
+     "e": "3.10.1990: Deutsche Einheit."
+    },
+    {
+     "t": "mc",
+     "q": "Wann war: Währungsreform und Berlin-Blockade?",
+     "o": [
+      "1948",
+      "1953",
+      "23.5.1949",
+      "7.10.1949"
+     ],
+     "a": 0,
+     "e": "1948: Währungsreform und Berlin-Blockade."
+    },
+    {
+     "t": "mc",
+     "q": "Wann war: Volksaufstand am 17. Juni?",
+     "o": [
+      "1953",
+      "23.5.1949",
+      "7.10.1949",
+      "1961"
+     ],
+     "a": 0,
+     "e": "1953: Volksaufstand am 17. Juni."
+    },
+    {
+     "t": "mc",
+     "q": "Wer waren die vier Siegermächte?",
+     "o": [
+      "USA, Großbritannien, Frankreich, Sowjetunion",
+      "USA, Italien, Frankreich, Polen",
+      "Großbritannien, China, Spanien, USA",
+      "Sowjetunion, Österreich, USA, Japan"
+     ],
+     "a": 0,
+     "e": "Sie teilten Deutschland in vier Zonen."
+    },
+    {
+     "t": "mc",
+     "q": "Welche waren die Ziele der Siegermächte?",
+     "o": [
+      "Demokratisierung, Entnazifizierung, Demilitarisierung, Dezentralisierung",
+      "Industrialisierung, Militarisierung, Zentralisierung, Monarchie",
+      "Nur Wiederaufbau",
+      "Aufrüstung und Planwirtschaft"
+     ],
+     "a": 0,
+     "e": "Merke die vier D/E."
+    },
+    {
+     "t": "mc",
+     "q": "Was kennzeichnet die DDR?",
+     "o": [
+      "Planwirtschaft, Einparteiensystem, Überwachung",
+      "Soziale Marktwirtschaft, freie Wahlen",
+      "Mehrparteiensystem, Westbindung",
+      "Monarchie"
+     ],
+     "a": 0,
+     "e": "Die DDR war an die Sowjetunion gebunden."
+    },
+    {
+     "t": "mc",
+     "q": "Warum wurde die Mauer gebaut?",
+     "o": [
+      "Zu viele Menschen verließen die DDR",
+      "Wegen Hochwasser",
+      "Um Handel zu fördern",
+      "Wegen der NATO-Gründung"
+     ],
+     "a": 0,
+     "e": "Die Fluchtwelle sollte gestoppt werden."
+    },
+    {
+     "t": "mc",
+     "q": "Was heißt Perestroika?",
+     "o": [
+      "Umbau",
+      "Offenheit",
+      "Krieg",
+      "Einheit"
+     ],
+     "a": 0,
+     "e": "Perestroika = Umbau, Glasnost = Offenheit (Gorbatschow)."
+    },
+    {
+     "t": "mc",
+     "q": "Was regelte der Zwei-plus-Vier-Vertrag?",
+     "o": [
+      "Volle Souveränität und endgültige Grenzen",
+      "Die Gründung der DDR",
+      "Den Mauerbau",
+      "Die Währungsreform"
+     ],
+     "a": 0,
+     "e": "Außerdem höchstens 370.000 Soldaten, keine ABC-Waffen."
+    },
+    {
+     "t": "tf",
+     "q": "Der Kalte Krieg war ein direkter militärischer Krieg zwischen den Großmächten.",
+     "a": false,
+     "e": "Er wurde politisch, wirtschaftlich und ideologisch geführt."
+    },
+    {
+     "t": "mc",
+     "q": "Wann wurde Karl der Große zum Kaiser gekrönt?",
+     "o": [
+      "Weihnachten 800",
+      "Ostern 768",
+      "1066",
+      "Weihnachten 1000"
+     ],
+     "a": 0,
+     "e": "In Rom, im Petersdom."
+    },
+    {
+     "t": "mc",
+     "q": "Wer schrieb die Lebensgeschichte Karls?",
+     "o": [
+      "Einhard",
+      "Luther",
+      "Widukind",
+      "Alkuin der Jüngere"
+     ],
+     "a": 0,
+     "e": "Einhard stand Karl persönlich nah, etwa 828 bis 830."
+    },
+    {
+     "t": "auf",
+     "q": "Nenne die fünf neuen Bundesländer.",
+     "be": 2,
+     "l": [
+      "Mecklenburg-Vorpommern",
+      "Brandenburg",
+      "Sachsen-Anhalt",
+      "Sachsen",
+      "Thüringen"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Erkläre, warum die DDR scheiterte.",
+     "be": 4,
+     "l": [
+      "Planwirtschaft funktionierte schlecht",
+      "Hohe Schulden",
+      "Bürgerproteste und Montagsdemonstrationen",
+      "Unterstützung der Sowjetunion fiel unter Gorbatschow weg"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Nach 1945",
+     "e": "Vier Siegermächte teilen Deutschland. Aus den Westzonen wird die BRD, aus der Ostzone die DDR.",
+     "b": "1949: zwei deutsche Staaten"
+    },
+    {
+     "t": "Zwei Systeme",
+     "e": "BRD: Demokratie und Marktwirtschaft, im Westen. DDR: eine Partei und Planwirtschaft, bei der Sowjetunion.",
+     "b": "Deshalb gehen viele in den Westen, 1961 kommt die Mauer."
+    },
+    {
+     "t": "Wende",
+     "e": "Proteste, Gorbatschows Reformen, Mauerfall, Einheit.",
+     "b": "9.11.1989, dann 3.10.1990"
+    },
+    {
+     "t": "Karl der Große",
+     "e": "Frankenkönig, 800 Kaiser. Einhard hat über ihn geschrieben.",
+     "b": "Heute gilt er als Begründer Europas."
     }
    ]
   }

@@ -80,7 +80,7 @@ h1{font-size:26px;margin:0;letter-spacing:-.03em;font-weight:800}.muted{color:va
 .bw{display:grid;grid-template-columns:1fr;gap:8px}.bw.mitf{grid-template-columns:minmax(0,1fr) 230px}
 .formeln{background:#fdfdfb;color:#3750aa;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.3;max-height:360px;overflow:auto}
 .formeln b{display:block;color:#d33;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}.formeln div{padding:5px 0;border-bottom:1px dashed #ddd}.formeln div:last-child{border:0}
-.formeln span{display:block;font-size:11px;color:#777}.formeln i{font-style:normal;font-weight:700;font-size:15px}
+.formeln span{display:block;font-size:11px;color:#777}.formeln i{font-style:normal;font-weight:700;font-size:15px;overflow-wrap:anywhere}
 @media (max-width:640px){.bw.mitf{grid-template-columns:1fr}.formeln{order:-1;max-height:none}}
 #app>*{animation:rein .32s cubic-bezier(.2,.8,.2,1) both}#app>*:nth-child(2){animation-delay:.03s}#app>*:nth-child(3){animation-delay:.06s}#app>*:nth-child(4){animation-delay:.09s}#app>*:nth-child(5){animation-delay:.12s}
 @keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -127,7 +127,7 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 .ico{color:var(--text)}
 .hm{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.hm>button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.hm>button.on{background:var(--text);color:#000;border-color:var(--text)}
 .seg2{display:inline-flex;margin-left:auto;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg2 button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:7px 10px;cursor:pointer}.seg2 button.on{background:var(--card2);color:var(--text)}
-.tools{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin:0 0 6px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin:0 0 6px}
 .tools .sp{flex:1}.farben{display:flex;gap:6px;padding:0 4px}
 .farbe{width:26px;height:26px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px var(--card);outline:1px solid #444}.farbe.on{border-color:#fff;outline-color:#fff}
 .wz{display:grid;place-items:center;min-width:36px;height:34px;background:transparent;color:var(--text);border:1px solid transparent;border-radius:9px;cursor:pointer;font:inherit;font-size:12px;font-weight:800}.wz.on{background:var(--text);color:#000}
@@ -148,7 +148,7 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 .karte input{width:100%;margin-top:4px;text-transform:uppercase;letter-spacing:.06em;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:12px;-webkit-user-select:text;user-select:text}
 a.btn{box-sizing:border-box}
 .tagrunde{border-color:#f5f5f5;background:linear-gradient(180deg,#1f1f1f,#121212)}
-.quests{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.quests>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;font-size:12px;color:var(--muted);line-height:1.25}
+.quests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));hyphens:manual;gap:8px;margin:8px 0}.quests>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;font-size:12px;color:var(--muted);line-height:1.25}
 .quests b{display:block;font-size:15px;color:var(--text)}.quests .fertig{border-color:var(--gold)}.quests .fertig b{color:var(--gold)}
 .bereit{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:7px}.bereit i{display:block;height:100%;background:var(--text);transition:width .8s}
 .stufe{font-size:10px;font-weight:900;letter-spacing:.08em;border-radius:6px;padding:1px 5px;border:1px solid #555;color:#aaa}.stufe.s2{color:#e5e7eb;border-color:#e5e7eb}.stufe.s3{color:#000;background:var(--gold);border-color:var(--gold)}
@@ -156,11 +156,18 @@ a.btn{box-sizing:border-box}
 details.card summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none;display:flex;justify-content:space-between}
 .schritt{animation:rein .3s both}.neu{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#000;background:var(--text);border-radius:6px;padding:3px 8px;margin:0 6px 6px 0}
 .nudge{border-color:var(--gold);text-align:center;font-weight:700}
+.lek h2{font-size:22px;margin:4px 0 8px;letter-spacing:-.02em}.lek p{font-size:17px;line-height:1.5;margin:0 0 12px}
+.lek .bsp{background:var(--card2);border-radius:12px;padding:12px;font-weight:700;font-size:16px;line-height:1.45}.lek .bsp span{display:block;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+[hidden]{display:none!important}details.fg>summary{list-style:none;cursor:pointer;padding:8px 0}details.fg>summary::-webkit-details-marker{display:none}details.fg>summary::after{content:"+";font-size:18px;line-height:1;margin-left:4px;width:14px;text-align:center}details.fg[open]>summary::after{content:"−"}.feld{display:flex;align-items:center;gap:8px;margin:8px 0}.feld span{width:92px;flex:none;font-weight:800;font-size:14px}.feld input{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:800;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:11px 14px}.feld input:focus{outline:none;border-color:var(--text)}.feld input.gut{border-color:#22c55e}.feld input.falsch{border-color:#ef4444}.vz{font:inherit;font-weight:800;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;width:52px;height:50px;flex:none}.sterne{letter-spacing:3px;color:var(--muted);font-size:12px;margin-left:auto;flex:none}.tn{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}.tn small{color:var(--muted)}.res{font-weight:800;margin:8px 0 0}.dz{display:flex;gap:6px}.dz .deck{flex:1;min-width:0}.lbtn{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--muted);font:inherit;font-size:11px;font-weight:800;width:54px;margin:6px 0;cursor:pointer}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zwei .btn{font-size:15px;padding:12px}
+.fh{border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.fh b{display:block}.fh .r{color:var(--ok);font-weight:700}.fh .muted{font-size:13px}
+.note{font-size:72px;font-weight:900;text-align:center;line-height:1;margin:14px 0 2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<script src="trainer.js"></script>
 <script>
 "use strict";
 // Lern-App: Claude pflegt spiele.json beim Abend-Check (Stapel für anstehende Prüfungen).
@@ -290,7 +297,7 @@ const stufe = m => m >= 100 ? [3, "GOLD"] : m >= 67 ? [2, "SILBER"] : m >= 34 ? 
 const tageSeit = d => d ? Math.round((new Date(dk() + "T00:00") - new Date(d + "T00:00")) / 864e5) : 999;
 const serieVon = s => { const g = tageSeit(s.last); return g <= 1 || (g === 2 && s.frei > 0) ? s.streak : 0; };
 const quests = s => (s.q && s.q.d === dk()) ? s.q : { d: dk(), tag: 0, richtig: 0, auf: 0, bonus: 0 };
-const QUESTS = [["tag", 1, "Tagesrunde"], ["richtig", 10, "Richtige"], ["auf", 1, "Prüfungsaufgabe"]];
+const QUESTS = [["tag", 1, "Tagesrunde"], ["richtig", 10, "Richtige"], ["auf", 1, "Prüfungs\u00adaufgabe"]];
 const zahl = s => s.z || { richtig: 0, auf: 0, fix: 0, runden: 0 };
 function abzeichen(s) {
   const z = zahl(s), gold = aktiv().some(([id, d]) => meister(id, d, s) >= 100);
@@ -307,8 +314,14 @@ function rangliste(list, s) {
 }
 /* Tagesrunde: Fälliges aus allen Fächern gemischt, aufgefüllt mit Neuem aus dem dringendsten Spiel */
 function tagesPlan(s) {
-  const k = rangliste(aktiv(), s), due = [], neu = [];
-  k.forEach(t => sortiert(t.id, t.d, s).forEach(x => { if (x.w && faellig(x.w)) due.push(x); else if (!x.w) neu.push(x); }));
+  const k = rangliste(aktiv(), s), due = [], stapel = [];
+  k.forEach(t => { const n = []; sortiert(t.id, t.d, s).forEach(x => { if (x.w && faellig(x.w)) due.push(x); else if (!x.w) n.push(x); }); if (n.length) stapel.push([t.d.fach, n]); });
+  // vorn je ein Spiel aus drei verschiedenen Faechern
+  const vorn = [], rest2 = [], da = new Set();
+  stapel.forEach(([f, n]) => { if (vorn.length < 3 && !da.has(f)) { da.add(f); vorn.push(n); } else rest2.push(n); });
+  const neu = [];
+  for (let i = 0; neu.length < 24 && vorn.some(n => i < n.length); i++) vorn.forEach(n => { if (n[i]) neu.push(n[i]); });
+  rest2.forEach(n => neu.push(...n));
   const auf = due.concat(neu).filter(x => x.q.t === "auf").slice(0, 1);
   const rest = due.filter(x => x.q.t !== "auf").slice(0, 8).concat(neu.filter(x => x.q.t !== "auf")).slice(0, 11);
   return { due: due.length, items: rest.concat(auf) };
@@ -352,10 +365,10 @@ function home() {
   const serie = serieVon(s), risiko = serie > 0 && s.last !== dk(), hx = heute(s), mh = minHeute(s);
   const pr = pruefungen(), p0 = pr[0];
   const tip = rangliste(list, s)[0], plan = tagesPlan(s), q = quests(s);
-  const bereit = p => { const ds = list.filter(([, d]) => d.fach === p.fach); return ds.length ? Math.round(ds.reduce((a, [id, d]) => a + meister(id, d, s), 0) / ds.length) : null; };
-  const b0 = p0 ? bereit(p0) : null, ab = abzeichen(s);
-  const leer = faecher(list).filter(([, ds]) => !ds.length).map(([f]) => f.name.replace(" · Hauptfach", ""));
+  const bereit = p => { const ds = deckZu(p); return ds.length ? Math.round(ds.reduce((a, [id, d]) => a + meister(id, d, s), 0) / ds.length) : null; };
   const prName = p => { const f = fs.find(x => x.id === p.fach); return (f ? f.name.replace(" · Hauptfach", "") : p.fach) + " · " + p.was; };
+  const b0 = p0 ? bereit(p0) : null, ab = abzeichen(s), pp = pr.find(p => probePlan(p).length >= 6);
+  const leer = faecher(list).filter(([, ds]) => !ds.length).map(([f]) => f.name.replace(" · Hauptfach", ""));
   $("#app").innerHTML = `<div class="kopf"><div><div class="small muted">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div><div class="gruss">${gruss()}</div></div><span style="display:flex;gap:8px"><button class="ico" id="ton" aria-label="Ton">${tonAn() ? IC.ton : IC.stumm}</button></span></div>
     <div class="leiste"><span class="${serie ? "gold" : ""} ${risiko ? "warn" : ""}">${IC.flamme}<b>${serie}</b>${risiko ? "heute retten" : "Tage"}</span><span><b>Lvl ${lv.l}</b><i class="mini"><i style="width:${Math.round(100 * lv.x / lv.need)}%"></i></i></span><span class="${hx >= ZIEL ? "gruen" : ""}"><b>${Math.min(hx, ZIEL)}</b>/${ZIEL} XP</span><span><b>${mh}</b>min</span></div>
     ${p0 ? `<div class="card arbeit ${tage(p0.datum) <= 3 ? "rot" : tage(p0.datum) <= 10 ? "orange" : ""}"><div class="zahl"><b>${tage(p0.datum) <= 1 ? tageText(tage(p0.datum)) : tage(p0.datum)}</b>${tage(p0.datum) > 1 ? "Tage" : ""}</div><div style="flex:1;min-width:0"><div class="lab">NÄCHSTE ${p0.art === "Abgabe" ? "ABGABE" : "ARBEIT"}</div><div class="was">${esc(prName(p0))}</div><div class="small muted">${datumKurz(p0.datum)}${b0 === null ? "" : " · <b style='color:var(--text)'>" + b0 + "% bereit</b>"}</div>${b0 === null ? "" : `<div class="bereit"><i style="width:${b0}%"></i></div>`}</div></div>
@@ -364,20 +377,147 @@ function home() {
     <div class="quests">${QUESTS.map(([k, n, name]) => `<div class="${q[k] >= n ? "fertig" : ""}"><b>${Math.min(q[k], n)}/${n}</b>${name}</div>`).join("")}</div>
     <p class="hinweis">${q.bonus ? "Alle drei geschafft, +50 XP geholt." : "Alle drei heute schaffen = +50 XP."}${s.frei ? " Serienschutz: " + s.frei : ""}</p>
     ${tip ? `<button class="card hero" id="los"><div class="lab">EIN THEMA AM STÜCK</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span class="ic">${esc(kuerzel(tip.d, tip.f))}</span><div style="flex:1;text-align:left"><div class="hn">${esc(tip.d.name)}</div><div class="small muted">${tip.m}% sitzt${istHF(tip.f) ? ' · <span class="tag">HAUPTFACH</span>' : ""}</div></div><span class="pfeil">Start</span></div></button>` : ""}
-    ${faecher(list).filter(([, ds]) => ds.length).map(([f, ds]) => { const p = naechste(f.id); return `<div class="fach">${esc(f.name.replace(" · Hauptfach", ""))}${istHF(f) ? '<span class="tag">HF</span>' : ""}${p ? `<span class="fp">${esc(p.art === "Abgabe" ? "Abgabe" : "KA")} in ${tageText(tage(p.datum))}</span>` : ""}</div>` + ds.map(([id, d]) => { const m = meister(id, d, s), auf = d.fragen.filter(q => q.t === "auf").length; return `<button class="deck" data-id="${id}"><span class="ic">${esc(kuerzel(d, f))}</span><span><b>${esc(d.name)}</b><span class="sub">${stufe(m) ? `<span class="stufe s${stufe(m)[0]}">${stufe(m)[1]}</span>` : ""}<span>${d.fragen.length} Fragen${auf ? " · " + auf + " Prüfungsaufgaben" : ""}</span>${s.best[id] ? "<span>· Rekord " + s.best[id] + "</span>" : ""}</span><span class="mb"><i class="${m >= 100 ? "voll" : ""}" style="width:${m}%"></i></span></span><span class="pct ${m >= 100 ? "voll" : ""}">${m}%</span></button>`; }).join(""); }).join("")}
+    ${window.TRAINER ? `<button class="card hero" id="trn"><div class="lab">RECHENTRAINER · IMMER NEUE ZAHLEN</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span class="ic">+−</span><div style="flex:1;text-align:left"><div class="hn">Rechnen, bis es sitzt</div><div class="small muted">Selbst ausrechnen, von leicht nach schwer</div></div><span class="pfeil">Los</span></div></button>` : ""}
+    ${faecher(list).filter(([, ds]) => ds.length).map(([f, ds]) => { const p = naechste(f.id), key = f.id || "x", auf = offenF(key, [tip && tip.d.fach, pp && pp.fach]); return `<details class="fg" data-f="${key}"${auf ? " open" : ""}><summary class="fach">${esc(f.name.replace(" · Hauptfach", ""))}${istHF(f) ? '<span class="tag">HF</span>' : ""}${p ? `<span class="fp">${esc(p.art === "Abgabe" ? "Abgabe" : "KA")} ${tage(p.datum) <= 1 ? tageText(tage(p.datum)) : "in " + tage(p.datum) + " Tagen"}</span>` : `<span class="fp">${ds.length} ${ds.length === 1 ? "Spiel" : "Spiele"}</span>`}</summary>` + ds.map(([id, d]) => { const m = meister(id, d, s), auf = d.fragen.filter(q => q.t === "auf").length; return `<div class="dz"><button class="deck" data-id="${id}"><span class="ic">${esc(kuerzel(d, f))}</span><span><b>${esc(d.name)}</b><span class="sub">${stufe(m) ? `<span class="stufe s${stufe(m)[0]}">${stufe(m)[1]}</span>` : ""}<span>${d.fragen.length} Fragen${auf ? " · " + auf + " Prüfungsaufgaben" : ""}</span>${s.best[id] ? "<span>· Rekord " + s.best[id] + "</span>" : ""}</span><span class="mb"><i class="${m >= 100 ? "voll" : ""}" style="width:${m}%"></i></span></span><span class="pct ${m >= 100 ? "voll" : ""}">${m}%</span></button>${d.lektion ? `<button class="lbtn" data-lek="${id}">Erklär<br>mir</button>` : ""}</div>`; }).join("") + "</details>"; }).join("")}
     ${leer.length ? `<p class="leer">Noch ohne Spiel: ${leer.map(esc).join(", ")}. Material ins Repo <b>schule</b> unter <b>Fach/Uploads</b>, dann baut Claude eins.</p>` : ""}
+    ${pp ? `<button class="btn ghost" id="probe">Probearbeit: ${esc(prName(pp))}</button>` : ""}
+    ${fehlerListe(s).length ? `<details class="card"><summary><span>Mein Fehlerheft</span><span class="muted">${fehlerListe(s).length}</span></summary>${fehlerListe(s).slice(0, 15).map(x => `<div class="fh"><b>${esc(x.q.q)}</b><span class="r">${esc(loesungText(x.q))}</span><div class="muted">${esc(x.q.e || "")}</div></div>`).join("")}<button class="btn" id="fehler">Nur diese üben</button></details>` : ""}
     <details class="card"><summary><span>Abzeichen</span><span class="muted">${ab.filter(x => x[2]).length}/${ab.length}</span></summary><div class="badges">${ab.map(([z, n, an]) => `<div class="${an ? "an" : ""}"><b>${z}</b>${n}</div>`).join("")}</div></details>
     <div class="card gedanke"><b>GEDANKE FÜR HEUTE</b>${esc(GEDANKEN[Math.floor(Date.now() / 864e5) % GEDANKEN.length])}</div>`;
-  document.querySelectorAll(".deck").forEach(b => b.onclick = () => start(b.dataset.id));
+  document.querySelectorAll(".deck").forEach(b => b.onclick = () => { const id = b.dataset.id, d = DATA.stapel[id]; if (d.lektion && !Object.keys(s.w).some(k => k.startsWith(id + ":"))) lektion(id); else start(id); });
+  document.querySelectorAll("[data-lek]").forEach(b => b.onclick = () => lektion(b.dataset.lek));
+  if ($("#trn")) $("#trn").onclick = trainerStart;
+  document.querySelectorAll("details.fg").forEach(d => d.querySelector("summary").onclick = () => setTimeout(() => { const m = JSON.parse(localStorage.getItem("offen") || "{}"); m[d.dataset.f] = d.open ? 1 : 0; localStorage.setItem("offen", JSON.stringify(m)); }, 0));
+  if ($("#probe")) $("#probe").onclick = () => probe(pp);
+  if ($("#fehler")) $("#fehler").onclick = () => start("fehler");
   if (tip) $("#los").onclick = () => start(tip.id);
   if ($("#tag")) $("#tag").onclick = () => start("tag");
   $("#ton").onclick = () => { localStorage.setItem("ton", tonAn() ? "0" : "1"); home(); };
 }
 
+/* ---------- Erklärung: Karte für Karte, dann üben ---------- */
+function lektion(id, n = 0) {
+  const d = DATA.stapel[id], k = d.lektion[n], letzte = n === d.lektion.length - 1; G = { lektion: id };
+  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Beenden">${IC.zu}</button><div class="seg">${d.lektion.map((_, i) => `<i class="${i < n ? "ok" : i === n ? "jetzt" : ""}"></i>`).join("")}</div></div>
+    <p class="meta2"><span>Erst verstehen · ${esc(d.name)}</span><span>${n + 1}/${d.lektion.length}</span></p>
+    <div class="card lek"><h2>${esc(k.t)}</h2><p>${esc(k.e)}</p><div class="bsp"><span>BEISPIEL</span>${esc(k.b)}</div></div>
+    <button class="btn" id="vor">${letzte ? "Verstanden, jetzt üben" : "Weiter"}</button>${n ? `<button class="wn" id="rueck">Zurück</button>` : ""}${letzte ? "" : `<button class="wn" id="skip">Direkt üben</button>`}`;
+  $("#zu").onclick = home;
+  $("#vor").onclick = () => letzte ? start(id) : lektion(id, n + 1);
+  if ($("#rueck")) $("#rueck").onclick = () => lektion(id, n - 1);
+  if ($("#skip")) $("#skip").onclick = () => start(id);
+  window.scrollTo({ top: 0 });
+}
+/* ---------- Fehlerheft: zuletzt falsch und noch nicht wieder gekonnt ---------- */
+const loesungText = q => q.t === "auf" ? (q.l || []).join(" → ") : q.t === "order" ? q.o.join(" → ") : q.t === "tf" ? (q.a ? "Wahr" : "Falsch") : q.o[q.a];
+const fehlerListe = s => aktiv().flatMap(([id, d]) => d.fragen.map((q, i) => ({ id, i, q, w: s.w[id + ":" + i] }))).filter(x => x.w && x.w.f > 0 && !x.q.bild).sort((a, b) => b.w.t - a.w.t);
+/* ---------- Probearbeit: 8 Fragen + 3 Aufgaben, ohne Hilfe, Auswertung am Ende ---------- */
+const deckZu = p => { const f = aktiv().filter(([, d]) => d.fach === p.fach), genau = f.filter(([, d]) => d.bis === p.datum); return genau.length ? genau : f; };
+function probePlan(p) {
+  const alle = deckZu(p).flatMap(([id, d]) => d.fragen.map((q, i) => ({ id, i, q })));
+  const kurz = shuffle(alle.filter(x => x.q.t !== "auf")).slice(0, 8), lang = shuffle(alle.filter(x => x.q.t === "auf")).slice(0, 3);
+  return kurz.concat(lang);
+}
+function probe(p) {
+  const fach = p.fach + " " + p.datum, items = probePlan(p).map(x => ({ id: x.id, i: x.i, be: x.q.t === "auf" ? x.q.be || 3 : 1, p: null }));
+  G = { probe: { fach, items, n: 0, t: Date.now() } }; probeFrage();
+}
+function probeFrage() {
+  const P = G.probe, it = P.items[P.n]; if (!it) return probeEnde();
+  const d = DATA.stapel[it.id], q = d.fragen[it.i]; G.d = d; G.q = q;
+  const mix = q.o ? shuffle(q.o.map((_, i) => i)) : [];
+  const body = q.t === "tf" ? `<div class="tf"><button class="opt" data-v="1">Wahr</button><button class="opt" data-v="0">Falsch</button></div>`
+    : q.t === "mc" ? mix.map(i => `<button class="opt" data-v="${i}">${esc(q.o[i])}</button>`).join("")
+    : q.t === "order" ? `<p class="hinweis">In der richtigen Reihenfolge antippen.</p>` + mix.map(i => `<button class="opt" data-o="${i}">${esc(q.o[i])}</button>`).join("")
+    : `<p class="hinweis">Löse auf dem Blatt. Bewertet wird am Ende.</p><button class="btn" id="fertig">Fertig, weiter</button>`;
+  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Abbrechen">${IC.zu}</button><div class="seg">${P.items.map((_, i) => `<i class="${i < P.n ? "nach" : i === P.n ? "jetzt" : ""}"></i>`).join("")}</div></div>
+    <div class="meta2"><span>Probearbeit · Aufgabe ${P.n + 1}/${P.items.length}</span><span>${it.be} BE</span></div><div class="q">${esc(q.q)}</div>${bild(q.bild)}<div id="blatt"></div><div id="opts">${body}</div>`;
+  const weiter = () => { P.n++; probeFrage(); window.scrollTo({ top: 0 }); };
+  $("#zu").onclick = home;
+  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { it.p = (q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v) === q.a ? it.be : 0; weiter(); });
+  const sel = [];
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const o = +b.dataset.o; if (sel.includes(o)) return; sel.push(o); b.classList.add("gew"); b.insertAdjacentHTML("afterbegin", `<span class="nr">${sel.length}</span>`); if (sel.length === q.o.length) { it.p = sel.every((v, i) => v === i) ? it.be : 0; weiter(); } });
+  if ($("#fertig")) $("#fertig").onclick = weiter;
+  if (q.t === "auf") hilfsmittel();
+}
+/* Aufgaben selbst bewerten, dann Note (grobe Schätzung: 92/81/67/50/30 %) */
+function probeEnde() {
+  const P = G.probe, offen = P.items.find(x => x.p === null);
+  if (offen) {
+    const q = DATA.stapel[offen.id].fragen[offen.i];
+    $("#app").innerHTML = `<p class="meta2"><span>Bewerten · vergleiche mit deinem Blatt</span><span>${offen.be} BE</span></p><div class="q">${esc(q.q)}</div>
+      <div class="loes"><b>Musterlösung</b><ol>${(q.l || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div><p class="hinweis">Wie viele BE hast du dir verdient?</p>
+      <div class="selbst">${[...Array(offen.be + 1).keys()].map(n => `<button class="opt" data-p="${n}">${n}</button>`).join("")}</div>`;
+    document.querySelectorAll("#app [data-p]").forEach(b => b.onclick = () => { offen.p = +b.dataset.p; probeEnde(); });
+    window.scrollTo({ top: 0 }); return;
+  }
+  const max = P.items.reduce((a, x) => a + x.be, 0), hat = P.items.reduce((a, x) => a + x.p, 0), pz = Math.round(100 * hat / max);
+  const note = pz >= 92 ? 1 : pz >= 81 ? 2 : pz >= 67 ? 3 : pz >= 50 ? 4 : pz >= 30 ? 5 : 6;
+  // Ergebnis in den Lernplan: nicht voll geschafft kommt heute wieder
+  const s = S(); P.items.forEach(x => { const k = x.id + ":" + x.i, w = s.w[k] || { r: 0, f: 0 }, ok = x.p === x.be; w.box = boxVon(s.w[k]); planen(w, ok, true, DATA.stapel[x.id]); if (ok) { w.r++; w.f = Math.max(0, w.f - 1); } else { w.f++; w.r = 0; } w.t = Date.now(); s.w[k] = w; });
+  const vorLv = LV(s.xp); s.xp += 40 + hat * 5; s.tag = { d: dk(), xp: heute(s) + 40 + hat * 5, min: minHeute(s) + Math.max(1, Math.round((Date.now() - P.t) / 6e4)) };
+  (s.probe = s.probe || []).push({ d: dk(), fach: P.fach, pz }); const vorher = s.probe.filter(x => x.fach === P.fach).slice(-4); save(s);
+  const falsch = P.items.filter(x => x.p < x.be);
+  $("#app").innerHTML = `<div class="note">${note}</div><p class="center muted">${hat} von ${max} BE · ${pz} % · grobe Schätzung</p>
+    ${vorher.length > 1 ? `<div class="card small">Deine letzten Probearbeiten: <b>${vorher.map(x => x.pz + " %").join(" → ")}</b></div>` : ""}
+    ${falsch.length ? `<div class="card"><b class="small">Hier holst du noch Punkte:</b>${falsch.map(x => { const q = DATA.stapel[x.id].fragen[x.i]; return `<div class="fh"><b>${esc(q.q)}</b><span class="r">${esc(loesungText(q))}</span></div>`; }).join("")}</div>` : `<div class="card nudge">Alles richtig. So kannst du in die Arbeit gehen.</div>`}
+    <button class="btn" id="home">Zur Übersicht</button>`;
+  $("#home").onclick = home;
+  if (LV(s.xp).l > vorLv.l || note <= 2) { konfetti(); ton("level"); }
+  window.scrollTo({ top: 0 });
+}
+
 /* ---------- Spiel ---------- */
+const offenF = (key, dran) => { const m = JSON.parse(localStorage.getItem("offen") || "{}"); return key in m ? !!m[key] : dran.includes(key); };
+
+/* ---------- Rechentrainer ---------- */
+const STERNE = lv => "●".repeat(lv) + "○".repeat(3 - lv);
+const trn = (s, id) => (s.train && s.train[id]) || { lv: 1, reihe: 0, n: 0 };
+function trainerStart() {
+  G = { trainer: 1 }; const s = S();
+  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Zurück">${IC.zu}</button><b>Rechentrainer</b></div>
+    <p class="hinweis">Jede Aufgabe ist neu. 3 richtige hintereinander und du steigst eine Stufe auf.</p>` +
+    TRAINER.themen.map(t => { const x = trn(s, t.id); return `<button class="deck" data-trn="${t.id}"><span class="ic">${t.fach === "mathe" ? "Ma" : "Wi"}</span><span class="tn"><b>${esc(t.name)}</b><small>${esc(t.stufen[x.lv - 1])} · ${x.n} gelöst</small></span><span class="sterne">${STERNE(x.lv)}</span></button>`; }).join("");
+  $("#zu").onclick = home;
+  document.querySelectorAll("[data-trn]").forEach(b => b.onclick = () => trainerAufgabe(b.dataset.trn));
+  window.scrollTo({ top: 0 });
+}
+function trainerAufgabe(id) {
+  const t = TRAINER.themen.find(x => x.id === id), x = trn(S(), id), a = t.neu(x.lv);
+  G = { trainer: 1 };
+  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Zurück">${IC.zu}</button><b>${esc(t.name)}</b><span class="sterne">${STERNE(x.lv)}</span></div>
+    <p class="meta2"><span>${esc(t.stufen[x.lv - 1])}</span><span>${x.reihe}/3 bis zum Aufstieg</span></p><div class="q">${esc(a.q)}</div>
+    <form id="tf" autocomplete="off">${a.felder.map((f, i) => `<label class="feld"><span>${esc(f)}</span><button type="button" class="vz" data-vz="${i}" aria-label="Vorzeichen">+/−</button><input id="e${i}" type="text" inputmode="decimal" enterkeyhint="done"></label>`).join("")}<button class="btn">Prüfen</button></form>
+    <button class="lnk" id="weiss">Zeig mir den Weg</button><div id="erg"></div>`;
+  $("#zu").onclick = trainerStart;
+  document.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { const e = $("#e" + b.dataset.vz); e.value = /^[-−]/.test(e.value) ? e.value.slice(1) : "-" + e.value; e.focus(); });
+  let fertig = false;
+  const werte = gesehen => {
+    if (fertig) return;
+    const ein = a.soll.map((_, i) => TRAINER.lies($("#e" + i).value));
+    if (!gesehen && ein.some(Number.isNaN)) return toast("Erst alle Felder ausfüllen");
+    fertig = true;
+    const ok = !gesehen && a.soll.every((v, i) => Math.abs(v - ein[i]) < .006);
+    const s = S(), z = trn(s, id); let auf = false;
+    z.n++; if (ok) { z.reihe++; if (z.reihe >= 3 && z.lv < 3) { z.lv++; z.reihe = 0; auf = true; } } else z.reihe = 0;
+    (s.train = s.train || {})[id] = z;
+    if (ok) { const q = quests(s); q.richtig++; s.q = q; s.xp += 4 + z.lv; s.tag = { d: dk(), xp: heute(s) + 4 + z.lv, min: minHeute(s) }; }
+    save(s);
+    a.soll.forEach((v, i) => { const e = $("#e" + i); e.readOnly = true; if (!gesehen) e.className = Math.abs(v - ein[i]) < .006 ? "gut" : "falsch"; });
+    $("#tf .btn").hidden = $("#weiss").hidden = true;
+    $("#erg").innerHTML = `<div class="loes"><b>${ok ? "Richtig" : gesehen ? "So geht's" : "Noch nicht ganz, so geht's"}</b><ol>${a.weg.map(w => `<li>${esc(w)}</li>`).join("")}</ol><p class="res">${a.felder.map((f, i) => esc(f) + " = " + TRAINER.zahl(a.soll[i])).join(" · ")}</p></div><button class="btn" id="neu">${ok ? "Nächste Aufgabe" : "Gleich nochmal mit neuen Zahlen"}</button>`;
+    ton(auf ? "level" : ok ? "ok" : "bad"); if (auf) { toast("Stufe " + z.lv + " erreicht"); konfetti(); }
+    $("#neu").onclick = () => trainerAufgabe(id);
+    $("#erg").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  $("#tf").onsubmit = e => { e.preventDefault(); werte(false); };
+  $("#weiss").onclick = () => werte(true);
+  window.scrollTo({ top: 0 });
+}
 function start(id) {
   const s = S(); let items;
   if (id === "tag") items = tagesPlan(s).items;
+  else if (id === "fehler") items = fehlerListe(s).slice(0, 9);
   else {
     const l = sortiert(id, DATA.stapel[id], s).filter(x => !x.q.boss);
     const auf = l.filter(x => x.q.t === "auf").slice(0, 2);
@@ -387,7 +527,7 @@ function start(id) {
   // Prüfungsaufgaben am Ende, wie in der Arbeit. Alles neu -> Lernreihenfolge behalten, sonst mischen.
   const vorn = items.filter(x => x.q.t !== "auf"), neu = vorn.every(x => !x.w);
   const order = (neu && id !== "tag" ? vorn : shuffle(vorn)).concat(items.filter(x => x.q.t === "auf")).map(x => ({ id: x.id, i: x.i }));
-  G = { id, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [], falschIdx: [], nach: false, ab: 99, haupt: order.length, t: Date.now(), name: id === "tag" ? "Tagesrunde" : DATA.stapel[id].name, vorher: {} };
+  G = { id, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [], falschIdx: [], nach: false, ab: 99, haupt: order.length, t: Date.now(), name: id === "tag" ? "Tagesrunde" : id === "fehler" ? "Fehlerheft" : DATA.stapel[id].name, vorher: {} };
   order.forEach(x => { G.vorher[x.id] = meister(x.id, DATA.stapel[x.id], s); });
   frage(); window.scrollTo({ top: 0 });
 }
@@ -561,7 +701,7 @@ function ende() {
   const s = S(), q = quests(s); if (G.id === "tag") q.tag++;
   const bonus = !q.bonus && QUESTS.every(([k, n]) => q[k] >= n) ? 50 : 0; if (bonus) q.bonus = 1; s.q = q;
   const z = zahl(s); z.runden++; s.z = z;
-  const xp = Math.round(G.pts / 10) + 20 + bonus, vorLv = LV(s.xp), vorHeute = heute(s);
+  const xp = Math.round(G.pts / 40) + 10 + bonus, vorLv = LV(s.xp), vorHeute = heute(s);
   const min = Math.max(1, Math.round((Date.now() - (G.t || Date.now())) / 6e4)); s.xp += xp; s.tag = { d: dk(), xp: vorHeute + xp, min: minHeute(s) + min };
   let serieNeu = false; if (s.last !== dk()) { const g = tageSeit(s.last); if (g === 2 && s.frei > 0) s.frei--; else if (g > 1) s.streak = 0; s.streak++; s.last = dk(); serieNeu = true; if (s.streak % 5 === 0) s.frei = Math.min(2, (s.frei || 0) + 1); }
   const rekord = G.pts > (s.best[G.id] || 0) && G.pts > 0; if (rekord) s.best[G.id] = G.pts; save(s);
