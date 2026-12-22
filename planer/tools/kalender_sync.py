@@ -2,7 +2,8 @@
 """E/L Planer – Kalender-Helfer.
 
 Trägt ausgewählte Termine (z. B. aus Google Kalender) in den E/L Planer ein.
-Aufruf:  python3 kalender_sync.py <Helfer-Schlüssel> termine.json [--tage 14]
+Aufruf:  python3 kalender_sync.py <Helfer-Schlüssel> termine.json [--tage 14] [--leeren]
+         (--leeren: wirklich keine Termine -> alte Helfer-Termine entfernen)
 
 termine.json ist eine Liste:
   [{"id": "abc123", "title": "Arbeit", "date": "2026-12-22", "time": "08:00", "end": "16:30", "note": ""}]
@@ -62,8 +63,18 @@ def today():
     except Exception:
         return datetime.date.today()
 
+def zeit(v):
+    """'9:00', '09:00:00' oder '2026-12-22T09:00:00+01:00' -> '09:00'; ganztägig/unbrauchbar -> ''."""
+    s = str(v or "").strip()
+    if "T" in s: s = s.split("T", 1)[1]
+    m = re.match(r"^(\d{1,2})[:.](\d{2})", s)
+    if not m or int(m.group(1)) > 23 or int(m.group(2)) > 59: return ""
+    return "%02d:%s" % (int(m.group(1)), m.group(2))
+
 def main():
     args = sys.argv[1:]
+    flags = [a for a in args if a == "--leeren"]
+    args = [a for a in args if a != "--leeren"]
     tage = 14
     if "--tage" in args:
         i = args.index("--tage"); tage = int(args[i + 1]); del args[i:i + 2]
@@ -88,14 +99,19 @@ def main():
     now = int(time.time() * 1000)
     done, new_ids, errs = [], [], []
     for e in events:
+        if not isinstance(e, dict):
+            errs.append("übersprungen (kein Eintrag): %r" % e); continue
         date = str(e.get("date", ""))[:10]
-        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date) or not e.get("title"):
+        try: datetime.date.fromisoformat(date); ok_date = bool(re.match(r"^\d{4}-\d{2}-\d{2}$", date))
+        except ValueError: ok_date = False
+        title = " ".join(str(e.get("title") or "").split())
+        if not ok_date or not title:
             errs.append("übersprungen (Datum/Titel fehlt): %r" % e); continue
-        raw = str(e.get("id") or (e["title"] + date))
+        raw = str(e.get("id") or (title + date))
         eid = "kal_" + re.sub(r"[^A-Za-z0-9_-]", "_", raw)[:120]
         doc = {"id": eid, "scope": "shared", "owner": owner, "role": role, "rep": "",
-               "title": str(e["title"])[:80], "date": date,
-               "time": str(e.get("time") or "")[:5], "end": str(e.get("end") or "")[:5],
+               "title": title[:80], "date": date,
+               "time": zeit(e.get("time")), "end": zeit(e.get("end")) if zeit(e.get("time")) else "",
                "note": str(e.get("note") or "")[:300], "ts": now,
                "src": "kal", "hk": key, "del": False}
         st, res = patch("couples/%s/events/%s" % (cid, eid), doc, tok)
@@ -104,6 +120,12 @@ def main():
             done.append("%s %s %s" % (date, doc["time"] or "ganztägig", doc["title"]))
             new_ids.append(eid + "|" + date)
 
+    # Schutz: Konnte der Kalender nicht gelesen werden (leere oder kaputte Liste), nichts wegräumen
+    if not done and old and "--leeren" not in flags:
+        print("E/L Planer: nichts eingetragen und nichts entfernt. Die Liste war leer oder unbrauchbar. "
+              "Wenn wirklich keine Termine anstehen, nochmal mit --leeren aufrufen.")
+        for e in errs: print("  ! " + e)
+        sys.exit(1 if errs else 0)
     keep = {x.split("|")[0] for x in new_ids}
     gone = 0
     for x in old:

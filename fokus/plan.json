@@ -146,7 +146,7 @@
     [
      "07:45",
      "Deutsch-HA abgeben + Ausflug-Zettel abgeben",
-     "Erörterung Teil 1 bei Herrn Wünschmann, Zettel gleich mit"
+     "Erörterung Teil 1 Zettel gleich mit"
     ],
     [
      "09:22",
@@ -170,12 +170,12 @@
     ],
     [
      "18:30",
-     "Bett machen + Sachen für Emma packen",
+     "Bett machen + Sachen packen",
      "Zahnbürste, Sachen für morgen, Ladekabel"
     ],
     [
      "19:00",
-     "Zu Emma",
+     "Verabredung",
      "Essen dort, Rückweg morgen mit Rossmann"
     ]
    ],
@@ -564,6 +564,18 @@
     "Wasserflasche",
     "Fußballsachen (abends)"
    ]
+  },
+  "2027-01-05": {
+   "wecker": "06:50",
+   "sport": true,
+   "punkte": [
+    [
+     "17:20",
+     "Sport: Oberkörper",
+     "30 min"
+    ]
+   ],
+   "packen": []
   }
  },
  "pruefungen": [

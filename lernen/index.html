@@ -163,6 +163,8 @@ details.card summary{cursor:pointer;font-weight:800;font-size:13px;list-style:no
 .fh{border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.fh b{display:block}.fh .r{color:var(--ok);font-weight:700}.fh .muted{font-size:13px}
 .note{font-size:72px;font-weight:900;text-align:center;line-height:1;margin:14px 0 2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* schmale iPhones: Stiftleiste passt sonst nicht (13 px zu breit bei 375) */
+@media (max-width:389px){.tools{gap:2px;padding:4px}.tools .wz{min-width:30px}.farben{gap:4px;padding:0 2px}.farbe{width:24px;height:24px}}
 </style>
 </head>
 <body>

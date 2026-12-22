@@ -327,7 +327,7 @@ async function viewHeute(){
         <i>${h.c[id] ? "✓" : ""}</i>
         <span class="tx"><b>${z ? `<small>${esc(z)}</small> ` : ""}${esc(t)}</b>${info ? `<small class="inf">${esc(info)}</small>` : ""}</span></button>`;
   // Morgen (eingeklappt)
-  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? esc(morgen.wecker) : (morgen.punkte || []).length} ›</em></summary>
+  const mo = morgen ? `<details class="card cx mo" style="--i:${gs.length + 1}"><summary class="gh"><span>🌅</span><b>Morgen</b><em>${morgen.wecker ? esc(morgen.wecker) : (morgen.punkte || []).length || "frei"} ›</em></summary>
       ${(morgen.punkte || []).map(([z, t]) => `<div class="todo step"><i style="border:0;color:#888;font-size:12px;flex-basis:38px">${esc(z)}</i><span>${esc(t)}</span></div>`).join("")}
       ${(morgen.packen || []).length ? `<div class="todo step"><i style="border:0;flex-basis:38px">🎒</i><span class="muted">${esc(morgen.packen.join(", "))}</span></div>` : ""}
     </details>` : "";
@@ -795,6 +795,8 @@ else if (P.get("v") === "pflege") viewHeute();
 else if (P.get("v") === "karten") viewKarten();
 else if (P.has("sent")) loadPlan().then(viewHome);
 else viewHeute();
+/* Tab war im Hintergrund (z. B. über Nacht): Heute-Seite mit neuem Tag und Plan zeichnen */
+document.addEventListener("visibilitychange", () => { if (!document.hidden && document.querySelector("#ring")) viewHeute(); });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>

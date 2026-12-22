@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '39';
+var APPV = '41';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -353,12 +353,12 @@ function openCamera() {
   if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return $('#file').click();
   var el = $('#cam'), v = $('#camV');
   el.classList.toggle('selfie', !!S.camMode); var hb = el.querySelector('.camhead b'); if (hb) hb.textContent = S.camMode ? 'Deine Reaktion' : 'Dein Foto heute';
-  el.classList.add('open', 'loading');
+  el.classList.add('open', 'loading'); var cl = el.querySelector('.camload'); if (cl) cl.textContent = 'Kamera startet …';
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1440 }, height: { ideal: 1080 } }, audio: false }).then(function (st) {
     if (!el.classList.contains('open')) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
     cam.stream = st; v.srcObject = st; v.play().catch(function () {});
     v.onloadeddata = function () { el.classList.remove('loading'); };
-  }, function () { S.camKeep = true; closeCamera(); S.camKeep = false; $('#file').click(); });
+  }, function () { var t = el.querySelector('.camload'); if (t) t.textContent = 'Kamera nicht erlaubt. Tipp unten auf „iPhone-Kamera benutzen“.'; });
 }
 function closeCamera() {
   var el = $('#cam'); el.classList.remove('open', 'loading');
@@ -439,17 +439,21 @@ async function recoverPlace() {
   } catch (e) { b.disabled = false; b.textContent = 'Platz zurückholen'; toast(e.message || 'Das hat nicht geklappt.'); }
 }
 async function createCouple(role) {
+  if (S.busy) return; S.busy = true;
   try {
     S.role = role; S.code = await V.createCouple(role); saveState(); start();
     S.screen = ''; render(); openInvite(true);
   } catch (e) { S.role = null; toast('Anlegen hat nicht geklappt: ' + (e.message || e)); }
+  S.busy = false;
 }
 async function joinCouple(code) {
+  if (S.busy) return; S.busy = true;
   try {
     var r = await V.joinCouple(code.trim().toLowerCase());
     S.role = r.role; S.code = code.trim().toLowerCase(); S.pending = null; saveState(); start(); S.screen = ''; render();
     if (S.role === 'E' && !S.introSeen) showIntro(); else toast('Willkommen, ' + NAMES[S.role] + '!');
   } catch (e) { toast(e.message || 'Beitreten hat nicht geklappt.'); }
+  S.busy = false;
 }
 function chooseLocalRole(role) { S.role = role; S.uid = role; saveState(); S.screen = ''; render(); }
 
@@ -629,7 +633,7 @@ function viewCal() {
   for (var i = 0; i < rows * 7; i++) {
     var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), s = ymd(d);
     var ev = eventsOn(s, all).slice(0, 3);
-    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + (holiday(s) ? ' hol' : '') + (eventsOn(s, all).some(function (e) { return e.kind === 'meet'; }) ? ' met' : '') + '" data-act="sel" data-d="' + s + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
+    cells += '<button class="day' + (d.getMonth() !== m ? ' out' : '') + (s === t ? ' today' : '') + (s === S.sel ? ' sel' : '') + (holiday(s) ? ' hol' : '') + (eventsOn(s, all).some(function (e) { return e.kind === 'meet'; }) ? ' met' : '') + '" data-act="sel" data-d="' + s + '" aria-label="' + fmtLong(s) + (eventsOn(s, all).length ? ', ' + eventsOn(s, all).length + (eventsOn(s, all).length === 1 ? ' Eintrag' : ' Einträge') : '') + '"><span class="n">' + d.getDate() + '</span>' + (specials(s).length ? '<span class="sp">' + specials(s)[0].icon + '</span>' : '') + '<span class="dots">' +
       ev.map(function (e) { return '<i style="background:' + evColor(e) + '"></i>'; }).join('') + '</span></button>';
   }
   var list = eventsOn(S.sel, all);
@@ -716,7 +720,7 @@ function viewWelcome() {
     return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Du wurdest eingeladen</h1><p class="sub">Tipp auf Beitreten, dann seid ihr verbunden.</p>' +
       '<button class="btn grad" data-act="acceptInvite">Beitreten</button></div>';
   }
-  return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto, ein Kalender für dich und einer für euch.</p>' +
+  return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto und ein Kalender für euch zwei.</p>' +
     '<div class="actions" style="flex-direction:column"><button class="btn grad" data-act="newplan">Neuen Planer starten</button><button class="btn ghost" data-act="havecode">Ich habe einen Code</button></div>' +
     '<button class="link" data-act="rescueScreen">App neu installiert oder neues Handy?</button></div>';
 }
@@ -783,6 +787,13 @@ function countUp(el) {
   el.textContent = 0; requestAnimationFrame(f);
 }
 function openSheet(html) { var s = $('#sheet'); s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>'; s.classList.add('open'); lockScroll('sheet'); }
+/* Fenster mit ungespeicherter Eingabe nicht durch Danebentippen oder Wischen verlieren */
+function sheetBusy() {
+  if ($('#sheet [data-act="post"]')) return true;
+  var f = ['eT', 'eD', 'eTm', 'eEnd', 'eN', 'eR'].some(function (id) { var el = $('#' + id); if (!el) return false; if (el.tagName === 'SELECT') return Array.prototype.some.call(el.options, function (o) { return o.selected !== o.defaultSelected && el.selectedIndex > 0; }); return el.value !== el.defaultValue; });
+  return f;
+}
+function softClose() { if (sheetBusy()) return toast('Nicht gespeichert. Oder „Abbrechen“ tippen.'); closeSheet(); }
 function closeSheet() { S.shot = null; $('#sheet').classList.remove('open'); S.edit = null; S.jarPlan = null; unlockScroll('sheet'); }
 function openEvent(ev) {
   var isNew = !ev; S.edit = ev || null;
@@ -823,7 +834,9 @@ function saveEvent() {
   if (!ev.time) ev.end = '';
   if (ev.kind !== 'meet' && ev.time && ev.end && ev.end <= ev.time) { $('#eErr').textContent = '„Bis“ muss nach „Von“ liegen.'; $('#eEnd').focus(); return; }
   if (S.jarPlan) { if (ev.kind === 'meet') cset('ideas.' + S.jarPlan, null); S.jarPlan = null; }
-  S.events[id] = ev; S.sel = ev.date; S.month = new Date(parse(ev.date).getFullYear(), parse(ev.date).getMonth(), 1);
+  S.events[id] = ev;
+  /* Wiederholung von einem späteren Tag aus bearbeitet: beim Tag bleiben statt zum ersten Datum zu springen */
+  if (!(old && ev.rep && repeatsOn(ev, S.sel))) { S.sel = ev.date; S.month = new Date(parse(ev.date).getFullYear(), parse(ev.date).getMonth(), 1); }
   saveLocal(); closeSheet(); render();
   if (S.cloud) V.saveEvent(S.code, ev).catch(function () { toast('Speichern hat nicht geklappt.'); });
 }
@@ -850,6 +863,8 @@ function openRescue() {
     '<p class="mute" style="margin-bottom:14px">Mach einen Screenshot oder speicher ihn in deinen Notizen. Gib ihn niemandem außer dir selbst.</p>' +
     '<div class="actions"><button class="btn ghost" data-act="copyKey">Kopieren</button><button class="btn grad" data-act="keyDone">Hab ich gesichert</button></div>');
 }
+/* Helfer-Schlüssel gehört immer nur zum aktuellen Planer */
+function dropHelper() { var k = S.helper; S.helper = null; if (k && S.cloud) V.delHelper(k).catch(function () {}); }
 /* Kalender-Helfer: ein Agent trägt jeden Abend wichtige Termine aus dem Google Kalender ein */
 var KAL_URL = 'https://raw.githubusercontent.com/wendtlukas90-droid/Geldstand/main/planer/tools/kalender_sync.py';
 function kalText() {
@@ -862,7 +877,7 @@ function kalText() {
     '(Kurze Titel, ganztägig ohne time/end, bei mehrtägigen Terminen einen Eintrag pro Tag mit der ID + "_" + Datum.)\n' +
     '4. Führ dann aus:\n' +
     'curl -sL ' + KAL_URL + ' -o kalender_sync.py && python3 kalender_sync.py ' + S.helper + ' termine.json\n' +
-    '5. Sag mir in einer Zeile, was eingetragen wurde. Termine, die nicht mehr in der Liste sind, nimmt das Skript automatisch wieder raus.\n' +
+    '5. Sag mir in einer Zeile, was eingetragen wurde. Termine, die nicht mehr in der Liste sind, nimmt das Skript automatisch wieder raus. Konntest du den Kalender nicht lesen, führ nichts aus und sag es mir. Stehen wirklich keine Termine an, häng --leeren an den Befehl.\n' +
     '(Schlüssel gehört zu ' + me + '. Nicht weitergeben.)';
 }
 function openKal() {
@@ -1267,6 +1282,14 @@ function refreshAll() {
   return new Promise(function (r) { setTimeout(r, 1100); });
 }
 
+function saveFile(blob, name) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Bild wird gespeichert');
+}
+function shareOrSave(file, blob, name) {
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== 'AbortError') saveFile(blob, name); });
+  saveFile(blob, name);
+}
 var A = {
   tab: function (t) { if (S.tab === t.dataset.t) return window.scrollTo({ top: 0, behavior: 'smooth' }); S.tab = t.dataset.t; S.anim = 'view'; closeStory(); window.scrollTo(0, 0); render(); },
   filter: function (t) { S.filter = t.dataset.f; render(); },
@@ -1302,9 +1325,7 @@ var A = {
     if (!S.shot) return; var b = S.shot.files[S.shot.sel]; if (!b) return;
     var name = 'EL-' + daysTogether() + '-Tage-' + S.shot.sel + '.jpg', file;
     try { file = new File([b], name, { type: 'image/jpeg' }); } catch (e) {}
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
-    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Bild wird gespeichert');
+    shareOrSave(file, b, name);
   },
   dl: function (t) {
     var p = S.photos[t.dataset.id]; if (!p) return;
@@ -1313,9 +1334,7 @@ var A = {
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     var blob = new Blob([arr], { type: 'image/jpeg' }), file;
     try { file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) {}
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Bild wird gespeichert');
+    shareOrSave(file, blob, name);
   },
   lbprev: function () { lbStep(-1); }, lbnext: function () { lbStep(1); },
   lbclose: function () {
@@ -1360,10 +1379,12 @@ var A = {
   restart: async function () {
     var b = $('#restartBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Wirklich? Alle Fotos und Termine sind dann weg.'; return; }
+    if (S.busy) return; S.busy = true;
     try {
-      if (S.unsub) S.unsub(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false; forgetDevice(true);
+      if (S.unsub) S.unsub(); dropHelper(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false; S.mload = {}; S.memLoad = {}; S.si = {}; S.gm = ''; S.gd = ''; S.loaded = false; forgetDevice(true);
       S.code = await V.createCouple(S.role); saveState(); if (S.bg) await V.setBg(S.code, S.bg).catch(function () {}); start(); closeSheet(); render(); openInvite(true);
     } catch (e) { toast('Neu starten hat nicht geklappt.'); }
+    S.busy = false;
   },
   emlu: function (t) {
     var a = activeMeet(), now = Date.now(), rc = t.getBoundingClientRect();
@@ -1402,6 +1423,7 @@ var A = {
     var b = $('#leaveBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Daten bleiben online erhalten.'; return; }
     if (S.unsub) S.unsub();
+    dropHelper(); S.mload = {}; S.memLoad = {}; S.si = {}; S.gm = ''; S.gd = ''; S.loaded = false;
     S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; forgetDevice(); if (S.bg) setBgImg(null); saveState();
     if (!S.cloud) { try { localStorage.removeItem(LD); } catch (e) {} }
     closeSheet(); render();
@@ -1467,7 +1489,7 @@ function dblHeart(id, e) {
 }
 document.addEventListener('click', function (e) {
   if (S.noClick && Date.now() - S.noClick < 400) return;
-  if (e.target.id === 'sheet') return closeSheet();
+  if (e.target.id === 'sheet') return softClose();
   var t = e.target.closest('[data-act]');
   if (S.wrap && e.target.closest('#wrap')) { if (t && t.dataset.act === 'wclose') return closeWrap(); if (!S.wrap.slides) return; return wrapShow(S.wrap.i + (e.clientX < innerWidth / 3 ? -1 : 1)); }
   var dt = e.target.closest('[data-dbl]');
@@ -1530,7 +1552,7 @@ document.addEventListener('touchend', function (e) {
     if (isLb && close) { A.lbclose(); setTimeout(function () { el.style.transform = ''; $('#lb').style.backgroundColor = ''; }, 320); return; }
     el.style.transform = '';
     if (isLb) $('#lb').style.backgroundColor = '';
-    else if (close) closeSheet();
+    else if (close) softClose();
     return;
   }
   if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx.x, dy = t.clientY - tx.y, el = tx.el; tx = null;
@@ -1559,7 +1581,12 @@ window.addEventListener('scroll', function () {
   lastSY = y;
 }, { passive: true });
 var lastDay = today();
-document.addEventListener('visibilitychange', function () { if (!document.hidden) tickSince(); if (!document.hidden && today() !== lastDay) { lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); } });
+function newDay() {
+  if (document.hidden || today() === lastDay || $('#sheet').classList.contains('open') || $('#cam').classList.contains('open')) return;
+  lastDay = today(); S.sel = today(); S.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1); render(); checkParty();
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden) tickSince(); newDay(); });
+setInterval(newDay, 30000);
 if ('serviceWorker' in navigator) {
   var hadSW = !!navigator.serviceWorker.controller, swReloaded = false;
   navigator.serviceWorker.register('sw.js').then(function (r) { document.addEventListener('visibilitychange', function () { if (!document.hidden) r.update().catch(function () {}); }); }, function () {});
