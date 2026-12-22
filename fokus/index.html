@@ -795,6 +795,8 @@ else if (P.get("v") === "pflege") viewHeute();
 else if (P.get("v") === "karten") viewKarten();
 else if (P.has("sent")) loadPlan().then(viewHome);
 else viewHeute();
+/* Tab war im Hintergrund (z. B. über Nacht): Heute-Seite mit neuem Tag und Plan zeichnen */
+document.addEventListener("visibilitychange", () => { if (!document.hidden && document.querySelector("#ring")) viewHeute(); });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
