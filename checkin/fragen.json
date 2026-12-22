@@ -33,6 +33,18 @@
     "typ": "text",
     "text": "Gibt es neue Termine oder Pläne, die in den Kalender müssen?",
     "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "22-app",
+    "zeit": "20:50",
+    "thema": "App",
+    "typ": "auswahl",
+    "text": "App vorbereiten: Fertig?",
+    "optionen": [
+     "Ja, fertig",
+     "Noch nicht",
+     "Brauche Hilfe"
+    ]
    }
   ],
   "2026-12-23": [
@@ -70,20 +82,8 @@
     ]
    },
    {
-    "id": "23-app",
-    "zeit": "13:32",
-    "thema": "App",
-    "typ": "auswahl",
-    "text": "App vorbereiten: Fertig?",
-    "optionen": [
-     "Ja, fertig",
-     "Noch nicht",
-     "Brauche Hilfe"
-    ]
-   },
-   {
     "id": "23-joggen",
-    "zeit": "14:30",
+    "zeit": "13:50",
     "thema": "Sport",
     "typ": "auswahl",
     "text": "Joggen geschafft?",
