@@ -157,6 +157,8 @@ details.card summary{cursor:pointer;font-weight:800;font-size:13px;list-style:no
 .schritt{animation:rein .3s both}.neu{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#000;background:var(--text);border-radius:6px;padding:3px 8px;margin:0 6px 6px 0}
 .nudge{border-color:var(--gold);text-align:center;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* schmale iPhones: Stiftleiste passt sonst nicht (13 px zu breit bei 375) */
+@media (max-width:389px){.tools{gap:2px;padding:4px}.tools .wz{min-width:30px}.farben{gap:4px;padding:0 2px}.farbe{width:24px;height:24px}}
 </style>
 </head>
 <body>
