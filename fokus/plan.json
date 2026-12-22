@@ -564,6 +564,18 @@
     "Wasserflasche",
     "Fußballsachen (abends)"
    ]
+  },
+  "2027-01-05": {
+   "wecker": "06:50",
+   "sport": true,
+   "punkte": [
+    [
+     "17:20",
+     "Sport: Oberkörper",
+     "30 min"
+    ]
+   ],
+   "packen": []
   }
  },
  "pruefungen": [
