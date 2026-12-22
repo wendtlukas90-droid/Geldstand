@@ -19,7 +19,7 @@
     { id: "vek", fach: "mathe", name: "Vektor von A nach B", stufen: ["2D, positive Zahlen", "3D", "3D mit Minus"],
       neu(lv) { const n = lv === 1 ? 2 : 3, lo = lv === 3 ? -9 : 0, A = punkt(n, lo, 9), B = punkt(n, lo, 9);
         const r = B.map((b, i) => b - A[i]);
-        return { q: `A${P(A)} und B${P(B)}. Berechne den Vektor AB.`, felder: D.slice(0, n), soll: r,
+        return { q: `A${P(A)} und B${P(B)}. Berechne den Vektor AB.`, felder: D.slice(0, n), soll: r, falle: [[r.map(x => -x), "Du hast Anfang minus Ende gerechnet. Es ist Ende minus Anfang: B − A."], [B.map((b, i) => b + A[i]), "Du hast addiert. Für den Weg von A nach B wird abgezogen."]],
           weg: ["Merke: Ende minus Anfang, also B − A.", ...r.map((x, i) => `${D[i]}: ${N(B[i])} − ${K(A[i])} = ${N(x)}`), `AB = ${P(r)}`] }; } },
     { id: "laenge", fach: "mathe", name: "Länge und Abstand", stufen: ["Länge in 2D", "Länge in 3D", "Abstand zweier Punkte"],
       neu(lv) { const { v, l } = tripel(lv === 1 ? 2 : 3); let q, weg = [];
@@ -27,30 +27,55 @@
         else { const A = punkt(3, -6, 6), B = A.map((a, i) => a + v[i]); q = `Abstand der Punkte A${P(A)} und B${P(B)}?`; weg.push(`Erst AB = B − A = ${P(v)}`); }
         weg.push("Jede Zahl quadrieren (Minus wird dabei Plus), addieren, Wurzel ziehen.",
           `√(${v.map(x => K(x) + "²").join(" + ")}) = √(${v.map(x => x * x).join(" + ")}) = √${l * l} = ${l}`);
-        return { q, felder: ["Länge"], soll: [l], weg }; } },
+        return { q, felder: ["Länge"], soll: [l], weg, falle: [[[l * l], "Fast: Du hast die Wurzel vergessen."], [[v.reduce((a, x) => a + Math.abs(x), 0)], "Du hast die Zahlen nur addiert. Erst jede quadrieren, dann Wurzel."]] }; } },
     { id: "skalar", fach: "mathe", name: "Skalarprodukt und rechter Winkel", stufen: ["Ausrechnen in 2D", "Ausrechnen in 3D", "t für rechten Winkel"],
       neu(lv) {
         if (lv < 3) { const n = lv + 1, a = punkt(n, lv === 1 ? 0 : -6, 6), b = punkt(n, lv === 1 ? 0 : -6, 6), p = a.map((x, i) => x * b[i]), s = p.reduce((x, y) => x + y, 0);
-          return { q: `a = ${P(a)}, b = ${P(b)}. Berechne a ∘ b.`, felder: ["a ∘ b"], soll: [s],
+          return { q: `a = ${P(a)}, b = ${P(b)}. Berechne a ∘ b.`, felder: ["a ∘ b"], soll: [s], falle: [[[p.reduce((x, y) => x + Math.abs(y), 0)], "Prüf die Vorzeichen: Plus mal Minus gibt Minus."]],
             weg: ["Oben mal oben, Mitte mal Mitte, unten mal unten. Dann alles addieren.", `${a.map((x, i) => K(x) + "·" + K(b[i])).join(" + ")}`, `= ${p.map(K).join(" + ")} = ${N(s)}`] }; }
         const t = nz(-6, 6), ay = nz(-4, 4), by = 1 * w([1, -1, 2, -2]), az = nz(-4, 4), bz = nz(-4, 4);
         // ax·bx so wählen, dass die Summe 0 wird
         const rest = ay * t + az * bz, a = [1, t, az], b = [-(ay * t + az * bz), ay, bz];
-        return { q: `a = (1|t|${N(az)}), b = (${N(b[0])}|${N(ay)}|${N(bz)}). Für welches t stehen a und b senkrecht aufeinander?`, felder: ["t"], soll: [t],
+        return { q: `a = (1|t|${N(az)}), b = (${N(b[0])}|${N(ay)}|${N(bz)}). Für welches t stehen a und b senkrecht aufeinander?`, felder: ["t"], soll: [t], falle: [[[-t], "Nur das Vorzeichen stimmt nicht. Beim Rüberbringen dreht es sich um."]],
           weg: ["Senkrecht heißt: a ∘ b = 0.", `1·${K(b[0])} + t·${K(ay)} + ${K(az)}·${K(bz)} = 0`, `${N(ay)}·t = ${N(-(b[0] + az * bz))}`, `t = ${N(t)}`] }; } },
     { id: "mitte", fach: "mathe", name: "Mittelpunkt", stufen: ["2D", "3D mit Minus", "Endpunkt gesucht"],
       neu(lv) { const n = lv === 1 ? 2 : 3, M = punkt(n, lv === 1 ? 1 : -6, 6), d = punkt(n, lv === 1 ? 0 : -5, lv === 1 ? 1 : 5), A = M.map((m, i) => m - d[i]), B = M.map((m, i) => m + d[i]);
-        if (lv < 3) return { q: `Mittelpunkt von A${P(A)} und B${P(B)}?`, felder: D.slice(0, n), soll: M,
+        if (lv < 3) return { q: `Mittelpunkt von A${P(A)} und B${P(B)}?`, felder: D.slice(0, n), soll: M, falle: [[M.map(x => 2 * x), "Fast: Du musst noch durch 2 teilen."], [d, "Du hast abgezogen. Beim Mittelpunkt wird addiert und halbiert."]],
           weg: ["Zeile für Zeile addieren und durch 2 teilen.", ...M.map((m, i) => `${D[i]}: (${N(A[i])} + ${K(B[i])}) : 2 = ${N(m)}`)] };
         return { q: `M${P(M)} ist der Mittelpunkt von A und B. A${P(A)}. Wo liegt B?`, felder: D, soll: B,
           weg: ["Von A nach M ist es genauso weit wie von M nach B. Also B = 2·M − A.", ...B.map((b, i) => `${D[i]}: 2·${K(M[i])} − ${K(A[i])} = ${N(b)}`)] }; } },
+    { id: "vielfach", fach: "mathe", name: "Parallel: das Vielfache", stufen: ["k finden", "k mit Minus", "Fehlende Zahl"],
+      neu(lv) { const u = Array.from({ length: 3 }, () => lv === 1 ? z(1, 5) : nz(-5, 5)), k = lv === 1 ? z(2, 5) : -z(2, 5) * (lv === 3 ? w([1, -1]) : 1), v = u.map(x => k * x);
+        if (lv < 3) return { q: `u = ${P(u)} und v = ${P(v)}. Mit welcher Zahl k gilt v = k · u?`, felder: ["k"], soll: [k], falle: [[[1 / k], "Andersrum: v geteilt durch u, nicht u durch v."]],
+          weg: ["Oben teilen: v oben durch u oben. Dann mit den anderen Zeilen prüfen.", ...u.map((x, i) => `${N(v[i])} : ${K(x)} = ${N(k)}`), "Überall dasselbe k, also parallel."] };
+        return { q: `u = ${P(u)}, v = (${N(v[0])}|${N(v[1])}|a). Für welches a sind u und v parallel?`, felder: ["a"], soll: [v[2]], falle: [[[u[2]], "u musst du noch mit k malnehmen."]],
+          weg: ["Erst k aus der ersten Zeile holen.", `k = ${N(v[0])} : ${K(u[0])} = ${N(k)}`, `a = ${N(k)} · ${K(u[2])} = ${N(v[2])}`] }; } },
+    { id: "gerade", fach: "mathe", name: "Punkte auf der Geraden", stufen: ["t einsetzen in 2D", "t einsetzen in 3D", "Punktprobe: t finden"],
+      neu(lv) { const n = lv === 1 ? 2 : 3, a = punkt(n, lv === 1 ? 0 : -6, 6), u = Array.from({ length: n }, () => lv === 1 ? z(1, 4) : nz(-4, 4)), t = lv === 1 ? z(2, 5) : nz(-5, 5), X = a.map((x, i) => x + t * u[i]);
+        const g = `g: x = ${P(a)} + t · ${P(u)}`;
+        if (lv < 3) return { q: `${g}. Welcher Punkt gehört zu t = ${N(t)}?`, felder: D.slice(0, n), soll: X, falle: [[u.map(x => t * x), "Du hast den Stützvektor vergessen. Der kommt noch dazu."]],
+          weg: ["t mit dem Richtungsvektor malnehmen, dann den Stützvektor dazu.", ...X.map((x, i) => `${D[i]}: ${N(a[i])} + ${K(t)}·${K(u[i])} = ${N(x)}`)] };
+        return { q: `${g}. Der Punkt P${P(X)} liegt auf g. Bei welchem t?`, felder: ["t"], soll: [t], falle: [[[-t], "Vorzeichen: Stützvektor vom Punkt abziehen, nicht andersrum."]],
+          weg: ["Punkt gleich Gerade setzen und eine Zeile nach t auflösen.", `${N(X[0])} = ${N(a[0])} + t·${K(u[0])}`, `t = (${N(X[0])} − ${K(a[0])}) : ${K(u[0])} = ${N(t)}`, "Die anderen Zeilen müssen dasselbe t geben. Sonst liegt P nicht auf g."] }; } },
+    { id: "ebene", fach: "mathe", name: "Ebene und Durchstoßpunkt", stufen: ["d berechnen", "Liegt P in E?", "Gerade trifft Ebene"],
+      neu(lv) { const n = Array.from({ length: 3 }, () => lv === 1 ? z(1, 5) : nz(-4, 4)), mal = v => n.reduce((s, x, i) => s + x * v[i], 0), E = d => `E: ${glied(n[0], 1, true)}${glied(n[1], 1).replace("x", "y")}${glied(n[2], 1).replace("x", "z")} = ${N(d)}`;
+        const reihe = v => n.map((x, i) => `${K(x)}·${K(v[i])}`).join(" + ");
+        if (lv === 1) { const A = punkt(3, 0, 6), d = mal(A); return { q: `Die Ebene hat den Normalenvektor n = ${P(n)} und geht durch A${P(A)}. E: n ∘ x = d. Wie groß ist d?`, felder: ["d"], soll: [d],
+          weg: ["A in die linke Seite einsetzen: d = n ∘ A.", `d = ${reihe(A)} = ${N(d)}`] }; }
+        if (lv === 2) { const Q = punkt(3, -5, 5), d = mal(Q) + w([0, nz(-6, 6)]), l = mal(Q);
+          return { q: `${E(d)}. Setz P${P(Q)} ein. Welche Zahl kommt links raus?`, felder: ["links"], soll: [l],
+            weg: ["Für x, y, z die Zahlen von P einsetzen.", `${reihe(Q)} = ${N(l)}`, l === d ? `Gleich ${N(d)}, also liegt P in E.` : `Nicht ${N(d)}, also liegt P nicht in E.`] }; }
+        let u; do u = Array.from({ length: 3 }, () => z(-3, 3)); while (!mal(u));
+        const a = punkt(3, -4, 4), t = nz(-4, 4), S = a.map((x, i) => x + t * u[i]), d = mal(S);
+        return { q: `g: x = ${P(a)} + t · ${P(u)}, ${E(d)}. Bei welchem t stößt g durch E?`, felder: ["t"], soll: [t], falle: [[[-t], "Vorzeichen beim Umstellen prüfen."]],
+          weg: ["Jede Zeile der Geraden in die Ebene einsetzen.", a.map((x, i) => `${K(n[i])}·(${N(x)} ${u[i] < 0 ? "−" : "+"} ${N(Math.abs(u[i]))}t)`).join(" + ") + ` = ${N(d)}`, `Zusammenfassen: ${N(mal(a))} ${mal(u) < 0 ? "−" : "+"} ${N(Math.abs(mal(u)))}t = ${N(d)}`, `t = ${N(t)}, Durchstoßpunkt S${P(S)}`] }; } },
     { id: "ableit", fach: "mathe", name: "Ableiten", stufen: ["Potenzregel", "f'(x) an einer Stelle", "Extremstelle finden"],
       neu(lv) {
         if (lv === 1) { const a = z(2, 9) * w([1, 1, -1]), n = z(2, 6);
-          return { q: `f(x) = ${glied(a, n, true)}. Bestimme f'(x).`, felder: ["Zahl davor", "Hochzahl"], soll: [a * n, n - 1],
+          return { q: `f(x) = ${glied(a, n, true)}. Bestimme f'(x).`, felder: ["Zahl davor", "Hochzahl"], soll: [a * n, n - 1], falle: [[[a * n, n], "Die Hochzahl muss noch um 1 kleiner werden."], [[a, n - 1], "Die alte Hochzahl muss noch vorne dranmultipliziert werden."]],
             weg: ["Hochzahl nach vorne multiplizieren, dann Hochzahl um 1 kleiner.", `${N(a)} · ${n} = ${N(a * n)}, neue Hochzahl ${n} − 1 = ${n - 1}`, `f'(x) = ${glied(a * n, n - 1, true)}`] }; }
         if (lv === 2) { const a = nz(-4, 4), b = nz(-6, 6), c = z(-9, 9), x = nz(-3, 3), r = 3 * a * x * x + b;
-          return { q: `f(x) = ${glied(a, 3, true)}${glied(b, 1)}${c ? glied(c, 0) : ""}. Berechne f'(${N(x)}).`, felder: [`f'(${N(x)})`], soll: [r],
+          return { q: `f(x) = ${glied(a, 3, true)}${glied(b, 1)}${c ? glied(c, 0) : ""}. Berechne f'(${N(x)}).`, felder: [`f'(${N(x)})`], soll: [r], falle: [[[a * x * x * x + b * x + c], "Du hast f(x) ausgerechnet. Erst ableiten, dann einsetzen."]],
             weg: ["Erst ableiten, dann einsetzen. Die Zahl ohne x fällt weg.", `f'(x) = ${glied(3 * a, 2, true)}${glied(b, 0)}`, `f'(${N(x)}) = ${K(3 * a)}·${K(x)}² + ${K(b)} = ${N(r)}`] }; }
         const a = nz(-3, 3), x = nz(-5, 5), b = -2 * a * x, c = z(-9, 9);
         return { q: `f(x) = ${glied(a, 2, true)}${glied(b, 1)}${c ? glied(c, 0) : ""}. An welcher Stelle x ist der Extrempunkt?`, felder: ["x"], soll: [x],
@@ -72,5 +97,12 @@
           weg: ["Ist = Kapazität · Grad : 100.", `${kap} · ${pz} : 100 = ${N(ist)} Stunden`] }; } }
   ];
   const lies = s => { const t = String(s).trim().replace(/[−–]/g, "-").replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; };
-  g.TRAINER = { themen: T, lies, zahl: N };
+  const F = {
+    vek: [["Vektor AB", "B − A (Ende minus Anfang)"]], laenge: [["Länge", "√(x² + y² + z²)"], ["Abstand", "Länge von AB"]],
+    skalar: [["a ∘ b", "a₁b₁ + a₂b₂ + a₃b₃"], ["senkrecht", "a ∘ b = 0"]], mitte: [["Mitte", "(A + B) : 2"]],
+    vielfach: [["parallel", "v = k · u"]], gerade: [["Gerade", "x = a + t · u"], ["Punktprobe", "P = a + t · u, überall dasselbe t?"]],
+    ebene: [["Ebene", "n ∘ x = d"], ["Durchstoß", "g in E einsetzen, t lösen"]],
+    ableit: [["Potenz", "a·xⁿ → a·n·xⁿ⁻¹"], ["Zahl ohne x", "fällt weg"], ["Extrema", "f'(x) = 0"]],
+    db: [["DB/Stück", "p − kv"], ["Gewinn", "DB·x − Kf"], ["Schwelle", "Kf : DB"]], bg: [["Grad", "Ist : Kapazität · 100"]] };
+  g.TRAINER = { themen: T, formeln: F, lies, zahl: N };
 })(typeof window === "undefined" ? global : window);

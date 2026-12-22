@@ -158,7 +158,7 @@ details.card summary{cursor:pointer;font-weight:800;font-size:13px;list-style:no
 .nudge{border-color:var(--gold);text-align:center;font-weight:700}
 .lek h2{font-size:22px;margin:4px 0 8px;letter-spacing:-.02em}.lek p{font-size:17px;line-height:1.5;margin:0 0 12px}
 .lek .bsp{background:var(--card2);border-radius:12px;padding:12px;font-weight:700;font-size:16px;line-height:1.45}.lek .bsp span{display:block;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
-[hidden]{display:none!important}details.fg>summary{list-style:none;cursor:pointer;padding:8px 0}details.fg>summary::-webkit-details-marker{display:none}details.fg>summary::after{content:"+";font-size:18px;line-height:1;margin-left:4px;width:14px;text-align:center}details.fg[open]>summary::after{content:"−"}.feld{display:flex;align-items:center;gap:8px;margin:8px 0}.feld span{width:92px;flex:none;font-weight:800;font-size:14px}.feld input{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:800;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:11px 14px}.feld input:focus{outline:none;border-color:var(--text)}.feld input.gut{border-color:#22c55e}.feld input.falsch{border-color:#ef4444}.vz{font:inherit;font-weight:800;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;width:52px;height:50px;flex:none}.sterne{letter-spacing:3px;color:var(--muted);font-size:12px;margin-left:auto;flex:none}.tn{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}.tn small{color:var(--muted)}.res{font-weight:800;margin:8px 0 0}.dz{display:flex;gap:6px}.dz .deck{flex:1;min-width:0}.lbtn{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--muted);font:inherit;font-size:11px;font-weight:800;width:54px;margin:6px 0;cursor:pointer}
+[hidden]{display:none!important}.starthilfe{border-left:3px solid var(--muted);padding:4px 10px;margin:8px 0;font-size:14px;color:var(--muted)}details.fg>summary{list-style:none;cursor:pointer;padding:8px 0}details.fg>summary::-webkit-details-marker{display:none}details.fg>summary::after{content:"+";font-size:18px;line-height:1;margin-left:4px;width:14px;text-align:center}details.fg[open]>summary::after{content:"−"}.feld{display:flex;align-items:center;gap:8px;margin:8px 0}.feld span{width:92px;flex:none;font-weight:800;font-size:14px}.feld input{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:800;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:11px 14px}.feld input:focus{outline:none;border-color:var(--text)}.feld input.gut{border-color:#22c55e}.feld input.falsch{border-color:#ef4444}.vz{font:inherit;font-weight:800;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;width:52px;height:50px;flex:none}.sterne{letter-spacing:3px;color:var(--muted);font-size:12px;margin-left:auto;flex:none}.tn{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}.tn small{color:var(--muted)}.res{font-weight:800;margin:8px 0 0}.dz{display:flex;gap:6px}.dz .deck{flex:1;min-width:0}.lbtn{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--muted);font:inherit;font-size:11px;font-weight:800;width:54px;margin:6px 0;cursor:pointer}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zwei .btn{font-size:15px;padding:12px}
 .fh{border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.fh b{display:block}.fh .r{color:var(--ok);font-weight:700}.fh .muted{font-size:13px}
 .note{font-size:72px;font-weight:900;text-align:center;line-height:1;margin:14px 0 2px}
@@ -479,19 +479,31 @@ function trainerStart() {
   G = { trainer: 1 }; const s = S();
   $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Zurück">${IC.zu}</button><b>Rechentrainer</b></div>
     <p class="hinweis">Jede Aufgabe ist neu. 3 richtige hintereinander und du steigst eine Stufe auf.</p>` +
+    `<button class="deck" data-trn="mix"><span class="ic">?</span><span class="tn"><b>Gemischt</b><small>Du musst selbst erkennen, was dran ist. Am besten, wenn die Themen einzeln schon klappen.</small></span></button>` +
     TRAINER.themen.map(t => { const x = trn(s, t.id); return `<button class="deck" data-trn="${t.id}"><span class="ic">${t.fach === "mathe" ? "Ma" : "Wi"}</span><span class="tn"><b>${esc(t.name)}</b><small>${esc(t.stufen[x.lv - 1])} · ${x.n} gelöst</small></span><span class="sterne">${STERNE(x.lv)}</span></button>`; }).join("");
   $("#zu").onclick = home;
   document.querySelectorAll("[data-trn]").forEach(b => b.onclick = () => trainerAufgabe(b.dataset.trn));
   window.scrollTo({ top: 0 });
 }
-function trainerAufgabe(id) {
-  const t = TRAINER.themen.find(x => x.id === id), x = trn(S(), id), a = t.neu(x.lv);
-  G = { trainer: 1 };
+function trainerBeispiel(t) {
+  const a = t.neu(1); G = { trainer: 1 };
+  $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Zurück">${IC.zu}</button><b>${esc(t.name)}</b></div>
+    <p class="hinweis">Erst ein vorgerechnetes Beispiel. Lies jede Zeile, dann kommt deine eigene Aufgabe.</p><div class="q">${esc(a.q)}</div>
+    <div class="loes"><b>Vorgerechnet</b><ol>${a.weg.map(w => `<li>${esc(w)}</li>`).join("")}</ol><p class="res">${a.felder.map((f, i) => esc(f) + " = " + TRAINER.zahl(a.soll[i])).join(" · ")}</p></div><button class="btn" id="selbst">Jetzt ich</button>`;
+  $("#zu").onclick = trainerStart; $("#selbst").onclick = () => trainerAufgabe(t.id, true);
+  window.scrollTo({ top: 0 });
+}
+function trainerAufgabe(id, bsp) {
+  const gem = id === "mix"; if (gem) id = TRAINER.themen[Math.floor(Math.random() * TRAINER.themen.length)].id;
+  const t = TRAINER.themen.find(x => x.id === id), x = trn(S(), id), a = t.neu(x.lv), zurueck = gem ? "mix" : id;
+  if (!gem && x.n === 0 && !bsp) return trainerBeispiel(t);
+  G = { trainer: 1, d: { fach: t.fach, formeln: TRAINER.formeln[id] }, q: { t: "x" } };
   $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Zurück">${IC.zu}</button><b>${esc(t.name)}</b><span class="sterne">${STERNE(x.lv)}</span></div>
-    <p class="meta2"><span>${esc(t.stufen[x.lv - 1])}</span><span>${x.reihe}/3 bis zum Aufstieg</span></p><div class="q">${esc(a.q)}</div>
+    <p class="meta2"><span>${esc(t.stufen[x.lv - 1])}</span><span>${x.reihe}/3 bis zum Aufstieg</span></p><div class="q">${esc(a.q)}</div>${x.n < 3 && x.lv === 1 && !gem ? `<p class="starthilfe">So fängst du an: ${esc(a.weg[0])}</p>` : ""}<div id="blatt"></div>
     <form id="tf" autocomplete="off">${a.felder.map((f, i) => `<label class="feld"><span>${esc(f)}</span><button type="button" class="vz" data-vz="${i}" aria-label="Vorzeichen">+/−</button><input id="e${i}" type="text" inputmode="decimal" enterkeyhint="done"></label>`).join("")}<button class="btn">Prüfen</button></form>
     <button class="lnk" id="weiss">Zeig mir den Weg</button><div id="erg"></div>`;
   $("#zu").onclick = trainerStart;
+  hilfsmittel();
   document.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { const e = $("#e" + b.dataset.vz); e.value = /^[-−]/.test(e.value) ? e.value.slice(1) : "-" + e.value; e.focus(); });
   let fertig = false;
   const werte = gesehen => {
@@ -507,9 +519,10 @@ function trainerAufgabe(id) {
     save(s);
     a.soll.forEach((v, i) => { const e = $("#e" + i); e.readOnly = true; if (!gesehen) e.className = Math.abs(v - ein[i]) < .006 ? "gut" : "falsch"; });
     $("#tf .btn").hidden = $("#weiss").hidden = true;
-    $("#erg").innerHTML = `<div class="loes"><b>${ok ? "Richtig" : gesehen ? "So geht's" : "Noch nicht ganz, so geht's"}</b><ol>${a.weg.map(w => `<li>${esc(w)}</li>`).join("")}</ol><p class="res">${a.felder.map((f, i) => esc(f) + " = " + TRAINER.zahl(a.soll[i])).join(" · ")}</p></div><button class="btn" id="neu">${ok ? "Nächste Aufgabe" : "Gleich nochmal mit neuen Zahlen"}</button>`;
+    const falle = !ok && !gesehen && (a.falle || []).find(([v]) => v.every((x, i) => Math.abs(x - ein[i]) < .006));
+    $("#erg").innerHTML = `${falle ? `<div class="card nudge">${esc(falle[1])}</div>` : ""}<div class="loes"><b>${ok ? "Richtig" : gesehen ? "So geht's" : "Noch nicht ganz, so geht's"}</b><ol>${a.weg.map(w => `<li>${esc(w)}</li>`).join("")}</ol><p class="res">${a.felder.map((f, i) => esc(f) + " = " + TRAINER.zahl(a.soll[i])).join(" · ")}</p></div><button class="btn" id="neu">${ok ? "Nächste Aufgabe" : "Gleich nochmal mit neuen Zahlen"}</button>`;
     ton(auf ? "level" : ok ? "ok" : "bad"); if (auf) { toast("Stufe " + z.lv + " erreicht"); konfetti(); }
-    $("#neu").onclick = () => trainerAufgabe(id);
+    $("#neu").onclick = () => trainerAufgabe(zurueck, true);
     $("#erg").scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
   $("#tf").onsubmit = e => { e.preventDefault(); werte(false); };
@@ -552,6 +565,13 @@ function frage() {
     <div id="blatt"></div><div id="opts">${body}</div>${q.t === "auf" ? "" : `<button class="wn" id="wn">Weiß ich nicht, Lösung zeigen</button>`}<div id="fb"></div>`;
   $("#zu").onclick = home;
   if ($("#wn")) $("#wn").onclick = () => antwort(null, null, true);
+  // Schon bekannte Fragen: erst im Kopf beantworten (Abrufen wirkt stärker als Wiedererkennen)
+  G.sicher = null;
+  if ((q.t === "mc" || q.t === "tf") && gesehen && gesehen.r > 0 && !nach) {
+    const o = $("#opts"); o.hidden = true; if ($("#wn")) $("#wn").hidden = true;
+    o.insertAdjacentHTML("beforebegin", `<div id="kopf1"><p class="hinweis">${q.t === "tf" ? "Entscheide erst im Kopf." : "Sag dir die Antwort erst im Kopf, dann deck auf."} Wie sicher bist du?</p><div class="tf"><button class="opt" data-k="1">Weiß ich</button><button class="opt" data-k="0">Unsicher</button></div></div>`);
+    document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { G.sicher = b.dataset.k === "1"; $("#kopf1").remove(); o.hidden = false; if ($("#wn")) $("#wn").hidden = false; });
+  }
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => antwort(q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v, b));
   document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
     if (G.lock) return; const o = +b.dataset.o, k = G.sel.indexOf(o);
@@ -611,8 +631,10 @@ function antwort(v, btn, weissNicht, stufe) {
     if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
   }
   // voll = allein und ohne Hilfe gewusst, nur das zählt Richtung "sitzt"
-  w.box = boxVon(s.w[key]); planen(w, ok, !nach && !G.lernen && !G.tipps, G.d);
+  w.box = boxVon(s.w[key]); planen(w, ok, !nach && !G.lernen && !G.tipps && G.sicher !== false, G.d);
   w.t = Date.now(); s.w[key] = w;
+  if (!ok && G.sicher === true) $("#fb").insertAdjacentHTML("beforebegin", `<div class="card nudge">Du warst sicher und lagst daneben. Schau jetzt genau hin, so ein Fehler bleibt nach dem Korrigieren besonders gut hängen.</div>`);
+  if (ok && G.sicher === false) toast("Richtig, aber unsicher: kommt bald wieder");
   const q2 = quests(s), z = zahl(s);
   if (ok) { q2.richtig++; z.richtig++; if (nach) z.fix++; }
   if (q.t === "auf") { q2.auf++; z.auf++; }
