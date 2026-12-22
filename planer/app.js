@@ -17,7 +17,7 @@ var REACTS = ['❤️', '😘', '🔥', '🥹'];
 var SINCE = window.EL_SINCE || '2026-05-12';
 var BDAY = { L: '04-23', E: '07-26' }, GEN = { E: 'Emmas', L: 'Lukas’' };
 var XI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-var APPV = '39';
+var APPV = '40';
 var DLI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var MAXDAY = 5;
 var MILESTONES = [100, 500, 1000, 2000, 3000];
@@ -716,7 +716,7 @@ function viewWelcome() {
     return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Du wurdest eingeladen</h1><p class="sub">Tipp auf Beitreten, dann seid ihr verbunden.</p>' +
       '<button class="btn grad" data-act="acceptInvite">Beitreten</button></div>';
   }
-  return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto, ein Kalender für dich und einer für euch.</p>' +
+  return '<div class="welcome center">' + wm + '<h1 style="margin-top:26px">Euer kleiner Platz zu zweit.</h1><p class="sub">Jeden Tag ein Foto und ein Kalender für euch zwei.</p>' +
     '<div class="actions" style="flex-direction:column"><button class="btn grad" data-act="newplan">Neuen Planer starten</button><button class="btn ghost" data-act="havecode">Ich habe einen Code</button></div>' +
     '<button class="link" data-act="rescueScreen">App neu installiert oder neues Handy?</button></div>';
 }
@@ -850,6 +850,8 @@ function openRescue() {
     '<p class="mute" style="margin-bottom:14px">Mach einen Screenshot oder speicher ihn in deinen Notizen. Gib ihn niemandem außer dir selbst.</p>' +
     '<div class="actions"><button class="btn ghost" data-act="copyKey">Kopieren</button><button class="btn grad" data-act="keyDone">Hab ich gesichert</button></div>');
 }
+/* Helfer-Schlüssel gehört immer nur zum aktuellen Planer */
+function dropHelper() { var k = S.helper; S.helper = null; if (k && S.cloud) V.delHelper(k).catch(function () {}); }
 /* Kalender-Helfer: ein Agent trägt jeden Abend wichtige Termine aus dem Google Kalender ein */
 var KAL_URL = 'https://raw.githubusercontent.com/wendtlukas90-droid/Geldstand/main/planer/tools/kalender_sync.py';
 function kalText() {
@@ -1361,7 +1363,7 @@ var A = {
     var b = $('#restartBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Wirklich? Alle Fotos und Termine sind dann weg.'; return; }
     try {
-      if (S.unsub) S.unsub(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false; forgetDevice(true);
+      if (S.unsub) S.unsub(); dropHelper(); S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; S.key = null; S.keySaved = false; S.mload = {}; S.memLoad = {}; S.si = {}; S.gm = ''; S.gd = ''; S.loaded = false; forgetDevice(true);
       S.code = await V.createCouple(S.role); saveState(); if (S.bg) await V.setBg(S.code, S.bg).catch(function () {}); start(); closeSheet(); render(); openInvite(true);
     } catch (e) { toast('Neu starten hat nicht geklappt.'); }
   },
@@ -1402,6 +1404,7 @@ var A = {
     var b = $('#leaveBtn');
     if (b.dataset.ask !== '1') { b.dataset.ask = '1'; b.textContent = 'Sicher? Daten bleiben online erhalten.'; return; }
     if (S.unsub) S.unsub();
+    dropHelper(); S.mload = {}; S.memLoad = {}; S.si = {}; S.gm = ''; S.gd = ''; S.loaded = false;
     S.role = null; S.code = null; S.key = null; S.keySaved = false; S.photos = {}; S.dirty = true; S.events = {}; S.couple = null; forgetDevice(); if (S.bg) setBgImg(null); saveState();
     if (!S.cloud) { try { localStorage.removeItem(LD); } catch (e) {} }
     closeSheet(); render();
