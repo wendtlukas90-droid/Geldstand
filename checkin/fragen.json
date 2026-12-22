@@ -45,16 +45,8 @@
     "hinweis": "z. B. „18 Uhr“"
    },
    {
-    "id": "23-emma",
-    "zeit": "12:00",
-    "thema": "Besuch",
-    "typ": "text",
-    "text": "Wann kommt dein Besuch heute ungefähr an?",
-    "hinweis": "z. B. „18 Uhr“"
-   },
-   {
     "id": "23-webseite",
-    "zeit": "12:40",
+    "zeit": "12:12",
     "thema": "Webseite",
     "typ": "auswahl",
     "text": "Webseite, Teil 1: Wie weit bist du?",
@@ -66,7 +58,7 @@
    },
    {
     "id": "23-mathe",
-    "zeit": "14:10",
+    "zeit": "12:52",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Vektoren (Ebenen): Wie lief es?",
@@ -79,7 +71,7 @@
    },
    {
     "id": "23-app",
-    "zeit": "15:20",
+    "zeit": "13:32",
     "thema": "App",
     "typ": "auswahl",
     "text": "App vorbereiten: Fertig?",
@@ -91,7 +83,7 @@
    },
    {
     "id": "23-joggen",
-    "zeit": "17:00",
+    "zeit": "14:30",
     "thema": "Sport",
     "typ": "auswahl",
     "text": "Joggen geschafft?",
