@@ -147,6 +147,15 @@ button.hero{width:100%;color:var(--text);font:inherit;cursor:pointer;text-align:
 .code{font:800 19px ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap;text-align:center;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0;-webkit-user-select:all;user-select:all}
 .karte input{width:100%;margin-top:4px;text-transform:uppercase;letter-spacing:.06em;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:12px;-webkit-user-select:text;user-select:text}
 a.btn{box-sizing:border-box}
+.tagrunde{border-color:#f5f5f5;background:linear-gradient(180deg,#1f1f1f,#121212)}
+.quests{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.quests>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;font-size:12px;color:var(--muted);line-height:1.25}
+.quests b{display:block;font-size:15px;color:var(--text)}.quests .fertig{border-color:var(--gold)}.quests .fertig b{color:var(--gold)}
+.bereit{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:7px}.bereit i{display:block;height:100%;background:var(--text);transition:width .8s}
+.stufe{font-size:10px;font-weight:900;letter-spacing:.08em;border-radius:6px;padding:1px 5px;border:1px solid #555;color:#aaa}.stufe.s2{color:#e5e7eb;border-color:#e5e7eb}.stufe.s3{color:#000;background:var(--gold);border-color:var(--gold)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.badges div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:#555;line-height:1.25}.badges div b{display:block;font-size:17px}.badges div.an{border-color:var(--gold);color:var(--text)}.badges div.an b{color:var(--gold)}
+details.card summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none;display:flex;justify-content:space-between}
+.schritt{animation:rein .3s both}.neu{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#000;background:var(--text);border-radius:6px;padding:3px 8px;margin:0 6px 6px 0}
+.nudge{border-color:var(--gold);text-align:center;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -262,13 +271,56 @@ const heute = s => (s.tag && s.tag.d === dk()) ? s.tag.xp : 0;
 const minHeute = s => (s.tag && s.tag.d === dk()) ? (s.tag.min || 0) : 0;
 
 
+/* ---------- Lernplan: richtig -> kommt in 1, 3, 7, 14 Tagen wieder (nie nach der Arbeit), falsch -> heute nochmal ---------- */
+const INTERVALL = [0, 1, 3, 7, 14];
+const plusTage = n => { const d = new Date(); d.setDate(d.getDate() + n); return dk(d); };
+const boxVon = w => !w ? 0 : w.box !== undefined ? w.box : w.f > 0 ? 0 : Math.min(2, w.r);
+const faellig = w => !!w && (!w.due || w.due <= dk());
+function planen(w, ok, voll, d) {
+  let box = boxVon(w);
+  if (!ok) box = 0;
+  else if (voll && w.hoch !== dk()) { box = Math.min(4, box + 1); w.hoch = dk(); }
+  else if (!voll) box = Math.max(box, 1);
+  const p = naechste(d.fach), rest = p ? tage(p.datum) : tage(d.bis);
+  let n = ok ? Math.max(1, INTERVALL[box]) : 0;
+  if (rest !== null && rest > 0) n = Math.min(n, Math.max(1, Math.floor(rest / 2)));
+  w.box = box; w.due = plusTage(n);
+}
+const stufe = m => m >= 100 ? [3, "GOLD"] : m >= 67 ? [2, "SILBER"] : m >= 34 ? [1, "BRONZE"] : null;
+const tageSeit = d => d ? Math.round((new Date(dk() + "T00:00") - new Date(d + "T00:00")) / 864e5) : 999;
+const serieVon = s => { const g = tageSeit(s.last); return g <= 1 || (g === 2 && s.frei > 0) ? s.streak : 0; };
+const quests = s => (s.q && s.q.d === dk()) ? s.q : { d: dk(), tag: 0, richtig: 0, auf: 0, bonus: 0 };
+const QUESTS = [["tag", 1, "Tagesrunde"], ["richtig", 10, "Richtige"], ["auf", 1, "Prüfungsaufgabe"]];
+const zahl = s => s.z || { richtig: 0, auf: 0, fix: 0, runden: 0 };
+function abzeichen(s) {
+  const z = zahl(s), gold = aktiv().some(([id, d]) => meister(id, d, s) >= 100);
+  return [["1", "Erste Runde", z.runden >= 1], ["3", "Tage Serie", s.streak >= 3], ["7", "Tage Serie", s.streak >= 7], ["100", "Richtige", z.richtig >= 100], ["500", "Richtige", z.richtig >= 500], ["10", "Prüfungs\u00adaufgaben", z.auf >= 10], ["25", "Fehler ausgebügelt", z.fix >= 25], ["G", "Erstes Gold", gold]];
+}
+/* Deck-Reihenfolge: erst Fälliges, dann Neues in Lernreihenfolge, dann das Wackligste */
+function sortiert(id, d, s) {
+  const alle = d.fragen.map((q, i) => ({ id, i, q, w: s.w[id + ":" + i] }));
+  const rang = x => x.w && faellig(x.w) ? 0 + boxVon(x.w) / 10 : !x.w ? 1 + x.i / 1000 : 2 + boxVon(x.w) / 10 + Math.random() / 20;
+  return alle.map(x => (x.r = rang(x), x)).sort((a, b) => a.r - b.r);
+}
+function rangliste(list, s) {
+  return list.map(([id, d]) => { const f = fachVon(d), p = naechste(d.fach), n = p ? tage(p.datum) : tage(d.bis), m = meister(id, d, s); return { id, d, n, m, f, w: (n === null ? 60 : n) * (istHF(f) ? .7 : 1) * (d.fach === "extra" ? 3 : 1) + m / 4 + (m >= 100 ? 99 : 0) }; }).sort((a, b) => a.w - b.w);
+}
+/* Tagesrunde: Fälliges aus allen Fächern gemischt, aufgefüllt mit Neuem aus dem dringendsten Spiel */
+function tagesPlan(s) {
+  const k = rangliste(aktiv(), s), due = [], neu = [];
+  k.forEach(t => sortiert(t.id, t.d, s).forEach(x => { if (x.w && faellig(x.w)) due.push(x); else if (!x.w) neu.push(x); }));
+  const auf = due.concat(neu).filter(x => x.q.t === "auf").slice(0, 1);
+  const rest = due.filter(x => x.q.t !== "auf").slice(0, 8).concat(neu.filter(x => x.q.t !== "auf")).slice(0, 11);
+  return { due: due.length, items: rest.concat(auf) };
+}
+
 /* ---------- Start ---------- */
 async function load() {
   try { DATA = await (await fetch("spiele.json?t=" + Date.now(), { cache: "no-store" })).json(); localStorage.setItem("lernen-data", JSON.stringify(DATA)); } catch {}
   if (!G) home();
 }
 const aktiv = () => Object.entries((DATA && DATA.stapel) || {}).filter(([, d]) => (!d.ab || d.ab <= dk()) && (!d.bis || d.bis >= dk()));
-function meister(id, d, s) { const n = d.fragen.length; let m = 0; d.fragen.forEach((q, i) => { const w = s.w[id + ":" + i]; if (w && w.r >= 2 && w.f === 0) m++; }); return Math.round(100 * m / n); }
+function meister(id, d, s) { const n = d.fragen.length; let m = 0; d.fragen.forEach((q, i) => { m += Math.min(3, boxVon(s.w[id + ":" + i])) / 3; }); return Math.floor(100 * m / n + 1e-9); }
 function faecher(list) {
   const fs = (DATA && DATA.faecher) || [], out = fs.map(f => [f, list.filter(([, d]) => d.fach === f.id)]);
   const rest = list.filter(([, d]) => !fs.some(f => f.id === d.fach));
@@ -297,53 +349,66 @@ const tageText = n => n <= 0 ? "heute" : n === 1 ? "morgen" : n + " Tage";
 
 function home() {
   G = null; const s = S(), lv = LV(s.xp), list = aktiv(), fs = (DATA && DATA.faecher) || [];
-  const gestern = (() => { const y = new Date(); y.setDate(y.getDate() - 1); return dk(y); })();
-  const serie = s.last === dk() || s.last === gestern ? s.streak : 0, risiko = serie > 0 && s.last !== dk(), hx = heute(s), mh = minHeute(s);
+  const serie = serieVon(s), risiko = serie > 0 && s.last !== dk(), hx = heute(s), mh = minHeute(s);
   const pr = pruefungen(), p0 = pr[0];
-  const kand = list.map(([id, d]) => { const f = fachVon(d), p = naechste(d.fach), n = p ? tage(p.datum) : tage(d.bis), m = meister(id, d, s); return { id, d, n, m, f, w: (n === null ? 60 : n) * (istHF(f) ? .7 : 1) * (d.fach === "extra" ? 3 : 1) + m / 4 + (m >= 100 ? 99 : 0) }; }).sort((a, b) => a.w - b.w);
-  const tip = kand[0];
+  const tip = rangliste(list, s)[0], plan = tagesPlan(s), q = quests(s);
+  const bereit = p => { const ds = list.filter(([, d]) => d.fach === p.fach); return ds.length ? Math.round(ds.reduce((a, [id, d]) => a + meister(id, d, s), 0) / ds.length) : null; };
+  const b0 = p0 ? bereit(p0) : null, ab = abzeichen(s);
   const leer = faecher(list).filter(([, ds]) => !ds.length).map(([f]) => f.name.replace(" · Hauptfach", ""));
   const prName = p => { const f = fs.find(x => x.id === p.fach); return (f ? f.name.replace(" · Hauptfach", "") : p.fach) + " · " + p.was; };
   $("#app").innerHTML = `<div class="kopf"><div><div class="small muted">${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div><div class="gruss">${gruss()}</div></div><span style="display:flex;gap:8px"><button class="ico" id="ton" aria-label="Ton">${tonAn() ? IC.ton : IC.stumm}</button></span></div>
     <div class="leiste"><span class="${serie ? "gold" : ""} ${risiko ? "warn" : ""}">${IC.flamme}<b>${serie}</b>${risiko ? "heute retten" : "Tage"}</span><span><b>Lvl ${lv.l}</b><i class="mini"><i style="width:${Math.round(100 * lv.x / lv.need)}%"></i></i></span><span class="${hx >= ZIEL ? "gruen" : ""}"><b>${Math.min(hx, ZIEL)}</b>/${ZIEL} XP</span><span><b>${mh}</b>min</span></div>
-    ${p0 ? `<div class="card arbeit ${tage(p0.datum) <= 3 ? "rot" : tage(p0.datum) <= 10 ? "orange" : ""}"><div class="zahl"><b>${tage(p0.datum) <= 1 ? tageText(tage(p0.datum)) : tage(p0.datum)}</b>${tage(p0.datum) > 1 ? "Tage" : ""}</div><div style="flex:1;min-width:0"><div class="lab">NÄCHSTE ${p0.art === "Abgabe" ? "ABGABE" : "ARBEIT"}</div><div class="was">${esc(prName(p0))}</div><div class="small muted">${datumKurz(p0.datum)}</div></div></div>
+    ${p0 ? `<div class="card arbeit ${tage(p0.datum) <= 3 ? "rot" : tage(p0.datum) <= 10 ? "orange" : ""}"><div class="zahl"><b>${tage(p0.datum) <= 1 ? tageText(tage(p0.datum)) : tage(p0.datum)}</b>${tage(p0.datum) > 1 ? "Tage" : ""}</div><div style="flex:1;min-width:0"><div class="lab">NÄCHSTE ${p0.art === "Abgabe" ? "ABGABE" : "ARBEIT"}</div><div class="was">${esc(prName(p0))}</div><div class="small muted">${datumKurz(p0.datum)}${b0 === null ? "" : " · <b style='color:var(--text)'>" + b0 + "% bereit</b>"}</div>${b0 === null ? "" : `<div class="bereit"><i style="width:${b0}%"></i></div>`}</div></div>
       ${pr.length > 1 ? `<div class="danach">${pr.slice(1, 4).map(p => `<div><span>${esc(prName(p))}</span><b class="${tage(p.datum) <= 10 ? "o" : ""}">${tageText(tage(p.datum))}</b></div>`).join("")}</div>` : ""}` : ""}
-    ${tip ? `<button class="card hero" id="los"><div class="lab">ALS NÄCHSTES ÜBEN</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span class="ic">${esc(kuerzel(tip.d, tip.f))}</span><div style="flex:1;text-align:left"><div class="hn">${esc(tip.d.name)}</div><div class="small muted">${tip.m}% sitzt${istHF(tip.f) ? ' · <span class="tag">HAUPTFACH</span>' : ""}</div></div><span class="pfeil">Start</span></div></button>` : ""}
-    ${faecher(list).filter(([, ds]) => ds.length).map(([f, ds]) => { const p = naechste(f.id); return `<div class="fach">${esc(f.name.replace(" · Hauptfach", ""))}${istHF(f) ? '<span class="tag">HF</span>' : ""}${p ? `<span class="fp">${esc(p.art === "Abgabe" ? "Abgabe" : "KA")} in ${tageText(tage(p.datum))}</span>` : ""}</div>` + ds.map(([id, d]) => { const m = meister(id, d, s), auf = d.fragen.filter(q => q.t === "auf").length; return `<button class="deck" data-id="${id}"><span class="ic">${esc(kuerzel(d, f))}</span><span><b>${esc(d.name)}</b><span class="sub"><span>${d.fragen.length} Fragen${auf ? " · " + auf + " Prüfungsaufgaben" : ""}</span>${s.best[id] ? "<span>· Rekord " + s.best[id] + "</span>" : ""}</span><span class="mb"><i class="${m >= 100 ? "voll" : ""}" style="width:${m}%"></i></span></span><span class="pct ${m >= 100 ? "voll" : ""}">${m}%</span></button>`; }).join(""); }).join("")}
+    ${plan.items.length ? `<button class="card hero tagrunde" id="tag"><div class="lab">${q.tag ? "NOCH EINE RUNDE" : "DEINE TAGESRUNDE"}</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><div style="flex:1;text-align:left"><div class="hn">${plan.items.length} Fragen, bunt gemischt</div><div class="small muted">${plan.due ? plan.due + " zum Wiederholen fällig" : "Neuer Stoff"} · ca. ${Math.round(plan.items.length * .7)} min</div></div><span class="pfeil">Los</span></div></button>` : ""}
+    <div class="quests">${QUESTS.map(([k, n, name]) => `<div class="${q[k] >= n ? "fertig" : ""}"><b>${Math.min(q[k], n)}/${n}</b>${name}</div>`).join("")}</div>
+    <p class="hinweis">${q.bonus ? "Alle drei geschafft, +50 XP geholt." : "Alle drei heute schaffen = +50 XP."}${s.frei ? " Serienschutz: " + s.frei : ""}</p>
+    ${tip ? `<button class="card hero" id="los"><div class="lab">EIN THEMA AM STÜCK</div><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><span class="ic">${esc(kuerzel(tip.d, tip.f))}</span><div style="flex:1;text-align:left"><div class="hn">${esc(tip.d.name)}</div><div class="small muted">${tip.m}% sitzt${istHF(tip.f) ? ' · <span class="tag">HAUPTFACH</span>' : ""}</div></div><span class="pfeil">Start</span></div></button>` : ""}
+    ${faecher(list).filter(([, ds]) => ds.length).map(([f, ds]) => { const p = naechste(f.id); return `<div class="fach">${esc(f.name.replace(" · Hauptfach", ""))}${istHF(f) ? '<span class="tag">HF</span>' : ""}${p ? `<span class="fp">${esc(p.art === "Abgabe" ? "Abgabe" : "KA")} in ${tageText(tage(p.datum))}</span>` : ""}</div>` + ds.map(([id, d]) => { const m = meister(id, d, s), auf = d.fragen.filter(q => q.t === "auf").length; return `<button class="deck" data-id="${id}"><span class="ic">${esc(kuerzel(d, f))}</span><span><b>${esc(d.name)}</b><span class="sub">${stufe(m) ? `<span class="stufe s${stufe(m)[0]}">${stufe(m)[1]}</span>` : ""}<span>${d.fragen.length} Fragen${auf ? " · " + auf + " Prüfungsaufgaben" : ""}</span>${s.best[id] ? "<span>· Rekord " + s.best[id] + "</span>" : ""}</span><span class="mb"><i class="${m >= 100 ? "voll" : ""}" style="width:${m}%"></i></span></span><span class="pct ${m >= 100 ? "voll" : ""}">${m}%</span></button>`; }).join(""); }).join("")}
     ${leer.length ? `<p class="leer">Noch ohne Spiel: ${leer.map(esc).join(", ")}. Material ins Repo <b>schule</b> unter <b>Fach/Uploads</b>, dann baut Claude eins.</p>` : ""}
+    <details class="card"><summary><span>Abzeichen</span><span class="muted">${ab.filter(x => x[2]).length}/${ab.length}</span></summary><div class="badges">${ab.map(([z, n, an]) => `<div class="${an ? "an" : ""}"><b>${z}</b>${n}</div>`).join("")}</div></details>
     <div class="card gedanke"><b>GEDANKE FÜR HEUTE</b>${esc(GEDANKEN[Math.floor(Date.now() / 864e5) % GEDANKEN.length])}</div>`;
   document.querySelectorAll(".deck").forEach(b => b.onclick = () => start(b.dataset.id));
   if (tip) $("#los").onclick = () => start(tip.id);
+  if ($("#tag")) $("#tag").onclick = () => start("tag");
   $("#ton").onclick = () => { localStorage.setItem("ton", tonAn() ? "0" : "1"); home(); };
 }
 
 /* ---------- Spiel ---------- */
 function start(id) {
-  const d = DATA.stapel[id], s = S(), score = i => { const w = s.w[id + ":" + i] || { r: 0, f: 0 }; return w.f * 3 - w.r + Math.random() * 2.5; };
-  const alle = d.fragen.map((_, i) => i).filter(i => !d.fragen[i].boss);
-  const auf = alle.filter(i => d.fragen[i].t === "auf").sort((a, b) => score(b) - score(a)).slice(0, 2);
-  const rest = alle.filter(i => d.fragen[i].t !== "auf").sort((a, b) => score(b) - score(a)).slice(0, 9 - auf.length);
-  const boss = d.fragen.findIndex(q => q.boss);
-  const order = shuffle(rest).concat(auf); if (boss >= 0) order.push(boss); // Prüfungsaufgaben am Ende, wie in der Arbeit
-  G = { id, d, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [], falschIdx: [], nach: false, ab: 99, haupt: order.length, t: Date.now() };
-  frage();
+  const s = S(); let items;
+  if (id === "tag") items = tagesPlan(s).items;
+  else {
+    const l = sortiert(id, DATA.stapel[id], s).filter(x => !x.q.boss);
+    const auf = l.filter(x => x.q.t === "auf").slice(0, 2);
+    items = l.filter(x => x.q.t !== "auf").slice(0, 9 - auf.length).concat(auf);
+  }
+  if (!items.length) return home();
+  // Prüfungsaufgaben am Ende, wie in der Arbeit. Alles neu -> Lernreihenfolge behalten, sonst mischen.
+  const vorn = items.filter(x => x.q.t !== "auf"), neu = vorn.every(x => !x.w);
+  const order = (neu && id !== "tag" ? vorn : shuffle(vorn)).concat(items.filter(x => x.q.t === "auf")).map(x => ({ id: x.id, i: x.i }));
+  G = { id, order, n: 0, pts: 0, c: 1, hp: 3, wrong: [], richtig: 0, res: [], falschIdx: [], nach: false, ab: 99, haupt: order.length, t: Date.now(), name: id === "tag" ? "Tagesrunde" : DATA.stapel[id].name, vorher: {} };
+  order.forEach(x => { G.vorher[x.id] = meister(x.id, DATA.stapel[x.id], s); });
+  frage(); window.scrollTo({ top: 0 });
 }
 const herzen = (hp, weg) => `${IC.herz.repeat(hp)}${weg ? `<s class="weg">${IC.herz}</s>` : ""}<s>${IC.herz.repeat(Math.max(0, 3 - hp - (weg ? 1 : 0)))}</s>`;
 function frage() {
   if ((G.n >= G.order.length || G.hp <= 0) && !G.nach && G.falschIdx.length) { G.nach = true; G.order = G.order.slice(0, G.n).concat(G.falschIdx); G.ab = G.n; G.hp = Math.max(G.hp, 1); toast("Fehler verbessern"); }
   if (G.n >= G.order.length) return ende();
-  const qi = G.order[G.n], q = G.d.fragen[qi]; G.q = q; G.qi = qi; G.lock = false;
+  const it = G.order[G.n]; G.d = DATA.stapel[it.id]; const q = G.d.fragen[it.i]; G.q = q; G.it = it; G.lock = false; G.tipps = 0;
+  const gesehen = S().w[it.id + ":" + it.i]; G.lernen = q.t === "auf" && !gesehen && (q.l || []).length > 0;
   let body;
   if (q.t === "tf") body = `<div class="tf"><button class="opt" data-v="1">Wahr</button><button class="opt" data-v="0">Falsch</button></div>`;
   else if (q.t === "order") { G.sel = []; G.mix = shuffle(q.o.map((x, i) => i)); body = `<p class="hinweis">In der richtigen Reihenfolge antippen. Nochmal tippen nimmt den letzten zurück.</p>${G.mix.map(i => `<button class="opt" data-o="${i}">${esc(q.o[i])}</button>`).join("")}`; }
-  else if (q.t === "auf") body = `<p class="hinweis">Löse die Aufgabe auf dem Blatt, dann vergleiche mit der Musterlösung.</p><button class="btn" id="zeig">Musterlösung zeigen</button>`;
+  else if (G.lernen) body = `<p class="hinweis">Neue Aufgabe: Geh sie Schritt für Schritt durch und schreib jeden Schritt aufs Blatt mit. Überleg vor jedem Tippen kurz, was wohl kommt.</p><div class="loes"><b>Schritt für Schritt</b><ol id="schritte"></ol></div><button class="btn" id="weit">Ersten Schritt zeigen</button>`;
+  else if (q.t === "auf") body = `<p class="hinweis">Erst selbst auf dem Blatt probieren. Hängst du, hol dir einen Tipp.</p><div class="loes" id="tippbox" hidden><b>Tipps</b><ol id="schritte"></ol></div>${(q.l || []).length > 1 ? `<button class="btn ghost" id="tipp">Tipp: nächster Schritt</button>` : ""}<button class="btn" id="zeig">Musterlösung zeigen</button>`;
   else { G.mix = shuffle(q.o.map((x, i) => i)); body = G.mix.map(i => `<button class="opt" data-v="${i}">${esc(q.o[i])}</button>`).join(""); }
   const nach = G.n >= G.ab;
   $("#app").innerHTML = `<div class="hud"><button class="ico" id="zu" aria-label="Beenden">${IC.zu}</button><div class="seg">${G.order.map((_, i) => `<i class="${G.res[i] === true ? "ok" : G.res[i] === false ? "bad" : i === G.n ? "jetzt" : i >= G.ab ? "nach" : ""}"></i>`).join("")}</div><span class="herz">${herzen(G.hp)}</span></div>
-    <div class="meta2"><span>${nach ? "Verbessern " + (G.n - G.ab + 1) + "/" + (G.order.length - G.ab) : (G.n + 1) + "/" + G.order.length} · ${esc(G.d.name)}</span><span><span class="cmb ${G.c >= 3 ? "heiss" : ""}">x${G.c}</span> · <span class="pts" id="pts">${G.pts}</span></span></div>
-    ${nach ? `<div class="nachbanner">DIESE HATTEST DU FALSCH · JETZT RICHTIG MACHEN</div>` : ""}${q.t === "auf" && !nach ? `<div class="pa">PRÜFUNGSAUFGABE${q.be ? " · " + q.be + " BE" : ""}</div>` : ""}${q.boss && !nach ? `<div class="boss">BOSS · DOPPELTE PUNKTE</div>` : ""}<div class="q">${esc(q.q)}</div>${bild(q.bild)}
+    <div class="meta2"><span>${nach ? "Verbessern " + (G.n - G.ab + 1) + "/" + (G.order.length - G.ab) : (G.n + 1) + "/" + G.order.length} · ${esc(G.id === "tag" ? (fachVon(G.d) || {}).name?.replace(" · Hauptfach", "") || G.d.name : G.d.name)}</span><span><span class="cmb ${G.c >= 3 ? "heiss" : ""}">x${G.c}</span> · <span class="pts" id="pts">${G.pts}</span></span></div>
+    ${nach ? `<div class="nachbanner">DIESE HATTEST DU FALSCH · JETZT RICHTIG MACHEN</div>` : ""}${q.t === "auf" && !nach ? `<div class="pa">${G.lernen ? "NEU · " : ""}PRÜFUNGSAUFGABE${q.be ? " · " + q.be + " BE" : ""}</div>` : ""}${q.boss && !nach ? `<div class="boss">BOSS · DOPPELTE PUNKTE</div>` : ""}<div class="q">${esc(q.q)}</div>${bild(q.bild)}
     <div id="blatt"></div><div id="opts">${body}</div>${q.t === "auf" ? "" : `<button class="wn" id="wn">Weiß ich nicht, Lösung zeigen</button>`}<div id="fb"></div>`;
-  $("#zu").onclick = () => { clearTimeout(G.auto); home(); };
+  $("#zu").onclick = home;
   if ($("#wn")) $("#wn").onclick = () => antwort(null, null, true);
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => antwort(q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v, b));
   document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
@@ -352,7 +417,15 @@ function frage() {
     G.sel.push(o); b.classList.add("gew"); b.insertAdjacentHTML("afterbegin", `<span class="nr">${G.sel.length}</span>`);
     if (G.sel.length === q.o.length) antwort(G.sel.every((v, i) => v === i), null);
   });
-  if (q.t === "auf") $("#zeig").onclick = () => {
+  const schritt = () => { const li = document.createElement("li"); li.className = "schritt"; li.textContent = q.l[G.tipps++]; $("#schritte").appendChild(li); li.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+  if ($("#tipp")) $("#tipp").onclick = () => { $("#tippbox").hidden = false; schritt(); if (G.tipps >= q.l.length - 1) $("#tipp").remove(); };
+  if ($("#weit")) $("#weit").onclick = () => {
+    schritt();
+    if (G.tipps < q.l.length) { $("#weit").textContent = "Nächster Schritt (" + G.tipps + "/" + q.l.length + ")"; return; }
+    $("#weit").outerHTML = `<p class="hinweis">Hast du's verstanden? Die Aufgabe kommt morgen nochmal, dann machst du sie allein.</p><div class="selbst"><button class="opt" data-s="f">Noch nicht</button><button class="opt" data-s="t">So halb</button><button class="opt" data-s="r">Verstanden</button></div>`;
+    document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => antwort(b.dataset.s === "r", b, b.dataset.s !== "r", b.dataset.s));
+  };
+  if ($("#zeig")) $("#zeig").onclick = () => {
     $("#opts").innerHTML = `<div class="loes"><b>Musterlösung</b><ol>${(q.l || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div><p class="hinweis">Wie lief's bei dir? Sei ehrlich, dann kommt die Aufgabe passend wieder.</p><div class="selbst"><button class="opt" data-s="f">Falsch</button><button class="opt" data-s="t">Teilweise</button><button class="opt" data-s="r">Richtig</button></div>`;
     document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => antwort(b.dataset.s === "r", b, b.dataset.s !== "r", b.dataset.s));
   };
@@ -376,7 +449,7 @@ function hilfsmittel() {
 }
 function antwort(v, btn, weissNicht, stufe) {
   if (G.lock) return; G.lock = true; const nach = G.n >= G.ab; if ($("#wn")) $("#wn").remove();
-  const q = G.q, ok = v !== null && (q.t === "order" || q.t === "auf" ? v === true : v === q.a), s = S(), key = G.id + ":" + G.qi, w = s.w[key] || { r: 0, f: 0 };
+  const q = G.q, ok = v !== null && (q.t === "order" || q.t === "auf" ? v === true : v === q.a), s = S(), key = G.it.id + ":" + G.it.i, w = s.w[key] || { r: 0, f: 0 };
   let okBtn = null;
   if (q.t === "auf") { document.querySelectorAll("[data-s]").forEach(b => { b.disabled = true; if (b === btn) b.classList.add(ok ? "ok" : stufe === "t" ? "halb" : "bad"); else b.classList.add("dim"); }); okBtn = btn; }
   else if (q.t !== "order") document.querySelectorAll("[data-v]").forEach(b => { const bv = q.t === "tf" ? b.dataset.v === "1" : +b.dataset.v; if (bv === q.a) { b.classList.add("ok"); okBtn = b; } else if (b === btn) b.classList.add("bad"); else b.classList.add("dim"); b.disabled = true; });
@@ -390,20 +463,25 @@ function antwort(v, btn, weissNicht, stufe) {
     const cm = $(".cmb"); if (cm) { cm.textContent = "x" + G.c; cm.classList.toggle("heiss", G.c >= 3); }
     if (navigator.vibrate) navigator.vibrate(15);
   } else {
-    if (!nach && !weissNicht) G.hp--; if (!nach) G.falschIdx.push(G.qi); G.c = 1; const cm = $(".cmb"); if (cm) { cm.textContent = "x1"; cm.classList.remove("heiss"); }
+    if (!nach && !weissNicht) G.hp--; if (!nach) G.falschIdx.push(G.it); G.c = 1; const cm = $(".cmb"); if (cm) { cm.textContent = "x1"; cm.classList.remove("heiss"); }
     if (!nach) G.wrong.push(q.q); w.f++; w.r = 0;
     if (!weissNicht) { $("#opts").classList.add("shake"); ton("bad"); const h = $(".herz"); if (h && !nach) h.innerHTML = herzen(G.hp, true); }
     if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
   }
-  w.t = Date.now(); s.w[key] = w; save(s);
+  // voll = allein und ohne Hilfe gewusst, nur das zählt Richtung "sitzt"
+  w.box = boxVon(s.w[key]); planen(w, ok, !nach && !G.lernen && !G.tipps, G.d);
+  w.t = Date.now(); s.w[key] = w;
+  const q2 = quests(s), z = zahl(s);
+  if (ok) { q2.richtig++; z.richtig++; if (nach) z.fix++; }
+  if (q.t === "auf") { q2.auf++; z.auf++; }
+  s.q = q2; s.z = z; save(s);
   const loesung = ok || q.t === "auf" ? "" : `<span class="richtig">${q.t === "order" ? q.o.map(esc).join(" → ") : q.t === "tf" ? (q.a ? "Wahr" : "Falsch") : esc(q.o[q.a])}</span>`;
   const lob = ["Richtig.", "Stark.", "Sitzt.", "Genau.", "Sauber."][Math.floor(Math.random() * 5)];
   const kopf = ok ? (nach ? "Verbessert. +" + plus : lob + " +" + plus) : q.t === "auf" ? (stufe === "t" ? "Fast. Schau dir die Schritte nochmal an." : "Kein Problem, die kommt nochmal.") : weissNicht ? "Ehrlich ist gut. So geht's:" : nach ? "Noch nicht, merk dir:" : TROST[Math.floor(Math.random() * TROST.length)];
   $("#fb").innerHTML = `<div class="ex ${ok ? "ok" : stufe === "t" ? "halb" : "bad"}"><b>${kopf}</b> ${esc(q.e || "")}${loesung}</div>
-    <button class="btn" id="nx">${G.n + 1 >= G.order.length && (G.nach || !G.falschIdx.length) ? "Zum Ergebnis" : "Weiter"}</button>`;
-  const weiter = () => { clearTimeout(G.auto); if (G.weiter === G.n) { G.weiter = -1; G.n++; frage(); window.scrollTo({ top: 0 }); } };
+    ${ok && w.due > dk() ? `<p class="hinweis center">Kommt ${tageSeit(w.due) === -1 ? "morgen" : "in " + -tageSeit(w.due) + " Tagen"} wieder.</p>` : ""}<button class="btn" id="nx">${G.n + 1 >= G.order.length && (G.nach || !G.falschIdx.length) ? "Zum Ergebnis" : "Weiter"}</button>`;
+  const weiter = () => { if (G.weiter === G.n) { G.weiter = -1; G.n++; frage(); window.scrollTo({ top: 0 }); } };
   G.weiter = G.n; $("#nx").onclick = weiter;
-  if (ok && q.t !== "auf") G.auto = setTimeout(weiter, 1500);
   $("#nx").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function zaehl(el, von, bis, ms) { if (!el) return; const t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / ms); el.textContent = Math.round(von + (bis - von) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
@@ -480,26 +558,37 @@ function blatt(papier) {
 }
 function konfetti() { const c = ["#facc15", "#22c55e", "#f5f5f5", "#60a5fa", "#ef4444"]; for (let i = 0; i < 70; i++) { const e = document.createElement("i"); e.className = "conf"; e.style.left = Math.random() * 100 + "vw"; e.style.background = c[i % 5]; e.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(e); setTimeout(() => e.remove(), 2400); } }
 function ende() {
-  clearTimeout(G.auto); const s = S(), xp = Math.round(G.pts / 10) + 20, vorLv = LV(s.xp), vorHeute = heute(s);
+  const s = S(), q = quests(s); if (G.id === "tag") q.tag++;
+  const bonus = !q.bonus && QUESTS.every(([k, n]) => q[k] >= n) ? 50 : 0; if (bonus) q.bonus = 1; s.q = q;
+  const z = zahl(s); z.runden++; s.z = z;
+  const xp = Math.round(G.pts / 10) + 20 + bonus, vorLv = LV(s.xp), vorHeute = heute(s);
   const min = Math.max(1, Math.round((Date.now() - (G.t || Date.now())) / 6e4)); s.xp += xp; s.tag = { d: dk(), xp: vorHeute + xp, min: minHeute(s) + min };
-  let serieNeu = false; if (s.last !== dk()) { const y = new Date(); y.setDate(y.getDate() - 1); s.streak = s.last === dk(y) ? s.streak + 1 : 1; s.last = dk(); serieNeu = true; }
+  let serieNeu = false; if (s.last !== dk()) { const g = tageSeit(s.last); if (g === 2 && s.frei > 0) s.frei--; else if (g > 1) s.streak = 0; s.streak++; s.last = dk(); serieNeu = true; if (s.streak % 5 === 0) s.frei = Math.min(2, (s.frei || 0) + 1); }
   const rekord = G.pts > (s.best[G.id] || 0) && G.pts > 0; if (rekord) s.best[G.id] = G.pts; save(s);
   const lv = LV(s.xp), quote = G.richtig / G.haupt, zielJetzt = vorHeute < ZIEL && s.tag.xp >= ZIEL;
   const rang = quote === 1 ? "Perfekt" : quote >= .8 ? "Stark" : quote >= .6 ? "Gut dabei" : "Dranbleiben";
   if (KEY) fetch("https://ntfy.sh/" + KEY, { method: "POST", body: JSON.stringify({ typ: "lernspiel", datum: dk(), stapel: G.id, punkte: G.pts, richtig: G.richtig, von: G.haupt, falsch: G.wrong }) }).catch(() => {});
-  const p = naechste(G.d.fach), U = 2 * Math.PI * 52;
+  const U = 2 * Math.PI * 52, ids = [...new Set(G.order.map(x => x.id))];
+  const fort = ids.map(id => ({ d: DATA.stapel[id], vor: G.vorher[id] || 0, nach: meister(id, DATA.stapel[id], s) }));
+  const auf = fort.find(f => stufe(f.nach) && (!stufe(f.vor) || stufe(f.nach)[0] > stufe(f.vor)[0]));
+  const p = naechste(DATA.stapel[ids[0]].fach);
+  const ziel = fort.filter(f => f.nach < 100).map(f => ({ ...f, fehlt: (f.nach >= 67 ? 100 : f.nach >= 34 ? 67 : 34) - f.nach, name: f.nach >= 67 ? "Gold" : f.nach >= 34 ? "Silber" : "Bronze" })).sort((a, b) => a.fehlt - b.fehlt)[0];
+  const offen = QUESTS.filter(([k, n]) => q[k] < n);
   $("#app").innerHTML = `<div class="ergring"><svg width="140" height="140" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="9"/><circle id="er" cx="60" cy="60" r="52" fill="none" stroke="${quote >= .8 ? "#22c55e" : quote >= .6 ? "#f5f5f5" : "#f97316"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${U}" stroke-dashoffset="${U}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)"/></svg><div><b>${G.richtig}/${G.haupt}</b><span>richtig</span></div></div>
-    <h1 class="center">${rang}</h1><p class="center muted small">${esc(G.d.name)} · ${G.pts} Punkte${rekord ? ' · <b style="color:#facc15">neuer Rekord</b>' : ""}</p>
+    <h1 class="center">${rang}</h1><p class="center muted small">${esc(G.name)} · ${G.pts} Punkte${rekord ? ' · <b style="color:#facc15">neuer Rekord</b>' : ""}</p>
     <div class="stats"><div><b id="ex">+0</b>XP</div><div><b>${min} min</b>Fokus</div><div><b>${p ? tageText(tage(p.datum)) : "–"}</b>${p ? "bis zur " + (p.art === "Abgabe" ? "Abgabe" : "KA") : "keine KA"}</div></div>
     <div class="card"><div class="small" style="display:flex;justify-content:space-between"><b>Level ${lv.l}</b><span class="muted">${lv.x} / ${lv.need} XP</span></div><div class="xpbar"><i id="xb"></i></div>
       <div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span class="fl">${IC.flamme} ${s.streak} ${s.streak === 1 ? "Tag" : "Tage"}${serieNeu && s.streak > 1 ? " · Serie verlängert" : ""}</span><span>Heute ${Math.min(s.tag.xp, ZIEL)}/${ZIEL} XP${s.tag.xp >= ZIEL ? " ✓" : ""}</span></div></div>
-    <div class="card gedanke"><b>DEIN GEHIRN</b>${G.wrong.length ? `Du hast ${G.wrong.length} Fehler gefunden und gleich verbessert. Genau so wird's fest.` : "Alles richtig. Kurz aufstehen und Wasser trinken, dann sitzt es noch besser."}</div>
+    <div class="card">${fort.map(f => `<div class="small" style="display:flex;justify-content:space-between;margin-top:6px"><span>${esc(f.d.name)}</span><b>${f.vor}% → ${f.nach}%</b></div><div class="bereit"><i data-w="${f.nach}" style="width:${f.vor}%"></i></div>`).join("")}</div>
+    ${offen.length === 1 ? `<div class="card nudge">Nur noch „${offen[0][2]}“, dann gibt's +50 XP.</div>` : ziel ? `<div class="card nudge">Noch ${ziel.fehlt}% bis ${ziel.name}: ${esc(ziel.d.name)}</div>` : ""}
+    <div class="card gedanke"><b>DEIN GEHIRN</b>${G.wrong.length ? `Du hast ${G.wrong.length} Fehler gefunden und gleich verbessert. Die kommen wieder, bis sie sitzen.` : "Alles richtig. Festigen tut sich's über Nacht, morgen kurz wiederholen."}</div>
     ${G.wrong.length ? `<div class="card"><b class="small">Kommen nächstes Mal öfter:</b><ul class="small muted" style="padding-left:18px;margin:6px 0 0">${G.wrong.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-    <button class="btn" id="again">Nochmal</button><button class="btn ghost" id="home">Zur Übersicht</button>`;
+    <button class="btn" id="again">Noch eine Runde</button><button class="btn ghost" id="home">Zur Übersicht</button>`;
   setTimeout(() => { const e = $("#er"); if (e) e.style.strokeDashoffset = U * (1 - quote); }, 80);
   const xe = $("#ex"), t0 = performance.now(); (function f(t) { const pp = Math.min(1, (t - t0) / 900); xe.textContent = "+" + Math.round(xp * pp); if (pp < 1) requestAnimationFrame(f); })(t0);
   const xb = $("#xb"); xb.style.width = (lv.l > vorLv.l ? 0 : Math.round(100 * vorLv.x / vorLv.need)) + "%"; setTimeout(() => xb.style.width = Math.round(100 * lv.x / lv.need) + "%", 150);
-  setTimeout(() => { if (lv.l > vorLv.l) { toast("Level " + lv.l); ton("level"); konfetti(); } else if (zielJetzt) { toast("Tagesziel geschafft"); ton("combo"); } }, 900);
+  setTimeout(() => document.querySelectorAll("[data-w]").forEach(e => e.style.width = e.dataset.w + "%"), 250);
+  setTimeout(() => { if (lv.l > vorLv.l) { toast("Level " + lv.l); ton("level"); konfetti(); } else if (auf) { toast(stufe(auf.nach)[1] + " erreicht"); ton("level"); konfetti(); } else if (bonus) { toast("3 von 3 · +50 XP"); ton("combo"); konfetti(); } else if (zielJetzt) { toast("Tagesziel geschafft"); ton("combo"); } }, 900);
   if (quote >= .8) konfetti();
   $("#again").onclick = () => start(G.id); $("#home").onclick = home;
 }
