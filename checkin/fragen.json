@@ -16,12 +16,13 @@
    },
    {
     "id": "22-zurueck",
-    "zeit": "18:30",
+    "zeit": "20:15",
     "thema": "Heute",
     "typ": "auswahl",
-    "text": "Schon zurück? Schaffst du Oberkörper heute noch?",
+    "text": "Oberkörper geschafft?",
     "optionen": [
      "Ja",
+     "Nur teilweise",
      "Nein, verschieben"
     ]
    },
