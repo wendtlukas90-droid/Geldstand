@@ -235,10 +235,26 @@ const liter = x => x.toLocaleString("de-DE", { minimumFractionDigits: 1, maximum
 const NICHT_ABHAKEN = /freizeit|youtube|aoashi|emma|familie|essen|frühstück|^schule|abend-check|duschen/i;
 let PLAN = null;
 async function loadPlan(){
-  if (PLAN) return PLAN;
+  if (PLAN) return mitStandard(PLAN);
   try { PLAN = await (await fetch("plan.json?t=" + Date.now(), { cache: "no-store" })).json(); }
   catch { PLAN = { tage: {} }; }
-  return PLAN;
+  PLAN.tage = PLAN.tage || {};
+  return mitStandard(PLAN);
+}
+/* Standardwoche: greift nur, wenn plan.json für heute oder morgen nichts hat (0 = Sonntag).
+   Ohne Weckzeit, damit nie ein falscher Wecker gestellt wird. */
+const OBEN = "Liegestütze + Beinheben im Wechsel", UNTEN = "Split Squats + Hüftheben einbeinig";
+const WOCHE = [
+  ["10:00", "Sport: Dehnen", ""], ["19:00", "Sport: Fußball", "18:45 losfahren"], ["17:20", "Sport: Oberkörper", OBEN],
+  ["16:45", "Sport: Joggen", ""], ["17:20", "Sport: Beine", UNTEN], ["16:45", "Sport: Joggen", ""], ["10:00", "Sport: Oberkörper", OBEN]
+];
+function mitStandard(p){
+  for (const n of [0, 1]) {
+    const d = new Date(); d.setDate(d.getDate() + n);
+    const k = dayKey(d);
+    if (!p.tage[k]) p.tage[k] = { std: true, sport: true, punkte: [WOCHE[d.getDay()]], packen: [] };
+  }
+  return p;
 }
 function heuteState(s, k = dayKey()){
   s.heute = s.heute || {};
@@ -276,8 +292,7 @@ function heuteSummary(s){
   return [
     `Heute-Liste: ${all.filter(x => h.c[x[0]]).length}/${all.length} abgehakt (Aufgaben ${cnt("p")}, Mitnehmen ${cnt("k")})`,
     `Wasser (${liter(ziel)}): ${h.c.w ? "geschafft" : "nicht abgehakt"}`,
-    `Offen gelassen: ${open.length ? open.join(", ") : "-"}`,
-    `Lernkarten: ${kLog(s).n} geübt, ${kLog(s).ok} gewusst, ${KARTEN ? kFaellig(s).length : "?"} noch fällig`
+    `Offen gelassen: ${open.length ? open.join(", ") : "-"}`
   ];
 }
 /* „Was steht an“: Prüfungen aus plan.json (pruefungen: [{datum:"YYYY-MM-DD", fach, thema}]) */
@@ -341,7 +356,7 @@ async function viewHeute(){
     ${wecker}${an}
     ${gs.filter(g => !SCHRITTE(g)).map(groupHtml).join("")}
     <div class="duo">${gs.filter(g => SCHRITTE(g)).map(groupHtml).join("")}${mo}</div>
-    ${!PLAN.tage[dayKey()] ? `<p class="muted small">Für heute hat Claude noch keine Aufgaben hochgeladen. Schreib am PC „Check“.</p>` : ""}
+    ${tag.std ? `<p class="muted small">Standardwoche. Eigener Plan: am PC „Check“ schreiben.</p>` : ""}
     <div style="display:flex;gap:8px;margin-top:10px">
       ${s.lastCheck === dayKey() ? `<div class="okbar">✓ Check erledigt</div>` : `<a class="btn" style="flex:1;padding:12px" href="${BASE}?v=check">Abend-Check</a>`}
       <a class="btn ghost" style="flex:1;padding:12px" href="${BASE}?v=uebersicht">Blocker</a>
@@ -529,10 +544,7 @@ function viewCheck(){
   $("#app").innerHTML = `
     <p class="muted small">${WD[new Date().getDay()]}, ${new Date().toLocaleDateString("de-DE")}</p>
     <h1>Abend-Check</h1>
-    <p class="muted">Nur antippen, 30 Sekunden. Geht automatisch per Mail an Claude.</p>
-
-    <label>Wie war der Tag?</label>
-    <div class="chips" id="mood">${moods.map(m => `<button class="chip" data-v="${m}" aria-label="${m}">${m}</button>`).join("")}</div>
+    <p class="muted">Drei Tipper, dann Abschicken. Geht per Mail an Claude.</p>
 
     <label>Wie müde bist du? <span class="muted small">(1 = fit, 5 = tot)</span></label>
     <div class="chips" id="tired">${[1,2,3,4,5].map(n => `<button class="chip" data-v="${n}" style="font-size:18px">${n}</button>`).join("")}</div>
@@ -546,17 +558,19 @@ function viewCheck(){
     `<label>Deine Lern-/Facharbeits-Blöcke heute? <span class="muted small">(Claude sieht im Kalender, welche)</span></label>
     <div class="seg one wrap" id="blk">${["Alle geschafft","Die meisten","Wenige","Keinen","Heute keine"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>`}
 
+    <label>TikTok heute?</label>
+    <div class="seg one" id="tt">${["0","unter 30 min","30–60 min","über 1 h"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
+
+    <details style="margin-top:14px"><summary class="muted small">Mehr (freiwillig): Stimmung, Bildschirmzeit, Störung, Notiz</summary>
+    <label>Wie war der Tag?</label>
+    <div class="chips" id="mood">${moods.map(m => `<button class="chip" data-v="${m}" aria-label="${m}">${m}</button>`).join("")}</div>
+
     <label>Bildschirmzeit heute? <span class="muted small">(Widget links vom Homescreen)</span></label>
     <div class="seg one" id="st">${["unter 2 h","2–4 h","4–6 h","über 6 h"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
 
-    <label>Davon TikTok?</label>
-    <div class="seg one" id="tt">${["0","unter 30 min","30–60 min","über 1 h"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
-
     <label>Was kam dazwischen? <span class="muted small">(mehrere gehen)</span></label>
     <div class="seg multi wrap" id="bad">${["Nichts, lief gut","Zu müde","Zu viel Handy","Hausaufgaben länger","Termin dazwischen","Plan zu voll","Kein Bock"].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>
-
-
-    <details style="margin-top:14px"><summary class="muted small">Noch was dazu schreiben (optional)</summary>
+    <label>Notiz</label>
       <textarea id="note" placeholder="nur falls was Neues ist, das noch nicht im Kalender steht"></textarea></details>
 
     <div class="card small">Blocker heute: <b>${t.blocked}× gesperrt</b>, <b>${t.pass}× trotzdem</b>. Kommt automatisch mit.</div>

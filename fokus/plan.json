@@ -305,7 +305,7 @@
     [
      "17:50",
      "Sport: Oberkörper",
-     "30 min"
+     "30 min · Liegestütze + Beinheben im Wechsel"
     ],
     [
      "18:50",
@@ -344,7 +344,7 @@
     [
      "17:20",
      "Sport: Beine",
-     "30 min"
+     "30 min · Split Squats + Hüftheben einbeinig"
     ]
    ],
    "packen": []
@@ -362,7 +362,7 @@
     [
      "10:00",
      "Sport: Oberkörper",
-     "30 min"
+     "30 min · Liegestütze + Beinheben im Wechsel"
     ]
    ],
    "packen": []
@@ -440,7 +440,7 @@
     [
      "17:20",
      "Sport: Oberkörper",
-     "30 min"
+     "30 min · Liegestütze + Beinheben im Wechsel"
     ]
    ],
    "packen": []
@@ -474,7 +474,7 @@
     [
      "17:20",
      "Sport: Beine",
-     "30 min"
+     "30 min · Split Squats + Hüftheben einbeinig"
     ]
    ],
    "packen": []
@@ -498,7 +498,7 @@
     [
      "10:00",
      "Sport: Oberkörper",
-     "30 min"
+     "30 min · Liegestütze + Beinheben im Wechsel"
     ],
     [
      "11:45",
@@ -545,6 +545,11 @@
    "sport": true,
    "punkte": [
     [
+     "17:20",
+     "Lernen: Mathe Vektoren, 25 min",
+     "zuerst 5 min: gegeben, gesucht?"
+    ],
+    [
      "18:00",
      "Webseite Informatik abgegeben?",
      "Frist 18:00 in Lernsax"
@@ -570,9 +575,14 @@
    "sport": true,
    "punkte": [
     [
+     "16:20",
+     "Lernen: Mathe Probeklausur",
+     "Vektoren, 45 min"
+    ],
+    [
      "17:20",
      "Sport: Oberkörper",
-     "30 min"
+     "30 min · Liegestütze + Beinheben im Wechsel"
     ]
    ],
    "packen": []
