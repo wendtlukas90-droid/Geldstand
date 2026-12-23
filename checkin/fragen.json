@@ -50,11 +50,74 @@
   "2026-12-24": [
    {
     "id": "24-plan",
-    "zeit": "10:30",
+    "zeit": "14:15",
     "thema": "Termine",
     "typ": "text",
-    "text": "Gibt es am 24.12. noch feste Zeiten (Bescherung, Familie, Abfahrt)?",
+    "text": "Gibt es heute oder morgen noch feste Zeiten (Bescherung, Familie, Abfahrt)?",
     "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "24-planb",
+    "zeit": "16:00",
+    "thema": "Bewerbung",
+    "typ": "auswahl",
+    "text": "Plan B Landratsamt Mittelsachsen (Frist 31.12.): willst du dich bewerben?",
+    "optionen": [
+     "Ja, Anschreiben vorbereiten",
+     "Nein",
+     "Erst mehr Infos"
+    ]
+   },
+   {
+    "id": "24-sport",
+    "zeit": "18:05",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Beine-Training geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "24-ring",
+    "zeit": "18:05",
+    "thema": "Smart Ring",
+    "typ": "janein",
+    "text": "Ist der Smart Ring schon angekommen?"
+   }
+  ],
+  "2026-12-25": [
+   {
+    "id": "25-essen26",
+    "zeit": "10:30",
+    "thema": "26.12.",
+    "typ": "text",
+    "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
+    "hinweis": "z. B. „18 Uhr“"
+   },
+   {
+    "id": "25-freunde",
+    "zeit": "18:30",
+    "thema": "Freunde",
+    "typ": "text",
+    "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
+    "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
+   },
+   {
+    "id": "25-vbr",
+    "zeit": "19:30",
+    "thema": "VBR",
+    "typ": "auswahl",
+    "text": "VBR-Hefter für die KA am 19.01. fotografieren: wann passt das?",
+    "optionen": [
+     "So 27.12.",
+     "Mo 28.12.",
+     "Di 29.12.",
+     "Später in den Ferien",
+     "Schon erledigt"
+    ]
    }
   ]
  }

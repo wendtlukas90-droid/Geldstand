@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23 11:50",
+ "stand": "2026-12-23 21:05",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -475,6 +475,11 @@
      "17:20",
      "Sport: Beine",
      "30 min · Split Squats + Hüftheben einbeinig"
+    ],
+    [
+     "",
+     "Busausweis wechseln",
+     "neuen Busausweis einstecken"
     ]
    ],
    "packen": []
