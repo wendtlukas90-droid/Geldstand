@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22 18:15",
+ "stand": "2026-12-23 11:40",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -316,21 +316,21 @@
    "packen": []
   },
   "2026-12-23": {
-   "wecker": "10:00",
+   "wecker": "",
    "sport": true,
    "punkte": [
     [
-     "11:10",
+     "12:35",
      "Lernen: Webseite Informatik, 60 min",
      "Teil 1 von 3, zuerst Liste machen, was fehlt"
     ],
     [
-     "12:20",
+     "13:45",
      "Lernen: Mathe Vektoren, 30 min",
      "zuerst 5 min: Was ist gegeben, was gesucht? Ebenen, Schnitt Gerade/Ebene"
     ],
     [
-     "13:00",
+     "14:25",
      "Sport: Joggen",
      "45 min"
     ]

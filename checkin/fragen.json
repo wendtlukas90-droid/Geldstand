@@ -3,7 +3,7 @@
   "2026-12-23": [
    {
     "id": "23-essen26",
-    "zeit": "12:00",
+    "zeit": "12:25",
     "thema": "26.12.",
     "typ": "text",
     "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
@@ -11,7 +11,7 @@
    },
    {
     "id": "23-webseite",
-    "zeit": "12:12",
+    "zeit": "13:40",
     "thema": "Webseite",
     "typ": "auswahl",
     "text": "Webseite, Teil 1: Wie weit bist du?",
@@ -23,7 +23,7 @@
    },
    {
     "id": "23-mathe",
-    "zeit": "12:52",
+    "zeit": "14:20",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Vektoren (Ebenen): Wie lief es?",
@@ -36,7 +36,7 @@
    },
    {
     "id": "23-joggen",
-    "zeit": "13:50",
+    "zeit": "15:15",
     "thema": "Sport",
     "typ": "auswahl",
     "text": "Joggen geschafft?",
@@ -48,7 +48,7 @@
    },
    {
     "id": "23-app",
-    "zeit": "14:40",
+    "zeit": "15:55",
     "thema": "App",
     "typ": "auswahl",
     "text": "App vorbereiten: Ist noch etwas offen für morgen?",
