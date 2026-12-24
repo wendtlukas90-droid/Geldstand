@@ -1,52 +1,5 @@
 {
  "tage": {
-  "2026-12-23": [
-   {
-    "id": "23-essen26",
-    "zeit": "12:10",
-    "thema": "26.12.",
-    "typ": "text",
-    "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
-    "hinweis": "z. B. „18 Uhr“"
-   },
-   {
-    "id": "23-mathe",
-    "zeit": "13:10",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Mathe Vektoren (Ebenen): Wie lief es?",
-    "optionen": [
-     "Gut",
-     "Geht so",
-     "Aufgabe nicht verstanden",
-     "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "23-joggen",
-    "zeit": "14:05",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Joggen geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "23-app",
-    "zeit": "14:45",
-    "thema": "App",
-    "typ": "auswahl",
-    "text": "App vorbereiten: Ist noch etwas offen für morgen?",
-    "optionen": [
-     "Nein, alles fertig",
-     "Ja, ein bisschen",
-     "Brauche Hilfe"
-    ]
-   }
-  ],
   "2026-12-24": [
    {
     "id": "24-plan",
@@ -98,12 +51,24 @@
     "hinweis": "z. B. „18 Uhr“"
    },
    {
-    "id": "25-freunde",
+    "id": "25-beine",
     "zeit": "18:30",
-    "thema": "Freunde",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Beine-Training von gestern: willst du es nachholen?",
+    "optionen": [
+     "Sa 26.12. nach Oberkörper",
+     "So 27.12. nach dem Dehnen",
+     "Nein, erst wieder Do 31.12."
+    ]
+   },
+   {
+    "id": "25-ring",
+    "zeit": "19:00",
+    "thema": "Smart Ring",
     "typ": "text",
-    "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
-    "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
+    "text": "Wie heißt die App zu deinem Ring, und zeigt sie eine Verbindung mit Apple Health?",
+    "hinweis": "App-Name reicht, z. B. „Name, Health ja“"
    },
    {
     "id": "25-vbr",
@@ -117,6 +82,61 @@
      "Di 29.12.",
      "Später in den Ferien",
      "Schon erledigt"
+    ]
+   },
+   {
+    "id": "25-freunde",
+    "zeit": "20:15",
+    "thema": "Freunde",
+    "typ": "text",
+    "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
+    "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
+   }
+  ],
+  "2026-12-26": [
+   {
+    "id": "26-essen",
+    "zeit": "10:45",
+    "thema": "Heute",
+    "typ": "text",
+    "text": "Wann geht das Essen heute los und wann musst du los?",
+    "hinweis": "z. B. „17 Uhr, los 16:30“"
+   },
+   {
+    "id": "26-sport",
+    "zeit": "10:45",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Oberkörper-Training geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "26-zimmer",
+    "zeit": "13:00",
+    "thema": "Zimmer",
+    "typ": "auswahl",
+    "text": "Ist dein Zimmer fertig umgeräumt?",
+    "optionen": [
+     "Ja",
+     "Fast",
+     "Nein"
+    ]
+   },
+   {
+    "id": "26-mathe",
+    "zeit": "15:00",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Morgen Mathe Vektoren wiederholen: Was sitzt noch am wenigsten?",
+    "optionen": [
+     "Geraden",
+     "Ebenen",
+     "Winkel und Abstände",
+     "Aufgaben verstehen"
     ]
    }
   ]
