@@ -64,10 +64,10 @@
    },
    {
     "id": "25-ring",
-    "zeit": "19:00",
+    "zeit": "10:30",
     "thema": "Smart Ring",
     "typ": "text",
-    "text": "Ring: Stehen nach der Nacht Schlaf und Puls in der Health-App?",
+    "text": "Ring: QRing öffnen, dann „Ring senden“ drücken. Kam die Mail an?",
     "hinweis": "App-Name reicht, z. B. „Name, Health ja“"
    },
    {
