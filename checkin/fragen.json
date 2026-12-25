@@ -51,18 +51,6 @@
     "hinweis": "z. B. „18 Uhr“"
    },
    {
-    "id": "25-sport26",
-    "zeit": "18:30",
-    "thema": "Morgen",
-    "typ": "auswahl",
-    "text": "Morgen gehst du 10:30 los, Oberkörper steht 10:00–10:30. Wann passt es?",
-    "optionen": [
-     "Früher, Wecker 09:00",
-     "Nach dem Essen",
-     "Fällt aus"
-    ]
-   },
-   {
     "id": "25-zurueck26",
     "zeit": "18:30",
     "thema": "Morgen",
@@ -111,20 +99,6 @@
     "typ": "text",
     "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
     "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
-   },
-   {
-    "id": "25-ring2",
-    "zeit": "19:00",
-    "thema": "Smart Ring",
-    "typ": "auswahl",
-    "text": "Was passiert, wenn du „Ring senden“ drückst?",
-    "optionen": [
-     "Fehlermeldung",
-     "Nichts",
-     "Mail kommt doch an",
-     "Noch nicht gedrückt"
-    ],
-    "hinweis": "Ich brauche Schlaf, Puls und Schritte. In deine App komme ich nicht rein, ein QRing-Screenshot per Mail an dich selbst geht aber."
    }
   ],
   "2026-12-26": [
