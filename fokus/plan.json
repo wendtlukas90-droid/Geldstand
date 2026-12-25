@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25 18:20",
+ "stand": "2026-12-25 21:45",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -351,26 +351,31 @@
    "packen": []
   },
   "2026-12-26": {
-   "wecker": "09:15",
+   "wecker": "08:30",
    "sport": true,
    "punkte": [
     [
-     "09:35",
+     "08:50",
      "Sport: Oberkörper",
      "30 min · Liegestütze + Beinheben im Wechsel"
     ],
     [
-     "10:30",
-     "Loslaufen zum Essen",
-     "10:05 duschen, dann los. Bargeld und Bankkarte mitnehmen"
+     "09:20",
+     "Duschen und fertig machen",
+     "bis 09:45, dann Puffer"
     ],
     [
-     "10:30",
-     "Geld einzahlen",
-     "auf dem Hinweg, am Einzahlautomaten (Feiertag)"
+     "10:10",
+     "Loslaufen",
+     "Geld einzahlen auf dem Hinweg (Automat)"
     ]
    ],
-   "packen": []
+   "packen": [
+    "Zahnbürste + Skincare",
+    "Ladekabel Handy + Ring",
+    "Klamotten für morgen",
+    "Bargeld + Bankkarte"
+   ]
   },
   "2026-12-27": {
    "wecker": "09:35",
@@ -380,6 +385,11 @@
      "10:00",
      "Sport: Dehnen",
      "1 Stunde"
+    ],
+    [
+     "11:05",
+     "Sport: Beine (nachholen)",
+     "Bulgarian Split Squats + einbeiniges Hüftheben"
     ],
     [
      "11:45",
@@ -417,6 +427,11 @@
      "10:45",
      "Lernen: Webseite Informatik, 30 min",
      "Teil 1 von 3, zuerst Liste machen, was fehlt"
+    ],
+    [
+     "11:20",
+     "VBR-Hefter fotografieren",
+     "Material, Marketing, Finanzierung, Personal"
     ],
     [
      "19:00",

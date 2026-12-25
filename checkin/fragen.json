@@ -75,14 +75,6 @@
   ],
   "2026-12-26": [
    {
-    "id": "26-zurueck",
-    "zeit": "09:20",
-    "thema": "Heute",
-    "typ": "text",
-    "text": "Wann bist du heute ungefähr zurück?",
-    "hinweis": "grob reicht, z. B. „15 Uhr“"
-   },
-   {
     "id": "26-sport",
     "zeit": "10:20",
     "thema": "Sport",
@@ -106,18 +98,6 @@
     ]
    },
    {
-    "id": "26-beine",
-    "zeit": "15:30",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Beine-Training von Donnerstag: wann holst du es nach?",
-    "optionen": [
-     "Heute noch",
-     "So 27.12. nach dem Dehnen",
-     "Nein, erst wieder Do 31.12."
-    ]
-   },
-   {
     "id": "26-zimmer",
     "zeit": "17:00",
     "thema": "Zimmer",
@@ -127,20 +107,6 @@
      "Ja",
      "Fast",
      "Nein"
-    ]
-   },
-   {
-    "id": "26-vbr",
-    "zeit": "17:00",
-    "thema": "VBR",
-    "typ": "auswahl",
-    "text": "VBR-Hefter für die KA am 19.01. fotografieren: wann passt das?",
-    "optionen": [
-     "So 27.12.",
-     "Mo 28.12.",
-     "Di 29.12.",
-     "Später in den Ferien",
-     "Schon erledigt"
     ]
    },
    {
@@ -157,12 +123,12 @@
     ]
    },
    {
-    "id": "26-freunde",
+    "id": "26-heim",
     "zeit": "18:30",
-    "thema": "Freunde",
+    "thema": "Morgen",
     "typ": "text",
-    "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
-    "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
+    "text": "Wann bist du morgen ungefähr wieder zu Hause?",
+    "hinweis": "grob reicht, z. B. „14 Uhr“"
    }
   ],
   "2026-12-27": [
@@ -210,6 +176,18 @@
      "Ging so",
      "Nochmal üben",
      "Nicht gemacht"
+    ]
+   },
+   {
+    "id": "27-beine",
+    "zeit": "16:15",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Beine-Training nachgeholt?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
     ]
    }
   ]
