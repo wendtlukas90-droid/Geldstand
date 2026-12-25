@@ -93,6 +93,19 @@
     ]
    },
    {
+    "id": "25-geld26",
+    "zeit": "19:30",
+    "thema": "Morgen",
+    "typ": "auswahl",
+    "text": "Geld einzahlen auf dem Hinweg: Reicht 10:30 loslaufen?",
+    "optionen": [
+     "Ja, reicht",
+     "10 min früher los",
+     "20 min früher los"
+    ],
+    "hinweis": "Feiertag: geht nur am Einzahlautomaten"
+   },
+   {
     "id": "25-freunde",
     "zeit": "20:15",
     "thema": "Freunde",
