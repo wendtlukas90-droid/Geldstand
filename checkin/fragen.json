@@ -1,46 +1,5 @@
 {
  "tage": {
-  "2026-12-24": [
-   {
-    "id": "24-plan",
-    "zeit": "14:15",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Gibt es heute oder morgen noch feste Zeiten (Bescherung, Familie, Abfahrt)?",
-    "hinweis": "„Nein“ reicht auch"
-   },
-   {
-    "id": "24-planb",
-    "zeit": "16:00",
-    "thema": "Bewerbung",
-    "typ": "auswahl",
-    "text": "Plan B Landratsamt Mittelsachsen (Frist 31.12.): willst du dich bewerben?",
-    "optionen": [
-     "Ja, Anschreiben vorbereiten",
-     "Nein",
-     "Erst mehr Infos"
-    ]
-   },
-   {
-    "id": "24-sport",
-    "zeit": "18:05",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Beine-Training geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "24-ring",
-    "zeit": "18:05",
-    "thema": "Smart Ring",
-    "typ": "janein",
-    "text": "Ist der Smart Ring schon angekommen?"
-   }
-  ],
   "2026-12-25": [
    {
     "id": "25-essen26",
@@ -116,8 +75,16 @@
   ],
   "2026-12-26": [
    {
+    "id": "26-zurueck",
+    "zeit": "09:20",
+    "thema": "Heute",
+    "typ": "text",
+    "text": "Wann bist du heute ungefähr zurück?",
+    "hinweis": "grob reicht, z. B. „15 Uhr“"
+   },
+   {
     "id": "26-sport",
-    "zeit": "18:30",
+    "zeit": "10:20",
     "thema": "Sport",
     "typ": "auswahl",
     "text": "Oberkörper-Training geschafft?",
@@ -128,8 +95,31 @@
     ]
    },
    {
+    "id": "26-geld",
+    "zeit": "15:30",
+    "thema": "Geld",
+    "typ": "auswahl",
+    "text": "Hat das Geldeinzahlen geklappt?",
+    "optionen": [
+     "Ja",
+     "Nein, nochmal einplanen"
+    ]
+   },
+   {
+    "id": "26-beine",
+    "zeit": "15:30",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Beine-Training von Donnerstag: wann holst du es nach?",
+    "optionen": [
+     "Heute noch",
+     "So 27.12. nach dem Dehnen",
+     "Nein, erst wieder Do 31.12."
+    ]
+   },
+   {
     "id": "26-zimmer",
-    "zeit": "13:00",
+    "zeit": "17:00",
     "thema": "Zimmer",
     "typ": "auswahl",
     "text": "Ist dein Zimmer fertig umgeräumt?",
@@ -140,8 +130,22 @@
     ]
    },
    {
+    "id": "26-vbr",
+    "zeit": "17:00",
+    "thema": "VBR",
+    "typ": "auswahl",
+    "text": "VBR-Hefter für die KA am 19.01. fotografieren: wann passt das?",
+    "optionen": [
+     "So 27.12.",
+     "Mo 28.12.",
+     "Di 29.12.",
+     "Später in den Ferien",
+     "Schon erledigt"
+    ]
+   },
+   {
     "id": "26-mathe",
-    "zeit": "15:00",
+    "zeit": "18:30",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Morgen Mathe Vektoren wiederholen: Was sitzt noch am wenigsten?",
@@ -150,6 +154,62 @@
      "Ebenen",
      "Winkel und Abstände",
      "Aufgaben verstehen"
+    ]
+   },
+   {
+    "id": "26-freunde",
+    "zeit": "18:30",
+    "thema": "Freunde",
+    "typ": "text",
+    "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
+    "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
+   }
+  ],
+  "2026-12-27": [
+   {
+    "id": "27-plan",
+    "zeit": "09:45",
+    "thema": "Wochenplan",
+    "typ": "auswahl",
+    "text": "Wann hast du heute Zeit für den Wochenplan?",
+    "optionen": [
+     "11:45 wie geplant",
+     "Nachmittags",
+     "Abends"
+    ],
+    "hinweis": "am PC, Untis einloggen"
+   },
+   {
+    "id": "27-silvester",
+    "zeit": "11:15",
+    "thema": "Silvester",
+    "typ": "text",
+    "text": "Ab wann bist du an Silvester mit Emma verabredet?",
+    "hinweis": "„Weiß noch nicht“ reicht auch"
+   },
+   {
+    "id": "27-fach",
+    "zeit": "15:35",
+    "thema": "Facharbeit",
+    "typ": "auswahl",
+    "text": "Facharbeit-Block (Quellen) geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "27-mathe",
+    "zeit": "16:15",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren ohne Vorlage: Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Ging so",
+     "Nochmal üben",
+     "Nicht gemacht"
     ]
    }
   ]
