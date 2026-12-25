@@ -741,6 +741,10 @@
     [
      "g und E",
      "n ∘ u = 0 parallel, sonst Schnittpunkt"
+    ],
+    [
+     "E und F parallel",
+     "Normalenvektoren sind Vielfache"
     ]
    ],
    "fragen": [
@@ -835,6 +839,18 @@
      "e": "Die Gerade läuft dann nicht flach an der Ebene entlang, sie muss irgendwo hindurch."
     },
     {
+     "t": "mc",
+     "q": "E: 2x − y + 3z = 4 und F: 4x − 2y + 6z = 5. Wie liegen die Ebenen zueinander?",
+     "o": [
+      "parallel, aber nicht gleich",
+      "identisch",
+      "sie schneiden sich in einer Geraden",
+      "sie stehen senkrecht aufeinander"
+     ],
+     "a": 0,
+     "e": "Normalenvektoren vergleichen: (4|−2|6) = 2 · (2|−1|3), also parallel. Rechte Seite prüfen: 2 · 4 = 8, dort steht aber 5. Also nicht dieselbe Ebene."
+    },
+    {
      "t": "auf",
      "q": "Gegeben: A(1|0|2), B(3|1|2), C(1|2|5). Bestimme die Ebene durch A, B und C in Normalform.",
      "be": 5,
@@ -872,6 +888,18 @@
       "Alle drei Zeilen gehen auf, also liegt Q in E."
      ],
      "e": "Zwei Zeilen zum Lösen, die dritte zur Kontrolle, genau wie bei Geraden."
+    },
+    {
+     "t": "auf",
+     "q": "E: 3x − 6y + 4z = 11. Bestimme die Ebene F, die parallel zu E ist und durch P(2|1|3) geht.",
+     "be": 3,
+     "l": [
+      "Gegeben: Ebene E und Punkt P. Gesucht: Ebene F, parallel zu E, durch P.",
+      "Parallel heißt: gleicher Normalenvektor. n = (3 | −6 | 4), also F: 3x − 6y + 4z = d.",
+      "P einsetzen: d = 3·2 − 6·1 + 4·3 = 6 − 6 + 12 = 12.",
+      "F: 3x − 6y + 4z = 12. Vergleich: 12 ≠ 11, also ist F parallel zu E und nicht dieselbe Ebene."
+     ],
+     "e": "Parallele Ebene: n übernehmen, Punkt einsetzen, d ausrechnen."
     }
    ],
    "lektion": [
