@@ -494,6 +494,18 @@
       "4 ≠ 0, also kein rechter Winkel: Es ist ein Parallelogramm, aber kein Rechteck."
      ],
      "e": "So lief es in V1.5 im Heft: erst Parallelogramm, dann rechter Winkel, dann Seitenlängen."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Zeigen Sie, dass das Dreieck ABC bei B einen rechten Winkel hat.“ Was rechnest du?",
+     "o": [
+      "BA ∘ BC und prüfen, ob 0 herauskommt",
+      "AB ∘ AC und prüfen, ob 0 herauskommt",
+      "BA = k · BC prüfen",
+      "Die Länge von AC"
+     ],
+     "a": 0,
+     "e": "Gegeben: drei Punkte. Gesucht: 90° bei B. Rechter Winkel heißt Skalarprodukt 0, und beide Pfeile müssen bei B anfangen: BA und BC."
     }
    ],
    "lektion": [
@@ -690,6 +702,18 @@
       "t = 2 in g einsetzen: (1+2 | 0+2 | 2+0) = (3 | 2 | 2). Schnittpunkt S(3|2|2)."
      ],
      "e": "Zwei Zeilen lösen, die dritte als Probe. Geht die Probe nicht auf, sind sie windschief."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Die Geraden g und h sind nicht parallel. Untersuchen Sie, ob sie einen gemeinsamen Punkt haben.“ Was ist der erste Schritt?",
+     "o": [
+      "g und h gleichsetzen und t und s ausrechnen",
+      "Das Skalarprodukt der Stützvektoren bilden",
+      "Die Längen der Richtungsvektoren vergleichen",
+      "Den Mittelpunkt der Stützpunkte bestimmen"
+     ],
+     "a": 0,
+     "e": "„Gemeinsamer Punkt“ heißt Schnittpunkt. Also gleichsetzen, zwei Zeilen lösen, mit der dritten die Probe machen. Passt die Probe nicht, sind g und h windschief."
     }
    ],
    "lektion": [
@@ -900,6 +924,33 @@
       "F: 3x − 6y + 4z = 12. Vergleich: 12 ≠ 11, also ist F parallel zu E und nicht dieselbe Ebene."
      ],
      "e": "Parallele Ebene: n übernehmen, Punkt einsetzen, d ausrechnen."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Bestimmen Sie den Punkt, in dem die Gerade g die Ebene E: ax + by + cz = d durchstößt.“ Was rechnest du?",
+     "o": [
+      "Zeilen von g für x, y, z in E einsetzen, t ausrechnen, t in g einsetzen",
+      "Nur den Stützvektor von g in E einsetzen",
+      "n × u ausrechnen",
+      "Den Normalenvektor in g einsetzen"
+     ],
+     "a": 0,
+     "e": "„Durchstößt“ heißt Schnittpunkt. Gegeben: g und E. Gesucht: ein Punkt. Erst t aus der Ebenengleichung holen, dann t in g einsetzen. t allein ist noch nicht die Antwort."
+    },
+    {
+     "t": "auf",
+     "q": "Ganze Prüfungsaufgabe: Gegeben sind A(1|1|0), B(3|2|2) und C(−1|3|1). a) Zeige, dass das Dreieck ABC bei A einen rechten Winkel hat. b) Bestimme D so, dass ABDC ein Parallelogramm ist. c) Bestimme die Ebene E durch A, B und C in Normalform. d) Prüfe, ob D in E liegt.",
+     "be": 10,
+     "l": [
+      "Gegeben: drei Punkte. Gesucht: vier kleine Aufgaben. Jede einzeln lösen, AB und AC brauchst du mehrmals.",
+      "AB = B − A = (2 | 1 | 2) und AC = C − A = (−2 | 2 | 1).",
+      "a) AB ∘ AC = 2·(−2) + 1·2 + 2·1 = −4 + 2 + 2 = 0. Also rechter Winkel bei A.",
+      "b) Reihenfolge der Ecken: A, B, D, C. Also muss AB = CD gelten: D = C + AB = (−1+2 | 3+1 | 1+2), also D(1|4|3).",
+      "c) n = AB × AC = (1·1−2·2 | 2·(−2)−2·1 | 2·2−1·(−2)) = (−3 | −6 | 6). Durch −3 teilen: n = (1 | 2 | −2).",
+      "A einsetzen: d = 1·1 + 2·1 − 2·0 = 3. E: x + 2y − 2z = 3.",
+      "d) D einsetzen: 1 + 2·4 − 2·3 = 3. Stimmt, D liegt in E."
+     ],
+     "e": "Lange Aufgaben sind mehrere kurze. Nach jedem Buchstaben fragen: Was ist gegeben, was ist gesucht?"
     }
    ],
    "lektion": [
