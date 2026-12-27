@@ -64,21 +64,8 @@
   ],
   "2026-12-28": [
    {
-    "id": "28-mathe-nach",
-    "zeit": "09:15",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Mathe Vektoren von gestern (20 min) ist offen. Wann nachholen?",
-    "optionen": [
-     "Heute Nachmittag",
-     "Di Nachmittag",
-     "Der Block heute reicht"
-    ],
-    "hinweis": "KA ist am Mi 06.01."
-   },
-   {
     "id": "28-mathe",
-    "zeit": "11:40",
+    "zeit": "12:45",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Winkel und Abstände: Wie lief es?",
@@ -91,7 +78,7 @@
    },
    {
     "id": "28-web",
-    "zeit": "11:40",
+    "zeit": "12:45",
     "thema": "Webseite",
     "typ": "text",
     "text": "Was fehlt bei der Informatik-Webseite noch?",
@@ -116,6 +103,18 @@
     "typ": "text",
     "text": "Gibt es diese Woche noch neue Termine oder Pläne mit Freunden?",
     "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "28-mathe-nach",
+    "zeit": "15:30",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe von gestern (20 min) nachgeholt?",
+    "optionen": [
+     "Ja",
+     "Teilweise",
+     "Nein"
+    ]
    },
    {
     "id": "28-ross",
