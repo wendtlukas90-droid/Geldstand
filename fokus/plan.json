@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27 14:25",
+ "stand": "2026-12-27 14:35",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -387,29 +387,24 @@
      "1 Stunde"
     ],
     [
-     "11:05",
+     "14:40",
+     "Wischdienst",
+     "erst saugen, dann wischen, danach das Zimmer"
+    ],
+    [
+     "15:45",
      "Sport: Beine + Oberkörper (nachholen)",
      "Bulgarian Split Squats + einbeiniges Hüftheben, dazu Liegestütze + Beinheben"
+    ],
+    [
+     "17:00",
+     "Lernen: Mathe Vektoren, 20 min",
+     "zuerst 5 min: Was ist gegeben, was gesucht? Wiederholen ohne Vorlage"
     ],
     [
      "",
      "Neuer Plan mit Claude",
      "Uhrzeit offen, kommt als Frage. Untis einloggen"
-    ],
-    [
-     "12:25",
-     "Wischdienst",
-     "erst saugen, dann wischen, danach das Zimmer"
-    ],
-    [
-     "14:30",
-     "Facharbeit, 60 min",
-     "Quellen"
-    ],
-    [
-     "15:35",
-     "Lernen: Mathe Vektoren, 20 min",
-     "zuerst 5 min: Was ist gegeben, was gesucht? Wiederholen ohne Vorlage"
     ]
    ],
    "packen": []
@@ -466,6 +461,11 @@
      "11:55",
      "Lernen: Webseite Informatik, 30 min",
      "Teil 2 von 3, inhaltlich fertig werden"
+    ],
+    [
+     "14:00",
+     "Facharbeit, 60 min (von So)",
+     "Quellen"
     ],
     [
      "17:20",
