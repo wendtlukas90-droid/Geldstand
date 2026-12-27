@@ -23,18 +23,6 @@
     "hinweis": "„Weiß noch nicht“ reicht auch"
    },
    {
-    "id": "27-fach",
-    "zeit": "15:35",
-    "thema": "Facharbeit",
-    "typ": "auswahl",
-    "text": "Facharbeit-Block (Quellen) geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
     "id": "27-plan2",
     "zeit": "15:35",
     "thema": "Wochenplan",
