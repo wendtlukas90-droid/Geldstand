@@ -1,136 +1,5 @@
 {
  "tage": {
-  "2026-12-25": [
-   {
-    "id": "25-essen26",
-    "zeit": "10:30",
-    "thema": "26.12.",
-    "typ": "text",
-    "text": "Weißt du jetzt, wann das Essen am 26.12. losgeht?",
-    "hinweis": "z. B. „18 Uhr“"
-   },
-   {
-    "id": "25-zurueck26",
-    "zeit": "18:30",
-    "thema": "Morgen",
-    "typ": "text",
-    "text": "Wann bist du morgen ungefähr zurück?",
-    "hinweis": "grob reicht, z. B. „15 Uhr“"
-   },
-   {
-    "id": "25-beine",
-    "zeit": "18:30",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Beine-Training von gestern: wann holst du es nach?",
-    "optionen": [
-     "Sa 26.12. nach dem Essen",
-     "So 27.12. nach dem Dehnen",
-     "Nein, erst wieder Do 31.12."
-    ]
-   },
-   {
-    "id": "25-ring",
-    "zeit": "10:30",
-    "thema": "Smart Ring",
-    "typ": "text",
-    "text": "Ring: QRing öffnen, dann „Ring senden“ drücken. Kam die Mail an?",
-    "hinweis": "App-Name reicht, z. B. „Name, Health ja“"
-   },
-   {
-    "id": "25-vbr",
-    "zeit": "19:30",
-    "thema": "VBR",
-    "typ": "auswahl",
-    "text": "VBR-Hefter für die KA am 19.01. fotografieren: wann passt das?",
-    "optionen": [
-     "So 27.12.",
-     "Mo 28.12.",
-     "Di 29.12.",
-     "Später in den Ferien",
-     "Schon erledigt"
-    ]
-   },
-   {
-    "id": "25-geld26",
-    "zeit": "19:30",
-    "thema": "Morgen",
-    "typ": "auswahl",
-    "text": "Geld einzahlen auf dem Hinweg: Reicht 10:30 loslaufen?",
-    "optionen": [
-     "Ja, reicht",
-     "10 min früher los",
-     "20 min früher los"
-    ],
-    "hinweis": "Feiertag: geht nur am Einzahlautomaten"
-   },
-   {
-    "id": "25-freunde",
-    "zeit": "20:15",
-    "thema": "Freunde",
-    "typ": "text",
-    "text": "Willst du in den Ferien noch Freunde treffen? Wann?",
-    "hinweis": "Tag und ungefähre Uhrzeit, oder „Nein“"
-   }
-  ],
-  "2026-12-26": [
-   {
-    "id": "26-sport",
-    "zeit": "10:20",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Oberkörper-Training geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "26-geld",
-    "zeit": "15:30",
-    "thema": "Geld",
-    "typ": "auswahl",
-    "text": "Hat das Geldeinzahlen geklappt?",
-    "optionen": [
-     "Ja",
-     "Nein, nochmal einplanen"
-    ]
-   },
-   {
-    "id": "26-zimmer",
-    "zeit": "17:00",
-    "thema": "Zimmer",
-    "typ": "auswahl",
-    "text": "Ist dein Zimmer fertig umgeräumt?",
-    "optionen": [
-     "Ja",
-     "Fast",
-     "Nein"
-    ]
-   },
-   {
-    "id": "26-mathe",
-    "zeit": "18:30",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Morgen Mathe Vektoren wiederholen: Was sitzt noch am wenigsten?",
-    "optionen": [
-     "Geraden",
-     "Ebenen",
-     "Winkel und Abstände",
-     "Aufgaben verstehen"
-    ]
-   },
-   {
-    "id": "26-heim",
-    "zeit": "18:30",
-    "thema": "Morgen",
-    "typ": "text",
-    "text": "Wann bist du morgen ungefähr wieder zu Hause?",
-    "hinweis": "grob reicht, z. B. „14 Uhr“"
-   }
-  ],
   "2026-12-27": [
    {
     "id": "27-plan",
@@ -202,6 +71,124 @@
      "Nur Beine",
      "Nur Oberkörper",
      "Keins"
+    ]
+   }
+  ],
+  "2026-12-28": [
+   {
+    "id": "28-offen",
+    "zeit": "09:15",
+    "thema": "Von gestern",
+    "typ": "text",
+    "text": "Was ist von gestern liegen geblieben und soll neu eingeplant werden?",
+    "hinweis": "z. B. „Facharbeit, Beine“ oder „Nichts“"
+   },
+   {
+    "id": "28-mathe",
+    "zeit": "11:40",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Winkel und Abstände: Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Ging so",
+     "Nochmal üben",
+     "Nicht gemacht"
+    ]
+   },
+   {
+    "id": "28-web",
+    "zeit": "11:40",
+    "thema": "Webseite",
+    "typ": "text",
+    "text": "Was fehlt bei der Informatik-Webseite noch?",
+    "hinweis": "Stichpunkte reichen, Abgabe Mo 04.01. 18:00"
+   },
+   {
+    "id": "28-vbr",
+    "zeit": "14:30",
+    "thema": "VBR",
+    "typ": "auswahl",
+    "text": "VBR-Hefter fotografiert und im Schul-Chat hochgeladen?",
+    "optionen": [
+     "Ja, alles",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "28-silv",
+    "zeit": "14:30",
+    "thema": "Silvester",
+    "typ": "auswahl",
+    "text": "Do 31.12.: Beine-Training vor das Duschen (16:00) legen?",
+    "optionen": [
+     "Ja, davor",
+     "Nein, so lassen",
+     "An Silvester kein Training"
+    ]
+   },
+   {
+    "id": "28-ross",
+    "zeit": "18:00",
+    "thema": "Einkauf",
+    "typ": "auswahl",
+    "text": "Feuchtigkeitscreme und Duschgel besorgt?",
+    "optionen": [
+     "Ja, beides",
+     "Nur eins davon",
+     "Nein, neu einplanen"
+    ]
+   }
+  ],
+  "2026-12-29": [
+   {
+    "id": "29-mathe",
+    "zeit": "10:35",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Ganze Prüfungsaufgabe Vektoren: Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Ging so",
+     "Nochmal üben",
+     "Nicht gemacht"
+    ]
+   },
+   {
+    "id": "29-fach",
+    "zeit": "12:30",
+    "thema": "Facharbeit",
+    "typ": "auswahl",
+    "text": "Einleitung und Kapitel 2 geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "29-web",
+    "zeit": "12:30",
+    "thema": "Webseite",
+    "typ": "auswahl",
+    "text": "Ist die Webseite inhaltlich fertig?",
+    "optionen": [
+     "Ja",
+     "Fast",
+     "Nein, brauche noch einen Block"
+    ]
+   },
+   {
+    "id": "29-sport",
+    "zeit": "20:00",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Oberkörper-Training geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
     ]
    }
   ]
