@@ -64,12 +64,17 @@
   ],
   "2026-12-28": [
    {
-    "id": "28-offen",
+    "id": "28-mathe-nach",
     "zeit": "09:15",
-    "thema": "Von gestern",
-    "typ": "text",
-    "text": "Was ist von gestern liegen geblieben und soll neu eingeplant werden?",
-    "hinweis": "z. B. „Facharbeit, Beine“ oder „Nichts“"
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren von gestern (20 min) ist offen. Wann nachholen?",
+    "optionen": [
+     "Heute Nachmittag",
+     "Di Nachmittag",
+     "Der Block heute reicht"
+    ],
+    "hinweis": "KA ist am Mi 06.01."
    },
    {
     "id": "28-mathe",
@@ -105,20 +110,16 @@
     ]
    },
    {
-    "id": "28-silv",
+    "id": "28-termine",
     "zeit": "14:30",
-    "thema": "Silvester",
-    "typ": "auswahl",
-    "text": "Do 31.12.: Beine-Training vor das Duschen (16:00) legen?",
-    "optionen": [
-     "Ja, davor",
-     "Nein, so lassen",
-     "An Silvester kein Training"
-    ]
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Gibt es diese Woche noch neue Termine oder Pläne mit Freunden?",
+    "hinweis": "„Nein“ reicht auch"
    },
    {
     "id": "28-ross",
-    "zeit": "18:00",
+    "zeit": "20:45",
     "thema": "Einkauf",
     "typ": "auswahl",
     "text": "Feuchtigkeitscreme und Duschgel besorgt?",
@@ -130,6 +131,18 @@
    }
   ],
   "2026-12-29": [
+   {
+    "id": "29-sport",
+    "zeit": "09:40",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Oberkörper-Training geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
    {
     "id": "29-mathe",
     "zeit": "10:35",
@@ -165,18 +178,6 @@
      "Ja",
      "Fast",
      "Nein, brauche noch einen Block"
-    ]
-   },
-   {
-    "id": "29-sport",
-    "zeit": "20:00",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Oberkörper-Training geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
     ]
    }
   ]
