@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25 21:45",
+ "stand": "2026-12-27 14:25",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -388,13 +388,13 @@
     ],
     [
      "11:05",
-     "Sport: Beine (nachholen)",
-     "Bulgarian Split Squats + einbeiniges Hüftheben"
+     "Sport: Beine + Oberkörper (nachholen)",
+     "Bulgarian Split Squats + einbeiniges Hüftheben, dazu Liegestütze + Beinheben"
     ],
     [
-     "11:45",
+     "",
      "Neuer Plan mit Claude",
-     "Untis einloggen"
+     "Uhrzeit offen, kommt als Frage. Untis einloggen"
     ],
     [
      "12:25",
@@ -407,7 +407,7 @@
      "Quellen"
     ],
     [
-     "15:45",
+     "15:35",
      "Lernen: Mathe Vektoren, 20 min",
      "zuerst 5 min: Was ist gegeben, was gesucht? Wiederholen ohne Vorlage"
     ]
@@ -432,6 +432,11 @@
      "11:20",
      "VBR-Hefter fotografieren",
      "Material, Marketing, Finanzierung, Personal"
+    ],
+    [
+     "17:00",
+     "Rossmann",
+     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel, vor dem Training"
     ],
     [
      "19:00",

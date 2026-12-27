@@ -166,8 +166,21 @@
     ]
    },
    {
+    "id": "27-plan2",
+    "zeit": "15:35",
+    "thema": "Wochenplan",
+    "typ": "auswahl",
+    "text": "Du bist bis 22 Uhr unterwegs. Wann machen wir den Wochenplan?",
+    "optionen": [
+     "Mo vormittags",
+     "Mo nachmittags",
+     "Heute nach 22 Uhr"
+    ],
+    "hinweis": "am PC, Untis einloggen"
+   },
+   {
     "id": "27-mathe",
-    "zeit": "16:15",
+    "zeit": "15:55",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Vektoren ohne Vorlage: Wie lief es?",
@@ -179,15 +192,16 @@
     ]
    },
    {
-    "id": "27-beine",
-    "zeit": "16:15",
+    "id": "27-sport",
+    "zeit": "15:55",
     "thema": "Sport",
     "typ": "auswahl",
-    "text": "Beine-Training nachgeholt?",
+    "text": "Welches Training hast du heute nachgeholt?",
     "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
+     "Beine und Oberkörper",
+     "Nur Beine",
+     "Nur Oberkörper",
+     "Keins"
     ]
    }
   ]
