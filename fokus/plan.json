@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27 15:00",
+ "stand": "2026-12-27 15:40",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -429,14 +429,14 @@
      "Material, Marketing, Finanzierung, Personal"
     ],
     [
-     "17:00",
+     "18:15",
      "Rossmann",
-     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel, vor dem Training"
+     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel, danach direkt zum Fußball"
     ],
     [
      "19:00",
      "Sport: Fußball",
-     "18:45 losfahren"
+     "direkt von Rossmann, Abendessen erst danach"
     ]
    ],
    "packen": [
