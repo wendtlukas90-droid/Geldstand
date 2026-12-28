@@ -6880,6 +6880,491 @@
      "b": "2.500 + 492,50 = 2.992,50 €"
     }
    ]
+  },
+  "vbr-mkt": {
+   "name": "Wirtschaft: Marketing",
+   "icon": "M",
+   "fach": "vbr",
+   "anlass": "Marketing · VBR-KA 19.01.",
+   "ab": "2026-12-28",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "Marketing-Mix",
+     "Produkt, Preis, Kommunikation, Distribution"
+    ],
+    [
+     "AIDA",
+     "Attention, Interest, Desire, Action"
+    ],
+    [
+     "Portfolio",
+     "Wachstum / relativer Marktanteil"
+    ],
+    [
+     "rel. Marktanteil",
+     "eigener : Anteil des Größten"
+    ],
+    [
+     "Rohertrag",
+     "Netto-VK − Bezugspreis"
+    ],
+    [
+     "Werbeerfolg",
+     "Umsatzzuwachs : Werbekosten"
+    ],
+    [
+     "Grenzumsatz",
+     "Fixkosten : Differenz der Provisionssätze"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Marketing heißt vor allem:",
+     "o": [
+      "das Unternehmen am Kunden und Absatzmarkt ausrichten",
+      "möglichst viel Werbung schalten",
+      "Kosten in der Produktion senken",
+      "Rohstoffe günstig einkaufen"
+     ],
+     "a": 0,
+     "e": "Werbung ist nur ein Teil davon."
+    },
+    {
+     "t": "mc",
+     "q": "Die vier Instrumente im Marketing-Mix:",
+     "o": [
+      "Produkt, Preis, Kommunikation, Distribution",
+      "Planung, Beschaffung, Einsatz, Entwicklung",
+      "Analyse, Prognose, Werbung, Verkauf",
+      "Kosten, Leistung, Gewinn, Umsatz"
+     ],
+     "a": 0,
+     "e": "Die vier P."
+    },
+    {
+     "t": "mc",
+     "q": "Sekundärforschung bedeutet:",
+     "o": [
+      "vorhandene Daten auswerten (desk research)",
+      "selbst Kunden befragen",
+      "den Markt fortlaufend beobachten",
+      "zum zweiten Mal befragen"
+     ],
+     "a": 0,
+     "e": "Primär = neu erheben (field research)."
+    },
+    {
+     "t": "mc",
+     "q": "Marktbeobachtung unterscheidet sich von der Marktanalyse, weil sie ...",
+     "o": [
+      "fortlaufend über einen Zeitraum läuft",
+      "nur einmal zu einem Zeitpunkt stattfindet",
+      "nur mit Sekundärdaten arbeitet",
+      "keine Methode hat"
+     ],
+     "a": 0,
+     "e": "Analyse = Momentaufnahme, Beobachtung = Film."
+    },
+    {
+     "t": "order",
+     "q": "Produktlebenszyklus: richtige Reihenfolge",
+     "o": [
+      "Einführung",
+      "Wachstum",
+      "Reife",
+      "Sättigung",
+      "Degeneration"
+     ],
+     "e": "Davor liegen Forschung und Entwicklung."
+    },
+    {
+     "t": "mc",
+     "q": "In welcher Phase ist der Gewinn noch negativ?",
+     "o": [
+      "Einführung",
+      "Wachstum",
+      "Reife",
+      "Sättigung"
+     ],
+     "a": 0,
+     "e": "Hohe Werbekosten, kleine Menge."
+    },
+    {
+     "t": "mc",
+     "q": "In welcher Phase liegt der größte Umsatzanteil (40 bis 50 %)?",
+     "o": [
+      "Reife",
+      "Einführung",
+      "Wachstum",
+      "Degeneration"
+     ],
+     "a": 0,
+     "e": "Danach stagniert und sinkt er."
+    },
+    {
+     "t": "mc",
+     "q": "Viel technischer Fortschritt. Die Produktlebensdauer wird ...",
+     "o": [
+      "kürzer",
+      "länger",
+      "gleich bleiben",
+      "unendlich"
+     ],
+     "a": 0,
+     "e": "Neues verdrängt Altes schneller."
+    },
+    {
+     "t": "mc",
+     "q": "Ein neues Rezept für ein vorhandenes Getränk ist eine ...",
+     "o": [
+      "Produktvariation",
+      "Produktinnovation",
+      "Produkteliminierung",
+      "Diversifikation"
+     ],
+     "a": 0,
+     "e": "Das alte wird verändert."
+    },
+    {
+     "t": "mc",
+     "q": "Zusätzliche Sorte neben der alten (z. B. Sommeredition) ist ...",
+     "o": [
+      "Produktdifferenzierung",
+      "Produktvariation",
+      "Eliminierung",
+      "Penetration"
+     ],
+     "a": 0,
+     "e": "Variation ersetzt, Differenzierung ergänzt."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Keksbäcker verkauft jetzt auch Bonbons (gleiche Branche). Diversifikation ...",
+     "o": [
+      "horizontal",
+      "vertikal",
+      "diagonal",
+      "gar keine"
+     ],
+     "a": 0,
+     "e": "Vertikal: Vor- oder Nachstufe. Diagonal: ganz fremd."
+    },
+    {
+     "t": "mc",
+     "q": "Hohes Marktwachstum, hoher Marktanteil:",
+     "o": [
+      "Stars",
+      "Cash Cows",
+      "Question Marks",
+      "Poor Dogs"
+     ],
+     "a": 0,
+     "e": "Investieren."
+    },
+    {
+     "t": "mc",
+     "q": "Niedriges Wachstum, hoher Marktanteil:",
+     "o": [
+      "Cash Cows",
+      "Stars",
+      "Question Marks",
+      "Poor Dogs"
+     ],
+     "a": 0,
+     "e": "Sie bringen das Geld, Position halten."
+    },
+    {
+     "t": "mc",
+     "q": "Hohes Wachstum, kleiner Marktanteil:",
+     "o": [
+      "Question Marks",
+      "Cash Cows",
+      "Stars",
+      "Poor Dogs"
+     ],
+     "a": 0,
+     "e": "Offensiv angreifen oder lassen."
+    },
+    {
+     "t": "mc",
+     "q": "Ein relativer Marktanteil von 0,2 bedeutet:",
+     "o": [
+      "20 % des Umsatzes des Marktführers",
+      "20 % des Gesamtmarkts",
+      "0,2 % Wachstum",
+      "doppelt so groß wie der Führer"
+     ],
+     "a": 0,
+     "e": "Verglichen wird mit dem Größten."
+    },
+    {
+     "t": "auf",
+     "q": "Portfolio (Grenzen: Marktanteil 1, Wachstum 10 %). Ordne zu: Zitrone 4 / 16 %, Orange 0,5 / 14 %, Grapefruit 0,8 / 5 %, Apfel 2 / 6 %.",
+     "be": 4,
+     "l": [
+      "Zitrone: hoch/hoch = Star",
+      "Orange: niedrig/hoch = Question Mark",
+      "Grapefruit: niedrig/niedrig = Poor Dog",
+      "Apfel: hoch/niedrig = Cash Cow"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Niedriger Einführungspreis, um schnell Kunden zu gewinnen:",
+     "o": [
+      "Penetrationsstrategie",
+      "Skimmingstrategie",
+      "Mischkalkulation",
+      "Preisdifferenzierung"
+     ],
+     "a": 0,
+     "e": "Skimming: hoch starten."
+    },
+    {
+     "t": "mc",
+     "q": "Kinokarte dienstags billiger. Welche Preisdifferenzierung?",
+     "o": [
+      "zeitlich",
+      "persönlich",
+      "räumlich",
+      "sachlich"
+     ],
+     "a": 0,
+     "e": "Gleiche Leistung, anderer Zeitpunkt."
+    },
+    {
+     "t": "mc",
+     "q": "Studentenrabatt ist eine ... Preisdifferenzierung",
+     "o": [
+      "persönliche",
+      "zeitliche",
+      "räumliche",
+      "sachliche"
+     ],
+     "a": 0,
+     "e": "Hängt an der Person."
+    },
+    {
+     "t": "mc",
+     "q": "Günstige Lockartikel, ausgeglichen durch teurere Waren:",
+     "o": [
+      "Mischkalkulation",
+      "Skimming",
+      "Penetration",
+      "Vorwärtskalkulation"
+     ],
+     "a": 0,
+     "e": "Zeigerartikel und Ausgleichsgeber."
+    },
+    {
+     "t": "auf",
+     "q": "Schuhe: Bezugspreis 76 €, Handlungskostenzuschlag 55 %, empfohlener Bruttopreis 169,50 €, USt 19 %. Gewinn in Prozent?",
+     "be": 5,
+     "l": [
+      "Selbstkosten: 76 · 1,55 = 117,80 €",
+      "Netto: 169,50 : 1,19 = 142,44 €",
+      "Gewinn: 142,44 − 117,80 = 24,64 €",
+      "In Prozent der Selbstkosten: 24,64 : 117,80 = 20,92 %"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Gleiche Schuhe (SK 117,80 €). Welcher Bruttopreis reicht für 5 % Gewinn?",
+     "be": 3,
+     "l": [
+      "117,80 · 1,05 = 123,69 €",
+      "123,69 · 1,19 = 147,19 €",
+      "also 22,31 € unter der Empfehlung"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Gleiche Schuhe (Bezug 76 €, Handlungskosten 41,80 €). Verkauf für 99,90 € brutto. Wie viel der Handlungskosten ist gedeckt?",
+     "be": 3,
+     "l": [
+      "Netto: 99,90 : 1,19 = 83,95 €",
+      "Nach Bezugspreis: 83,95 − 76 = 7,95 €",
+      "Nur 7,95 € von 41,80 € sind gedeckt"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Pullover: Bezug 60 €, Handlungskosten 60 %, ausgezeichnet mit 134 €, 10 % Personalrabatt, USt 19 %. Bleibt Gewinn?",
+     "be": 4,
+     "l": [
+      "SK: 60 · 1,60 = 96 €",
+      "Preis mit Rabatt: 134 · 0,90 = 120,60 €",
+      "Netto: 120,60 : 1,19 = 101,34 €",
+      "Gewinn: 101,34 − 96 = 5,34 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Regal: A Bezug 7,50 netto 12,63. B 6,10 / 11,75. C 5,20 / 8,73. Welches Produkt kommt in die Sichtzone (120 bis 160 cm)?",
+     "be": 4,
+     "l": [
+      "Rohertrag = Netto − Bezug",
+      "A: 5,13 €, B: 5,65 €, C: 3,53 €",
+      "B in die Sichtzone",
+      "A in die Greifzone, C nach unten"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Wofür steht AIDA?",
+     "o": [
+      "Attention, Interest, Desire, Action",
+      "Attention, Information, Demand, Action",
+      "Action, Interest, Desire, Attention",
+      "Analyse, Idee, Durchführung, Auswertung"
+     ],
+     "a": 0,
+     "e": "Aufmerksamkeit, Interesse, Wunsch, Kauf."
+    },
+    {
+     "t": "mc",
+     "q": "Bei AIDA heißt 'Kaufwunsch wecken':",
+     "o": [
+      "Desire",
+      "Action",
+      "Attention",
+      "Interest"
+     ],
+     "a": 0,
+     "e": "Action ist erst der Kauf selbst."
+    },
+    {
+     "t": "mc",
+     "q": "Fernsehsender und Plakatsäule sind ...",
+     "o": [
+      "Werbeträger",
+      "Werbemittel",
+      "Werbebotschaften",
+      "Streukreise"
+     ],
+     "a": 0,
+     "e": "Mittel = Spot, Plakat. Träger = worauf oder worüber."
+    },
+    {
+     "t": "mc",
+     "q": "Der Streukreis beantwortet:",
+     "o": [
+      "Wer soll umworben werden?",
+      "Wo wird geworben?",
+      "Wann wird geworben?",
+      "Was kostet es?"
+     ],
+     "a": 0,
+     "e": "Wo = Streugebiet, wann = Streuzeit."
+    },
+    {
+     "t": "mc",
+     "q": "Antizyklisch werben heißt:",
+     "o": [
+      "bei sinkendem Umsatz mehr werben",
+      "bei sinkendem Umsatz weniger werben",
+      "immer gleich viel werben",
+      "nur im Winter werben"
+     ],
+     "a": 0,
+     "e": "Gegen den Trend."
+    },
+    {
+     "t": "mc",
+     "q": "Imagepflege für das ganze Unternehmen:",
+     "o": [
+      "Public Relations",
+      "Sales Promotion",
+      "Absatzwerbung",
+      "Sponsoring von Rabatten"
+     ],
+     "a": 0,
+     "e": "Sales Promotion: zeitlich begrenzte Aktionen am Verkaufsort."
+    },
+    {
+     "t": "tf",
+     "q": "Vergleichende Werbung ist in Deutschland grundsätzlich verboten.",
+     "a": false,
+     "e": "Erlaubt, wenn sie sachlich und nicht herabsetzend oder irreführend ist."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Reisender ist ...",
+     "o": [
+      "ein Angestellter des Unternehmens",
+      "ein selbstständiger Kaufmann",
+      "ein Großhändler",
+      "ein Franchisenehmer"
+     ],
+     "a": 0,
+     "e": "Der Handelsvertreter ist selbstständig."
+    },
+    {
+     "t": "auf",
+     "q": "Reisender: 40.000 € fix + 2 % Provision. Handelsvertreter: 6 % Provision. Kosten bei 2.000.000 € Umsatz und ab wann lohnt der Reisende?",
+     "be": 5,
+     "l": [
+      "Reisender: 40.000 + 40.000 = 80.000 €",
+      "Vertreter: 120.000 €",
+      "Gleich: 0,06·U = 0,02·U + 40.000",
+      "U = 1.000.000 €",
+      "Darüber ist der Reisende günstiger"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Indirekter Absatz heißt:",
+     "o": [
+      "Verkauf über Absatzmittler wie den Handel",
+      "Verkauf im eigenen Werksladen",
+      "Verkauf durch eigene Reisende",
+      "Verkauf über den eigenen Onlineshop"
+     ],
+     "a": 0,
+     "e": "Direkt = ohne Zwischenhändler."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Vier Werkzeuge",
+     "e": "Was verkaufe ich (Produkt), zu welchem Preis, wie erfährt man davon (Kommunikation), wie kommt es zum Kunden (Distribution)?",
+     "b": "Sneaker: Design, 90 €, Social Media, Onlineshop."
+    },
+    {
+     "t": "Lebenszyklus",
+     "e": "Ein Produkt kommt, wächst, reift, sättigt und geht. Am Anfang Verlust, in der Reife der meiste Umsatz.",
+     "b": "Altes Handy: erst teuer und selten, dann überall, dann weg."
+    },
+    {
+     "t": "Portfolio",
+     "e": "Zwei Fragen: Wächst der Markt? Bin ich groß darin? Ja/ja Star, nein/ja Cash Cow, ja/nein Question Mark, nein/nein Poor Dog.",
+     "b": "Cash Cow bezahlt die Question Marks."
+    },
+    {
+     "t": "Preis",
+     "e": "Niedrig einsteigen (Penetration) oder hoch (Skimming). Gleiche Ware zu verschiedenen Preisen ist Preisdifferenzierung.",
+     "b": "Happy Hour = zeitlich."
+    },
+    {
+     "t": "Werbung",
+     "e": "AIDA: erst hinschauen, dann interessiert sein, dann haben wollen, dann kaufen.",
+     "b": "Spot, Neugier, Wunsch, Kasse."
+    },
+    {
+     "t": "Reisender oder Vertreter",
+     "e": "Reisender: Fixkosten, kleine Provision. Vertreter: nur Provision. Viel Umsatz spricht für den Reisenden.",
+     "b": "Grenze hier: 1 Mio. €"
+    }
+   ]
   }
  },
  "pruefungen": [
