@@ -119,7 +119,16 @@
             weg: ["(Flüssige Mittel + Forderungen) durch kurzfristige Schulden, mal 100.", `(${fm} + ${fo}) : ${kv} · 100 = ${a + b} %`] }; }
         const ek = w([20000, 25000, 40000, 50000]), fk = 100000 - ek, i = w([6, 8, 9, 14]), e = w([10000, 12000, 15000]), zi = fk * i / 100, r = Math.round((e - zi) / ek * 10000) / 100;
         return { q: `EK ${ek} €, FK ${fk} € zu ${i} %, Ertrag vor Zinsen ${e} €. EK-Rentabilität in %? (auf 2 Stellen, Verlust mit Minus)`, felder: ["%"], soll: [r],
-          weg: [`Zinsen: ${fk} · ${i} % = ${N(zi)} €`, `Gewinn: ${e} − ${N(zi)} = ${N(e - zi)} €`, `EK-Rentabilität: ${N(e - zi)} : ${ek} · 100 = ${N(r)} %`] }; } }
+          weg: [`Zinsen: ${fk} · ${i} % = ${N(zi)} €`, `Gewinn: ${e} − ${N(zi)} = ${N(e - zi)} €`, `EK-Rentabilität: ${N(e - zi)} : ${ek} · 100 = ${N(r)} %`] }; } },
+    { id: "mat", fach: "vbr", name: "Material und Einkauf", stufen: ["Meldebestand", "Einstandspreis", "Optimale Bestellmenge"],
+      neu(lv) { if (lv === 1) { const r = z(2, 20) * 100, t = z(2, 40) * 10, l = z(2, 10), m = r + l * t;
+          return { q: `Eiserne Reserve ${r} Stück, Tagesverbrauch ${t} Stück, Lieferzeit ${l} Tage. Meldebestand?`, felder: ["Stück"], soll: [m], weg: ["Reserve + Lieferzeit · Tagesverbrauch.", `${r} + ${l} · ${t} = ${m} Stück`] }; }
+        if (lv === 2) { const li = z(2, 40) * 500, ra = w([5, 10, 20]), sk = w([2, 3]), tr = z(1, 20) * 25, ziel = li * (100 - ra) / 100, bar = Math.round(ziel * (100 - sk)) / 100, e = Math.round((bar + tr) * 100) / 100;
+          return { q: `Listenpreis ${li} €, Rabatt ${ra} %, Skonto ${sk} %, Transport ${tr} €. Einstandspreis?`, felder: ["€"], soll: [e], falle: [[[Math.round((li * (100 - ra - sk) / 100 + tr) * 100) / 100], "Skonto vom Zieleinkaufspreis rechnen, nicht vom Listenpreis."]],
+            weg: [`Zielpreis: ${li} − ${ra} % = ${N(ziel)} €`, `Barpreis: ${N(ziel)} − ${sk} % = ${N(bar)} €`, `Einstand: ${N(bar)} + ${tr} = ${N(e)} €`] }; }
+        let x, pr, sa, bk, jb; do { x = w([200, 300, 400, 500, 600, 800, 1000]); pr = w([2, 4, 5, 8]); sa = w([10, 20]); bk = w([50, 100, 200]); jb = x * x * pr * sa / (200 * bk); } while (!Number.isInteger(jb));
+        return { q: `Jahresbedarf ${jb} Stück, Bestellkosten ${bk} €, Preis ${pr} €, Lagerkostensatz ${sa} %. Optimale Bestellmenge?`, felder: ["Stück"], soll: [x],
+          weg: ["Wurzel aus (200 · Bedarf · Bestellkosten) : (Preis · Satz).", `200 · ${jb} · ${bk} = ${200 * jb * bk}`, `${200 * jb * bk} : (${pr} · ${sa}) = ${x * x}`, `√${x * x} = ${x} Stück`] }; } }
   ];
   const lies = s => { const t = String(s).trim().replace(/[−–]/g, "-").replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; };
   const F = {
@@ -129,6 +138,6 @@
     ebene: [["Ebene", "n ∘ x = d"], ["Durchstoß", "g in E einsetzen, t lösen"]],
     ableit: [["Potenz", "a·xⁿ → a·n·xⁿ⁻¹"], ["Zahl ohne x", "fällt weg"], ["Extrema", "f'(x) = 0"]],
     db: [["DB/Stück", "p − kv"], ["Gewinn", "DB·x − Kf"], ["Schwelle", "Kf : DB"]], bg: [["Grad", "Ist : Kapazität · 100"]],
-    vk: [["Barpreis", "SK + Gewinn"], ["Zielpreis", "BVP : (1 − Skonto)"], ["Listenpreis", "ZVP : (1 − Rabatt)"]], zs: [["MGK %", "MGK : FM · 100"], ["FGK %", "FGK : FL · 100"]], kz: [["EK-Quote", "EK : GK · 100"], ["Liquidität 2", "(Kasse + Ford.) : kfr. Verb. · 100"], ["EK-Rent.", "Gewinn : EK · 100"]] };
+    vk: [["Barpreis", "SK + Gewinn"], ["Zielpreis", "BVP : (1 − Skonto)"], ["Listenpreis", "ZVP : (1 − Rabatt)"]], zs: [["MGK %", "MGK : FM · 100"], ["FGK %", "FGK : FL · 100"]], mat: [["Meldebestand", "Reserve + Lieferzeit · Verbrauch"], ["Einstand", "Liste − Rabatt − Skonto + Bezug"], ["opt. Menge", "√(200·JB·Bk : (Preis·Satz))"]], kz: [["EK-Quote", "EK : GK · 100"], ["Liquidität 2", "(Kasse + Ford.) : kfr. Verb. · 100"], ["EK-Rent.", "Gewinn : EK · 100"]] };
   g.TRAINER = { themen: T, formeln: F, lies, zahl: N };
 })(typeof window === "undefined" ? global : window);

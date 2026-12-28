@@ -7365,6 +7365,362 @@
      "b": "Grenze hier: 1 Mio. €"
     }
    ]
+  },
+  "vbr-mat": {
+   "name": "Wirtschaft: Beschaffung und Material",
+   "icon": "B",
+   "fach": "vbr",
+   "anlass": "Material · VBR-KA 19.01.",
+   "ab": "2026-12-28",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "Meldebestand",
+     "Reserve + Lieferzeit · Tagesverbrauch"
+    ],
+    [
+     "Höchstbestand",
+     "Reserve + Bestellmenge"
+    ],
+    [
+     "Ø Lager",
+     "Bestellmenge : 2 + Reserve"
+    ],
+    [
+     "opt. Menge",
+     "√(200 · JB · Bk : (Preis · Satz))"
+    ],
+    [
+     "Einstandspreis",
+     "Liste − Rabatt − Skonto + Bezugskosten"
+    ],
+    [
+     "Make or Buy",
+     "Kf : (Fremdpreis − kv)"
+    ],
+    [
+     "Verbrauchswert",
+     "Menge · Preis"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Beschaffung erst, wenn ein Kundenauftrag da ist:",
+     "o": [
+      "Einzelbeschaffung",
+      "Vorratsbeschaffung",
+      "fertigungssynchrone Beschaffung",
+      "Bestellrhythmusverfahren"
+     ],
+     "a": 0,
+     "e": "Wenig Lager, aber der Kunde wartet."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Nachteil von just in time:",
+     "o": [
+      "starke Abhängigkeit vom Lieferanten",
+      "hohe Kapitalbindung",
+      "große Lagerkosten",
+      "lange Durchlaufzeit"
+     ],
+     "a": 0,
+     "e": "Fällt eine Lieferung aus, steht alles."
+    },
+    {
+     "t": "mc",
+     "q": "Outsourcing bedeutet:",
+     "o": [
+      "Aufgaben an externe Dienstleister vergeben",
+      "Material selbst herstellen",
+      "Lager vergrößern",
+      "Personal aus anderen Abteilungen holen"
+     ],
+     "a": 0,
+     "e": "Beispiel: Reinigung, Lohnabrechnung."
+    },
+    {
+     "t": "auf",
+     "q": "Eigenfertigung: 2.500 € fix, 15 € je Stück. Fremdbezug: 25 € je Stück. Ab welcher Menge lohnt sich selbst fertigen?",
+     "be": 4,
+     "l": [
+      "Gleichsetzen: 2.500 + 15x = 25x",
+      "10x = 2.500",
+      "x = 250",
+      "Ab 251 Stück ist Eigenfertigung günstiger"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Die ABC-Analyse sortiert Material nach ...",
+     "o": [
+      "Verbrauchswert (Menge · Preis)",
+      "Stückzahl",
+      "Einzelpreis",
+      "Größe"
+     ],
+     "a": 0,
+     "e": "Das Geld zählt, nicht die Menge."
+    },
+    {
+     "t": "mc",
+     "q": "A-Güter sind:",
+     "o": [
+      "wenige Teile mit großem Wertanteil (70 bis 80 %)",
+      "viele billige Teile",
+      "Teile mit 5 bis 10 % Wertanteil",
+      "alle großen Teile"
+     ],
+     "a": 0,
+     "e": "Darum: Angebote vergleichen, Bestand klein halten."
+    },
+    {
+     "t": "auf",
+     "q": "Jahresbedarf und Preis: W1 850 zu 7,90 · W6 750 zu 45 · W8 150 zu 400 · W9 40.000 zu 0,50. Verbrauchswerte und Rangfolge?",
+     "be": 5,
+     "l": [
+      "W1: 6.715 €",
+      "W6: 33.750 €",
+      "W8: 60.000 €",
+      "W9: 20.000 €",
+      "Rang: W8, W6, W9, W1"
+     ],
+     "e": ""
+    },
+    {
+     "t": "order",
+     "q": "ABC-Analyse: so gehst du vor",
+     "o": [
+      "Menge mal Preis je Material rechnen",
+      "nach Verbrauchswert absteigend sortieren",
+      "Anteile in Prozent berechnen",
+      "Anteile aufaddieren",
+      "in A, B und C einteilen"
+     ],
+     "e": "Erst rechnen, dann sortieren."
+    },
+    {
+     "t": "mc",
+     "q": "Meldebestand = ?",
+     "o": [
+      "eiserne Reserve + Lieferzeit · Tagesverbrauch",
+      "eiserne Reserve + Bestellmenge",
+      "Höchstbestand : 2",
+      "Tagesverbrauch · Arbeitstage"
+     ],
+     "a": 0,
+     "e": "Er muss bis zur Lieferung reichen."
+    },
+    {
+     "t": "auf",
+     "q": "Tagesverbrauch 400 Stück, Lieferzeit 4 Tage, eiserne Reserve 1.600, Höchstbestand 14.000. Meldebestand, Bestellmenge und durchschnittlicher Lagerbestand?",
+     "be": 5,
+     "l": [
+      "Meldebestand: 1.600 + 4 · 400 = 3.200",
+      "Bestellmenge: 14.000 − 1.600 = 12.400",
+      "Ø Lager: 12.400 : 2 + 1.600",
+      "= 7.800 Stück"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Beim Bestellrhythmusverfahren bestellt man ...",
+     "o": [
+      "in festen Zeitabständen",
+      "sobald der Meldebestand erreicht ist",
+      "nur bei Kundenauftrag",
+      "einmal im Jahr"
+     ],
+     "a": 0,
+     "e": "Einfach, aber unflexibel."
+    },
+    {
+     "t": "mc",
+     "q": "Bedarf an Baugruppen und Teilen eines Erzeugnisses heißt ...",
+     "o": [
+      "Sekundärbedarf",
+      "Primärbedarf",
+      "Tertiärbedarf",
+      "Nettobedarf"
+     ],
+     "a": 0,
+     "e": "Primär: Enderzeugnis. Tertiär: Hilfs- und Betriebsstoffe."
+    },
+    {
+     "t": "auf",
+     "q": "Sekundärbedarf 700, dazu 15 % Ersatzteile. 200 kommen aus der Fertigung, vom Lager sind noch 85 frei. Nettobedarf?",
+     "be": 4,
+     "l": [
+      "Bruttobedarf: 700 · 1,15 = 805",
+      "minus Zugang: 805 − 200 = 605",
+      "minus Lagerreserve: 605 − 85",
+      "Nettobedarf: 520 Stück"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Kleine Bestellmengen führen zu ...",
+     "o": [
+      "hohen Bestellkosten und niedrigen Lagerkosten",
+      "niedrigen Bestellkosten und hohen Lagerkosten",
+      "beiden Kosten niedrig",
+      "beiden Kosten hoch"
+     ],
+     "a": 0,
+     "e": "Oft bestellen kostet jedes Mal."
+    },
+    {
+     "t": "mc",
+     "q": "Die optimale Bestellmenge liegt dort, wo ...",
+     "o": [
+      "Bestellkosten plus Lagerkosten am kleinsten sind",
+      "die Bestellkosten null sind",
+      "das Lager leer ist",
+      "der Preis am höchsten ist"
+     ],
+     "a": 0,
+     "e": "Dort schneiden sich auch die beiden Kurven."
+    },
+    {
+     "t": "auf",
+     "q": "Jahresbedarf 12.000, bestellfixe Kosten 200 €, Preis 3 €, Lagerkostensatz 10 %. Optimale Bestellmenge?",
+     "be": 4,
+     "l": [
+      "Wurzel aus (200 · Bedarf · Bestellkosten) : (Preis · Satz)",
+      "Oben: 200 · 12.000 · 200 = 480.000.000",
+      "Unten: 3 · 10 = 30",
+      "Wurzel aus 16.000.000 = 4.000 Stück"
+     ],
+     "e": "Den Satz als 10 einsetzen, nicht als 0,10."
+    },
+    {
+     "t": "mc",
+     "q": "Eine Anfrage an Lieferanten ist ...",
+     "o": [
+      "rechtlich unverbindlich",
+      "ein verbindlicher Kaufvertrag",
+      "eine Bestellung",
+      "eine Mahnung"
+     ],
+     "a": 0,
+     "e": "Erst Angebot plus Annahme bindet."
+    },
+    {
+     "t": "mc",
+     "q": "Welche ist eine INTERNE Bezugsquelle?",
+     "o": [
+      "die Lieferantendatei",
+      "eine Messe",
+      "eine Suchmaschine",
+      "die Handelskammer"
+     ],
+     "a": 0,
+     "e": "Was schon im Haus ist."
+    },
+    {
+     "t": "order",
+     "q": "Vom Listenpreis zum Einstandspreis",
+     "o": [
+      "Listeneinkaufspreis",
+      "minus Lieferrabatt = Zieleinkaufspreis",
+      "minus Lieferskonto = Bareinkaufspreis",
+      "plus Verpackung und Transport",
+      "= Einstandspreis"
+     ],
+     "e": "Erst Rabatt, dann Skonto."
+    },
+    {
+     "t": "mc",
+     "q": "Lieferbedingung 'ab Werk': Wer zahlt den Transport?",
+     "o": [
+      "der Käufer alles",
+      "der Verkäufer alles",
+      "beide je die Hälfte",
+      "die Bahn"
+     ],
+     "a": 0,
+     "e": "Frei Haus: Verkäufer zahlt."
+    },
+    {
+     "t": "auf",
+     "q": "280 Ballen zu 1.220 €, 5 % Rabatt, 2 % Skonto, Transport 2 € je Ballen. Einstandspreis?",
+     "be": 5,
+     "l": [
+      "Liste: 341.600 €",
+      "Rabatt 17.080 €, Ziel 324.520 €",
+      "Skonto 6.490,40 €, Bar 318.029,60 €",
+      "Transport 560 €",
+      "Einstandspreis: 318.589,60 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "280 Ballen zu 1.270 €, 8 % Rabatt erst ab 300 Ballen, 3 % Skonto, Rollgeld 0,50 € je Ballen. Einstandspreis?",
+     "be": 4,
+     "l": [
+      "Liste: 355.600 €, kein Rabatt (unter 300)",
+      "Skonto 10.668 €, Bar 344.932 €",
+      "Rollgeld 140 €",
+      "Einstandspreis: 345.072 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Gewichte: Preis 50, Qualität 20, Zuverlässigkeit 20, Kundendienst 10. A: 5, 2, 2, 3 Punkte. B: 3, 5, 5, 5. Wer gewinnt?",
+     "be": 5,
+     "l": [
+      "A: 250 + 40 + 40 + 30 = 360",
+      "B: 150 + 100 + 100 + 50 = 400",
+      "B gewinnt, obwohl teurer"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Wozu dient das Scoring-Modell?",
+     "o": [
+      "auch Qualität und Zuverlässigkeit beim Angebotsvergleich werten",
+      "den Einstandspreis berechnen",
+      "die Bestellmenge festlegen",
+      "den Meldebestand bestimmen"
+     ],
+     "a": 0,
+     "e": "Quantitativ = Preis, qualitativ = der Rest."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Wann wird gekauft?",
+     "e": "Auf Vorrat, erst bei Auftrag oder genau passend zur Fertigung. Jedes spart etwas und riskiert etwas.",
+     "b": "Bäcker: Mehl auf Vorrat, Hochzeitstorte auf Auftrag."
+    },
+    {
+     "t": "ABC",
+     "e": "Menge mal Preis. Die teuersten Posten bekommen die meiste Aufmerksamkeit.",
+     "b": "150 Teile zu 400 € schlagen 40.000 Teile zu 0,50 €."
+    },
+    {
+     "t": "Bestände",
+     "e": "Eiserne Reserve liegt immer. Meldebestand: jetzt bestellen. Höchstbestand: direkt nach der Lieferung.",
+     "b": "1.600 + 4 Tage · 400 = 3.200"
+    },
+    {
+     "t": "Optimale Menge",
+     "e": "Oft bestellen kostet Bestellgebühren, selten bestellen kostet Lager. Die Formel findet die Mitte.",
+     "b": "12.000, 200 €, 3 €, 10 % ergibt 4.000."
+    },
+    {
+     "t": "Angebote vergleichen",
+     "e": "Rabatt, dann Skonto, dann Transport. Danach noch Qualität und Termintreue.",
+     "b": "1.023 € − 2 % + 75 € = 1.077,54 €"
+    }
+   ]
   }
  },
  "pruefungen": [
