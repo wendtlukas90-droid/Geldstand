@@ -65,7 +65,7 @@
   "2026-12-28": [
    {
     "id": "28-mathe",
-    "zeit": "12:45",
+    "zeit": "14:15",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Winkel und Abstände: Wie lief es?",
@@ -78,7 +78,7 @@
    },
    {
     "id": "28-web",
-    "zeit": "12:45",
+    "zeit": "14:15",
     "thema": "Webseite",
     "typ": "text",
     "text": "Was fehlt bei der Informatik-Webseite noch?",
