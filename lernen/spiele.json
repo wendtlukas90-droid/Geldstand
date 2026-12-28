@@ -753,6 +753,31 @@
      ],
      "a": 0,
      "e": "„Gemeinsamer Punkt“ heißt Schnittpunkt. Also gleichsetzen, zwei Zeilen lösen, mit der dritten die Probe machen. Passt die Probe nicht, sind g und h windschief."
+    },
+    {
+     "t": "auf",
+     "q": "Ohne Vorlage: Untersuche die Lage von g: x = (1|2|0) + t · (1|−1|2) und h: x = (3|0|4) + s · (−2|2|−4).",
+     "be": 4,
+     "l": [
+      "Gegeben: zwei Geraden. Gesucht: Lage (identisch, parallel, schneiden, windschief).",
+      "Richtungsvektoren: (−2|2|−4) = −2 · (1|−1|2). Vielfache, also parallel oder identisch.",
+      "Punktprobe: Liegt (3|0|4) von h auf g? I: 3 = 1 + t, also t = 2. II: 0 = 2 − t, also t = 2. III: 4 = 0 + 2t, also t = 2.",
+      "Überall t = 2, der Punkt liegt auf g. Die Geraden sind identisch."
+     ],
+     "e": "Vielfache und Punktprobe geht auf: identisch. Geht sie nicht auf: echt parallel."
+    },
+    {
+     "t": "auf",
+     "q": "Ohne Vorlage: Untersuche die Lage von g: x = (1|0|1) + t · (1|2|1) und h: x = (2|1|0) + s · (1|1|3).",
+     "be": 5,
+     "l": [
+      "Gegeben: zwei Geraden. Gesucht: Lage (identisch, parallel, schneiden, windschief).",
+      "(1|2|1) und (1|1|3) sind keine Vielfachen, also nicht parallel. Gleichsetzen.",
+      "I: 1 + t = 2 + s, also t = 1 + s. II: 2t = 1 + s. I in II einsetzen: 2 + 2s = 1 + s, also s = −1 und t = 0.",
+      "Probe mit III: links 1 + t = 1, rechts 0 + 3s = −3. 1 ≠ −3, die Probe geht nicht auf.",
+      "Nicht parallel und kein Schnittpunkt: g und h sind windschief."
+     ],
+     "e": "Windschief erst hinschreiben, wenn beides geprüft ist: nicht parallel und Probe geht nicht auf."
     }
    ],
    "lektion": [
@@ -990,6 +1015,33 @@
       "d) D einsetzen: 1 + 2·4 − 2·3 = 3. Stimmt, D liegt in E."
      ],
      "e": "Lange Aufgaben sind mehrere kurze. Nach jedem Buchstaben fragen: Was ist gegeben, was ist gesucht?"
+    },
+    {
+     "t": "mc",
+     "q": "E: x + 2y − 2z = 3 und g: x = (3|0|0) + t · (2|0|1). Wie liegt g zu E?",
+     "o": [
+      "g liegt in E",
+      "g ist parallel zu E, liegt aber nicht in E",
+      "g schneidet E in genau einem Punkt",
+      "g steht senkrecht auf E"
+     ],
+     "a": 0,
+     "e": "n ∘ u = 1·2 + 2·0 − 2·1 = 0, also parallel oder in E. Punktprobe mit (3|0|0): 3 + 0 − 0 = 3. Stimmt, also liegt g ganz in E."
+    },
+    {
+     "t": "auf",
+     "q": "Ganze Prüfungsaufgabe: Gegeben sind A(2|0|1), B(3|2|1), C(1|1|3), P(3|1|7) und Q(4|2|3). a) Bestimme die Ebene E durch A, B und C in Normalform. b) Stelle die Gerade g durch P und Q auf. c) Bestimme den Schnittpunkt S von g und E. d) Zeige, dass h: x = s · (1|2|0) parallel zu E verläuft und nicht in E liegt.",
+     "be": 11,
+     "l": [
+      "Gegeben: drei Punkte für die Ebene, zwei Punkte für die Gerade. Gesucht: E, g, S und die Lage von h.",
+      "a) AB = (1 | 2 | 0) und AC = (−1 | 1 | 2). n = AB × AC = (2·2−0·1 | 0·(−1)−1·2 | 1·1−2·(−1)) = (4 | −2 | 3).",
+      "A einsetzen: d = 4·2 − 2·0 + 3·1 = 11. E: 4x − 2y + 3z = 11. Probe mit B: 12 − 4 + 3 = 11. Stimmt.",
+      "b) PQ = Q − P = (1 | 1 | −4). g: x = (3|1|7) + t · (1|1|−4) mit t ∈ ℝ.",
+      "c) g in E einsetzen: 4·(3+t) − 2·(1+t) + 3·(7−4t) = 11, also 31 − 10t = 11 und t = 2.",
+      "t = 2 in g einsetzen: S(5|3|−1). Probe: 20 − 6 − 3 = 11. Stimmt.",
+      "d) n ∘ u = 4·1 − 2·2 + 3·0 = 0, also parallel oder in E. Punkt (0|0|0) von h einsetzen: 0 ≠ 11. h ist parallel zu E und liegt nicht in E."
+     ],
+     "e": "Vor jedem Buchstaben aufschreiben: gegeben, gesucht, passendes Werkzeug. Ergebnisse von a) brauchst du oft später wieder."
     }
    ],
    "lektion": [
