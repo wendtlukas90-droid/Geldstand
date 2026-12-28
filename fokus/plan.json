@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28 18:20",
+ "stand": "2026-12-28 21:10",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -444,26 +444,26 @@
    ]
   },
   "2026-12-29": {
-   "wecker": "08:00",
+   "wecker": "10:00",
    "sport": true,
    "punkte": [
     [
-     "08:40",
+     "10:40",
      "Sport: Oberkörper",
      "30 min · Liegestütze + Beinheben im Wechsel"
     ],
     [
-     "10:00",
+     "12:00",
      "Lernen: Mathe Vektoren, 30 min",
      "zuerst 5 min: Was ist gegeben, was gesucht? eine ganze Prüfungsaufgabe"
     ],
     [
-     "10:45",
+     "12:45",
      "Facharbeit, 60 min",
      "Einleitung und Kapitel 2"
     ],
     [
-     "11:55",
+     "13:55",
      "Lernen: Webseite Informatik, 30 min",
      "Teil 2 von 3, inhaltlich fertig werden"
     ]
@@ -512,7 +512,11 @@
      "neuen Busausweis einstecken"
     ]
    ],
-   "packen": []
+   "packen": [
+    "Zahnbürste + Skincare",
+    "Ladekabel Handy + Ring",
+    "Klamotten für morgen"
+   ]
   },
   "2027-01-01": {
    "wecker": "",
@@ -625,7 +629,13 @@
      "30 min · Liegestütze + Beinheben im Wechsel"
     ]
    ],
-   "packen": []
+   "packen": [
+    "Deutsch",
+    "VBR",
+    "Englisch (falls es stattfindet)",
+    "Essen",
+    "Wasserflasche"
+   ]
   }
  },
  "pruefungen": [
