@@ -127,6 +127,14 @@
      "Nur eins davon",
      "Nein, neu einplanen"
     ]
+   },
+   {
+    "id": "28-feier",
+    "zeit": "20:45",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Rückrundenfeier am 23.01.: Ab wann und bis wann ungefähr?",
+    "hinweis": "„Weiß noch nicht“ reicht auch"
    }
   ],
   "2026-12-29": [
