@@ -4363,6 +4363,90 @@
       "Größter Umsatz bei 4,80 je kg, 10.000 kg Angebot bleiben übrig."
      ],
      "e": "Abschluss = kleinere Menge, Umsatz = Preis mal Abschluss."
+    },
+    {
+     "t": "mc",
+     "q": "Elastizität der Nachfrage E = ?",
+     "o": [
+      "Mengenänderung in % : Preisänderung in % (Betrag)",
+      "Preisänderung in % : Mengenänderung in %",
+      "Menge · Preis",
+      "Mengenänderung in Stück : Preis"
+     ],
+     "a": 0,
+     "e": "Menge oben, Preis unten."
+    },
+    {
+     "t": "auf",
+     "q": "Preis steigt von 10 € auf 11 €, Menge sinkt von 100 auf 75 Stück. Elastizität? Und was passiert mit dem Umsatz?",
+     "be": 4,
+     "l": [
+      "Menge: −25 %, Preis: +10 %",
+      "E = 25 : 10 = 2,5, also elastisch",
+      "Umsatz vorher 1.000 €",
+      "Umsatz nachher 825 €, er sinkt"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Preis +10 %, Menge −5 %. Die Nachfrage ist ...",
+     "o": [
+      "unelastisch (E = 0,5)",
+      "elastisch (E = 2)",
+      "vollkommen elastisch",
+      "anomal"
+     ],
+     "a": 0,
+     "e": "E unter 1: Die Menge reagiert schwach."
+    },
+    {
+     "t": "mc",
+     "q": "Insulin: Die Menge bleibt bei jedem Preis gleich. E = ?",
+     "o": [
+      "0 (vollkommen unelastisch)",
+      "1",
+      "unendlich",
+      "−10"
+     ],
+     "a": 0,
+     "e": "Lebensnotwendig, man kauft trotzdem."
+    },
+    {
+     "t": "mc",
+     "q": "Je teurer das Gut, desto mehr wollen es (Prestige). Das ist ...",
+     "o": [
+      "eine anomale Nachfrage",
+      "vollkommen unelastisch",
+      "ein Nachfragemonopol",
+      "der Cournotsche Punkt"
+     ],
+     "a": 0,
+     "e": "Ausnahme vom Gesetz der Nachfrage."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist der Cournotsche Punkt?",
+     "o": [
+      "die gewinnmaximale Preis-Mengen-Kombination des Monopolisten",
+      "der Punkt mit dem höchsten Umsatz im Polypol",
+      "die Gewinnschwelle",
+      "der Gleichgewichtspreis an der Börse"
+     ],
+     "a": 0,
+     "e": "Dort gilt Grenzerlös = Grenzkosten."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Oligopolist ändert den Preis und die anderen ziehen nach. Das heißt ...",
+     "o": [
+      "Preisführerschaft",
+      "Preisstarrheit",
+      "Verdrängungswettbewerb",
+      "Preisdifferenzierung"
+     ],
+     "a": 0,
+     "e": "Meist geht der Größte voran."
     }
    ],
    "lektion": [
@@ -4389,7 +4473,7 @@
    ]
   },
   "vbr-klr": {
-   "name": "Wirtschaft: KLR (Kosten & Deckungsbeitrag)",
+   "name": "Wirtschaft: KLR (Kosten, BAB, Kalkulation)",
    "icon": "K",
    "fach": "vbr",
    "anlass": "KA 19.01.",
@@ -4423,6 +4507,34 @@
     [
      "Neutral",
      "betriebsfremd, außerordentlich, periodenfremd"
+    ],
+    [
+     "MGK %",
+     "MGK : FM · 100"
+    ],
+    [
+     "FGK %",
+     "FGK : FL · 100"
+    ],
+    [
+     "VwGK / VtGK %",
+     "GK : HKU · 100"
+    ],
+    [
+     "Zielpreis",
+     "BVP : (1 − Skonto − Provision)"
+    ],
+    [
+     "Listenpreis",
+     "ZVP : (1 − Rabatt)"
+    ],
+    [
+     "kalk. AfA",
+     "Wiederbeschaffung : Nutzungsdauer"
+    ],
+    [
+     "Break-even",
+     "Kf : db"
     ]
    ],
    "fragen": [
@@ -4627,6 +4739,180 @@
       "Beschäftigungsgrad 85 %"
      ],
      "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Die drei Stufen der KLR in richtiger Reihenfolge:",
+     "o": [
+      "Kostenarten, Kostenstellen, Kostenträger",
+      "Kostenträger, Kostenarten, Kostenstellen",
+      "Kostenstellen, Kostenträger, Kostenarten",
+      "Aufwand, Ertrag, Gewinn"
+     ],
+     "a": 0,
+     "e": "Welche Kosten? Wo? Wofür?"
+    },
+    {
+     "t": "mc",
+     "q": "Kalkulatorischer Unternehmerlohn ist ...",
+     "o": [
+      "eine Zusatzkost (kein Aufwand)",
+      "eine Grundkost",
+      "neutraler Aufwand",
+      "eine Anderskost"
+     ],
+     "a": 0,
+     "e": "Es fließt kein Gehalt, trotzdem wird die Arbeit eingerechnet."
+    },
+    {
+     "t": "mc",
+     "q": "Kalkulatorische Abschreibung rechnet man vom ...",
+     "o": [
+      "Wiederbeschaffungswert",
+      "Anschaffungswert",
+      "Restbuchwert",
+      "Schrottwert"
+     ],
+     "a": 0,
+     "e": "Die neue Maschine wird später teurer sein."
+    },
+    {
+     "t": "auf",
+     "q": "LKW: Wiederbeschaffungswert 135.000 €, tatsächliche Nutzung 12 Jahre. Bilanziell: 90.000 € auf 9 Jahre. Kalkulatorische und bilanzielle AfA?",
+     "be": 3,
+     "l": [
+      "Kalkulatorisch: 135.000 : 12 = 11.250 €",
+      "Bilanziell: 90.000 : 9 = 10.000 €",
+      "Anderskosten: In der KLR zählen 11.250 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Aufwand 26, Ertrag 35 (in T€). Neutraler Aufwand 1, neutraler Ertrag 2, kostenrechnerische Korrekturen +3 zugunsten des neutralen Ergebnisses. Betriebsergebnis?",
+     "be": 3,
+     "l": [
+      "Unternehmensergebnis: 35 − 26 = 9",
+      "Neutrales Ergebnis: 2 − 1 + 3 = 4",
+      "Betriebsergebnis: 9 − 4 = 5 T€"
+     ],
+     "e": ""
+    },
+    {
+     "t": "order",
+     "q": "Vom Fertigungsmaterial zu den Herstellkosten des Umsatzes",
+     "o": [
+      "Fertigungsmaterial + Materialgemeinkosten",
+      "plus Fertigungslöhne + Fertigungsgemeinkosten",
+      "= Herstellkosten der Produktion",
+      "plus Bestandsminderung, minus Bestandsmehrung",
+      "= Herstellkosten des Umsatzes"
+     ],
+     "e": "Mehr ins Lager heißt: weniger verkauft als produziert."
+    },
+    {
+     "t": "mc",
+     "q": "Zuschlagsgrundlage für Verwaltungs- und Vertriebsgemeinkosten:",
+     "o": [
+      "Herstellkosten des Umsatzes",
+      "Fertigungsmaterial",
+      "Fertigungslöhne",
+      "Selbstkosten"
+     ],
+     "a": 0,
+     "e": "MGK auf FM, FGK auf FL, VwGK und VtGK auf HKU."
+    },
+    {
+     "t": "mc",
+     "q": "Ist-Gemeinkosten 39.200 €, Normal-Gemeinkosten 32.000 €. Das ist eine ...",
+     "o": [
+      "Unterdeckung",
+      "Überdeckung",
+      "Bestandsmehrung",
+      "Kostendegression"
+     ],
+     "a": 0,
+     "e": "Mehr ausgegeben als eingeplant."
+    },
+    {
+     "t": "auf",
+     "q": "MEK 10.000 € (MGK 20 %), FEK 20.000 € (FGK 150 %), Sondereinzelkosten Fertigung 2.000 €, Verwaltung 5 %, Vertrieb 3 %, Sondereinzelkosten Vertrieb 800 €. Selbstkosten?",
+     "be": 6,
+     "l": [
+      "MK: 10.000 + 2.000 = 12.000",
+      "FK: 20.000 + 30.000 + 2.000 = 52.000",
+      "HK: 64.000",
+      "Verwaltung 3.200, Vertrieb 1.920",
+      "SEKV 800",
+      "Selbstkosten: 69.920 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Selbstkosten 400 €, Gewinn 8 %, Skonto 3 %, Rabatt 20 %. Listenverkaufspreis netto?",
+     "be": 5,
+     "l": [
+      "BVP: 400 · 1,08 = 432,00 €",
+      "ZVP: 432 : 0,97 = 445,36 € (Skonto im Hundert)",
+      "LVP: 445,36 : 0,80 = 556,70 €",
+      "Nicht 3 % auf 432 draufrechnen",
+      "sondern durch 0,97 teilen"
+     ],
+     "e": ""
+    },
+    {
+     "t": "tf",
+     "q": "Skonto wird in der Verkaufskalkulation 'im Hundert' gerechnet: ZVP = BVP : (1 − Skontosatz).",
+     "a": true,
+     "e": "Der Kunde zieht den Skonto vom Zielpreis ab."
+    },
+    {
+     "t": "mc",
+     "q": "Was passiert mit den Fixkosten je Stück, wenn die Menge steigt?",
+     "o": [
+      "sie sinken",
+      "sie steigen",
+      "sie bleiben gleich",
+      "sie werden variabel"
+     ],
+     "a": 0,
+     "e": "Fixkostendegression."
+    },
+    {
+     "t": "auf",
+     "q": "320 Stunden kosten 24.800 €, 400 Stunden kosten 28.000 €. Variable Kosten je Stunde und Fixkosten?",
+     "be": 4,
+     "l": [
+      "Differenz: 3.200 € auf 80 Stunden",
+      "kv = 3.200 : 80 = 40 € je Stunde",
+      "Variabel bei 320 h: 12.800 €",
+      "Kf = 24.800 − 12.800 = 12.000 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "p = 20.000 €, kv = 10.000 €, Kf = 250.000 €. Ab welcher Menge ist man in der Gewinnzone?",
+     "be": 3,
+     "l": [
+      "db = 20.000 − 10.000 = 10.000 €",
+      "x = 250.000 : 10.000",
+      "= 25 Stück"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Kritik an der Vollkostenrechnung:",
+     "o": [
+      "Fixkosten lassen sich nicht verursachergerecht verteilen",
+      "Sie kennt keine Einzelkosten",
+      "Sie braucht keinen BAB",
+      "Sie ignoriert die Selbstkosten"
+     ],
+     "a": 0,
+     "e": "Deshalb: Teilkostenrechnung mit Deckungsbeitrag."
     }
    ],
    "lektion": [
@@ -4654,6 +4940,21 @@
      "t": "Engpass",
      "e": "Reichen die Maschinenminuten nicht, zählt nicht der DB je Stück, sondern der DB je Minute. Den höchsten zuerst produzieren.",
      "b": "6 € bei 3 min = 2 € je Minute"
+    },
+    {
+     "t": "Vier Sorten Kosten",
+     "e": "Grundkosten = auch Aufwand. Anderskosten = anderer Betrag. Zusatzkosten = gar kein Aufwand. Neutraler Aufwand = keine Kosten.",
+     "b": "Löhne, kalk. AfA, kalk. Unternehmerlohn, Spende."
+    },
+    {
+     "t": "Zuschlagssätze",
+     "e": "Gemeinkosten durch die passende Grundlage, mal 100. Material auf Fertigungsmaterial, Fertigung auf Fertigungslöhne, Verwaltung und Vertrieb auf HKU.",
+     "b": "MGK 40.000 : FM 500.000 = 8 %"
+    },
+    {
+     "t": "Verkaufspreis",
+     "e": "Selbstkosten + Gewinn. Dann Skonto und Rabatt rückwärts dazu: teilen, nicht draufrechnen.",
+     "b": "432 : 0,97 = 445,36. 445,36 : 0,80 = 556,70."
     }
    ]
   },
@@ -5850,6 +6151,733 @@
      "t": "Karl der Große",
      "e": "Frankenkönig, 800 Kaiser. Einhard hat über ihn geschrieben.",
      "b": "Heute gilt er als Begründer Europas."
+    }
+   ]
+  },
+  "vbr-fin": {
+   "name": "Wirtschaft: Finanzierung",
+   "icon": "F",
+   "fach": "vbr",
+   "anlass": "Finanzierung · VBR-KA 19.01.",
+   "ab": "2026-12-28",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "EK-Quote",
+     "EK : GK · 100"
+    ],
+    [
+     "Verschuldungsgrad",
+     "FK : EK · 100"
+    ],
+    [
+     "Deckungsgrad 1",
+     "EK : AV · 100"
+    ],
+    [
+     "Deckungsgrad 2",
+     "(EK + lfr. FK) : AV · 100"
+    ],
+    [
+     "Liquidität 1",
+     "fl. Mittel : kfr. Verb. · 100 (20 %)"
+    ],
+    [
+     "Liquidität 2",
+     "(fl. M. + kfr. Ford.) : kfr. Verb. (100 %)"
+    ],
+    [
+     "Liquidität 3",
+     "UV : kfr. Verb. · 100 (200 %)"
+    ],
+    [
+     "EK-Rentabilität",
+     "Gewinn : EK · 100"
+    ],
+    [
+     "GK-Rentabilität",
+     "(Gewinn + FK-Zins) : GK · 100"
+    ],
+    [
+     "Skonto-Jahreszins",
+     "Skonto · 360 : (Ziel − Skontofrist)"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Welche Bilanzseite zeigt, WOHER das Kapital kommt?",
+     "o": [
+      "Passiva (Finanzierung)",
+      "Aktiva (Investition)",
+      "Die GuV",
+      "Das Anlagevermögen"
+     ],
+     "a": 0,
+     "e": "Passiva = Herkunft, Aktiva = Verwendung."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist eine Investition?",
+     "o": [
+      "Verwendung von Kapital für Vermögen",
+      "Beschaffung von Kapital",
+      "Rückzahlung eines Kredits",
+      "Ausschüttung von Gewinn"
+     ],
+     "a": 0,
+     "e": "Geld wird in Vermögen gebunden."
+    },
+    {
+     "t": "mc",
+     "q": "Gewinne bleiben als Rücklage im Unternehmen. Welche Finanzierung?",
+     "o": [
+      "Innenfinanzierung mit Eigenkapital",
+      "Außenfinanzierung mit Eigenkapital",
+      "Innenfinanzierung mit Fremdkapital",
+      "Außenfinanzierung mit Fremdkapital"
+     ],
+     "a": 0,
+     "e": "Selbst erwirtschaftet = innen, gehört den Eigentümern = eigen."
+    },
+    {
+     "t": "mc",
+     "q": "Ein neuer Gesellschafter zahlt Geld ein. Welche Finanzierung?",
+     "o": [
+      "Beteiligungsfinanzierung (außen, eigen)",
+      "Kreditfinanzierung (außen, fremd)",
+      "Selbstfinanzierung (innen, eigen)",
+      "Finanzierung aus Rückstellungen"
+     ],
+     "a": 0,
+     "e": "Geld von außen, wird Eigenkapital."
+    },
+    {
+     "t": "mc",
+     "q": "Rückstellungen (z. B. für Pensionen) sind ...",
+     "o": [
+      "Innenfinanzierung mit Fremdkapital",
+      "Außenfinanzierung mit Fremdkapital",
+      "Innenfinanzierung mit Eigenkapital",
+      "Beteiligungsfinanzierung"
+     ],
+     "a": 0,
+     "e": "Das Geld ist noch im Betrieb, wird aber später geschuldet."
+    },
+    {
+     "t": "order",
+     "q": "Vom Lieferanten bis zum Geld: richtige Reihenfolge",
+     "o": [
+      "Rohstoffe werden geliefert",
+      "Lieferant wird bezahlt (ab jetzt ist Kapital gebunden)",
+      "Fertigung",
+      "Fertige Erzeugnisse liegen im Lager",
+      "Kunde bezahlt"
+     ],
+     "e": "Kapitalbedarf = Zeit zwischen eigener Zahlung und Kundenzahlung."
+    },
+    {
+     "t": "auf",
+     "q": "Rohstofflager 7 Tage, Produktion 14 Tage, Fertiglager 10 Tage, Kundenziel 30 Tage, Lieferantenziel 10 Tage. Tagesbedarf 150 Stück zu je 15 €. Kapitalbedarf für die Rohstoffe?",
+     "be": 4,
+     "l": [
+      "Alle Zeiten addieren: 7 + 14 + 10 + 30 = 61 Tage",
+      "Lieferantenziel abziehen: 61 − 10 = 51 Tage",
+      "Pro Tag: 150 · 15 € = 2.250 €",
+      "2.250 · 51 = 114.750 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Was senkt den Kapitalbedarf?",
+     "o": [
+      "Kürzeres Kundenziel",
+      "Längere Lagerdauer",
+      "Kürzeres Lieferantenziel",
+      "Längere Produktionsdauer"
+     ],
+     "a": 0,
+     "e": "Je früher der Kunde zahlt, desto kürzer ist Geld gebunden."
+    },
+    {
+     "t": "mc",
+     "q": "Goldene Bilanzregel: Anlagevermögen soll finanziert sein durch ...",
+     "o": [
+      "Eigenkapital und langfristiges Fremdkapital",
+      "kurzfristige Verbindlichkeiten",
+      "den Kontokorrentkredit",
+      "Lieferantenkredite"
+     ],
+     "a": 0,
+     "e": "Die Dauer der Finanzierung passt zur Dauer der Investition."
+    },
+    {
+     "t": "mc",
+     "q": "Eigenkapitalquote = ?",
+     "o": [
+      "EK : Gesamtkapital · 100",
+      "EK : FK · 100",
+      "FK : EK · 100",
+      "EK : Anlagevermögen · 100"
+     ],
+     "a": 0,
+     "e": "Quote immer am Gesamtkapital."
+    },
+    {
+     "t": "auf",
+     "q": "Flüssige Mittel 40.000 €, kurzfristige Forderungen 160.000 €, kurzfristige Verbindlichkeiten 200.000 €. Berechne Liquidität 1. und 2. Grades.",
+     "be": 4,
+     "l": [
+      "L1 = 40.000 : 200.000 · 100 = 20 %",
+      "L2 = (40.000 + 160.000) : 200.000 · 100",
+      "= 100 %",
+      "Beide erfüllen genau den Soll-Wert (20 % und 100 %)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Liquidität 1. Grades ist viel zu hoch (100 % statt 20 %). Was heißt das?",
+     "o": [
+      "Geld liegt ungenutzt, die Rentabilität leidet",
+      "Das Unternehmen ist überschuldet",
+      "Die Kunden zahlen zu spät",
+      "Die Eigenkapitalquote sinkt"
+     ],
+     "a": 0,
+     "e": "Sicher, aber Geld auf der Kasse verdient nichts."
+    },
+    {
+     "t": "mc",
+     "q": "Leverage-Effekt: Wann steigt die EK-Rentabilität durch mehr Fremdkapital?",
+     "o": [
+      "Wenn der FK-Zins kleiner ist als die GK-Rentabilität",
+      "Immer",
+      "Wenn der FK-Zins größer ist als die GK-Rentabilität",
+      "Nur ohne Gewinn"
+     ],
+     "a": 0,
+     "e": "Der Kredit muss mehr einbringen, als er kostet."
+    },
+    {
+     "t": "auf",
+     "q": "Gesamtkapital 100.000 €, davon 25.000 € EK und 75.000 € FK zu 9 %. Ertrag vor Zinsen 12.000 €. Berechne Gewinn, EK- und GK-Rentabilität.",
+     "be": 5,
+     "l": [
+      "Zinsen: 75.000 · 9 % = 6.750 €",
+      "Gewinn: 12.000 − 6.750 = 5.250 €",
+      "EK-Rentabilität: 5.250 : 25.000 = 21 %",
+      "GK-Rentabilität: (5.250 + 6.750) : 100.000 = 12 %",
+      "9 % Zins < 12 %: Der Hebel wirkt positiv"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Stille Selbstfinanzierung entsteht durch ...",
+     "o": [
+      "Unterbewertung von Vermögen oder Überbewertung von Schulden",
+      "Einzahlungen neuer Gesellschafter",
+      "offene Rücklagen in der Bilanz",
+      "einen Bankkredit"
+     ],
+     "a": 0,
+     "e": "Der Gewinn wird kleiner ausgewiesen und bleibt versteckt im Betrieb."
+    },
+    {
+     "t": "order",
+     "q": "Finanzierung aus Abschreibungen: der Kreislauf",
+     "o": [
+      "Maschine verliert an Wert (Abschreibung)",
+      "Abschreibung wird in den Verkaufspreis eingerechnet",
+      "Kunden zahlen: Geld fließt über die Umsatzerlöse zurück",
+      "Neue Maschine wird davon gekauft"
+     ],
+     "e": "Deshalb: Rückflussfinanzierung."
+    },
+    {
+     "t": "auf",
+     "q": "10 Maschinen zu je 10.000 €, Nutzungsdauer 5 Jahre, lineare Abschreibung. Wie viel wird pro Jahr freigesetzt und wie viele neue Maschinen kannst du nach Jahr 1 kaufen?",
+     "be": 3,
+     "l": [
+      "Eine Maschine: 10.000 : 5 = 2.000 € im Jahr",
+      "10 Maschinen: 20.000 €",
+      "20.000 : 10.000 = 2 neue Maschinen"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Lieferantenkredit: 30 Tage Ziel, 3 % Skonto bei Zahlung in 10 Tagen. Jahreszins, wenn du auf Skonto verzichtest?",
+     "o": [
+      "54 %",
+      "3 %",
+      "36 %",
+      "9 %"
+     ],
+     "a": 0,
+     "e": "3 % für 20 Tage: 3 · 360 : 20 = 54 %."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Sicherheit ist ein REALKREDIT (Sache haftet)?",
+     "o": [
+      "Sicherungsübereignung",
+      "Bürgschaft",
+      "Blankokredit",
+      "Zession"
+     ],
+     "a": 0,
+     "e": "Real = eine Sache oder ein Grundstück sichert den Kredit."
+    },
+    {
+     "t": "mc",
+     "q": "Sicherungsübereignung bedeutet ...",
+     "o": [
+      "Bank wird Eigentümer, du bleibst Besitzer",
+      "Du bleibst Eigentümer, die Bank bekommt die Sache",
+      "Ein Dritter zahlt, wenn du nicht zahlst",
+      "Du trittst Forderungen ab"
+     ],
+     "a": 0,
+     "e": "Du darfst die Sache weiter benutzen."
+    },
+    {
+     "t": "mc",
+     "q": "Zinsen + Tilgung zusammen sind jedes Jahr gleich hoch. Welches Darlehen?",
+     "o": [
+      "Annuitätendarlehen",
+      "Ratendarlehen",
+      "Fälligkeitsdarlehen",
+      "Kündigungsdarlehen"
+     ],
+     "a": 0,
+     "e": "Zinsanteil sinkt, Tilgungsanteil steigt."
+    },
+    {
+     "t": "mc",
+     "q": "Beim Ratendarlehen ist jedes Jahr gleich:",
+     "o": [
+      "die Tilgung",
+      "die Summe aus Zins und Tilgung",
+      "der Zinsbetrag",
+      "die Restschuld"
+     ],
+     "a": 0,
+     "e": "Tilgung fest, Zinsen sinken."
+    },
+    {
+     "t": "auf",
+     "q": "Darlehen 120.000 €, 10 % Zins, 10 gleiche Tilgungsraten. Zins und Zahlung im 1. und 2. Jahr?",
+     "be": 4,
+     "l": [
+      "Tilgung: 120.000 : 10 = 12.000 € jedes Jahr",
+      "Jahr 1: Zins 12.000 €, Zahlung 24.000 €, Rest 108.000 €",
+      "Jahr 2: Zins 10.800 €, Zahlung 22.800 €",
+      "Rest nach Jahr 2: 96.000 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Factoring ist ...",
+     "o": [
+      "der Verkauf von Forderungen an einen Factor",
+      "das Mieten von Anlagen",
+      "ein Kredit gegen Grundstück",
+      "die Ausgabe von Aktien"
+     ],
+     "a": 0,
+     "e": "Du bekommst dein Geld sofort."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Funktion übernimmt der Factor, wenn der Kunde nicht zahlen kann?",
+     "o": [
+      "Versicherungsfunktion",
+      "Dienstleistungsfunktion",
+      "Finanzierungsfunktion",
+      "Beteiligungsfunktion"
+     ],
+     "a": 0,
+     "e": "Er trägt das Ausfallrisiko."
+    },
+    {
+     "t": "mc",
+     "q": "Operate-Leasing: Wer trägt das Investitionsrisiko?",
+     "o": [
+      "der Leasinggeber",
+      "der Leasingnehmer",
+      "die Bank",
+      "der Hersteller bei jedem Vertrag"
+     ],
+     "a": 0,
+     "e": "Kurz und kündbar, also bleibt das Risiko beim Geber."
+    },
+    {
+     "t": "tf",
+     "q": "Beim Financial-Leasing ist die Grundmietzeit unkündbar.",
+     "a": true,
+     "e": "40 bis 90 % der Nutzungsdauer, Risiko beim Nehmer."
+    },
+    {
+     "t": "auf",
+     "q": "Maschine 200.000 €. Leasing: Gebühr 10 % (Jahr 1), Jahre 1 bis 3 monatlich 3 % vom Kaufwert, Jahre 4 bis 8 jährlich 4 %. Kredit kostet insgesamt 239.000 €. Was ist günstiger?",
+     "be": 5,
+     "l": [
+      "Gebühr: 20.000 €",
+      "Jahre 1 bis 3: 6.000 · 36 = 216.000 €",
+      "Jahre 4 bis 8: 8.000 · 5 = 40.000 €",
+      "Leasing gesamt: 276.000 €",
+      "Kredit ist um 37.000 € günstiger"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Woher und wohin",
+     "e": "Passiva zeigt, woher das Geld kommt (Finanzierung). Aktiva zeigt, was damit passiert (Investition).",
+     "b": "Kredit 50.000 € = Passiva. Davon ein Lieferwagen = Aktiva."
+    },
+    {
+     "t": "Vier Felder",
+     "e": "Zwei Fragen: Kommt das Geld von innen oder außen? Gehört es den Eigentümern (Eigen) oder wird es geschuldet (Fremd)?",
+     "b": "Bankkredit: außen und fremd. Rücklage: innen und eigen."
+    },
+    {
+     "t": "Kapitalbedarf",
+     "e": "Zähle die Tage, die dein Geld feststeckt: Lager + Produktion + Fertiglager + Kundenziel − Lieferantenziel. Dann mal Tagesbedarf in Euro.",
+     "b": "51 Tage · 2.250 € = 114.750 €"
+    },
+    {
+     "t": "Liquidität und Rentabilität",
+     "e": "Liquidität: Kannst du zahlen? Rentabilität: Lohnt sich das Kapital? Zu viel Kasse ist sicher, bringt aber nichts.",
+     "b": "L1 = flüssige Mittel : kurzfristige Schulden, Soll 20 %."
+    },
+    {
+     "t": "Leverage",
+     "e": "Ein Kredit hebt deine EK-Rentabilität, wenn er weniger kostet, als das Kapital einbringt.",
+     "b": "Kapital bringt 12 %, Kredit kostet 9 %: gut. Kredit kostet 14 %: schlecht."
+    },
+    {
+     "t": "Darlehen, Factoring, Leasing",
+     "e": "Fälligkeit: alles am Ende. Raten: Tilgung gleich. Annuität: Zahlung gleich. Factoring: Forderungen verkaufen. Leasing: mieten statt kaufen.",
+     "b": "Annuität 20.000 €: erst 12.000 Zins + 8.000 Tilgung, dann 11.200 + 8.800."
+    }
+   ]
+  },
+  "vbr-pers": {
+   "name": "Wirtschaft: Personal",
+   "icon": "P",
+   "fach": "vbr",
+   "anlass": "Personalwesen · VBR-KA 19.01.",
+   "ab": "2026-12-28",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "Personenleistung",
+     "Stück je h · h je Woche · Wochen"
+    ],
+    [
+     "Bruttobedarf",
+     "Menge : Personenleistung"
+    ],
+    [
+     "Nettobedarf",
+     "Bedarf − Bestand am Ende"
+    ],
+    [
+     "Vorgabezeit",
+     "Rüstzeit + Ausführungszeit"
+    ],
+    [
+     "Netto",
+     "Brutto − Steuern − SV (AN)"
+    ],
+    [
+     "AG-Kosten",
+     "Brutto + SV (AG)"
+    ],
+    [
+     "Sätze AN",
+     "RV 9,3 · AV 1,3 · KV 7,3 + halber Zusatz · PV"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Die drei Fragen der Personalbedarfsplanung sind ...",
+     "o": [
+      "Wie viele, welche Art, wann",
+      "Wer, wo, warum",
+      "Lohn, Urlaub, Alter",
+      "Intern, extern, Zeitarbeit"
+     ],
+     "a": 0,
+     "e": "Anzahl, Art (Qualifikation), Zeitpunkt."
+    },
+    {
+     "t": "mc",
+     "q": "Planung über 5 Jahre und länger heißt ...",
+     "o": [
+      "strategisch",
+      "operativ",
+      "taktisch",
+      "summarisch"
+     ],
+     "a": 0,
+     "e": "Operativ bis 1 Jahr, taktisch bis 4 Jahre, dann strategisch."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Aufgabe ist 'Personalentwicklung'?",
+     "o": [
+      "Aus- und Fortbildung",
+      "Lohnabrechnung",
+      "Kantine und Betriebsrente",
+      "Stellenanzeigen schalten"
+     ],
+     "a": 0,
+     "e": "Entwicklung = Mitarbeiter fähiger machen."
+    },
+    {
+     "t": "auf",
+     "q": "Jahr 00: 50 Mitarbeiter fertigen 1.710.000 Teile in 45 Wochen zu 38 Stunden. Wie viele Teile schafft ein Mitarbeiter pro Stunde?",
+     "be": 3,
+     "l": [
+      "Stunden je Mitarbeiter: 45 · 38 = 1.710",
+      "Alle zusammen: 50 · 1.710 = 85.500 Stunden",
+      "1.710.000 : 85.500 = 20 Teile je Stunde"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Jahr 01: Leistung 22,5 Teile je Stunde, 40 Stunden je Woche, 45 Wochen, 2.308.500 Teile. Bestand am Jahresende: 45, am Jahresanfang: 50. Personalbedarf und Nettobedarf?",
+     "be": 5,
+     "l": [
+      "Ein Mitarbeiter: 22,5 · 40 · 45 = 40.500 Teile im Jahr",
+      "Bruttobedarf: 2.308.500 : 40.500 = 57",
+      "Nettobedarf: 57 − 45 = 12",
+      "davon Neubedarf 57 − 50 = 7",
+      "und Ersatzbedarf 50 − 45 = 5"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Ein Vorteil der INTERNEN Personalbeschaffung:",
+     "o": [
+      "schnell und günstig, die Person ist bekannt",
+      "viele Bewerber zur Auswahl",
+      "neue Ideen von außen",
+      "die Personalstärke steigt"
+     ],
+     "a": 0,
+     "e": "Dafür kommt niemand Neues dazu."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Nachteil der EXTERNEN Beschaffung:",
+     "o": [
+      "teurer und dauert länger",
+      "keine neuen Ideen",
+      "kleine Auswahl",
+      "Versetzungsprobleme"
+     ],
+     "a": 0,
+     "e": "Und man kennt die Person noch nicht."
+    },
+    {
+     "t": "order",
+     "q": "Vom freien Platz zum festen Mitarbeiter",
+     "o": [
+      "Stellenbeschreibung",
+      "Bewerbungen",
+      "Test und Vorstellungsgespräch",
+      "Einstellung",
+      "Probezeit"
+     ],
+     "e": "Erst beschreiben, was man sucht."
+    },
+    {
+     "t": "mc",
+     "q": "Vorgabezeit = ?",
+     "o": [
+      "Rüstzeit + Ausführungszeit",
+      "Grundzeit + Lohn",
+      "Arbeitszeit − Pausen",
+      "Erholungszeit + Urlaub"
+     ],
+     "a": 0,
+     "e": "Rüsten: vorbereiten. Ausführen: Grund-, Erholungs- und Verteilzeit."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Gang zur Toilette zählt zur ...",
+     "o": [
+      "Verteilzeit",
+      "Grundzeit",
+      "Erholungszeit",
+      "Rüstzeit"
+     ],
+     "a": 0,
+     "e": "Unregelmäßiges = Verteilzeit, Pause = Erholungszeit."
+    },
+    {
+     "t": "mc",
+     "q": "Analytische Arbeitsbewertung heißt:",
+     "o": [
+      "Arbeit in Anforderungen zerlegen und Punkte geben",
+      "die Arbeit als Ganzes einstufen",
+      "die Zeit mit der Stoppuhr messen",
+      "nach Alter bezahlen"
+     ],
+     "a": 0,
+     "e": "Summarisch wäre: als Ganzes."
+    },
+    {
+     "t": "auf",
+     "q": "Pförtner: 19 Punkte, Ausbildungsleiter: 43 Punkte. Lohngruppen: 16 bis 22 Punkte = 3, 41 bis 45 = 7, 46 bis 50 = 8. Welche Gruppen? Welches Verfahren ist das?",
+     "be": 3,
+     "l": [
+      "Pförtner: Lohngruppe 3",
+      "Ausbildungsleiter: Lohngruppe 7",
+      "Verfahren: analytisch (Punkte je Anforderung)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Wann passt Zeitlohn besser als Leistungslohn?",
+     "o": [
+      "wenn Qualität wichtiger ist als Menge",
+      "wenn möglichst viel Stück zählen",
+      "wenn man die Leistung genau messen kann",
+      "nur bei Akkord"
+     ],
+     "a": 0,
+     "e": "Ohne Zeitdruck wird sorgfältiger gearbeitet."
+    },
+    {
+     "t": "mc",
+     "q": "Akkordlohn bezahlt nach ...",
+     "o": [
+      "Stückzahl",
+      "Anwesenheit",
+      "Umsatzbeteiligung",
+      "Dienstjahren"
+     ],
+     "a": 0,
+     "e": "Akkord ist ein Leistungslohn."
+    },
+    {
+     "t": "mc",
+     "q": "Was wird vom Brutto als STEUER abgezogen?",
+     "o": [
+      "Lohnsteuer, Soli, Kirchensteuer",
+      "KV, RV, AV, PV",
+      "nur die Rentenversicherung",
+      "Unfallversicherung"
+     ],
+     "a": 0,
+     "e": "KV, RV, AV, PV sind Sozialversicherung."
+    },
+    {
+     "t": "mc",
+     "q": "Die Kirchensteuer in Sachsen ist 9 % ...",
+     "o": [
+      "von der Lohnsteuer",
+      "vom Bruttogehalt",
+      "vom Nettogehalt",
+      "von der Rentenversicherung"
+     ],
+     "a": 0,
+     "e": "Bei 250 € Lohnsteuer: 22,50 €."
+    },
+    {
+     "t": "mc",
+     "q": "Rentenversicherung 18,6 %: Wie viel zahlt der Arbeitnehmer?",
+     "o": [
+      "9,3 %",
+      "18,6 %",
+      "7,3 %",
+      "1,3 %"
+     ],
+     "a": 0,
+     "e": "Halbe-halbe mit dem Arbeitgeber."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Versicherung zahlt NUR der Arbeitgeber?",
+     "o": [
+      "Unfallversicherung",
+      "Krankenversicherung",
+      "Pflegeversicherung",
+      "Arbeitslosenversicherung"
+     ],
+     "a": 0,
+     "e": "Sie steht nicht auf deiner Abzugsliste."
+    },
+    {
+     "t": "tf",
+     "q": "Verdient jemand mehr als die Beitragsbemessungsgrenze, werden die Beiträge nur bis zur Grenze berechnet.",
+     "a": true,
+     "e": "KV/PV bis 5.812,50 €, RV/AV bis 8.450 €."
+    },
+    {
+     "t": "auf",
+     "q": "Brutto 2.500 €, Lohnsteuer 250 €, Kirchensteuer 9 %. AN-Anteile: PV 2,9 %, AV 1,3 %, RV 9,3 %, KV 7,8 %. Netto?",
+     "be": 6,
+     "l": [
+      "Kirchensteuer: 9 % von 250 = 22,50 €",
+      "PV: 2,9 % von 2.500 = 72,50 €",
+      "AV: 32,50 €, RV: 232,50 €, KV: 195,00 €",
+      "Alle Abzüge: 250 + 22,50 + 72,50 + 32,50 + 232,50 + 195 = 805 €",
+      "Netto: 2.500 − 805 = 1.695 €"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Brutto 2.500 €. AG-Anteile: RV 9,3 %, AV 1,3 %, KV 7,8 %, PV 1,3 %. Was kostet der Mitarbeiter den Arbeitgeber?",
+     "be": 4,
+     "l": [
+      "RV 232,50 € + AV 32,50 €",
+      "KV 195,00 € + PV 32,50 €",
+      "AG-Anteil: 492,50 €",
+      "Personalkosten: 2.500 + 492,50 = 2.992,50 €"
+     ],
+     "e": ""
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Sechs Aufgaben",
+     "e": "Planen, beschaffen, einsetzen, entwickeln, verwalten, Soziales.",
+     "b": "Neue Kraft: planen, suchen, einarbeiten, schulen, abrechnen."
+    },
+    {
+     "t": "Personalbedarf",
+     "e": "Erst: Was schafft EINE Person im Jahr? Dann: Menge geteilt durch diese Zahl. Netto = Bedarf − Bestand am Ende.",
+     "b": "22,5 · 40 · 45 = 40.500. 2.308.500 : 40.500 = 57."
+    },
+    {
+     "t": "Arbeit bewerten",
+     "e": "Analytisch: zerlegen und Punkte zählen. Summarisch: als Ganzes einer Gruppe zuordnen.",
+     "b": "19 Punkte = Lohngruppe 3."
+    },
+    {
+     "t": "Vom Brutto zum Netto",
+     "e": "Erst Steuern (Lohnsteuer, davon 9 % Kirche), dann die vier Versicherungen. Was übrig ist, ist netto.",
+     "b": "2.500 € brutto, 805 € Abzüge, 1.695 € netto."
+    },
+    {
+     "t": "Was der Chef zahlt",
+     "e": "Brutto plus seinen Anteil zur Sozialversicherung = Personalkosten.",
+     "b": "2.500 + 492,50 = 2.992,50 €"
     }
    ]
   }

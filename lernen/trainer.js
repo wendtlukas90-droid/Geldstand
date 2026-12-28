@@ -94,7 +94,32 @@
         if (lv < 3) return { q: `Kapazität ${kap} Stunden, gearbeitet ${N(ist)} Stunden. Beschäftigungsgrad in %?`, felder: ["%"], soll: [pz],
           weg: ["Ist durch Kapazität, mal 100.", `${N(ist)} : ${kap} · 100 = ${pz} %`] };
         return { q: `Kapazität ${kap} Stunden, Beschäftigungsgrad ${pz} %. Wie viele Stunden wurde gearbeitet?`, felder: ["Stunden"], soll: [ist],
-          weg: ["Ist = Kapazität · Grad : 100.", `${kap} · ${pz} : 100 = ${N(ist)} Stunden`] }; } }
+          weg: ["Ist = Kapazität · Grad : 100.", `${kap} · ${pz} : 100 = ${N(ist)} Stunden`] }; } },
+    { id: "vk", fach: "vbr", name: "Verkaufspreis", stufen: ["Barpreis mit Gewinn", "Mit Skonto", "Mit Skonto und Rabatt"],
+      neu(lv) { const E = x => Math.round(x * 100) / 100, sk = z(2, 40) * 50, g = w([4, 5, 8, 10, 20]), bvp = E(sk * (100 + g) / 100);
+        if (lv === 1) return { q: `Selbstkosten ${sk} €, Gewinnzuschlag ${g} %. Barverkaufspreis?`, felder: ["€"], soll: [bvp], weg: ["Gewinn kommt auf die Selbstkosten drauf.", `${sk} · ${N((100 + g) / 100)} = ${N(bvp)} €`] };
+        const s = w([2, 3]), zvp = E(bvp * 100 / (100 - s));
+        if (lv === 2) return { q: `Barverkaufspreis ${N(bvp)} €, Skonto ${s} %. Zielverkaufspreis? (auf Cent)`, felder: ["€"], soll: [zvp], falle: [[[E(bvp * (100 + s) / 100)], "Skonto wird im Hundert gerechnet: teilen, nicht draufschlagen."]],
+          weg: [`Der Barpreis sind ${100 - s} % vom Zielpreis.`, `${N(bvp)} : ${N((100 - s) / 100)} = ${N(zvp)} €`] };
+        const r = w([5, 10, 20]), lvp = E(zvp * 100 / (100 - r));
+        return { q: `Selbstkosten ${sk} €, Gewinn ${g} %, Skonto ${s} %, Rabatt ${r} %. Listenpreis netto? (nach jedem Schritt auf Cent)`, felder: ["€"], soll: [lvp],
+          weg: [`Barpreis: ${sk} · ${N((100 + g) / 100)} = ${N(bvp)} €`, `Zielpreis: ${N(bvp)} : ${N((100 - s) / 100)} = ${N(zvp)} €`, `Listenpreis: ${N(zvp)} : ${N((100 - r) / 100)} = ${N(lvp)} €`] }; } },
+    { id: "zs", fach: "vbr", name: "Zuschlagssätze", stufen: ["MGK-Satz", "FGK-Satz", "Selbstkosten"],
+      neu(lv) { const fm = z(2, 20) * 1000, fl = z(2, 20) * 1000, m = w([5, 8, 10, 20, 50]), f = w([80, 100, 120, 150, 200]), mgk = fm * m / 100, fgk = fl * f / 100;
+        if (lv === 1) return { q: `Fertigungsmaterial ${fm} €, Materialgemeinkosten ${mgk} €. MGK-Zuschlagssatz in %?`, felder: ["%"], soll: [m], weg: ["Gemeinkosten durch Grundlage, mal 100.", `${mgk} : ${fm} · 100 = ${m} %`] };
+        if (lv === 2) return { q: `Fertigungslöhne ${fl} €, Fertigungsgemeinkosten ${fgk} €. FGK-Zuschlagssatz in %?`, felder: ["%"], soll: [f], weg: ["FGK bezieht sich auf die Fertigungslöhne.", `${fgk} : ${fl} · 100 = ${f} %`] };
+        const hk = fm + mgk + fl + fgk, vv = w([10, 15, 20]), skk = Math.round(hk * (100 + vv)) / 100;
+        return { q: `FM ${fm} €, MGK ${m} %, FL ${fl} €, FGK ${f} %, Verwaltung und Vertrieb zusammen ${vv} %. Selbstkosten?`, felder: ["€"], soll: [skk],
+          weg: [`Materialkosten: ${fm} + ${mgk} = ${fm + mgk} €`, `Fertigungskosten: ${fl} + ${fgk} = ${fl + fgk} €`, `Herstellkosten: ${hk} €`, `Selbstkosten: ${hk} · ${N((100 + vv) / 100)} = ${N(skk)} €`] }; } },
+    { id: "kz", fach: "vbr", name: "Finanzkennzahlen", stufen: ["EK-Quote", "Liquidität", "Leverage"],
+      neu(lv) { if (lv === 1) { const gk = z(2, 20) * 100000, q = w([20, 25, 30, 40, 50, 60]), ek = gk * q / 100;
+          return { q: `Eigenkapital ${ek} €, Gesamtkapital ${gk} €. Eigenkapitalquote in %?`, felder: ["%"], soll: [q], weg: ["EK durch Gesamtkapital, mal 100.", `${ek} : ${gk} · 100 = ${q} %`] }; }
+        if (lv === 2) { const kv = z(2, 20) * 10000, a = w([10, 20, 30]), b = w([60, 80, 100]), fm = kv * a / 100, fo = kv * b / 100;
+          return { q: `Flüssige Mittel ${fm} €, kurzfristige Forderungen ${fo} €, kurzfristige Verbindlichkeiten ${kv} €. Liquidität 2. Grades in %?`, felder: ["%"], soll: [a + b], falle: [[[a], "Das ist Liquidität 1. Grades. Forderungen gehören dazu."]],
+            weg: ["(Flüssige Mittel + Forderungen) durch kurzfristige Schulden, mal 100.", `(${fm} + ${fo}) : ${kv} · 100 = ${a + b} %`] }; }
+        const ek = w([20000, 25000, 40000, 50000]), fk = 100000 - ek, i = w([6, 8, 9, 14]), e = w([10000, 12000, 15000]), zi = fk * i / 100, r = Math.round((e - zi) / ek * 10000) / 100;
+        return { q: `EK ${ek} €, FK ${fk} € zu ${i} %, Ertrag vor Zinsen ${e} €. EK-Rentabilität in %? (auf 2 Stellen, Verlust mit Minus)`, felder: ["%"], soll: [r],
+          weg: [`Zinsen: ${fk} · ${i} % = ${N(zi)} €`, `Gewinn: ${e} − ${N(zi)} = ${N(e - zi)} €`, `EK-Rentabilität: ${N(e - zi)} : ${ek} · 100 = ${N(r)} %`] }; } }
   ];
   const lies = s => { const t = String(s).trim().replace(/[−–]/g, "-").replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; };
   const F = {
@@ -103,6 +128,7 @@
     vielfach: [["parallel", "v = k · u"]], gerade: [["Gerade", "x = a + t · u"], ["Punktprobe", "P = a + t · u, überall dasselbe t?"]],
     ebene: [["Ebene", "n ∘ x = d"], ["Durchstoß", "g in E einsetzen, t lösen"]],
     ableit: [["Potenz", "a·xⁿ → a·n·xⁿ⁻¹"], ["Zahl ohne x", "fällt weg"], ["Extrema", "f'(x) = 0"]],
-    db: [["DB/Stück", "p − kv"], ["Gewinn", "DB·x − Kf"], ["Schwelle", "Kf : DB"]], bg: [["Grad", "Ist : Kapazität · 100"]] };
+    db: [["DB/Stück", "p − kv"], ["Gewinn", "DB·x − Kf"], ["Schwelle", "Kf : DB"]], bg: [["Grad", "Ist : Kapazität · 100"]],
+    vk: [["Barpreis", "SK + Gewinn"], ["Zielpreis", "BVP : (1 − Skonto)"], ["Listenpreis", "ZVP : (1 − Rabatt)"]], zs: [["MGK %", "MGK : FM · 100"], ["FGK %", "FGK : FL · 100"]], kz: [["EK-Quote", "EK : GK · 100"], ["Liquidität 2", "(Kasse + Ford.) : kfr. Verb. · 100"], ["EK-Rent.", "Gewinn : EK · 100"]] };
   g.TRAINER = { themen: T, formeln: F, lies, zahl: N };
 })(typeof window === "undefined" ? global : window);
