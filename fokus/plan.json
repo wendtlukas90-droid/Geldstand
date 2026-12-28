@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28 12:15",
+ "stand": "2026-12-28 18:20",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -434,14 +434,9 @@
      "von gestern: Geraden und Ebenen ohne Vorlage"
     ],
     [
-     "18:15",
-     "Rossmann",
-     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel, danach direkt zum Fußball"
-    ],
-    [
      "19:00",
      "Sport: Fußball",
-     "direkt von Rossmann, Abendessen erst danach"
+     "18:45 losfahren, Abendessen erst danach"
     ]
    ],
    "packen": [
@@ -549,6 +544,11 @@
      "12:30",
      "Lernen: Mathe Vektoren, 30 min",
      "zuerst 5 min: Was ist gegeben, was gesucht? nur was noch nicht klappt"
+    ],
+    [
+     "14:00",
+     "Rossmann",
+     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel"
     ]
    ],
    "packen": []

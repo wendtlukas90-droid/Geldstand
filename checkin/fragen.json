@@ -117,16 +117,12 @@
     ]
    },
    {
-    "id": "28-ross",
+    "id": "28-emma",
     "zeit": "20:45",
-    "thema": "Einkauf",
-    "typ": "auswahl",
-    "text": "Feuchtigkeitscreme und Duschgel besorgt?",
-    "optionen": [
-     "Ja, beides",
-     "Nur eins davon",
-     "Nein, neu einplanen"
-    ]
+    "thema": "Neujahr",
+    "typ": "text",
+    "text": "Deine Notiz zum 01.01. brach ab: Wann machst du von Emma los und was soll ich dann einplanen?",
+    "hinweis": "„Weiß noch nicht“ reicht auch"
    },
    {
     "id": "28-feier",
