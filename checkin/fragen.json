@@ -1,76 +1,5 @@
 {
  "tage": {
-  "2026-12-28": [
-   {
-    "id": "28-mathe",
-    "zeit": "14:15",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Mathe Winkel und Abstände: Wie lief es?",
-    "optionen": [
-     "Gut",
-     "Ging so",
-     "Nochmal üben",
-     "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "28-web",
-    "zeit": "14:15",
-    "thema": "Webseite",
-    "typ": "text",
-    "text": "Was fehlt bei der Informatik-Webseite noch?",
-    "hinweis": "Stichpunkte reichen, Abgabe Mo 04.01. 18:00"
-   },
-   {
-    "id": "28-vbr",
-    "zeit": "14:30",
-    "thema": "VBR",
-    "typ": "auswahl",
-    "text": "VBR-Hefter fotografiert und im Schul-Chat hochgeladen?",
-    "optionen": [
-     "Ja, alles",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "28-termine",
-    "zeit": "14:30",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Gibt es diese Woche noch neue Termine oder Pläne mit Freunden?",
-    "hinweis": "„Nein“ reicht auch"
-   },
-   {
-    "id": "28-mathe-nach",
-    "zeit": "15:30",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Mathe von gestern (20 min) nachgeholt?",
-    "optionen": [
-     "Ja",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "28-emma",
-    "zeit": "20:45",
-    "thema": "Neujahr",
-    "typ": "text",
-    "text": "Deine Notiz zum 01.01. brach ab: Wann machst du von Emma los und was soll ich dann einplanen?",
-    "hinweis": "„Weiß noch nicht“ reicht auch"
-   },
-   {
-    "id": "28-feier",
-    "zeit": "20:45",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Rückrundenfeier am 23.01.: Ab wann und bis wann ungefähr?",
-    "hinweis": "„Weiß noch nicht“ reicht auch"
-   }
-  ],
   "2026-12-29": [
    {
     "id": "29-sport",
@@ -184,6 +113,73 @@
      "Teilweise",
      "Nein"
     ]
+   },
+   {
+    "id": "30-silvester",
+    "zeit": "15:50",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Silvester: Beine-Training steht um 08:40. Passt das oder lieber später?",
+    "optionen": [
+     "08:40 passt",
+     "Lieber 10:30",
+     "Lieber 12:00",
+     "Lieber 14:00"
+    ]
+   },
+   {
+    "id": "30-neujahr",
+    "zeit": "18:25",
+    "thema": "Neujahr",
+    "typ": "auswahl",
+    "text": "Am 01.01. gehst du gegen 14 Uhr bei Emma los. Was soll ich danach einplanen?",
+    "optionen": [
+     "Nur Joggen 16:45",
+     "Joggen + 20 min Mathe",
+     "Gar nichts"
+    ]
+   },
+   {
+    "id": "30-termine",
+    "zeit": "18:25",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Gibt es bis Sonntag noch neue Termine oder Pläne mit Freunden?",
+    "hinweis": "„Nein“ reicht auch"
+   }
+  ],
+  "2026-12-31": [
+   {
+    "id": "31-sport",
+    "zeit": "14:30",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Beine-Training geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "31-bus",
+    "zeit": "14:30",
+    "thema": "Busausweis",
+    "typ": "janein",
+    "text": "Neuen Busausweis eingesteckt?"
+   },
+   {
+    "id": "31-web",
+    "zeit": "15:30",
+    "thema": "Webseite",
+    "typ": "auswahl",
+    "text": "Webseite am Sa 02.01.: Reichen 30 min zum Fertigmachen und Hochladen?",
+    "optionen": [
+     "Ja",
+     "Lieber 60 min",
+     "Ist schon hochgeladen"
+    ],
+    "hinweis": "Abgabe Mo 04.01. 18:00"
    }
   ]
  }
