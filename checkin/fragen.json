@@ -123,19 +123,6 @@
     "hinweis": "Abgabe Mo 04.01. 18:00"
    },
    {
-    "id": "29-wecker",
-    "zeit": "18:25",
-    "thema": "Mittwoch",
-    "typ": "auswahl",
-    "text": "Wann willst du am Mittwoch aufstehen?",
-    "optionen": [
-     "08:00 wie geplant",
-     "09:00",
-     "10:00"
-    ],
-    "hinweis": "Joggen, Mathe und Bundespolizei rutschen dann mit"
-   },
-   {
     "id": "29-neujahr",
     "zeit": "18:25",
     "thema": "Neujahr",
