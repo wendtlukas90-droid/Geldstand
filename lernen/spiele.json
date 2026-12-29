@@ -7773,6 +7773,227 @@
      "b": "1.023 € − 2 % + 75 € = 1.077,54 €"
     }
    ]
+  },
+  "vbr-mix": {
+   "name": "Wirtschaft: Gemischt für die KA",
+   "icon": "G",
+   "fach": "vbr",
+   "anlass": "Alle fünf Themen gemischt · VBR-KA 19.01.",
+   "ab": "2026-12-29",
+   "bis": "2027-01-19",
+   "formeln": [
+    [
+     "Meldebestand",
+     "Reserve + Lieferzeit · Tagesverbrauch"
+    ],
+    [
+     "Ø Lager",
+     "Bestellmenge : 2 + Reserve"
+    ],
+    [
+     "Selbstkosten Handel",
+     "Bezugspreis + Handlungskosten"
+    ],
+    [
+     "Netto",
+     "Brutto : 1,19"
+    ],
+    [
+     "EK-Rentabilität",
+     "Gewinn : EK · 100"
+    ],
+    [
+     "GK-Rentabilität",
+     "(Gewinn + FK-Zinsen) : GK · 100"
+    ],
+    [
+     "Personalbedarf",
+     "Menge : (Leistung · Stunden · Wochen)"
+    ],
+    [
+     "db",
+     "p − kv"
+    ],
+    [
+     "Break-even",
+     "Kf : db"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Gesucht ist die Menge, ab der alle Kosten gedeckt sind. Welche Formel passt?",
+     "o": [
+      "Kf : db",
+      "Kf : p",
+      "db · x",
+      "Bestellmenge : 2 + Reserve"
+     ],
+     "a": 0,
+     "e": "Break-even: Fixkosten geteilt durch den Deckungsbeitrag je Stück."
+    },
+    {
+     "t": "mc",
+     "q": "In der Aufgabe stehen Lieferzeit, Tagesverbrauch und eiserne Reserve. Was kannst du damit ausrechnen?",
+     "o": [
+      "den Meldebestand",
+      "den Höchstbestand",
+      "die optimale Bestellmenge",
+      "den Einstandspreis"
+     ],
+     "a": 0,
+     "e": "Meldebestand = Reserve + Lieferzeit · Tagesverbrauch. Für den Höchstbestand fehlt die Bestellmenge."
+    },
+    {
+     "t": "mc",
+     "q": "In der Aufgabe stehen flüssige Mittel und kurzfristige Verbindlichkeiten. Welche Kennzahl ist gemeint?",
+     "o": [
+      "Liquidität 1. Grades",
+      "Eigenkapitalquote",
+      "Anlagendeckung 1",
+      "Umsatzrentabilität"
+     ],
+     "a": 0,
+     "e": "Flüssige Mittel : kurzfristige Verbindlichkeiten · 100, Soll im Unterricht 20 %."
+    },
+    {
+     "t": "mc",
+     "q": "Welches Paar gehört zusammen?",
+     "o": [
+      "Cash Cow: niedriges Wachstum, hoher Marktanteil",
+      "Star: niedriges Wachstum, niedriger Marktanteil",
+      "Poor Dog: hohes Wachstum, hoher Marktanteil",
+      "Question Mark: niedriges Wachstum, hoher Marktanteil"
+     ],
+     "a": 0,
+     "e": "Cash Cows bringen Geld und werden gehalten."
+    },
+    {
+     "t": "mc",
+     "q": "Die Produktion braucht 30 Leute, 26 sind am Jahresende noch da. Am Jahresanfang waren es 28. Wie groß ist der Ersatzbedarf?",
+     "o": [
+      "2",
+      "4",
+      "6",
+      "26"
+     ],
+     "a": 0,
+     "e": "Ersatzbedarf = 28 − 26 = 2. Neubedarf = 30 − 28 = 2. Zusammen Nettobedarf 4."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Kosten sind Zusatzkosten, haben also gar keinen Aufwand dahinter?",
+     "o": [
+      "kalkulatorischer Unternehmerlohn",
+      "kalkulatorische Abschreibung",
+      "Fertigungsmaterial",
+      "Löhne der Mitarbeiter"
+     ],
+     "a": 0,
+     "e": "Die kalkulatorische Abschreibung zählt zu den Anderskosten: Aufwand gibt es, nur in anderer Höhe."
+    },
+    {
+     "t": "tf",
+     "q": "Ein Lieferantenziel erhöht den Kapitalbedarf, ein Kundenziel senkt ihn.",
+     "a": false,
+     "e": "Genau andersherum: Zahlst du später, brauchst du weniger Kapital. Zahlt der Kunde später, brauchst du mehr."
+    },
+    {
+     "t": "tf",
+     "q": "Beim Einkauf wird erst der Rabatt abgezogen und danach der Skonto.",
+     "a": true,
+     "e": "Listenpreis − Rabatt = Zieleinkaufspreis, dann − Skonto = Bareinkaufspreis."
+    },
+    {
+     "t": "order",
+     "q": "Ein Produkt durch den Betrieb: vom Einkauf bis zum Gewinn",
+     "o": [
+      "Einstandspreis des Materials ausrechnen",
+      "Herstellkosten ausrechnen",
+      "Selbstkosten ausrechnen",
+      "Gewinn aufschlagen",
+      "Skonto und Rabatt für den Kunden einrechnen"
+     ],
+     "e": "Einkauf (Material) kommt vor der Kalkulation (KLR), der Kundenpreis ganz zum Schluss."
+    },
+    {
+     "t": "auf",
+     "q": "Material: Tagesverbrauch 250 Stück, Lieferzeit 6 Tage, eiserne Reserve 900 Stück, Bestellmenge 8.000 Stück. Berechne Meldebestand, Höchstbestand und durchschnittlichen Lagerbestand.",
+     "be": 6,
+     "l": [
+      "Gegeben: 250 je Tag, 6 Tage, Reserve 900, Bestellmenge 8.000",
+      "Meldebestand: 900 + 6 · 250 = 2.400 Stück",
+      "Höchstbestand: 900 + 8.000 = 8.900 Stück",
+      "Ø Lager: 8.000 : 2 + 900 = 4.900 Stück"
+     ],
+     "e": "Die Reserve steckt in allen drei Formeln."
+    },
+    {
+     "t": "auf",
+     "q": "Marketing: Bezugspreis 40 €, Handlungskostenzuschlag 50 %, Verkaufspreis 89,25 € brutto, USt 19 %. Wie hoch ist der Gewinn in Euro und in Prozent der Selbstkosten?",
+     "be": 5,
+     "l": [
+      "Selbstkosten: 40 · 1,50 = 60 €",
+      "Netto: 89,25 : 1,19 = 75 €",
+      "Gewinn: 75 − 60 = 15 €",
+      "In Prozent: 15 : 60 · 100 = 25 %"
+     ],
+     "e": "Erst die Umsatzsteuer raus, dann vergleichen."
+    },
+    {
+     "t": "auf",
+     "q": "Finanzierung: Eigenkapital 200.000 €, Fremdkapital 300.000 € zu 6 %. Ertrag vor Zinsen 50.000 €. Berechne Gewinn, EK- und GK-Rentabilität. Wirkt der Hebel positiv?",
+     "be": 7,
+     "l": [
+      "Zinsen: 300.000 · 6 % = 18.000 €",
+      "Gewinn: 50.000 − 18.000 = 32.000 €",
+      "EK-Rentabilität: 32.000 : 200.000 · 100 = 16 %",
+      "GK-Rentabilität: (32.000 + 18.000) : 500.000 · 100 = 10 %",
+      "6 % Zins ist kleiner als 10 %: Der Hebel wirkt positiv"
+     ],
+     "e": "Leverage: FK-Zins mit der GK-Rentabilität vergleichen."
+    },
+    {
+     "t": "auf",
+     "q": "Personal: Ein Mitarbeiter schafft 20 Teile je Stunde, 40 Stunden je Woche, 45 Wochen. Geplant sind 1.440.000 Teile, 34 Mitarbeiter sind da. Berechne Bruttobedarf und Nettobedarf.",
+     "be": 5,
+     "l": [
+      "Ein Mitarbeiter im Jahr: 20 · 40 · 45 = 36.000 Teile",
+      "Bruttobedarf: 1.440.000 : 36.000 = 40",
+      "Nettobedarf: 40 − 34 = 6 Mitarbeiter"
+     ],
+     "e": "Erst ausrechnen, was eine Person im Jahr schafft."
+    },
+    {
+     "t": "auf",
+     "q": "KLR: p = 50 €, kv = 30 €, Kf = 60.000 €. Berechne den Break-even und den Gewinn bei 4.000 Stück.",
+     "be": 5,
+     "l": [
+      "db = 50 − 30 = 20 €",
+      "Break-even: 60.000 : 20 = 3.000 Stück",
+      "DB bei 4.000 Stück: 20 · 4.000 = 80.000 €",
+      "Gewinn: 80.000 − 60.000 = 20.000 €"
+     ],
+     "e": "Gewinn = DB − Kf."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Erst das Thema erkennen",
+     "e": "Lies, welche Größen gegeben sind. Sie verraten dir das Thema und die Formel.",
+     "b": "Lieferzeit und Reserve: Material. p, kv und Kf: KLR."
+    },
+    {
+     "t": "Dann gegeben und gesucht",
+     "e": "Schreib beides untereinander, bevor du rechnest.",
+     "b": "Gegeben: p 50 €, kv 30 €, Kf 60.000 €. Gesucht: Break-even."
+    },
+    {
+     "t": "Zum Schluss prüfen",
+     "e": "Passt die Einheit, und ist die Zahl realistisch?",
+     "b": "Break-even in Stück, Rentabilität in Prozent."
+    }
+   ]
   }
  },
  "pruefungen": [
