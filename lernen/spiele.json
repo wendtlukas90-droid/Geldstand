@@ -1730,8 +1730,8 @@
   },
   "bpol": {
    "name": "Bundespolizei: Wissen",
-   "icon": "🚓",
-   "anlass": "Assessment-Center Lübeck Do 28.01.",
+   "icon": "P",
+   "anlass": "Assessment-Center Do 28.01.",
    "ab": "2026-12-15",
    "bis": "2027-01-28",
    "fragen": [
@@ -1835,9 +1835,240 @@
      "a": 0,
      "e": "20 Minuten Vorbereitung, dann 5 Minuten Vortrag.",
      "boss": true
+    },
+    {
+     "t": "mc",
+     "q": "Wer führt das Bundesministerium des Innern (Stand Ende 2026)?",
+     "o": [
+      "Alexander Dobrindt",
+      "Nancy Faeser",
+      "Boris Pistorius",
+      "Horst Seehofer"
+     ],
+     "a": 0,
+     "e": "Seit Mai 2025 im Amt. Kurz vor dem 28.01. nochmal prüfen."
+    },
+    {
+     "t": "mc",
+     "q": "Welche Aufgabe hat die Bundespolizei an Bahnhöfen?",
+     "o": [
+      "Bahnpolizei",
+      "Fahrkarten kontrollieren",
+      "Züge fahren",
+      "nur Parkplätze bewachen"
+     ],
+     "a": 0,
+     "e": "Sicherheit auf dem Gebiet der Bahnanlagen."
+    },
+    {
+     "t": "mc",
+     "q": "Was macht die Bundespolizei an Flughäfen?",
+     "o": [
+      "Luftsicherheit und Grenzkontrolle",
+      "Flugzeuge warten",
+      "Tickets verkaufen",
+      "den Tower leiten"
+     ],
+     "a": 0,
+     "e": "Kontrolle von Personen und Gepäck, Grenzübertritte."
+    },
+    {
+     "t": "mc",
+     "q": "Die Bundespolizei schützt auch ...",
+     "o": [
+      "Bundesorgane in Berlin",
+      "Rathäuser",
+      "Schulen",
+      "private Firmen"
+     ],
+     "a": 0,
+     "e": "Zum Beispiel Bundeskanzleramt und Ministerien."
+    },
+    {
+     "t": "mc",
+     "q": "Wer ist auf Nord- und Ostsee im Einsatz?",
+     "o": [
+      "Bundespolizei See",
+      "nur die Landespolizei Bayern",
+      "das THW",
+      "der Zoll allein"
+     ],
+     "a": 0,
+     "e": "Aufgaben auf See gehören dazu."
+    },
+    {
+     "t": "tf",
+     "q": "Die GSG 9 gehört zur Bundespolizei.",
+     "a": true,
+     "e": "Spezialeinheit, gegründet 1972 nach dem Attentat von München."
+    },
+    {
+     "t": "tf",
+     "q": "Die Bundeswehr ist Teil der Bundespolizei.",
+     "a": false,
+     "e": "Bundeswehr: Verteidigung. Polizei: innere Sicherheit."
+    },
+    {
+     "t": "mc",
+     "q": "Seit wann gibt es das neu gefasste Bundespolizeigesetz?",
+     "o": [
+      "Ende Oktober 2026",
+      "1951",
+      "2005",
+      "2015"
+     ],
+     "a": 0,
+     "e": "Das alte Gesetz von 1994 wurde komplett ersetzt."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist im neuen BPolG von 2026 neu geregelt?",
+     "o": [
+      "Drohnenabwehr",
+      "Einkommensteuer",
+      "Schulpflicht",
+      "Rentenalter"
+     ],
+     "a": 0,
+     "e": "Außerdem mehr Kontrollrechte an Bahnhöfen und KI-gestützte Videoauswertung."
+    },
+    {
+     "t": "mc",
+     "q": "Was darf die Bundespolizei seit dem neuen Gesetz selbst beantragen?",
+     "o": [
+      "Abschiebungshaft beim Gericht",
+      "neue Steuern",
+      "Schulferien",
+      "Bundestagswahlen"
+     ],
+     "a": 0,
+     "e": "Die Entscheidung trifft weiter ein Gericht."
+    },
+    {
+     "t": "mc",
+     "q": "Warum gibt es wieder Kontrollen an den Binnengrenzen?",
+     "o": [
+      "gegen irreguläre Migration und Schleuser",
+      "um Maut zu kassieren",
+      "wegen der Zeitumstellung",
+      "weil Schengen abgeschafft ist"
+     ],
+     "a": 0,
+     "e": "Vorübergehend, wird immer wieder verlängert. Schengen gilt weiter."
+    },
+    {
+     "t": "mc",
+     "q": "Was ist der Schengen-Raum?",
+     "o": [
+      "Länder ohne regelmäßige Grenzkontrollen untereinander",
+      "alle Länder mit Euro",
+      "die NATO",
+      "nur Deutschland und Frankreich"
+     ],
+     "a": 0,
+     "e": "Außengrenzen werden kontrolliert, innen normalerweise nicht."
+    },
+    {
+     "t": "order",
+     "q": "Gewaltenteilung: ordne Gesetz machen, ausführen, Recht sprechen",
+     "o": [
+      "Legislative",
+      "Exekutive",
+      "Judikative"
+     ],
+     "e": "Polizei gehört zur Exekutive."
+    },
+    {
+     "t": "mc",
+     "q": "Zu welcher Gewalt gehört die Polizei?",
+     "o": [
+      "Exekutive",
+      "Legislative",
+      "Judikative",
+      "zu keiner"
+     ],
+     "a": 0,
+     "e": "Sie führt Gesetze aus."
+    },
+    {
+     "t": "mc",
+     "q": "Welcher Artikel des Grundgesetzes schützt die Menschenwürde?",
+     "o": [
+      "Artikel 1",
+      "Artikel 5",
+      "Artikel 20",
+      "Artikel 100"
+     ],
+     "a": 0,
+     "e": "Gilt für jeden, auch für Tatverdächtige."
+    },
+    {
+     "t": "mc",
+     "q": "Was bedeutet Verhältnismäßigkeit?",
+     "o": [
+      "geeignet, erforderlich und angemessen",
+      "immer das härteste Mittel",
+      "alle gleich bestrafen",
+      "nur mit Befehl handeln"
+     ],
+     "a": 0,
+     "e": "Das mildeste Mittel, das wirkt. Sehr beliebt im Interview."
+    },
+    {
+     "t": "mc",
+     "q": "Wer hat in Deutschland das Gewaltmonopol?",
+     "o": [
+      "der Staat",
+      "jeder Bürger",
+      "private Sicherheitsdienste",
+      "Vereine"
+     ],
+     "a": 0,
+     "e": "Darum ist die Polizei an Recht und Gesetz gebunden."
+    },
+    {
+     "t": "mc",
+     "q": "Wie lange dauert das Studium für den gehobenen Dienst?",
+     "o": [
+      "3 Jahre",
+      "6 Monate",
+      "1 Jahr",
+      "8 Jahre"
+     ],
+     "a": 0,
+     "e": "Duales Studium an der Hochschule des Bundes, Theorie und Praxis."
+    },
+    {
+     "t": "mc",
+     "q": "Mit welchem Dienstgrad beginnt man nach dem Studium (gehobener Dienst)?",
+     "o": [
+      "Polizeikommissar",
+      "Polizeimeister",
+      "Polizeirat",
+      "Polizeipräsident"
+     ],
+     "a": 0,
+     "e": "Meister: mittlerer Dienst. Rat: höherer Dienst."
     }
    ],
-   "fach": "extra"
+   "fach": "extra",
+   "lektion": [
+    {
+     "t": "Wer ist die Bundespolizei?",
+     "e": "Polizei des Bundes, gehört zum Innenministerium. 1951 als Bundesgrenzschutz gegründet, seit 2005 Bundespolizei.",
+     "b": "Zentrale in Potsdam, Akademie in Lübeck."
+    },
+    {
+     "t": "Die großen Aufgaben",
+     "e": "Grenze, Bahn, Flughafen, See, Schutz von Bundesorganen, Hilfe bei Großlagen, Einsätze im Ausland.",
+     "b": "Merke: Grenze, Gleis, Gate."
+    },
+    {
+     "t": "Aktuell",
+     "e": "Neues Bundespolizeigesetz seit Oktober 2026: Drohnenabwehr, mehr Rechte an Bahnhöfen, KI bei Videos, Abschiebungshaft beantragen.",
+     "b": "Dazu die Grenzkontrollen."
+    }
+   ]
   },
   "mathe-t8": {
    "name": "Mathe: Optimierung & Abstände",
@@ -7822,6 +8053,393 @@
      "e": "Passt die Einheit, und ist die Zahl realistisch?",
      "b": "Break-even in Stück, Rentabilität in Prozent."
     }
+   ]
+  },
+  "bpol-gd": {
+   "name": "Bundespolizei: Gruppendiskussion",
+   "icon": "P",
+   "anlass": "20 Minuten, ohne Vorbereitung",
+   "ab": "2026-12-30",
+   "bis": "2027-01-28",
+   "fach": "extra",
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Was wird in der Gruppendiskussion bewertet?",
+     "o": [
+      "Sozialverhalten, Argumentation, Durchsetzung",
+      "nur Fachwissen",
+      "wer am lautesten ist",
+      "deine Schrift"
+     ],
+     "a": 0,
+     "e": "So steht es in der Einladung."
+    },
+    {
+     "t": "mc",
+     "q": "Die Runde schweigt am Anfang. Was tust du?",
+     "o": [
+      "kurz strukturieren: Was klären wir zuerst?",
+      "warten",
+      "sofort deine Lösung durchdrücken",
+      "aus dem Fenster schauen"
+     ],
+     "a": 0,
+     "e": "Wer ordnet, führt, ohne zu dominieren."
+    },
+    {
+     "t": "mc",
+     "q": "Jemand wird ständig unterbrochen. Was sagst du?",
+     "o": [
+      "„Lass ihn kurz ausreden, dann ich.“",
+      "nichts",
+      "„Sei still.“",
+      "selbst auch unterbrechen"
+     ],
+     "a": 0,
+     "e": "Zeigt Sozialverhalten und Durchsetzung zugleich."
+    },
+    {
+     "t": "mc",
+     "q": "Du bist anderer Meinung. Wie startest du?",
+     "o": [
+      "„Ich verstehe den Punkt, sehe aber ...“",
+      "„Das ist Quatsch.“",
+      "„Egal.“",
+      "gar nicht widersprechen"
+     ],
+     "a": 0,
+     "e": "Erst anerkennen, dann begründen."
+    },
+    {
+     "t": "mc",
+     "q": "Ihr dreht euch im Kreis. Was hilft?",
+     "o": [
+      "zusammenfassen und zur Entscheidung führen",
+      "lauter werden",
+      "Thema wechseln",
+      "schweigen"
+     ],
+     "a": 0,
+     "e": "„Wir sind uns bei A einig, offen ist B.“"
+    },
+    {
+     "t": "mc",
+     "q": "Ein starkes Argument besteht aus ...",
+     "o": [
+      "Behauptung, Begründung, Beispiel",
+      "nur Behauptung",
+      "nur Gefühl",
+      "Lautstärke"
+     ],
+     "a": 0,
+     "e": "Das 3B-Schema."
+    },
+    {
+     "t": "order",
+     "q": "Baue einen Redebeitrag auf",
+     "o": [
+      "an den Vorredner anknüpfen",
+      "eigene Meinung",
+      "Begründung",
+      "Beispiel",
+      "Frage an die Gruppe"
+     ],
+     "e": "Anknüpfen und zurückgeben macht dich zum Teamplayer."
+    },
+    {
+     "t": "tf",
+     "q": "Wer am meisten redet, bekommt die beste Note.",
+     "a": false,
+     "e": "Lieber drei gute Beiträge als zehn leere."
+    },
+    {
+     "t": "tf",
+     "q": "Du darfst deine Meinung ändern, wenn ein Argument besser ist.",
+     "a": true,
+     "e": "Sag es offen: „Das überzeugt mich.“"
+    },
+    {
+     "t": "mc",
+     "q": "Ein Teilnehmer sagt gar nichts. Gute Reaktion:",
+     "o": [
+      "„Wie siehst du das?“",
+      "ignorieren",
+      "über ihn reden",
+      "seinen Teil übernehmen"
+     ],
+     "a": 0,
+     "e": "Andere einbinden zählt."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Deine Rolle",
+     "e": "Sei die Person, die ordnet, zuhört und trotzdem eine Meinung hat.",
+     "b": "„Ich fasse kurz zusammen ...“"
+    },
+    {
+     "t": "3B",
+     "e": "Behauptung, Begründung, Beispiel.",
+     "b": "„Mehr Polizei an Bahnhöfen, weil Präsenz abschreckt. Man sieht es beim Volksfest.“"
+    }
+   ],
+   "formeln": [
+    [
+     "3B",
+     "Behauptung, Begründung, Beispiel"
+    ],
+    [
+     "Widerspruch",
+     "„Verstehe, aber ...“"
+    ],
+    [
+     "Stocken",
+     "zusammenfassen"
+    ]
+   ]
+  },
+  "bpol-kv": {
+   "name": "Bundespolizei: Kurzvortrag",
+   "icon": "P",
+   "anlass": "20 Minuten Vorbereitung, 5 Minuten Vortrag",
+   "ab": "2026-12-30",
+   "bis": "2027-01-28",
+   "fach": "extra",
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wie lange bereitest du den Vortrag vor?",
+     "o": [
+      "20 Minuten",
+      "5 Minuten",
+      "1 Stunde",
+      "gar nicht"
+     ],
+     "a": 0,
+     "e": "Vortrag: 5 Minuten."
+    },
+    {
+     "t": "order",
+     "q": "Aufbau",
+     "o": [
+      "Begrüßung und Thema",
+      "Gliederung nennen",
+      "Hauptteil mit 2 bis 3 Punkten",
+      "eigene Meinung",
+      "Schluss und Dank"
+     ],
+     "e": "Immer gleich, dann musst du nur Inhalt finden."
+    },
+    {
+     "t": "order",
+     "q": "So nutzt du die 20 Minuten",
+     "o": [
+      "Thema zweimal lesen (2 Min)",
+      "Ideen sammeln (5 Min)",
+      "3 Punkte wählen und ordnen (3 Min)",
+      "Stichpunkte schreiben (5 Min)",
+      "leise durchsprechen (5 Min)"
+     ],
+     "e": "Nie ganze Sätze aufschreiben."
+    },
+    {
+     "t": "mc",
+     "q": "Du hast den Faden verloren. Was tust du?",
+     "o": [
+      "kurz Pause, Blick auf die Stichpunkte, weiter",
+      "entschuldigen und abbrechen",
+      "von vorne anfangen",
+      "schneller reden"
+     ],
+     "a": 0,
+     "e": "Eine Pause wirkt souverän."
+    },
+    {
+     "t": "mc",
+     "q": "Wie viele Hauptpunkte sind für 5 Minuten gut?",
+     "o": [
+      "2 bis 3",
+      "1",
+      "8",
+      "10"
+     ],
+     "a": 0,
+     "e": "Weniger, dafür mit Beispiel."
+    },
+    {
+     "t": "mc",
+     "q": "Guter Schlusssatz:",
+     "o": [
+      "Fazit in einem Satz, dann „Vielen Dank“",
+      "„Äh, das war's.“",
+      "einfach aufhören",
+      "ein neues Thema"
+     ],
+     "a": 0,
+     "e": "Den ersten und letzten Satz auswendig vorbereiten."
+    },
+    {
+     "t": "tf",
+     "q": "Ablesen vom Zettel ist in Ordnung.",
+     "a": false,
+     "e": "Geprüft wird freies Sprechen."
+    },
+    {
+     "t": "tf",
+     "q": "Eine kurze Pause ist besser als „ähm“.",
+     "a": true,
+     "e": "Übe das bei den Aufnahmen."
+    },
+    {
+     "t": "mc",
+     "q": "Was tun mit den Händen?",
+     "o": [
+      "ruhig, etwa auf Bauchhöhe, mitreden lassen",
+      "in die Taschen",
+      "verschränken",
+      "Stift klicken"
+     ],
+     "a": 0,
+     "e": "Beide Füße fest auf den Boden."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Gerüst",
+     "e": "Thema, Gliederung, 2 bis 3 Punkte, Meinung, Schluss.",
+     "b": "„Ich spreche über ... Erstens, zweitens, drittens. Mein Fazit: ...“"
+    },
+    {
+     "t": "Ideen finden",
+     "e": "Frag: Wen betrifft es? Vorteile? Nachteile? Was heißt das für die Polizei?",
+     "b": "Videoüberwachung: Bürger, Sicherheit, Datenschutz, Einsatz."
+    }
+   ],
+   "formeln": [
+    [
+     "Start",
+     "„Guten Tag, mein Thema ist ...“"
+    ],
+    [
+     "Übergang",
+     "„Damit komme ich zu ...“"
+    ],
+    [
+     "Ende",
+     "„Mein Fazit ... Vielen Dank.“"
+    ]
+   ]
+  },
+  "bpol-int": {
+   "name": "Bundespolizei: Interview",
+   "icon": "P",
+   "anlass": "etwa 30 Minuten, ohne Vorbereitung",
+   "ab": "2026-12-30",
+   "bis": "2027-01-28",
+   "fach": "extra",
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Wie antwortest du auf „Nennen Sie eine Schwäche“?",
+     "o": [
+      "echte Schwäche und was du dagegen tust",
+      "„Ich habe keine.“",
+      "„Ich bin zu perfekt.“",
+      "ausweichen"
+     ],
+     "a": 0,
+     "e": "Ehrlich und mit Lösung."
+    },
+    {
+     "t": "mc",
+     "q": "Was sollte ein gutes Beispiel enthalten?",
+     "o": [
+      "Situation, Aufgabe, dein Handeln, Ergebnis",
+      "nur das Ergebnis",
+      "was andere gemacht haben",
+      "eine Ausrede"
+     ],
+     "a": 0,
+     "e": "STAR."
+    },
+    {
+     "t": "mc",
+     "q": "„Warum die Bundespolizei und nicht die Landespolizei?“ Stark ist:",
+     "o": [
+      "eigene Aufgaben nennen, die dich reizen",
+      "„Die hat bessere Uniformen.“",
+      "„Egal, Hauptsache Polizei.“",
+      "„Weiß nicht.“"
+     ],
+     "a": 0,
+     "e": "Grenze, Bahn, Flughafen, bundesweit."
+    },
+    {
+     "t": "mc",
+     "q": "Bundesweite Verwendung heißt:",
+     "o": [
+      "du kannst überall in Deutschland eingesetzt werden",
+      "du bleibst sicher daheim",
+      "nur Ostdeutschland",
+      "du arbeitest im Ausland"
+     ],
+     "a": 0,
+     "e": "Du unterschreibst dazu eine Erklärung. Sag dein Ja klar."
+    },
+    {
+     "t": "mc",
+     "q": "Du weißt eine Frage nicht. Was sagst du?",
+     "o": [
+      "ehrlich sagen und erklären, wie du es herausfindest",
+      "etwas erfinden",
+      "schweigen",
+      "lachen"
+     ],
+     "a": 0,
+     "e": "Erfinden fällt auf."
+    },
+    {
+     "t": "mc",
+     "q": "Ein Kollege behandelt jemanden respektlos. Du ...",
+     "o": [
+      "sprichst es an und meldest es, wenn es ernst ist",
+      "schaust weg",
+      "machst mit",
+      "filmst für Social Media"
+     ],
+     "a": 0,
+     "e": "Die Menschenwürde gilt immer."
+    },
+    {
+     "t": "tf",
+     "q": "Auswendig gelernte Sätze wirken am besten.",
+     "a": false,
+     "e": "Stichpunkte im Kopf, frei sprechen."
+    },
+    {
+     "t": "tf",
+     "q": "Nachfragen, wenn man eine Frage nicht versteht, ist erlaubt.",
+     "a": true,
+     "e": "Besser als an der Frage vorbeizureden."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "STAR",
+     "e": "Situation, Aufgabe, Aktion, Resultat.",
+     "b": "„Im Praktikum fehlte jemand. Ich habe übernommen. Am Ende war alles fertig.“"
+    }
+   ],
+   "formeln": [
+    [
+     "STAR",
+     "Situation, Aufgabe, Aktion, Resultat"
+    ],
+    [
+     "Schwäche",
+     "ehrlich plus Gegenmittel"
+    ]
    ]
   }
  },

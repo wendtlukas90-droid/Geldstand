@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sprechen üben</title><meta name="theme-color" content="#0a0a0a">
+<style>
+body{margin:0;background:#0a0a0a;color:#f5f5f5;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:max(34px,calc(env(safe-area-inset-top) + 14px)) 16px 40px}
+main{max-width:640px;margin:auto}
+h1{font-size:22px;margin:14px 0}
+button,a.b{display:block;box-sizing:border-box;width:100%;text-align:left;background:#141414;color:#f5f5f5;border:1px solid #2b2b2b;border-radius:14px;padding:14px 16px;margin:8px 0;font:inherit;text-decoration:none;cursor:pointer}
+button.haupt{background:#f5f5f5;color:#0a0a0a;font-weight:600;text-align:center}
+button.auf{border-color:#ef4444;color:#ef4444;text-align:center}
+.karte{background:#141414;border:1px solid #2b2b2b;border-radius:14px;padding:16px;margin:10px 0}
+.q{font-size:20px;font-weight:600}
+.m,small{color:#8c8c8c;display:block}
+.gelb{color:#facc15}
+audio{width:100%;margin:8px 0}
+.zeit{font-size:40px;text-align:center;font-variant-numeric:tabular-nums}
+li{margin:6px 0}
+</style></head><body><main id="app"></main>
+<script>
+const INTERVIEW=[
+["Stellen Sie sich bitte kurz vor.","Wer du bist, Schule, was dich ausmacht, warum du hier bist. Etwa eine Minute."],
+["Warum möchten Sie zur Polizei?","Ein echter Auslöser, was dir an der Aufgabe wichtig ist, ein Beispiel."],
+["Warum zur Bundespolizei und nicht zur Landespolizei?","Grenze, Bahn, Flughafen, bundesweit. Was davon reizt dich und warum?"],
+["Was wissen Sie über die Aufgaben der Bundespolizei?","Grenzschutz, Bahnpolizei, Luftsicherheit, See, Schutz von Bundesorganen, Unterstützung der Länder."],
+["Warum der gehobene Dienst?","Verantwortung, Führung, Studium. Ein Beispiel, wo du Verantwortung übernommen hast."],
+["Was erwarten Sie vom Studium und vom Beruf?","Theorie und Praxis, Schichtdienst, Belastung. Zeig, dass du weißt, worauf du dich einlässt."],
+["Sie können bundesweit eingesetzt werden. Wie gehen Sie damit um?","Klares Ja und wie du Familie und Freunde organisierst."],
+["Nennen Sie zwei Stärken mit Beispiel.","Jede Stärke mit einer echten Situation."],
+["Nennen Sie eine Schwäche.","Ehrlich, und was du konkret dagegen tust."],
+["Erzählen Sie von einem Konflikt, den Sie gelöst haben.","Situation, Aufgabe, was du getan hast, Ergebnis."],
+["Wann standen Sie zuletzt unter Druck?","Situation, was du getan hast, was du gelernt hast."],
+["Wie reagieren Sie auf Kritik?","Zuhören, nachfragen, etwas ändern. Mit Beispiel."],
+["Was bedeutet Teamarbeit für Sie?","Deine Rolle im Team und ein Beispiel."],
+["Ihr Streifenpartner beleidigt eine kontrollierte Person. Was tun Sie?","Deeskalieren, danach klar ansprechen, bei Schwere melden. Menschenwürde."],
+["Sie sollen eine Anweisung ausführen, die Sie für falsch halten. Was tun Sie?","Bedenken äußern. Rechtswidriges, vor allem Strafbares, führt man nicht aus."],
+["Am Bahnhof schreit ein Mann Reisende an. Wie gehen Sie vor?","Eigensicherung, Verstärkung, ruhig ansprechen, Abstand, Unbeteiligte schützen."],
+["Was bedeutet Verhältnismäßigkeit?","Geeignet, erforderlich, angemessen. Ein Beispiel."],
+["Welches aktuelle Thema betrifft die Bundespolizei gerade?","Neues Bundespolizeigesetz, Grenzkontrollen, Sicherheit an Bahnhöfen. Vor- und Nachteile."],
+["Wie haben Sie sich auf heute vorbereitet?","Konkret: informiert, geübt, was dich überrascht hat."],
+["Was machen Sie, wenn es diesmal nicht klappt?","Plan B, und dass du das Ziel weiter verfolgst."],
+["Haben Sie noch Fragen an uns?","Zwei echte Fragen, zum Beispiel zum Studienablauf oder zu den Praktika."]];
+const VORTRAG=["Videoüberwachung an Bahnhöfen","Sollten Grenzkontrollen innerhalb der EU bleiben?","Drohnen: Gefahr und Hilfsmittel","Künstliche Intelligenz bei der Polizei","Gewalt gegen Einsatzkräfte","Social Media und Polizeiarbeit","Sollte es wieder einen Pflichtdienst geben?","Zivilcourage","Messerverbot an Bahnhöfen","Ehrenamt in der Gesellschaft","Fake News und Demokratie","Sicherheit oder Freiheit: Was wiegt mehr?"];
+const GRUPPE=[
+["Ihr habt Geld für nur eine Maßnahme an einem unsicheren Bahnhof: mehr Personal, mehr Kameras oder bessere Beleuchtung. Einigt euch.",["Ich bin für Kameras. Die sind billiger und laufen rund um die Uhr. Alles andere ist rausgeworfenes Geld.","Kameras verhindern doch nichts, die filmen nur. Oder sieht das jemand anders?","Wir reden seit Minuten durcheinander. Ich weiß gar nicht mehr, wo wir stehen."]],
+["Sollen Polizisten im Dienst immer eine Körperkamera eingeschaltet haben? Findet eine gemeinsame Position.",["Natürlich, wer nichts zu verbergen hat, kann nichts dagegen haben.","Das ist totale Überwachung, auch für die Bürger. Ich lehne das komplett ab.","Ich habe dazu eigentlich keine Meinung."]],
+["Eine Klasse soll ein Projekt für die Gemeinschaft wählen: Verkehrserziehung, Müllaktion oder Hilfe für Senioren. Entscheidet euch.",["Müll ist das Einzige, was man wirklich sieht. Fertig, machen wir.","Du hast mich gerade schon wieder unterbrochen!","Mir ist das egal, Hauptsache es geht schnell."]],
+["Vier Tage Arbeit in der Woche für alle: ja oder nein?",["Ja klar, alle wären glücklicher.","Bei der Polizei geht das gar nicht, also ist die Idee Unsinn.","Können wir nicht einfach abstimmen und Schluss?"]]];
+const REAKTION=["Ich verstehe den Punkt. Mir fehlt dabei noch die Begründung. Was spricht aus deiner Sicht dafür, und wie sehen es die anderen?","Lass uns kurz sammeln: Was spricht dafür, was dagegen? Dann vergleichen wir.","Ich fasse kurz zusammen, wo wir stehen, und schlage vor, dass wir zuerst die Kriterien festlegen."];
+
+const $=s=>document.querySelector(s), app=$("#app");
+let stimme, rec, strom, url, uhr, lauf=0;
+const sprich=t=>{ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="de-DE"; u.rate=.97; stimme=speechSynthesis.getVoices().find(v=>v.lang.startsWith("de")); if(stimme) u.voice=stimme; speechSynthesis.speak(u); };
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const zufall=a=>a[Math.floor(Math.random()*a.length)];
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function aus(){ lauf++; clearInterval(uhr); window.speechSynthesis&&speechSynthesis.cancel(); if(rec&&rec.state==="recording") rec.stop(); if(strom){strom.getTracks().forEach(t=>t.stop());strom=null} if(url){URL.revokeObjectURL(url);url=null} }
+function seite(h){ aus(); app.innerHTML=h; scrollTo(0,0); const z=$("#z"); if(z) z.onclick=start; }
+function recorder(){ return `<button id="rec" class="haupt">Aufnehmen</button><div id="zeit" class="zeit m"></div><div id="hoer"></div>`; }
+function verdrahte(danach){
+  const b=$("#rec");
+  b.onclick=async()=>{
+    if(rec&&rec.state==="recording"){ rec.stop(); return; }
+    const meins=lauf; window.speechSynthesis&&speechSynthesis.cancel(); b.disabled=true;
+    let s; try{ s=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ b.disabled=false; $("#hoer").innerHTML=`<p class="m">Kein Mikrofon erlaubt. Sprich trotzdem laut und vergleiche danach.</p>`; danach&&danach(); return; }
+    if(meins!==lauf){ s.getTracks().forEach(t=>t.stop()); return; }
+    strom=s; const teile=[]; rec=new MediaRecorder(s); let sek=0;
+    rec.ondataavailable=e=>teile.push(e.data);
+    rec.onstop=()=>{ clearInterval(uhr); s.getTracks().forEach(t=>t.stop()); if(meins!==lauf) return; if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob(teile,{type:rec.mimeType})); b.textContent="Nochmal aufnehmen"; b.className="haupt"; $("#hoer").innerHTML=`<audio controls src="${url}"></audio>`; danach&&danach(); };
+    rec.start(); b.disabled=false; b.textContent="Stopp"; b.className="auf"; $("#zeit").textContent="0:00"; uhr=setInterval(()=>$("#zeit").textContent=mmss(++sek),1000);
+  };
+}
+function start(){
+  seite(`<a class="b" href="./">Zurück zur App</a><h1>Sprechen üben</h1><p class="m">Assessment-Center: laut antworten, aufnehmen, anhören. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.</p>
+  <button id="i">Interview<small>${INTERVIEW.length} Fragen, vorgelesen. Etwa 30 Minuten, ohne Vorbereitung.</small></button>
+  <button id="k">Kurzvortrag<small>Thema ziehen, 20 Minuten vorbereiten, 5 Minuten sprechen.</small></button>
+  <button id="g">Gruppendiskussion<small>Die anderen reden, du reagierst. 20 Minuten, ohne Vorbereitung.</small></button>
+  <div class="karte"><b>Am 28.01. dabeihaben</b><ul><li>Ausweis oder Reisepass und die Einladung</li><li>ausgefüllte, unterschriebene Formulare aus der Einladung</li><li>Schreibzeug und eine Uhr (keine Smartwatch)</li></ul></div>`);
+  $("#i").onclick=()=>interview([...INTERVIEW].sort(()=>Math.random()-.5).sort((a,b)=>(b===INTERVIEW[0])-(a===INTERVIEW[0])),0);
+  $("#k").onclick=()=>vortrag(zufall(VORTRAG)); $("#g").onclick=()=>gruppe(zufall(GRUPPE),0);
+}
+function interview(l,i){
+  const [q,tipp]=l[i];
+  seite(`<button id="z">Zurück</button><p class="m">Frage ${i+1} von ${l.length}</p><div class="karte q">${esc(q)}</div><button id="v">Frage nochmal vorlesen</button>${recorder()}<div id="tipp"></div><button id="t">Was gehört rein?</button><button id="n">${i+1<l.length?"Nächste Frage":"Fertig"}</button>`);
+  const zeig=()=>$("#tipp").innerHTML=`<div class="karte"><b class="gelb">Das sollte drin sein</b><br>${esc(tipp)}</div><p class="m">Hör dich an: Konkretes Beispiel? Wenig „ähm“? Klarer Schluss?</p>`;
+  $("#v").onclick=()=>sprich(q); $("#t").onclick=zeig; $("#n").onclick=()=>i+1<l.length?interview(l,i+1):start();
+  verdrahte(zeig); sprich(q);
+}
+function vortrag(t){
+  seite(`<button id="z">Zurück</button><p class="m">Dein Thema</p><div class="karte q">${esc(t)}</div><button id="v">Thema vorlesen</button><button id="a">Anderes Thema</button><button id="p">20 Minuten Vorbereitung starten</button><div id="zeit" class="zeit"></div><div class="karte"><b class="gelb">Gerüst</b><ol><li>Begrüßung und Thema</li><li>Gliederung</li><li>2 bis 3 Punkte mit Beispiel</li><li>Deine Meinung</li><li>Fazit und Dank</li></ol></div><button id="s" class="haupt">Zum Vortrag</button>`);
+  $("#v").onclick=()=>sprich(t); $("#a").onclick=()=>vortrag(zufall(VORTRAG.filter(x=>x!==t)));
+  $("#p").onclick=()=>{ clearInterval(uhr); const ende=Date.now()+20*60e3; const tick=()=>{ const r=Math.max(0,Math.round((ende-Date.now())/1000)); $("#zeit").textContent=mmss(r); if(!r){clearInterval(uhr); sprich("Die Vorbereitungszeit ist um. Bitte beginnen Sie mit Ihrem Vortrag.");} }; tick(); uhr=setInterval(tick,500); };
+  $("#s").onclick=()=>{ seite(`<button id="z">Zurück</button><div class="karte q">${esc(t)}</div><p class="m">Ziel: etwa 5:00. Steh auf, sprich frei.</p>${recorder()}<div id="tipp"></div>`); verdrahte(()=>$("#tipp").innerHTML=`<div class="karte"><b class="gelb">Prüf beim Anhören</b><ul><li>Zwischen 4:30 und 5:00?</li><li>Gliederung am Anfang genannt?</li><li>Zu jedem Punkt ein Beispiel?</li><li>Eigene Meinung und klarer Schluss?</li></ul></div>`); };
+}
+function gruppe(g,i){
+  const [thema,stimmen]=g, satz=stimmen[i];
+  seite(`<button id="z">Zurück</button><div class="karte"><b class="gelb">Aufgabe</b><br>${esc(thema)}</div><div class="karte q">„${esc(satz)}“<small>Beitrag ${i+1} von ${stimmen.length}. Reagiere laut darauf.</small></div><button id="v">Nochmal vorlesen</button>${recorder()}<div id="tipp"></div><button id="t">Beispielreaktion</button><button id="n">${i+1<stimmen.length?"Weiter diskutieren":"Fertig"}</button>`);
+  const zeig=()=>{ $("#tipp").innerHTML=`<div class="karte"><b class="gelb">So könnte es klingen</b><br>${esc(REAKTION[i%REAKTION.length])}</div><button id="vr">Beispiel vorlesen</button>`; $("#vr").onclick=()=>sprich(REAKTION[i%REAKTION.length]); };
+  $("#v").onclick=()=>sprich(satz); $("#t").onclick=zeig; $("#n").onclick=()=>i+1<stimmen.length?gruppe(g,i+1):start();
+  verdrahte(zeig); sprich(i?satz:thema+" "+satz);
+}
+start();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script></body></html>
