@@ -1068,7 +1068,7 @@
    ]
   },
   "mathe-d1": {
-   "name": "Ableiten 1: Steigung und Grundregeln",
+   "name": "Ableiten 1: Der eine Trick",
    "icon": "D1",
    "fach": "mathe",
    "anlass": "Mathe-KA Mi 27.01. · Stufe 1 von 4: Grundlagen",
@@ -1076,231 +1076,207 @@
    "bis": "2027-01-27",
    "formeln": [
     [
-     "Steigung",
-     "m = Δy : Δx"
+     "Ableiten",
+     "Hochzahl nach vorne, oben − 1"
     ],
     [
-     "Potenzregel",
-     "xⁿ → n · xⁿ⁻¹"
+     "mit Zahl davor",
+     "vorne malnehmen"
     ],
     [
-     "Faktorregel",
-     "a · g(x) → a · g'(x)"
+     "7x",
+     "7"
     ],
     [
-     "Summenregel",
-     "Teil für Teil ableiten"
+     "nur Zahl",
+     "0"
     ],
     [
-     "Konstante",
-     "fällt weg (Ableitung 0)"
-    ],
-    [
-     "Steigung bei x₀",
-     "f'(x₀) ausrechnen"
+     "Wie steil bei 3?",
+     "ableiten, 3 einsetzen"
     ]
    ],
    "fragen": [
     {
      "t": "mc",
-     "q": "Was sagt die Steigung einer Geraden?",
-     "o": [
-      "Wie viel y dazukommt, wenn man einen Schritt nach rechts geht",
-      "Wo die Gerade die y-Achse schneidet",
-      "Wie lang die Gerade ist",
-      "Wo die Gerade die x-Achse schneidet"
-     ],
-     "a": 0,
-     "e": "Steigung 2 heißt: ein Schritt nach rechts, zwei Schritte nach oben. Steigung −1: ein Schritt nach rechts, einer nach unten."
-    },
-    {
-     "t": "mc",
-     "q": "Die Punkte (3|1) und (5|3) liegen auf einer Geraden. Wie groß ist die Steigung m?",
-     "o": [
-      "m = 1",
-      "m = 2",
-      "m = 1/2",
-      "m = −1"
-     ],
-     "a": 0,
-     "e": "m = Δy : Δx = (3−1) : (5−3) = 2 : 2 = 1. Immer y-Unterschied durch x-Unterschied."
-    },
-    {
-     "t": "mc",
-     "q": "Was gibt die Ableitung f'(x) an?",
-     "o": [
-      "Die Steigung des Graphen an der Stelle x",
-      "Den y-Wert an der Stelle x",
-      "Die Nullstellen von f",
-      "Die Fläche unter dem Graphen"
-     ],
-     "a": 0,
-     "e": "Bei einer Kurve ändert sich die Steigung von Punkt zu Punkt. Die Ableitung ist die Formel, die dir an jeder Stelle die Steigung liefert."
-    },
-    {
-     "t": "mc",
-     "q": "Wie lautet die Potenzregel?",
-     "o": [
-      "f(x) = xⁿ  →  f'(x) = n · xⁿ⁻¹",
-      "f'(x) = n · xⁿ",
-      "f'(x) = xⁿ⁻¹",
-      "f'(x) = (n−1) · xⁿ"
-     ],
-     "a": 0,
-     "e": "Merksatz: Hochzahl nach vorne holen, dann die Hochzahl um 1 kleiner machen."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = x³?",
-     "o": [
-      "3x²",
-      "x²",
-      "3x³",
-      "x⁴/4"
-     ],
-     "a": 0,
-     "e": "Die 3 holst du nach vorne, aus x³ wird x². Also 3·x²."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = x²?",
+     "q": "Leite ab: f(x) = x²",
      "o": [
       "2x",
       "x",
-      "2x²",
-      "x³"
-     ],
-     "a": 0,
-     "e": "2 nach vorne, aus x² wird x¹ = x. Also 2·x = 2x."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = 5x⁴?",
-     "o": [
-      "20x³",
-      "5x³",
-      "4x³",
-      "20x⁴"
-     ],
-     "a": 0,
-     "e": "Faktorregel: die Zahl vorne bleibt stehen. Dann Potenzregel: 4 nach vorne gibt 5·4 = 20, Hochzahl 4−1 = 3."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = 3x² − 4x + 7?",
-     "o": [
-      "6x − 4",
-      "6x − 4x + 7",
-      "3x − 4",
-      "6x + 7"
-     ],
-     "a": 0,
-     "e": "Summenregel: jeden Teil einzeln. 3x² gibt 6x. −4x ist −4x¹, also −4·x⁰ = −4. Die 7 ist eine Konstante und fällt weg."
-    },
-    {
-     "t": "tf",
-     "q": "Eine Zahl ohne x (Konstante) fällt beim Ableiten weg.",
-     "a": true,
-     "e": "Eine Konstante hat keine Steigung: sie ist eine waagerechte Linie. Steigung 0."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = x⁻¹ (das ist 1/x)?",
-     "o": [
-      "f'(x) = −x⁻²",
-      "f'(x) = x⁻²",
-      "f'(x) = −x⁰",
-      "f'(x) = −x"
-     ],
-     "a": 0,
-     "e": "Potenzregel mit n = −1: −1 · x^(−1−1) = −1 · x⁻². Die Hochzahl wird um 1 kleiner, also von −1 auf −2."
-    },
-    {
-     "t": "order",
-     "q": "Steigung an einer Stelle ausrechnen. Bring die Schritte in die richtige Reihenfolge.",
-     "o": [
-      "Funktion f(x) zu f'(x) ableiten",
-      "Die gewünschte Stelle für x in f'(x) einsetzen",
-      "Das Ergebnis ist die Steigung an der Stelle"
-     ],
-     "e": "Nicht in f(x) einsetzen. Das gibt den y-Wert, nicht die Steigung."
-    },
-    {
-     "t": "mc",
-     "q": "f(x) = x². Wie groß ist die Steigung bei x = 3?",
-     "o": [
-      "6",
-      "9",
-      "3",
+      "x³",
       "2"
      ],
      "a": 0,
-     "e": "f'(x) = 2x. Einsetzen: 2·3 = 6. (9 wäre f(3), der y-Wert.)"
+     "e": "Die 2 kommt nach vorne, oben bleibt 1."
+    },
+    {
+     "t": "mc",
+     "q": "Leite ab: f(x) = x³",
+     "o": [
+      "3x²",
+      "3x",
+      "x²",
+      "3x³"
+     ],
+     "a": 0,
+     "e": "Die 3 nach vorne, oben eins weniger."
+    },
+    {
+     "t": "mc",
+     "q": "Leite ab: f(x) = x⁵",
+     "o": [
+      "5x⁴",
+      "5x⁵",
+      "4x⁵",
+      "x⁴"
+     ],
+     "a": 0,
+     "e": "Immer dasselbe: vor, dann eins weniger."
+    },
+    {
+     "t": "mc",
+     "q": "Leite ab: f(x) = 4x³",
+     "o": [
+      "12x²",
+      "4x²",
+      "7x²",
+      "12x³"
+     ],
+     "a": 0,
+     "e": "Vorne malnehmen: 4 · 3 = 12."
+    },
+    {
+     "t": "mc",
+     "q": "Leite ab: f(x) = 5x²",
+     "o": [
+      "10x",
+      "5x",
+      "7x",
+      "10x²"
+     ],
+     "a": 0,
+     "e": "5 · 2 = 10."
+    },
+    {
+     "t": "mc",
+     "q": "Leite ab: f(x) = 7x",
+     "o": [
+      "7",
+      "7x",
+      "x",
+      "0"
+     ],
+     "a": 0,
+     "e": "Beim einfachen x bleibt nur die Zahl."
+    },
+    {
+     "t": "mc",
+     "q": "Leite ab: f(x) = 9",
+     "o": [
+      "0",
+      "9",
+      "9x",
+      "1"
+     ],
+     "a": 0,
+     "e": "Zahl ohne x fällt weg."
     },
     {
      "t": "auf",
-     "q": "Gegeben: f(x) = 2x³ − 5x² + 3x − 7. Bestimme die Steigung an der Stelle x = 2.",
-     "be": 3,
+     "q": "Leite ab: f(x) = x² + 6x + 4",
+     "be": 4,
      "l": [
-      "Gegeben: Funktion und Stelle. Gesucht: Steigung dort. Steigung heißt immer: f'(x) bestimmen.",
-      "Ableiten, Teil für Teil: 2x³ gibt 6x², −5x² gibt −10x, 3x gibt 3, die −7 fällt weg.",
-      "f'(x) = 6x² − 10x + 3",
-      "x = 2 einsetzen: f'(2) = 6·4 − 10·2 + 3 = 24 − 20 + 3 = 7",
-      "Die Steigung bei x = 2 beträgt 7."
+      "Erster Teil: x² wird 2x",
+      "Zweiter Teil: 6x wird 6",
+      "Dritter Teil: 4 fällt weg",
+      "f'(x) = 2x + 6"
      ],
-     "e": "Erst ableiten, dann einsetzen. Nie umgekehrt."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Bestimme die Stelle, an der der Graph von f(x) = x² − 4x die Steigung 3 hat.",
-     "be": 3,
+     "q": "Leite ab: f(x) = 2x³ − 4x² + 5x − 1",
+     "be": 4,
      "l": [
-      "Gegeben: f(x) = x² − 4x. Gesucht: x, bei dem die Steigung 3 ist.",
-      "Steigung heißt f'. Erst ableiten: f'(x) = 2x − 4",
-      "Steigung soll 3 sein, also f'(x) = 3 setzen: 2x − 4 = 3",
-      "Gleichung lösen: 2x = 7, also x = 3,5",
-      "Bei x = 3,5 hat der Graph die Steigung 3."
+      "2x³: 2 · 3 = 6, also 6x²",
+      "−4x²: 4 · 2 = 8, also −8x",
+      "5x wird 5, die −1 fällt weg",
+      "f'(x) = 6x² − 8x + 5"
      ],
-     "e": "Hier ist die Steigung gegeben und die Stelle gesucht. Das ist die umgekehrte Richtung."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Bestimme die Stelle, an der der Graph von g(x) = x² − 4x waagerecht verläuft (Steigung 0).",
+     "q": "f(x) = x². Wie steil ist der Graph bei x = 3?",
+     "be": 4,
+     "l": [
+      "Steil heißt: erst ableiten",
+      "f'(x) = 2x",
+      "Jetzt 3 für x einsetzen: 2 · 3",
+      "Die Steigung ist 6"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x² + 5x. Wie steil ist der Graph bei x = 1?",
      "be": 3,
      "l": [
-      "Gegeben: g(x) = x² − 4x. Gesucht: x, bei dem der Graph waagerecht ist.",
-      "Waagerecht heißt Steigung 0, also g'(x) = 0.",
-      "g'(x) = 2x − 4. Gleich 0 setzen: 2x − 4 = 0",
-      "2x = 4, also x = 2"
+      "Erst ableiten: f'(x) = 2x + 5",
+      "1 einsetzen: 2 · 1 + 5",
+      "Die Steigung ist 7"
      ],
-     "e": "Das ist der erste Schritt bei Extrempunkten: Ableitung gleich 0."
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x³ − 2x. Wie steil ist der Graph bei x = 2?",
+     "be": 3,
+     "l": [
+      "Erst ableiten: f'(x) = 3x² − 2",
+      "2 einsetzen: 3 · 4 − 2",
+      "Die Steigung ist 10"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x² − 6x. Wo ist die Steigung 4?",
+     "be": 4,
+     "l": [
+      "Ableiten: f'(x) = 2x − 6",
+      "Die Steigung soll 4 sein: 2x − 6 = 4",
+      "Plus 6: 2x = 10",
+      "Geteilt durch 2: x = 5"
+     ],
+     "e": "Hier setzt du nicht ein, sondern setzt gleich."
     }
    ],
    "lektion": [
     {
-     "t": "Steigung",
-     "e": "Wie steil ist es? Ein Schritt nach rechts, wie viel geht es hoch oder runter?",
-     "b": "m = 2: ein nach rechts, zwei hoch"
+     "t": "Nur ein Trick",
+     "e": "Die Hochzahl kommt nach vorne. Oben wird sie um 1 kleiner.",
+     "b": "x³ wird 3x²"
     },
     {
-     "t": "Ableitung",
-     "e": "Bei Kurven ist die Steigung überall anders. f'(x) ist die Formel, die dir die Steigung an jeder Stelle liefert.",
-     "b": "f'(3) = Steigung an der Stelle 3"
+     "t": "Zahl davor",
+     "e": "Steht schon eine Zahl davor, nimmst du beide mal.",
+     "b": "4x³ wird 12x²"
     },
     {
-     "t": "Potenzregel",
-     "e": "Hochzahl nach vorne, dann Hochzahl minus 1. Zahlen ohne x fallen weg.",
-     "b": "3x² − 4x + 7 wird zu 6x − 4"
+     "t": "Die zwei Sonderfälle",
+     "e": "Bei 7x bleibt 7. Eine Zahl ohne x verschwindet.",
+     "b": "7x + 9 wird 7"
     },
     {
-     "t": "Steigung an einer Stelle",
-     "e": "Erst ableiten, dann einsetzen. Nie andersherum.",
-     "b": "f(x) = x²: f'(x) = 2x, bei x = 3 also 6"
+     "t": "Wie steil?",
+     "e": "Erst ableiten, dann die Zahl einsetzen.",
+     "b": "x² bei x = 3: 2x, also 6"
     }
    ]
   },
   "mathe-d2": {
-   "name": "Ableiten 2: Ketten- und Produktregel",
+   "name": "Ableiten 2: Klammern",
    "icon": "D2",
    "fach": "mathe",
    "anlass": "Mathe-KA Mi 27.01. · Stufe 2 von 4",
@@ -1308,192 +1284,168 @@
    "bis": "2027-01-27",
    "formeln": [
     [
-     "Kettenregel",
-     "außen ableiten · innen ableiten"
+     "Kette",
+     "außen · innen"
     ],
     [
-     "Beispiel",
-     "(2x−4)³ → 3·(2x−4)²·2"
+     "Produkt",
+     "u'·v + u·v'"
     ],
     [
-     "Produktregel",
-     "(u·v)' = u'·v + u·v'"
+     "Klammer hoch?",
+     "Kette"
     ],
     [
-     "Probe",
-     "ausmultiplizieren und normal ableiten"
+     "zwei Teile mal?",
+     "Produkt"
     ]
    ],
    "fragen": [
     {
      "t": "mc",
-     "q": "Wann brauchst du die Kettenregel?",
+     "q": "(2x + 1)³. Welche Regel?",
      "o": [
-      "Wenn eine Klammer hoch etwas steht, zum Beispiel (2x − 4)³",
-      "Wenn zwei Klammern mal genommen werden",
-      "Wenn nur ein x in der Funktion steht",
-      "Wenn die Funktion eine Zahl ist"
+      "Kettenregel",
+      "Produktregel",
+      "gar keine",
+      "nur einsetzen"
      ],
      "a": 0,
-     "e": "Die Funktion besteht aus einem Inneren (Klammer) und einem Äußeren (Hochzahl). Beides muss beim Ableiten berücksichtigt werden."
+     "e": "Eine Klammer hoch etwas."
     },
     {
      "t": "mc",
-     "q": "Wie leitest du f(x) = (2x − 4)³ ab?",
+     "q": "x² · (x + 3). Welche Regel?",
      "o": [
-      "3 · (2x − 4)² · 2",
-      "3 · (2x − 4)²",
-      "3 · 2²",
-      "(2x − 4)³ · 2"
+      "Produktregel",
+      "Kettenregel",
+      "gar keine",
+      "nur einsetzen"
      ],
      "a": 0,
-     "e": "Äußere Ableitung: 3 nach vorne, Klammer bleibt stehen, Hochzahl 2. Innere Ableitung: (2x − 4)' = 2. Beides malnehmen."
+     "e": "Zwei Teile mit x, dazwischen ein Mal."
+    },
+    {
+     "t": "mc",
+     "q": "Was steckt IN der Klammer von (5x − 2)⁴, abgeleitet?",
+     "o": [
+      "5",
+      "−2",
+      "5x",
+      "4"
+     ],
+     "a": 0,
+     "e": "5x wird 5, die −2 fällt weg."
+    },
+    {
+     "t": "auf",
+     "q": "Leite ab: f(x) = (x + 4)²",
+     "be": 3,
+     "l": [
+      "Außen: 2 nach vorne, Klammer bleibt: 2 · (x + 4)",
+      "Innen: x + 4 abgeleitet ist 1",
+      "Malnehmen: f'(x) = 2 · (x + 4)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Leite ab: f(x) = (3x + 1)²",
+     "be": 4,
+     "l": [
+      "Außen: 2 · (3x + 1)",
+      "Innen: 3",
+      "Malnehmen: 2 · 3 = 6",
+      "f'(x) = 6 · (3x + 1)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Leite ab: f(x) = (2x − 5)³",
+     "be": 4,
+     "l": [
+      "Außen: 3 · (2x − 5)²",
+      "Innen: 2",
+      "Malnehmen: 3 · 2 = 6",
+      "f'(x) = 6 · (2x − 5)²"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "Leite ab: f(x) = (4x − 1)⁵",
+     "be": 3,
+     "l": [
+      "Außen: 5 · (4x − 1)⁴",
+      "Innen: 4",
+      "f'(x) = 20 · (4x − 1)⁴"
+     ],
+     "e": ""
     },
     {
      "t": "order",
-     "q": "Kettenregel anwenden. Bring die Schritte in die richtige Reihenfolge.",
+     "q": "Kettenregel: die Reihenfolge",
      "o": [
-      "Äußere Funktion ableiten, die Klammer bleibt unverändert stehen",
-      "Innere Funktion (die Klammer) ableiten",
-      "Beides miteinander malnehmen"
+      "Hochzahl nach vorne",
+      "Klammer abschreiben, oben eins weniger",
+      "Klammer selbst ableiten",
+      "alles malnehmen"
      ],
-     "e": "Außen ableiten, innen stehen lassen, dann mal Innere Ableitung."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = (3x − 2)⁴?",
-     "o": [
-      "12 · (3x − 2)³",
-      "4 · (3x − 2)³",
-      "12 · (3x − 2)⁴",
-      "4 · 3³"
-     ],
-     "a": 0,
-     "e": "Außen: 4·(3x−2)³. Innen: (3x−2)' = 3. Malnehmen: 4·3 = 12."
-    },
-    {
-     "t": "mc",
-     "q": "f(x) = (2x − 4)³. Wie groß ist f'(3)?",
-     "o": [
-      "24",
-      "12",
-      "6",
-      "8"
-     ],
-     "a": 0,
-     "e": "f'(x) = 3·(2x−4)²·2 = 6·(2x−4)². Bei x = 3: 6·(6−4)² = 6·4 = 24."
-    },
-    {
-     "t": "mc",
-     "q": "Wann brauchst du die Produktregel?",
-     "o": [
-      "Wenn zwei Teile mit x miteinander malgenommen werden, zum Beispiel (x² − 4)·(x + 1)",
-      "Wenn eine Klammer hoch etwas steht",
-      "Wenn man Teile addiert",
-      "Wenn die Funktion konstant ist"
-     ],
-     "a": 0,
-     "e": "Zwei Funktionen mit x, die malgenommen werden, kann man nicht einzeln ableiten und malnehmen."
-    },
-    {
-     "t": "mc",
-     "q": "Wie lautet die Produktregel für f = u · v?",
-     "o": [
-      "f' = u' · v + u · v'",
-      "f' = u' · v'",
-      "f' = u · v'",
-      "f' = u' + v'"
-     ],
-     "a": 0,
-     "e": "Merksatz: Ableitung vom ersten mal zweites, plus erstes mal Ableitung vom zweiten."
-    },
-    {
-     "t": "order",
-     "q": "Produktregel anwenden. Bring die Schritte in die richtige Reihenfolge.",
-     "o": [
-      "u und v festlegen",
-      "u' und v' ableiten",
-      "In u'·v + u·v' einsetzen",
-      "Zusammenfassen und vereinfachen"
-     ],
-     "e": "Erst alles aufschreiben, dann einsetzen. So passieren keine Flüchtigkeitsfehler."
-    },
-    {
-     "t": "tf",
-     "q": "Bei f(x) = (x² − 4)(x + 1) darf man jeden Teil einzeln ableiten und die Ableitungen malnehmen.",
-     "a": false,
-     "e": "Dann käme 2x·1 heraus. Das stimmt nicht. Du brauchst u'·v + u·v'."
-    },
-    {
-     "t": "mc",
-     "q": "Was ist die Ableitung von f(x) = x² · (x + 2)?",
-     "o": [
-      "3x² + 4x",
-      "2x",
-      "3x² + 2x",
-      "2x · 1"
-     ],
-     "a": 0,
-     "e": "u = x², u' = 2x, v = x + 2, v' = 1. Dann 2x·(x+2) + x²·1 = 2x² + 4x + x² = 3x² + 4x. Probe: ausmultipliziert x³ + 2x², abgeleitet 3x² + 4x."
+     "e": "Außen, dann innen, dann mal."
     },
     {
      "t": "auf",
-     "q": "Bestimme die Ableitung von f(x) = (x² − 4x)³.",
-     "be": 3,
+     "q": "Leite ab: f(x) = x² · (x + 3)",
+     "be": 5,
      "l": [
-      "Gegeben: eine Klammer hoch 3. Also Kettenregel.",
-      "Äußere Ableitung: 3 nach vorne, Klammer bleibt, Hochzahl 2. Das gibt 3 · (x² − 4x)².",
-      "Innere Ableitung: (x² − 4x)' = 2x − 4",
-      "Malnehmen: f'(x) = 3 · (x² − 4x)² · (2x − 4)"
+      "u = x², also u' = 2x",
+      "v = x + 3, also v' = 1",
+      "u' · v + u · v' = 2x · (x + 3) + x² · 1",
+      "= 2x² + 6x + x²",
+      "f'(x) = 3x² + 6x"
      ],
-     "e": "Hier musst du nichts ausmultiplizieren. Die Klammerform reicht."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Bestimme die Ableitung von f(x) = (x² − 4) · (x + 1).",
-     "be": 3,
+     "q": "Leite ab: f(x) = x · (x − 7)",
+     "be": 4,
      "l": [
-      "Gegeben: zwei Teile mit x, die malgenommen werden. Also Produktregel.",
-      "u = x² − 4, also u' = 2x. v = x + 1, also v' = 1.",
-      "f' = u'·v + u·v' = 2x·(x + 1) + (x² − 4)·1",
-      "Ausmultiplizieren: 2x² + 2x + x² − 4 = 3x² + 2x − 4",
-      "Probe: f(x) = x³ + x² − 4x − 4, abgeleitet 3x² + 2x − 4. Gleich."
+      "u = x, also u' = 1",
+      "v = x − 7, also v' = 1",
+      "1 · (x − 7) + x · 1",
+      "f'(x) = 2x − 7"
      ],
-     "e": "Wenn es schnell geht, kannst du auch ausmultiplizieren und normal ableiten. Zum Üben nimm die Produktregel."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Gegeben ist g(x) = (3x − 2)³. Bestimme die Steigung an der Stelle x = 1.",
+     "q": "g(x) = (x − 1)³. Wie steil ist der Graph bei x = 3?",
      "be": 3,
      "l": [
-      "Gegeben: Funktion mit Klammer hoch 3. Gesucht: Steigung bei x = 1, also g'(1).",
-      "Kettenregel: außen 3·(3x−2)², innen 3. Also g'(x) = 3·(3x−2)²·3 = 9·(3x−2)²",
-      "x = 1 einsetzen: g'(1) = 9·(3−2)² = 9·1² = 9",
-      "Die Steigung bei x = 1 beträgt 9."
+      "Ableiten: 3 · (x − 1)² · 1",
+      "3 einsetzen: 3 · 2²",
+      "Die Steigung ist 12"
      ],
-     "e": "Erst Ableitung bilden, dann einsetzen."
+     "e": ""
     }
    ],
    "lektion": [
     {
-     "t": "Kettenregel",
-     "e": "Klammer hoch etwas: außen ableiten (Klammer bleibt), dann mal die Ableitung der Klammer.",
-     "b": "(2x−4)³ wird zu 3 · (2x−4)² · 2"
+     "t": "Klammer hoch etwas",
+     "e": "Außen ableiten, Klammer lassen, dann mal das Abgeleitete aus der Klammer.",
+     "b": "(2x − 5)³ wird 3 · (2x − 5)² · 2"
     },
     {
-     "t": "Produktregel",
-     "e": "Zwei Teile mit x werden malgenommen: erster abgeleitet mal zweiter, plus erster mal zweiter abgeleitet.",
-     "b": "(u·v)' = u'·v + u·v'"
-    },
-    {
-     "t": "Welche Regel?",
-     "e": "Frag dich: Ist außen ein Hoch (Kette) oder ein Mal zwischen zwei Klammern (Produkt)?",
-     "b": "(x²−4)(x+1): Produkt. (x²−4x)³: Kette."
+     "t": "Zwei Teile mal",
+     "e": "Erst den ersten ableiten, mal den zweiten. Plus den ersten mal den zweiten abgeleitet.",
+     "b": "u'·v + u·v'"
     }
    ]
   },
   "mathe-d3": {
-   "name": "Ableiten 3: Extrema, Krümmung, Wendepunkte",
+   "name": "Ableiten 3: Punkte ausrechnen",
    "icon": "D3",
    "fach": "mathe",
    "anlass": "Mathe-KA Mi 27.01. · Stufe 3 von 4",
@@ -1501,211 +1453,150 @@
    "bis": "2027-01-27",
    "formeln": [
     [
-     "Steigen / Fallen",
-     "f' > 0 steigt, f' < 0 fällt"
+     "Steigung 0",
+     "f' = 0"
     ],
     [
-     "Extremstelle",
-     "f'(x) = 0"
-    ],
-    [
-     "Hochpunkt",
-     "f'' < 0 (Rechtskurve)"
-    ],
-    [
-     "Tiefpunkt",
-     "f'' > 0 (Linkskurve)"
+     "Höhe",
+     "x in f"
     ],
     [
      "Wendepunkt",
-     "f'' = 0 und f''' ≠ 0"
+     "f'' = 0"
     ],
     [
-     "y-Wert",
-     "x in f(x) einsetzen"
+     "x² = 4",
+     "x = 2 und −2"
     ]
    ],
    "fragen": [
     {
-     "t": "mc",
-     "q": "Was bedeutet f'(x) > 0 auf einem Intervall?",
-     "o": [
-      "Der Graph steigt dort (streng monoton wachsend)",
-      "Der Graph fällt dort",
-      "Der Graph hat dort einen Hochpunkt",
-      "Der Graph ist dort rechtsgekrümmt"
-     ],
-     "a": 0,
-     "e": "f' ist die Steigung. Positive Steigung heißt: von links nach rechts geht es bergauf."
-    },
-    {
-     "t": "mc",
-     "q": "Was musst du lösen, um mögliche Extremstellen zu finden?",
-     "o": [
-      "f'(x) = 0",
-      "f(x) = 0",
-      "f''(x) = 0",
-      "f'(x) = 1"
-     ],
-     "a": 0,
-     "e": "An einem Hoch- oder Tiefpunkt ist die Tangente waagerecht, also Steigung 0."
-    },
-    {
-     "t": "mc",
-     "q": "f'(x₀) = 0 und f''(x₀) < 0. Was liegt vor?",
-     "o": [
-      "Ein Hochpunkt",
-      "Ein Tiefpunkt",
-      "Ein Wendepunkt",
-      "Ein Sattelpunkt"
-     ],
-     "a": 0,
-     "e": "f'' < 0 heißt Rechtskurve, der Graph sieht dort aus wie ein Berg. Oben auf dem Berg ist der Hochpunkt."
-    },
-    {
-     "t": "mc",
-     "q": "f'(x₀) = 0 und f''(x₀) > 0. Was liegt vor?",
-     "o": [
-      "Ein Tiefpunkt",
-      "Ein Hochpunkt",
-      "Ein Wendepunkt",
-      "Ein Sattelpunkt"
-     ],
-     "a": 0,
-     "e": "f'' > 0 heißt Linkskurve, der Graph sieht dort aus wie ein Tal (U). Unten im Tal ist der Tiefpunkt."
-    },
-    {
-     "t": "mc",
-     "q": "Welche Bedingung gilt für einen Wendepunkt?",
-     "o": [
-      "f''(x) = 0 und f'''(x) ≠ 0",
-      "f'(x) = 0 und f''(x) = 0",
-      "f''(x) = 0 und f'''(x) = 0",
-      "f'(x) = 0 und f'''(x) ≠ 0"
-     ],
-     "a": 0,
-     "e": "Am Wendepunkt wechselt die Krümmung. Dafür muss f'' = 0 sein und danach das Vorzeichen wechseln, was f''' ≠ 0 sicherstellt."
-    },
-    {
-     "t": "tf",
-     "q": "Bei f''(x) > 0 ist der Graph rechtsgekrümmt.",
-     "a": false,
-     "e": "f'' > 0 heißt linksgekrümmt. Merk dir: plus = Linkskurve = U-Form, minus = Rechtskurve."
-    },
-    {
-     "t": "order",
-     "q": "Extrempunkte bestimmen. Bring die Schritte in die richtige Reihenfolge.",
-     "o": [
-      "f'(x) und f''(x) ableiten",
-      "f'(x) = 0 setzen und nach x lösen",
-      "Lösungen in f''(x) einsetzen: Vorzeichen zeigt Hoch- oder Tiefpunkt",
-      "x in f(x) einsetzen für den y-Wert"
-     ],
-     "e": "Das ist der Standardablauf. Er kommt in fast jeder KA vor."
-    },
-    {
-     "t": "mc",
-     "q": "Aus der Angabe „Hochpunkt bei x = 2“ folgt für die Funktion:",
-     "o": [
-      "f'(2) = 0",
-      "f(2) = 0",
-      "f''(2) = 0",
-      "f'(0) = 2"
-     ],
-     "a": 0,
-     "e": "Hochpunkt heißt waagerechte Tangente, also Steigung 0. Gemeint ist f', nicht f."
-    },
-    {
-     "t": "mc",
-     "q": "Wo ist der Graph von f monoton fallend?",
-     "o": [
-      "Wo f'(x) < 0 ist",
-      "Wo f(x) < 0 ist",
-      "Wo f''(x) < 0 ist",
-      "Wo f'(x) = 0 ist"
-     ],
-     "a": 0,
-     "e": "Fallen heißt negative Steigung. Das sagt f', nicht f."
-    },
-    {
      "t": "auf",
-     "q": "Bestimme Hoch- und Tiefpunkte von f(x) = x³ − 3x.",
-     "be": 5,
-     "l": [
-      "Gegeben: f(x) = x³ − 3x. Gesucht: alle Hoch- und Tiefpunkte.",
-      "Ableitungen: f'(x) = 3x² − 3 und f''(x) = 6x",
-      "f'(x) = 0: 3x² − 3 = 0, also x² = 1, also x₁ = 1 und x₂ = −1",
-      "f''(1) = 6 > 0, also Tiefpunkt. f''(−1) = −6 < 0, also Hochpunkt.",
-      "y-Werte: f(1) = 1 − 3 = −2 und f(−1) = −1 + 3 = 2",
-      "Tiefpunkt T(1 | −2), Hochpunkt H(−1 | 2)"
-     ],
-     "e": "Bei x² = 1 nicht die negative Lösung vergessen."
-    },
-    {
-     "t": "auf",
-     "q": "Bestimme den Wendepunkt von f(x) = x³ − 3x² + 3.",
+     "q": "f(x) = x² − 6x. Wo ist die Steigung 0?",
      "be": 4,
      "l": [
-      "Gegeben: f(x) = x³ − 3x² + 3. Gesucht: Wendepunkt.",
-      "Ableitungen: f'(x) = 3x² − 6x, f''(x) = 6x − 6, f'''(x) = 6",
-      "Bedingung: f''(x) = 0. Also 6x − 6 = 0, also x = 1.",
-      "f'''(1) = 6 ≠ 0. Damit ist es wirklich ein Wendepunkt.",
-      "y-Wert: f(1) = 1 − 3 + 3 = 1. Wendepunkt W(1 | 1)."
+      "Ableiten: f'(x) = 2x − 6",
+      "Null setzen: 2x − 6 = 0",
+      "Plus 6: 2x = 6",
+      "x = 3"
      ],
-     "e": "Wendepunkt: zweite Ableitung null, dritte ungleich null."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Bestimme die Intervalle, in denen f(x) = x³ − 3x steigt oder fällt.",
+     "q": "Weiter mit f(x) = x² − 6x. Wie hoch ist der Punkt bei x = 3?",
      "be": 4,
      "l": [
-      "Gegeben: f(x) = x³ − 3x. Gesucht: wo steigt der Graph, wo fällt er?",
-      "Steigen und Fallen sagt f'(x) = 3x² − 3. Nullstellen von f': x = −1 und x = 1.",
-      "Die Nullstellen teilen die x-Achse in drei Teile. In jedem Teil eine Probe: x = −2: f'(−2) = 9 > 0. x = 0: f'(0) = −3 < 0. x = 2: f'(2) = 9 > 0.",
-      "Ergebnis: steigend für x < −1 und x > 1, fallend für −1 < x < 1."
+      "Die Höhe steht in f, nicht in f'",
+      "f(3) = 9 − 18",
+      "= −9",
+      "Punkt (3 | −9)"
      ],
-     "e": "Probe-Werte aus der Mitte jedes Abschnitts nehmen."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Gegeben: f_t(x) = x³ − 3t·x² + 1 mit t > 0. Bestimme die Extrempunkte in Abhängigkeit von t.",
-     "be": 6,
+     "q": "f(x) = x² + 4x + 1. Rechne den Punkt mit Steigung 0 aus.",
+     "be": 4,
      "l": [
-      "Gegeben: Funktion mit Parameter t. Gesucht: Extrempunkte. t ist einfach eine feste Zahl, die du mitschleppst.",
-      "f'(x) = 3x² − 6t·x und f''(x) = 6x − 6t",
-      "f'(x) = 0: 3x(x − 2t) = 0, also x₁ = 0 und x₂ = 2t",
-      "f''(0) = −6t < 0, weil t > 0. Also Hochpunkt. f''(2t) = 12t − 6t = 6t > 0. Also Tiefpunkt.",
-      "y-Werte: f(0) = 1 und f(2t) = 8t³ − 12t³ + 1 = −4t³ + 1",
-      "Hochpunkt H(0 | 1), Tiefpunkt T(2t | −4t³ + 1)"
+      "Ableiten: 2x + 4",
+      "Null setzen: 2x + 4 = 0, also x = −2",
+      "In f einsetzen: 4 − 8 + 1 = −3",
+      "Punkt (−2 | −3)"
      ],
-     "e": "Der Parameter ändert nichts am Ablauf, nur am Rechnen mit Buchstaben."
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x³ − 12x. An welchen Stellen ist die Steigung 0?",
+     "be": 4,
+     "l": [
+      "Ableiten: 3x² − 12",
+      "Null setzen: 3x² = 12",
+      "Durch 3: x² = 4",
+      "Wurzel: x = 2 und x = −2"
+     ],
+     "e": "Beim Wurzelziehen immer plus UND minus."
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x³ − 12x. Wie hoch sind die Punkte bei 2 und −2?",
+     "be": 3,
+     "l": [
+      "f(2) = 8 − 24 = −16",
+      "f(−2) = −8 + 24 = 16",
+      "Punkte (2 | −16) und (−2 | 16)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x³ − 6x². Bilde die erste und zweite Ableitung.",
+     "be": 3,
+     "l": [
+      "Erste: 3x² − 12x",
+      "Zweite ist die erste nochmal abgeleitet",
+      "f''(x) = 6x − 12"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x³ − 6x². Rechne den Wendepunkt aus.",
+     "be": 4,
+     "l": [
+      "Zweite Ableitung: 6x − 12",
+      "Null setzen: 6x − 12 = 0, also x = 2",
+      "In f einsetzen: 8 − 24 = −16",
+      "Wendepunkt (2 | −16)"
+     ],
+     "e": ""
+    },
+    {
+     "t": "mc",
+     "q": "Was setzt du null, um den Wendepunkt zu finden?",
+     "o": [
+      "f''",
+      "f'",
+      "f",
+      "f'''"
+     ],
+     "a": 0,
+     "e": "Wendepunkt: zweimal ableiten."
+    },
+    {
+     "t": "mc",
+     "q": "Wo setzt du x ein, um die Höhe des Punktes zu bekommen?",
+     "o": [
+      "in f",
+      "in f'",
+      "in f''",
+      "gar nicht"
+     ],
+     "a": 0,
+     "e": "Höhe kommt immer aus der ersten Funktion."
     }
    ],
    "lektion": [
     {
-     "t": "Bergauf, bergab",
-     "e": "f' positiv: der Graph steigt. f' negativ: er fällt.",
-     "b": "f'(x) > 0 heißt bergauf"
+     "t": "Punkt mit Steigung 0",
+     "e": "Ableiten, null setzen, nach x auflösen.",
+     "b": "2x − 6 = 0 gibt x = 3"
     },
     {
-     "t": "Gipfel und Tal",
-     "e": "Ganz oben und ganz unten ist es kurz flach. Darum f'(x) = 0 lösen.",
-     "b": "3x² − 3 = 0 gibt x = 1 und x = −1"
-    },
-    {
-     "t": "Hoch oder Tief?",
-     "e": "Die Lösungen in f'' einsetzen. Minus: Hochpunkt (Berg). Plus: Tiefpunkt (Tal).",
-     "b": "f''(1) = 6 > 0: Tiefpunkt"
+     "t": "Die Höhe",
+     "e": "Das x in die ursprüngliche Funktion einsetzen.",
+     "b": "f(3) = −9"
     },
     {
      "t": "Wendepunkt",
-     "e": "Dort wechselt die Kurve die Krümmung: f'' = 0 und f''' nicht 0.",
-     "b": "Danach x in f(x) für den y-Wert"
+     "e": "Zweimal ableiten, null setzen, x in f einsetzen.",
+     "b": "6x − 12 = 0 gibt x = 2"
     }
    ]
   },
   "mathe-d4": {
-   "name": "Ableiten 4: Tangente, Normale, Parameter",
+   "name": "Ableiten 4: Tangente und Parameter",
    "icon": "D4",
    "fach": "mathe",
    "anlass": "Mathe-KA Mi 27.01. · Stufe 4 von 4",
@@ -1713,189 +1604,127 @@
    "bis": "2027-01-27",
    "formeln": [
     [
-     "Tangente",
-     "y = m·x + n, m = f'(x₀)"
+     "Höhe",
+     "x in f"
+    ],
+    [
+     "m",
+     "x in f'"
     ],
     [
      "n",
-     "Berührpunkt einsetzen"
+     "Punkt in y = m·x + n"
     ],
     [
      "Normale",
-     "m_N = −1 : m_T"
-    ],
-    [
-     "Steigungswinkel",
-     "tan α = m"
-    ],
-    [
-     "Punkt auf Graph",
-     "f(x) = y"
-    ],
-    [
-     "Extremstelle",
-     "f'(x) = 0"
+     "umdrehen und Vorzeichen wechseln"
     ]
    ],
    "fragen": [
     {
      "t": "mc",
-     "q": "Welche Form hat die Gleichung einer Tangente?",
+     "q": "Eine Tangente ist ...",
      "o": [
-      "y = m · x + n mit m = f'(x₀)",
-      "y = f(x₀)",
-      "y = f'(x) + n",
-      "x = m · y + n"
+      "eine Gerade y = m·x + n",
+      "eine Parabel",
+      "ein Punkt",
+      "eine Fläche"
      ],
      "a": 0,
-     "e": "Eine Tangente ist eine Gerade. Ihre Steigung m ist die Steigung der Kurve im Berührpunkt, also f'(x₀)."
+     "e": "Sie berührt die Kurve."
     },
     {
      "t": "mc",
-     "q": "Wie bekommst du das n der Tangente?",
+     "q": "Woher bekommst du m?",
      "o": [
-      "Den Berührpunkt P einsetzen: y_P = m · x_P + n",
-      "n = f'(x₀)",
-      "n = m · 2",
-      "n ist immer 0"
+      "x in f' einsetzen",
+      "x in f einsetzen",
+      "immer 1",
+      "aus n"
      ],
      "a": 0,
-     "e": "Die Gerade muss durch den Berührpunkt gehen. Also setzt du x_P und y_P ein und löst nach n auf."
-    },
-    {
-     "t": "mc",
-     "q": "Die Tangente hat die Steigung m = −1. Welche Steigung hat die Normale?",
-     "o": [
-      "1",
-      "−1",
-      "0",
-      "−1/2"
-     ],
-     "a": 0,
-     "e": "Normale steht senkrecht auf der Tangente. Es gilt m_N = −1 : m_T. Hier −1 : (−1) = 1."
-    },
-    {
-     "t": "tf",
-     "q": "Tangente und Normale im selben Punkt stehen senkrecht aufeinander.",
-     "a": true,
-     "e": "Das ist die Definition der Normalen: die Gerade, die im Berührpunkt senkrecht zur Tangente steht."
-    },
-    {
-     "t": "mc",
-     "q": "Wie groß ist der Steigungswinkel α bei der Steigung m = 3?",
-     "o": [
-      "α = tan⁻¹(3) ≈ 71,57°",
-      "α = 3°",
-      "α = 1/3",
-      "α = 3 · 90°"
-     ],
-     "a": 0,
-     "e": "Es gilt tan(α) = m. Um den Winkel zu bekommen, nimmst du den Taschenrechner und tan⁻¹."
-    },
-    {
-     "t": "mc",
-     "q": "Aus „Der Punkt P(1 | 3) liegt auf dem Graphen von f“ folgt:",
-     "o": [
-      "f(1) = 3",
-      "f'(1) = 3",
-      "f(3) = 1",
-      "f''(1) = 3"
-     ],
-     "a": 0,
-     "e": "Punkt auf dem Graphen heißt: x einsetzen ergibt y. Erst f, nicht f'."
-    },
-    {
-     "t": "mc",
-     "q": "Aus „waagerechte Tangente bei x = −1“ folgt:",
-     "o": [
-      "f'(−1) = 0",
-      "f(−1) = 0",
-      "f''(−1) = 0",
-      "f'(0) = −1"
-     ],
-     "a": 0,
-     "e": "Waagerecht heißt Steigung 0, und die Steigung ist f'."
-    },
-    {
-     "t": "mc",
-     "q": "f_t(x) = x² − 3t·x + 4 geht durch P(5 | −1). Wie groß ist t?",
-     "o": [
-      "t = 2",
-      "t = −2",
-      "t = 6",
-      "t = 4"
-     ],
-     "a": 0,
-     "e": "P einsetzen: −1 = 25 − 15t + 4. Das ist −1 = 29 − 15t, also 15t = 30 und t = 2."
+     "e": "m ist die Steigung."
     },
     {
      "t": "auf",
-     "q": "Bestimme die Gleichung der Tangente an f(x) = x³ + 2x² + 2 im Punkt P(−1 | 3).",
-     "be": 5,
+     "q": "f(x) = x². Tangente bei x = 3: Rechne zuerst den Punkt und die Steigung aus.",
+     "be": 3,
      "l": [
-      "Gegeben: Funktion und Berührpunkt P(−1|3). Gesucht: Tangente y = m·x + n.",
-      "Kontrolle: f(−1) = −1 + 2 + 2 = 3. Der Punkt liegt wirklich auf dem Graphen.",
-      "f'(x) = 3x² + 4x. Steigung m = f'(−1) = 3 − 4 = −1.",
-      "Punkt einsetzen: 3 = −1·(−1) + n, also 3 = 1 + n und n = 2.",
-      "Tangente: y = −x + 2"
+      "Höhe: f(3) = 9, Punkt (3 | 9)",
+      "Ableiten: f'(x) = 2x",
+      "Steigung: m = 2 · 3 = 6"
      ],
-     "e": "Reihenfolge: Ableiten, Steigung bei x_P, n über den Punkt."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Bestimme die Gleichung der Normalen an f(x) = x³ + 2x² + 2 im Punkt P(−1 | 3).",
+     "q": "Punkt (3 | 9), Steigung 6. Wie heißt die Tangente?",
      "be": 4,
      "l": [
-      "Gegeben: gleiche Funktion und gleicher Punkt. Gesucht: Normale.",
-      "Tangentensteigung: m_T = f'(−1) = −1.",
-      "Normalensteigung: m_N = −1 : m_T = −1 : (−1) = 1.",
-      "Punkt einsetzen: 3 = 1·(−1) + n, also n = 4.",
-      "Normale: y = x + 4"
+      "y = 6x + n",
+      "Punkt einsetzen: 9 = 6 · 3 + n",
+      "9 = 18 + n, also n = −9",
+      "y = 6x − 9"
      ],
-     "e": "Normale und Tangente haben denselben Berührpunkt, nur andere Steigung."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Bestimme t so, dass der Scheitelpunkt von f_t(x) = x² − 3t·x + 4 den x-Wert 6 hat.",
+     "q": "f(x) = x² + 1. Tangente bei x = 1.",
      "be": 4,
      "l": [
-      "Gegeben: Parabel mit Parameter t. Gesucht: t, sodass der Scheitel bei x = 6 liegt.",
-      "Der Scheitel ist der tiefste Punkt, dort ist die Steigung 0. Also f'(6) = 0.",
-      "f'(x) = 2x − 3t. Mit x = 6: 12 − 3t = 0",
-      "3t = 12, also t = 4"
+      "Höhe: f(1) = 2",
+      "Steigung: f'(x) = 2x, also m = 2",
+      "2 = 2 · 1 + n, also n = 0",
+      "y = 2x"
      ],
-     "e": "Scheitel heißt Extrempunkt: Ableitung gleich 0."
+     "e": ""
     },
     {
      "t": "auf",
-     "q": "Eine Parabel f(x) = ax² + bx + c hat den Hochpunkt H(1 | 4) und geht durch den Punkt (0 | 3). Bestimme die Funktionsgleichung.",
-     "be": 6,
+     "q": "Die Tangente hat m = 2. Welche Steigung hat die Normale (senkrecht dazu)?",
+     "be": 3,
      "l": [
-      "Gegeben: Hochpunkt und ein weiterer Punkt. Gesucht: a, b und c. Drei Unbekannte brauchen drei Gleichungen.",
-      "Punkt (0|3): f(0) = 3, also c = 3.",
-      "Hochpunkt bei x = 1: waagerechte Tangente, also f'(1) = 0. Mit f'(x) = 2ax + b gilt 2a + b = 0.",
-      "Hochpunkt hat y = 4: f(1) = 4, also a + b + 3 = 4 und a + b = 1.",
-      "Aus 2a + b = 0 und a + b = 1: Subtrahiere beide Gleichungen. Das gibt a = −1. Dann b = 2.",
-      "f(x) = −x² + 2x + 3. Probe: f(1) = −1 + 2 + 3 = 4."
+      "Zahl umdrehen: aus 2 wird 1/2",
+      "Vorzeichen wechseln",
+      "m = −1/2"
      ],
-     "e": "Immer zuerst übersetzen: Punkt gibt f(x) = y, Extrempunkt gibt f'(x) = 0. Dann Gleichungssystem (GTR)."
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x² + t·x geht durch den Punkt (2 | 10). Wie groß ist t?",
+     "be": 4,
+     "l": [
+      "Punkt einsetzen: x = 2, y = 10",
+      "10 = 4 + 2t",
+      "6 = 2t",
+      "t = 3"
+     ],
+     "e": ""
+    },
+    {
+     "t": "auf",
+     "q": "f(x) = x² − t·x hat bei x = 4 die Steigung 0. Wie groß ist t?",
+     "be": 3,
+     "l": [
+      "Ableiten: 2x − t",
+      "x = 4 und Steigung 0: 8 − t = 0",
+      "t = 8"
+     ],
+     "e": ""
     }
    ],
    "lektion": [
     {
-     "t": "Tangente",
-     "e": "Eine Gerade, die die Kurve in einem Punkt berührt. Ihre Steigung ist f' an dieser Stelle.",
-     "b": "m = f'(x₀), dann Punkt einsetzen für n"
+     "t": "Tangente in 3 Schritten",
+     "e": "Höhe ausrechnen, Steigung ausrechnen, n ausrechnen.",
+     "b": "x² bei 3: (3 | 9), m = 6, y = 6x − 9"
     },
     {
-     "t": "Normale",
-     "e": "Steht senkrecht auf der Tangente im selben Punkt.",
-     "b": "m_N = −1 : m_T"
-    },
-    {
-     "t": "Text übersetzen",
-     "e": "„Punkt auf Graph“ heißt f(x) = y. „Extrempunkt“ oder „waagerecht“ heißt f'(x) = 0.",
-     "b": "H(1|4): f(1) = 4 und f'(1) = 0"
+     "t": "Parameter t",
+     "e": "t ist eine unbekannte Zahl. Setz ein, was du weißt, und löse nach t auf.",
+     "b": "10 = 4 + 2t gibt t = 3"
     }
    ]
   },
