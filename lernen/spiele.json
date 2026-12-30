@@ -1067,6 +1067,200 @@
     }
    ]
   },
+  "mathe-probe": {
+   "name": "Vektoren: Probe-KA",
+   "icon": "VP",
+   "fach": "mathe",
+   "anlass": "Mathe-KA Mi 06.01. · Aufgabentexte zerlegen und alles gemischt",
+   "ab": "2027-01-02",
+   "bis": "2027-01-06",
+   "formeltitel": "Signalwörter",
+   "formeln": [
+    [
+     "wie weit, wie lang",
+     "|AB| = √(v₁² + v₂² + v₃²)"
+    ],
+    [
+     "rechter Winkel, senkrecht",
+     "a ∘ b = 0"
+    ],
+    [
+     "parallel",
+     "a = k · b"
+    ],
+    [
+     "liegt auf, liegt in",
+     "einsetzen (Punktprobe)"
+    ],
+    [
+     "trifft, schneidet, durchstößt",
+     "gleichsetzen oder einsetzen, t ausrechnen"
+    ],
+    [
+     "Ebene durch A, B, C",
+     "n = AB × AC, d = n ∘ A"
+    ],
+    [
+     "Parallelogramm ABCD",
+     "AB = DC, D = A + BC"
+    ]
+   ],
+   "fragen": [
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Zeigen Sie, dass A, B und C auf einer Geraden liegen.“ Was rechnest du?",
+     "o": [
+      "AB = k · AC und prüfen, ob k in jeder Zeile gleich ist",
+      "AB ∘ AC und prüfen, ob 0 herauskommt",
+      "Die Längen von AB und AC vergleichen",
+      "Den Mittelpunkt von A und C"
+     ],
+     "a": 0,
+     "e": "Auf einer Geraden heißt: AB und AC zeigen in dieselbe Richtung, sind also Vielfache. Skalarprodukt 0 wäre der Test für einen rechten Winkel."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Untersuchen Sie, ob das Viereck ABCD ein Rechteck ist.“ Was musst du zeigen?",
+     "o": [
+      "AB = DC und AB ∘ AD = 0",
+      "Nur AB = DC",
+      "Nur, dass AB und AD gleich lang sind",
+      "AB = k · AD"
+     ],
+     "a": 0,
+     "e": "Zwei Bedingungen: erst Parallelogramm (AB = DC), dann ein rechter Winkel (Skalarprodukt 0). Mit nur einer Bedingung fehlt die Hälfte."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Geben Sie eine Gleichung der Geraden an, die durch P geht und parallel zu g verläuft.“ Was nimmst du?",
+     "o": [
+      "P als Stützvektor, die Richtung von g als Richtungsvektor",
+      "Den Stützvektor von g und P als Richtungsvektor",
+      "P als Stützvektor und den Stützvektor von g als Richtung",
+      "P und g gleichsetzen"
+     ],
+     "a": 0,
+     "e": "Parallel heißt: gleiche Richtung. „Durch P“ heißt: P ist der Startpunkt. Rechnen musst du hier gar nichts."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Bestimmen Sie k so, dass der Punkt P(4 | k | 1) in der Ebene E liegt.“ Was machst du?",
+     "o": [
+      "P in die Ebenengleichung einsetzen und nach k auflösen",
+      "k = 0 setzen und eine Punktprobe machen",
+      "Den Normalenvektor mit k malnehmen",
+      "Das Kreuzprodukt von P und n bilden"
+     ],
+     "a": 0,
+     "e": "„Liegt in E“ heißt: Die Gleichung muss mit den Zahlen von P stimmen. Es bleibt eine Gleichung mit einer Unbekannten übrig."
+    },
+    {
+     "t": "mc",
+     "q": "Aufgabentext zerlegen: „Zeigen Sie, dass die Gerade g in der Ebene E liegt.“ Was gehört in die Lösung?",
+     "o": [
+      "n ∘ u = 0 zeigen und den Stützpunkt von g in E einsetzen",
+      "Nur n ∘ u = 0 zeigen",
+      "Zeigen, dass n und u Vielfache sind",
+      "Die Länge des Richtungsvektors ausrechnen"
+     ],
+     "a": 0,
+     "e": "n ∘ u = 0 sagt nur: parallel oder in E. Erst wenn auch ein Punkt von g in E liegt, liegt die ganze Gerade drin."
+    },
+    {
+     "t": "order",
+     "q": "So gehst du an jede Textaufgabe heran. Bring die Schritte in die richtige Reihenfolge.",
+     "o": [
+      "Gegeben aufschreiben (Punkte, Geraden, Ebenen)",
+      "Gesucht aufschreiben (Zahl, Punkt, Gleichung oder Ja/Nein)",
+      "Das Signalwort in eine Formel übersetzen",
+      "Rechnen",
+      "Antwort aufschreiben und mit der Frage vergleichen"
+     ],
+     "e": "Erst zerlegen, dann rechnen. Der letzte Schritt rettet Punkte: t = 2 ist noch kein Schnittpunkt."
+    },
+    {
+     "t": "tf",
+     "q": "Bei „Zeigen Sie, dass …“ steht das Ergebnis schon in der Aufgabe. Punkte gibt es für den Rechenweg.",
+     "a": true,
+     "e": "Vorteil: Du kannst dich selbst kontrollieren. Kommt etwas anderes heraus, steckt irgendwo ein Rechenfehler."
+    },
+    {
+     "t": "auf",
+     "q": "Probe-KA 1: Gegeben sind A(1|2|1), B(3|3|3) und C(2|5|3). a) Zeige, dass das Dreieck ABC bei B einen rechten Winkel hat. b) Bestimme D so, dass ABCD ein Rechteck ist. c) Berechne den Flächeninhalt des Rechtecks. d) Zeige, dass die Diagonalen AC und BD denselben Mittelpunkt haben.",
+     "be": 10,
+     "l": [
+      "Gegeben: drei Punkte. Gesucht: ein Nachweis, ein Punkt, eine Zahl, noch ein Nachweis.",
+      "a) Beide Pfeile starten bei B: BA = (−2 | −1 | −2) und BC = (−1 | 2 | 0).",
+      "BA ∘ BC = (−2)·(−1) + (−1)·2 + (−2)·0 = 2 − 2 + 0 = 0. Also rechter Winkel bei B.",
+      "b) D = A + BC = (1−1 | 2+2 | 1+0), also D(0|4|1).",
+      "c) Fläche = Länge mal Breite. |BA| = √(4+1+4) = 3 und |BC| = √(1+4+0) = √5. Fläche = 3 · √5 ≈ 6,71.",
+      "d) Mitte von AC: ((1+2):2 | (2+5):2 | (1+3):2) = (1,5 | 3,5 | 2). Mitte von BD: ((3+0):2 | (3+4):2 | (3+1):2) = (1,5 | 3,5 | 2). Gleich."
+     ],
+     "e": "Teil b geht auch, wenn a nicht geklappt hat. Nie eine ganze Aufgabe liegen lassen, nur weil ein Teil hakt."
+    },
+    {
+     "t": "auf",
+     "q": "Probe-KA 2: Gegeben sind A(1|0|2), B(2|2|1) und h: x = (−1|2|2) + s · (2|1|−1). a) Stelle die Gerade g durch A und B auf. b) Prüfe, ob P(4|6|−1) auf g liegt. c) Untersuche die Lage von g und h und bestimme einen möglichen Schnittpunkt. d) Gib eine Gerade k an, die durch C(0|1|1) geht und parallel zu g ist. Zeige, dass k und g nicht identisch sind.",
+     "be": 11,
+     "l": [
+      "Gegeben: zwei Punkte und eine Gerade. Gesucht: Gleichung, Ja/Nein, Lage mit Punkt, noch eine Gleichung.",
+      "a) AB = (1 | 2 | −1). g: x = (1|0|2) + t · (1|2|−1) mit t ∈ ℝ.",
+      "b) I: 4 = 1 + t, t = 3. II: 6 = 2t, t = 3. III: −1 = 2 − t, t = 3. Überall t = 3, P liegt auf g.",
+      "c) (1|2|−1) und (2|1|−1) sind keine Vielfachen, also gleichsetzen. I: 1 + t = −1 + 2s, also t = 2s − 2. II: 2t = 2 + s.",
+      "I in II: 4s − 4 = 2 + s, also 3s = 6, s = 2 und t = 2. Probe mit III: 2 − 2 = 0 und 2 − 2 = 0. Stimmt.",
+      "t = 2 in g einsetzen: Schnittpunkt S(3|4|0).",
+      "d) k: x = (0|1|1) + r · (1|2|−1). Punktprobe mit C in g: I: 0 = 1 + t, t = −1. II: 1 = 2t, t = 0,5. Verschieden, also echt parallel."
+     ],
+     "e": "Bei der Lage immer die Reihenfolge: Vielfache? Dann Punktprobe. Keine Vielfachen? Dann gleichsetzen."
+    },
+    {
+     "t": "auf",
+     "q": "Probe-KA 3: Gegeben sind A(2|0|1), B(3|1|3), C(1|2|2) und Q(0|1|4). a) Bestimme die Ebene E durch A, B und C in Normalform. b) Bestimme k so, dass P(4|k|1) in E liegt. c) Bestimme den Schnittpunkt S von g: x = (0|1|4) + t · (1|2|1) mit E. d) Gib die Ebene F an, die parallel zu E ist und durch Q geht.",
+     "be": 11,
+     "l": [
+      "Gegeben: vier Punkte und eine Gerade. Gesucht: Ebene, eine Zahl k, ein Punkt, noch eine Ebene.",
+      "a) AB = (1 | 1 | 2) und AC = (−1 | 2 | 1).",
+      "n = AB × AC = (1·1−2·2 | 2·(−1)−1·1 | 1·2−1·(−1)) = (−3 | −3 | 3). Durch −3 teilen: n = (1 | 1 | −1).",
+      "A einsetzen: d = 2 + 0 − 1 = 1. E: x + y − z = 1. Probe mit B: 3 + 1 − 3 = 1. Stimmt.",
+      "b) P einsetzen: 4 + k − 1 = 1, also k = −2.",
+      "c) g in E: t + (1 + 2t) − (4 + t) = 1, also 2t − 3 = 1 und t = 2. S(2|5|6). Probe: 2 + 5 − 6 = 1.",
+      "d) Gleicher Normalenvektor, Q einsetzen: 0 + 1 − 4 = −3. F: x + y − z = −3."
+     ],
+     "e": "Ist E falsch, sind b bis d auch falsch. Deshalb die Probe mit B oder C sofort machen."
+    },
+    {
+     "t": "auf",
+     "q": "Probe-KA 4 (Textaufgabe, Angaben in Metern): Eine Drohne startet im Punkt A(2|1|0) und fliegt geradlinig zum Punkt B(4|5|4). a) Wie lang ist die Strecke von A nach B? b) Fliegt sie dabei durch den Punkt P(3|3|2)? c) Eine schräge Wand liegt in der Ebene E: 2x + y + z = 23. In welchem Punkt würde die Drohne auf die Wand treffen, wenn sie nach B geradeaus weiterfliegt? d) Begründe, dass sie auf der Strecke von A nach B noch nicht auf die Wand trifft.",
+     "be": 10,
+     "l": [
+      "Übersetzen: „fliegt geradlinig“ heißt Gerade durch A und B. „Wie lang“ heißt Länge von AB. „Trifft auf die Wand“ heißt Schnittpunkt mit E.",
+      "a) AB = (2 | 4 | 4), |AB| = √(4 + 16 + 16) = √36 = 6. Die Strecke ist 6 m lang.",
+      "b) g: x = (2|1|0) + t · (2|4|4). I: 3 = 2 + 2t, t = 0,5. II: 3 = 1 + 4t, t = 0,5. III: 2 = 4t, t = 0,5. Ja, sie fliegt durch P.",
+      "c) g in E: 2·(2+2t) + (1+4t) + 4t = 23, also 5 + 12t = 23 und t = 1,5.",
+      "t = 1,5 einsetzen: S(5|7|6). Probe: 10 + 7 + 6 = 23. Stimmt.",
+      "d) Bei A ist t = 0, bei B ist t = 1. Der Treffpunkt hat t = 1,5, liegt also erst hinter B."
+     ],
+     "e": "Die Geschichte ist nur Verpackung. Jeder Satz lässt sich in Punkt, Gerade, Ebene oder Länge übersetzen."
+    }
+   ],
+   "lektion": [
+    {
+     "t": "Erst übersetzen",
+     "e": "Schreib zu jeder Teilaufgabe zwei Zeilen: gegeben und gesucht. Dann such das Signalwort und die passende Formel.",
+     "b": "„Wie weit ist A von B entfernt?“ Gegeben: A, B. Gesucht: Länge von AB."
+    },
+    {
+     "t": "Was für eine Antwort?",
+     "e": "Überleg vorher, was am Ende dastehen muss: Zahl, Punkt, Gleichung oder Ja/Nein.",
+     "b": "„Bestimme den Schnittpunkt“: t = 2 reicht nicht, gesucht ist S(3|4|0)."
+    },
+    {
+     "t": "Teilaufgaben sind Freunde",
+     "e": "Hakt eine Teilaufgabe, mach mit der nächsten weiter. Viele gehen auch ohne das Ergebnis davor.",
+     "b": "Den Punkt D kannst du bestimmen, auch wenn der Nachweis davor nicht klappt."
+    }
+   ]
+  },
   "mathe-d1": {
    "name": "Ableiten 1: Der eine Trick",
    "icon": "D1",
