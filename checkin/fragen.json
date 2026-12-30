@@ -67,7 +67,7 @@
   "2026-12-30": [
    {
     "id": "30-sport",
-    "zeit": "12:45",
+    "zeit": "16:25",
     "thema": "Sport",
     "typ": "auswahl",
     "text": "Joggen geschafft?",
@@ -79,7 +79,7 @@
    },
    {
     "id": "30-mathe",
-    "zeit": "13:35",
+    "zeit": "19:05",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Thema 8 (Extremwerte): Wie lief es?",
@@ -92,7 +92,7 @@
    },
    {
     "id": "30-bupo",
-    "zeit": "15:50",
+    "zeit": "19:40",
     "thema": "Bundespolizei",
     "typ": "auswahl",
     "text": "Kurzvortrag frei gesprochen?",
@@ -104,7 +104,7 @@
    },
    {
     "id": "30-fach",
-    "zeit": "15:50",
+    "zeit": "18:00",
     "thema": "Facharbeit",
     "typ": "auswahl",
     "text": "Quellen-Block geschafft?",
