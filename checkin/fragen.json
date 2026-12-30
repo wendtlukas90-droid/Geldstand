@@ -128,18 +128,6 @@
     ]
    },
    {
-    "id": "30-neujahr",
-    "zeit": "18:25",
-    "thema": "Neujahr",
-    "typ": "auswahl",
-    "text": "Am 01.01. gehst du gegen 14 Uhr bei Emma los. Was soll ich danach einplanen?",
-    "optionen": [
-     "Nur Joggen 16:45",
-     "Joggen + 20 min Mathe",
-     "Gar nichts"
-    ]
-   },
-   {
     "id": "30-termine",
     "zeit": "18:25",
     "thema": "Termine",
