@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31 12:45",
+ "stand": "2026-12-31 15:15",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -513,11 +513,6 @@
     ],
     [
      "",
-     "YouTube Shorts überarbeiten",
-     "deine Notiz von heute Nacht, noch ohne Uhrzeit"
-    ],
-    [
-     "",
      "Abends: Salizylsäure nachholen",
      "Liquid Refiner mit Wattepad, gestern vergessen"
     ]
@@ -542,7 +537,7 @@
    "packen": []
   },
   "2027-01-02": {
-   "wecker": "09:35",
+   "wecker": "09:00",
    "sport": true,
    "punkte": [
     [
@@ -569,7 +564,7 @@
    "packen": []
   },
   "2027-01-03": {
-   "wecker": "09:35",
+   "wecker": "08:00",
    "sport": true,
    "punkte": [
     [
