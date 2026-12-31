@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30 21:10",
+ "stand": "2026-12-31 12:45",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -510,10 +510,21 @@
      "",
      "Busausweis wechseln",
      "neuen Busausweis einstecken"
+    ],
+    [
+     "",
+     "YouTube Shorts überarbeiten",
+     "deine Notiz von heute Nacht, noch ohne Uhrzeit"
+    ],
+    [
+     "",
+     "Abends: Salizylsäure nachholen",
+     "Liquid Refiner mit Wattepad, gestern vergessen"
     ]
    ],
    "packen": [
     "Zahnbürste + Skincare",
+    "Liquid Refiner + Wattepads",
     "Ladekabel Handy + Ring",
     "Klamotten für morgen"
    ]

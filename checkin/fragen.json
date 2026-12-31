@@ -86,6 +86,19 @@
     ]
    },
    {
+    "id": "31-shorts",
+    "zeit": "13:30",
+    "thema": "YouTube",
+    "typ": "auswahl",
+    "text": "YouTube Shorts überarbeiten: Wann soll ich das einplanen?",
+    "optionen": [
+     "Heute, gleich nach dem Sport",
+     "Sa 02.01. nachmittags",
+     "So 03.01.",
+     "Ist schon erledigt"
+    ]
+   },
+   {
     "id": "31-sport",
     "zeit": "14:30",
     "thema": "Sport",
