@@ -166,19 +166,6 @@
      "Teilweise",
      "Nein"
     ]
-   },
-   {
-    "id": "01-rossmann",
-    "zeit": "19:30",
-    "thema": "Termine",
-    "typ": "auswahl",
-    "text": "Rossmann steht morgen um 14:00. Passt das?",
-    "optionen": [
-     "Ja",
-     "Lieber früher",
-     "Lieber später",
-     "Anderer Tag"
-    ]
    }
   ]
  }

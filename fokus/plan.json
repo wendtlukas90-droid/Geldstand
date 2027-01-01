@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31 15:15",
+ "stand": "2027-01-01 16:35",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -532,6 +532,16 @@
      "16:45",
      "Sport: Joggen",
      "1 Stunde"
+    ],
+    [
+     "18:35",
+     "Lernen: Mathe Vektoren, 30 min (freiwillig)",
+     "zuerst 5 min: Was ist gegeben, was gesucht?"
+    ],
+    [
+     "",
+     "Blender runterladen",
+     "deine Notiz von heute"
     ]
    ],
    "packen": []
@@ -547,18 +557,13 @@
     ],
     [
      "11:45",
-     "Webseite prüfen + hochladen, 30 min",
+     "Webseite prüfen + hochladen, 60 min",
      "Lernsax, Frist Mo 04.01. 18:00"
     ],
     [
-     "12:30",
+     "13:00",
      "Lernen: Mathe Vektoren, 30 min",
      "zuerst 5 min: Was ist gegeben, was gesucht? nur was noch nicht klappt"
-    ],
-    [
-     "14:00",
-     "Rossmann",
-     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel"
     ]
    ],
    "packen": []
@@ -608,6 +613,11 @@
      "18:00",
      "Webseite Informatik abgegeben?",
      "Frist 18:00 in Lernsax"
+    ],
+    [
+     "18:30",
+     "Rossmann",
+     "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel, direkt vorm Training"
     ],
     [
      "19:00",
