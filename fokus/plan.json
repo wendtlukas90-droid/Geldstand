@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01 16:30",
+ "stand": "2027-01-01 19:30",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -559,6 +559,11 @@
      "13:00",
      "Lernen: Mathe Vektoren, 30 min",
      "zuerst 5 min: Was ist gegeben, was gesucht? nur was noch nicht klappt"
+    ],
+    [
+     "17:30",
+     "YouTube freigeschaltet?",
+     "Mail prüfen, dann Claude Bescheid sagen"
     ]
    ],
    "packen": []
@@ -576,6 +581,11 @@
      "11:45",
      "Neuer Plan mit Claude",
      "Untis einloggen"
+    ],
+    [
+     "12:30",
+     "Lernen: Interview laut üben, 15 min",
+     "Fokus-App: Interview üben"
     ],
     [
      "14:00",
