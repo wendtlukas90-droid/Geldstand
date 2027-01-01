@@ -1,147 +1,5 @@
 {
  "tage": {
-  "2026-12-30": [
-   {
-    "id": "30-sport",
-    "zeit": "16:25",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Joggen geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "30-mathe",
-    "zeit": "19:05",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Thema 8 (Extremwerte): Wie lief es?",
-    "optionen": [
-     "Gut",
-     "Ging so",
-     "Nochmal üben",
-     "Nicht gemacht"
-    ]
-   },
-   {
-    "id": "30-bupo",
-    "zeit": "19:40",
-    "thema": "Bundespolizei",
-    "typ": "auswahl",
-    "text": "Kurzvortrag frei gesprochen?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "30-fach",
-    "zeit": "18:00",
-    "thema": "Facharbeit",
-    "typ": "auswahl",
-    "text": "Quellen-Block geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "30-silvester",
-    "zeit": "15:50",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Silvester: Beine-Training steht um 08:40. Passt das oder lieber später?",
-    "optionen": [
-     "08:40 passt",
-     "Lieber 10:30",
-     "Lieber 12:00",
-     "Lieber 14:00"
-    ]
-   },
-   {
-    "id": "30-termine",
-    "zeit": "18:25",
-    "thema": "Termine",
-    "typ": "text",
-    "text": "Gibt es bis Sonntag noch neue Termine oder Pläne mit Freunden?",
-    "hinweis": "„Nein“ reicht auch"
-   }
-  ],
-  "2026-12-31": [
-   {
-    "id": "31-wecker",
-    "zeit": "13:30",
-    "thema": "Weckzeit",
-    "typ": "auswahl",
-    "text": "Montag klingelt der Wecker um 06:50. Willst du dich am Wochenende rantasten?",
-    "optionen": [
-     "Ja, Sa 09:00 und So 08:00",
-     "Nur So früher, 08:00",
-     "Nein, beide Tage 09:35"
-    ]
-   },
-   {
-    "id": "31-shorts",
-    "zeit": "13:30",
-    "thema": "YouTube",
-    "typ": "auswahl",
-    "text": "YouTube Shorts überarbeiten: Wann soll ich das einplanen?",
-    "optionen": [
-     "Heute, gleich nach dem Sport",
-     "Sa 02.01. nachmittags",
-     "So 03.01.",
-     "Ist schon erledigt"
-    ]
-   },
-   {
-    "id": "31-sport",
-    "zeit": "14:30",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Beine-Training geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "31-bus",
-    "zeit": "14:30",
-    "thema": "Busausweis",
-    "typ": "janein",
-    "text": "Neuen Busausweis eingesteckt?"
-   },
-   {
-    "id": "31-web",
-    "zeit": "15:30",
-    "thema": "Webseite",
-    "typ": "auswahl",
-    "text": "Webseite am Sa 02.01.: Reichen 30 min zum Fertigmachen und Hochladen?",
-    "optionen": [
-     "Ja",
-     "Lieber 60 min",
-     "Ist schon hochgeladen"
-    ],
-    "hinweis": "Abgabe Mo 04.01. 18:00"
-   },
-   {
-    "id": "31-bio",
-    "zeit": "15:30",
-    "thema": "Bio",
-    "typ": "auswahl",
-    "text": "Bio-KA am 21.01. (Neurologie): Soll ich dir ein Übungsspiel bauen?",
-    "optionen": [
-     "Ja, bau eins",
-     "Nein, mach ich selbst aus meinem Hefter"
-    ]
-   }
-  ],
   "2027-01-01": [
    {
     "id": "01-interview",
@@ -164,6 +22,150 @@
     "optionen": [
      "Ja, ganz",
      "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "01-mathe",
+    "zeit": "19:10",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Freiwillige 30 min Mathe: Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Ging so",
+     "Nochmal üben",
+     "Nicht gemacht"
+    ]
+   }
+  ],
+  "2027-01-02": [
+   {
+    "id": "02-sport",
+    "zeit": "10:40",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Oberkörper geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "02-youtube",
+    "zeit": "10:40",
+    "thema": "YouTube",
+    "typ": "text",
+    "text": "Du hattest notiert: „für meine YouTube-Videos erinnern“. Woran genau soll ich dich erinnern?",
+    "hinweis": "Stichwort reicht"
+   },
+   {
+    "id": "02-web",
+    "zeit": "13:35",
+    "thema": "Webseite",
+    "typ": "auswahl",
+    "text": "Webseite in Lernsax hochgeladen?",
+    "optionen": [
+     "Ja, mit Screenshot",
+     "Noch nicht fertig",
+     "Nein"
+    ],
+    "hinweis": "Frist Mo 04.01. 18:00"
+   },
+   {
+    "id": "02-mathe",
+    "zeit": "13:35",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Mathe Vektoren: Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Ging so",
+     "Nochmal üben",
+     "Nicht gemacht"
+    ]
+   },
+   {
+    "id": "02-blender",
+    "zeit": "16:00",
+    "thema": "YouTube",
+    "typ": "janein",
+    "text": "Blender schon runtergeladen?"
+   },
+   {
+    "id": "02-doppelt",
+    "zeit": "19:30",
+    "thema": "Termine",
+    "typ": "janein",
+    "text": "Im Kalender steht gestern ein doppelter Mathe-Block (19:00). Soll ich ihn löschen?"
+   },
+   {
+    "id": "02-termine",
+    "zeit": "19:30",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Gibt es neue Termine oder Pläne mit Freunden bis nächste Woche?",
+    "hinweis": "„Nein“ reicht auch"
+   }
+  ],
+  "2027-01-03": [
+   {
+    "id": "03-plan",
+    "zeit": "09:00",
+    "thema": "Wochenplan",
+    "typ": "auswahl",
+    "text": "Wann hast du heute Zeit für den Wochenplan?",
+    "optionen": [
+     "11:45 passt",
+     "Früher",
+     "Nachmittags",
+     "Abends"
+    ],
+    "hinweis": "Dafür in Untis einloggen"
+   },
+   {
+    "id": "03-essen",
+    "zeit": "09:00",
+    "thema": "Bundespolizei",
+    "typ": "janein",
+    "text": "Verpflegung Lübeck: Soll ich dir beim Wochenplan den Mail-Entwurf zeigen?",
+    "hinweis": "Anmelden bis 20.01."
+   },
+   {
+    "id": "03-sport",
+    "zeit": "11:10",
+    "thema": "Sport",
+    "typ": "auswahl",
+    "text": "Dehnen geschafft?",
+    "optionen": [
+     "Ja, ganz",
+     "Teilweise",
+     "Nein"
+    ]
+   },
+   {
+    "id": "03-mathe",
+    "zeit": "14:50",
+    "thema": "Mathe",
+    "typ": "auswahl",
+    "text": "Probe-KA Vektoren: Wie lief es?",
+    "optionen": [
+     "Gut",
+     "Ging so",
+     "Nochmal üben",
+     "Nicht gemacht"
+    ]
+   },
+   {
+    "id": "03-fach",
+    "zeit": "16:05",
+    "thema": "Facharbeit",
+    "typ": "auswahl",
+    "text": "Kapitel 3.1 und 3.2 angeschaut?",
+    "optionen": [
+     "Ja, beide",
+     "Eins",
      "Nein"
     ]
    }

@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01 16:35",
+ "stand": "2027-01-01 16:30",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -615,7 +615,7 @@
      "Frist 18:00 in Lernsax"
     ],
     [
-     "18:30",
+     "18:15",
      "Rossmann",
      "Feuchtigkeitscreme (Isana Hydro Booster) + Duschgel, direkt vorm Training"
     ],
@@ -677,6 +677,42 @@
     "Mathe (GTR)",
     "Ge/Gk",
     "Kunst (falls es stattfindet)",
+    "Essen",
+    "Wasserflasche"
+   ]
+  },
+  "2027-01-07": {
+   "wecker": "06:50",
+   "sport": true,
+   "punkte": [
+    [
+     "17:20",
+     "Sport: Beine",
+     "30 min · Split Squats + Hüftheben einbeinig"
+    ]
+   ],
+   "packen": [
+    "Mathe (GTR)",
+    "Englisch",
+    "Bio",
+    "Essen",
+    "Wasserflasche"
+   ]
+  },
+  "2027-01-08": {
+   "wecker": "06:50",
+   "sport": true,
+   "punkte": [
+    [
+     "16:45",
+     "Sport: Joggen",
+     "1 Stunde"
+    ]
+   ],
+   "packen": [
+    "Deutsch",
+    "VBR",
+    "Rechtskunde",
     "Essen",
     "Wasserflasche"
    ]
