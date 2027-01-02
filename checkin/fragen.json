@@ -61,19 +61,6 @@
     "hinweis": "Stichwort reicht"
    },
    {
-    "id": "02-web",
-    "zeit": "14:50",
-    "thema": "Webseite",
-    "typ": "auswahl",
-    "text": "Webseite in Lernsax hochgeladen?",
-    "optionen": [
-     "Ja, mit Screenshot",
-     "Noch nicht fertig",
-     "Nein"
-    ],
-    "hinweis": "Frist Mo 04.01. 18:00"
-   },
-   {
     "id": "02-mathe",
     "zeit": "14:50",
     "thema": "Mathe",
