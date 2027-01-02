@@ -42,7 +42,7 @@
   "2027-01-02": [
    {
     "id": "02-sport",
-    "zeit": "13:20",
+    "zeit": "15:40",
     "thema": "Sport",
     "typ": "auswahl",
     "text": "Joggen geschafft?",
@@ -54,7 +54,7 @@
    },
    {
     "id": "02-youtube",
-    "zeit": "13:20",
+    "zeit": "17:40",
     "thema": "YouTube",
     "typ": "text",
     "text": "Du hattest notiert: „für meine YouTube-Videos erinnern“. Woran genau soll ich dich erinnern?",
@@ -62,7 +62,7 @@
    },
    {
     "id": "02-web",
-    "zeit": "15:50",
+    "zeit": "14:30",
     "thema": "Webseite",
     "typ": "auswahl",
     "text": "Webseite in Lernsax hochgeladen?",
@@ -75,7 +75,7 @@
    },
    {
     "id": "02-mathe",
-    "zeit": "15:50",
+    "zeit": "14:30",
     "thema": "Mathe",
     "typ": "auswahl",
     "text": "Mathe Vektoren: Wie lief es?",
