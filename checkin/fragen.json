@@ -1,44 +1,5 @@
 {
  "tage": {
-  "2027-01-01": [
-   {
-    "id": "01-interview",
-    "zeit": "15:30",
-    "thema": "Bundespolizei",
-    "typ": "auswahl",
-    "text": "Bist du am Sa oder So mal allein zuhause, um das Interview laut zu üben?",
-    "optionen": [
-     "Ja, Samstag",
-     "Ja, Sonntag",
-     "Nein, eher nächste Woche"
-    ]
-   },
-   {
-    "id": "01-sport",
-    "zeit": "18:35",
-    "thema": "Sport",
-    "typ": "auswahl",
-    "text": "Joggen geschafft?",
-    "optionen": [
-     "Ja, ganz",
-     "Teilweise",
-     "Nein"
-    ]
-   },
-   {
-    "id": "01-mathe",
-    "zeit": "19:10",
-    "thema": "Mathe",
-    "typ": "auswahl",
-    "text": "Freiwillige 30 min Mathe: Wie lief es?",
-    "optionen": [
-     "Gut",
-     "Ging so",
-     "Nochmal üben",
-     "Nicht gemacht"
-    ]
-   }
-  ],
   "2027-01-02": [
    {
     "id": "02-sport",
@@ -138,6 +99,18 @@
     ]
    },
    {
+    "id": "03-interview",
+    "zeit": "14:50",
+    "thema": "Bundespolizei",
+    "typ": "auswahl",
+    "text": "Interview laut geübt?",
+    "optionen": [
+     "Ja",
+     "Kurz",
+     "Nein"
+    ]
+   },
+   {
     "id": "03-fach",
     "zeit": "16:05",
     "thema": "Facharbeit",
@@ -148,6 +121,60 @@
      "Eins",
      "Nein"
     ]
+   },
+   {
+    "id": "03-upload",
+    "zeit": "16:05",
+    "thema": "Informatik",
+    "typ": "janein",
+    "text": "Webseite-Dateien für morgen eingepackt (Upload in der Schule)?",
+    "hinweis": "Frist 18:00"
+   }
+  ],
+  "2027-01-04": [
+   {
+    "id": "04-dabei",
+    "zeit": "09:22",
+    "thema": "Informatik",
+    "typ": "janein",
+    "text": "Hast du die Webseite-Dateien dabei?",
+    "hinweis": "Upload heute bis 18:00"
+   },
+   {
+    "id": "04-upload",
+    "zeit": "11:12",
+    "thema": "Informatik",
+    "typ": "auswahl",
+    "text": "Webseite hochgeladen (mit Screenshot)?",
+    "optionen": [
+     "Ja",
+     "Mache ich noch",
+     "Gab ein Problem"
+    ]
+   },
+   {
+    "id": "04-villmann",
+    "zeit": "12:57",
+    "thema": "Mathe",
+    "typ": "text",
+    "text": "Hat Frau Villmann wegen Nachschreiben (27.01.) geantwortet?",
+    "hinweis": "Stichwort reicht"
+   },
+   {
+    "id": "04-ha",
+    "zeit": "12:57",
+    "thema": "Schule",
+    "typ": "text",
+    "text": "Neue Hausaufgaben, Arbeiten oder Noten?",
+    "hinweis": "„Nein“ reicht auch"
+   },
+   {
+    "id": "04-friseur",
+    "zeit": "14:11",
+    "thema": "Termine",
+    "typ": "text",
+    "text": "Friseur am Sa 09.01.: Um wie viel Uhr?",
+    "hinweis": "„Weiß nicht“ reicht auch"
    }
   ]
  }

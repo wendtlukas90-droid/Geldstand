@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02 16:10",
+ "stand": "2027-01-02 21:10",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -561,11 +561,6 @@
      "1 Stunde, statt Oberkörper"
     ],
     [
-     "16:30",
-     "Fußball-Screenshots an Claude schicken",
-     "nach dem Joggen"
-    ],
-    [
      "17:30",
      "YouTube freigeschaltet?",
      "Mail prüfen, dann Claude Bescheid sagen"
@@ -645,6 +640,7 @@
     "VBR",
     "Ethik",
     "Ge/Gk",
+    "Webseite-Dateien (Upload)",
     "Essen",
     "Wasserflasche",
     "Fußballsachen (abends)"
@@ -731,6 +727,23 @@
     "Essen",
     "Wasserflasche"
    ]
+  },
+  "2027-01-09": {
+   "wecker": "",
+   "sport": true,
+   "punkte": [
+    [
+     "10:00",
+     "Sport: Oberkörper",
+     "30 min · Liegestütze + Beinheben im Wechsel"
+    ],
+    [
+     "",
+     "Friseur",
+     "Uhrzeit noch offen"
+    ]
+   ],
+   "packen": []
   }
  },
  "pruefungen": [
