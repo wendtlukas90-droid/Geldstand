@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02 12:32",
+ "stand": "2027-01-02 15:10",
  "hinweis": "Schreibt Claude bei jedem Check neu. Nur Aufgaben zum Abhaken (kein Essen, keine Freizeit, keine Schule). punkte = [Uhrzeit, Was, Was genau]. Pflege steht fest in der App.",
  "tage": {
   "2026-12-15": {
@@ -556,9 +556,14 @@
      "zuerst 5 min: Was ist gegeben, was gesucht? nur was noch nicht klappt"
     ],
     [
-     "14:50",
+     "15:10",
      "Sport: Joggen",
      "1 Stunde, statt Oberkörper"
+    ],
+    [
+     "16:10",
+     "Fußball-Screenshots an Claude schicken",
+     "direkt nach dem Joggen"
     ],
     [
      "17:30",
